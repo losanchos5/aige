@@ -56,7 +56,7 @@ interface JsonFramework {
 const read = (file: string): string => readFileSync(file, 'utf8');
 const readJson = (file: string): Json => JSON.parse(read(file)) as Json;
 const decode = (text: string): string =>
-  text.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  text.replace(/&amp;|&#38;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 
 /** The page's <main>, where the page's own content lives (not the site chrome). */
 function mainOf(html: string): string {
