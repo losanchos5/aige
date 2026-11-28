@@ -45,9 +45,9 @@ memoria (cada afirmación con URL leída y fecha), tests bajo la skill `test-aud
 
 ## 6. Fase 3: perfil `transparency-rights-and-fairness`
 
-- [ ] 6.1 Leer en fuente primaria los arts. 13, 50 y 86, el Convenio marco del CoE (arts. 8, 10, 14, 15), Colorado SB26-189, la Ley básica de IA de Corea (arts. 31, 34) y NIST MEASURE 2.11, y entregar la ficha de candidatos
-- [ ] 6.2 Escribir el perfil y sus controles `derived` (prefijo `RIGHTS`) y verificar que `controlProblems()` no devuelve nada
-- [ ] 6.3 Añadir `PAGE_META`, `llms.txt` y el test del perfil, y verificar página, twin, API y OSCAL en el build
+- [x] 6.1 Leer en fuente primaria los arts. 13, 50 y 86, el Convenio marco del CoE (arts. 8, 10, 14, 15), Colorado SB26-189, la Ley básica de IA de Corea (arts. 31, 34) y NIST MEASURE 2.11, y entregar la ficha de candidatos
+- [x] 6.2 Escribir el perfil y sus controles `derived` (prefijo `RIGHTS`) y verificar que `controlProblems()` no devuelve nada
+- [x] 6.3 Añadir `PAGE_META`, `llms.txt` y el test del perfil, y verificar página, twin, API y OSCAL en el build
 - [ ] 6.4 Revisión independiente contra fuentes y `code-reviewer`; suite en verde y PR de la fase 3 abierto
 
 ## 7. Fase 4: perfil `ai-security`
