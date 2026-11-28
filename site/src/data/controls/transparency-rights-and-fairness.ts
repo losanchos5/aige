@@ -10,13 +10,14 @@
 //
 //   derivedFrom -> kind `source`, pointing at the control's own references: the
 //                  AI Act article (consolidated text as at 27 July 2026, as
-//                  amended by Regulation (EU) 2026/1744), the GDPR article
-//                  where the GDPR is the origin, and NIST where NIST is the
-//                  origin of a fairness control (012, 013)
+//                  amended by Regulation (EU) 2026/1744) and the GDPR article
+//                  where the GDPR is the origin; NIST is a reference for the
+//                  fairness controls (012, 013, 015), never an origin
 //   objective, failureModes, scope, verification, evidence, openQuestions
 //               -> the candidate sheet of task 6.1 (handoffs/controls-taxonomy/
 //                  phase3-rights-candidates.md), written in this site's own
-//                  words; no passage of any instrument is copied
+//                  words; terms of art and short phrases of the instruments are
+//                  kept, the sentences are this site's
 //   mappings    -> the AI Act and GDPR obligation rows of ../frameworks.ts for
 //                  the articles restated, and NIST AI RMF subcategories only
 //                  where the official text plainly matches
@@ -218,7 +219,6 @@ const ART26_11 = 'AIGE-OBL-EUAIA-ART26-11';
 const ART27 = 'AIGE-OBL-EUAIA-ART27';
 const ART50 = 'AIGE-OBL-EUAIA-ART50';
 const ART86 = 'AIGE-OBL-EUAIA-ART86';
-const GDPR_13_14 = 'AIGE-OBL-GDPR-ART13-14';
 const GDPR_15_1H = 'AIGE-OBL-GDPR-ART15-1H';
 const GDPR_15_17_21 = 'AIGE-OBL-GDPR-ART15-17-21';
 const GDPR_22 = 'AIGE-OBL-GDPR-ART22';
@@ -253,7 +253,7 @@ export const transparencyRightsAndFairnessControls: readonly Control[] = [
       },
     ],
     family: 'transparency',
-    secondaryFamilies: ['human-oversight'],
+    secondaryFamilies: [],
     appliesTo: ['provider'],
     derivedFrom: origin(ART_50),
     mappings: { obligations: [ART50] },
@@ -392,12 +392,12 @@ export const transparencyRightsAndFairnessControls: readonly Control[] = [
       'The notice says AI is used but nothing tells the person where to ask for an explanation or a review.',
     ],
     scope:
-      'Deployers of Annex III high-risk AI systems, for each use case that decides or assists in deciding about natural persons. For law-enforcement use Art. 13 of Directive (EU) 2016/680 applies instead. The deployer\'s inward document, the provider\'s instructions, is AIGE-CTL-DEPLOY-002; this control is the outward notice to the person.',
+      'Deployers of Annex III high-risk AI systems, for each use case that decides or assists in deciding about natural persons. For law-enforcement use Art. 13 of Directive (EU) 2016/680 applies instead. The deployer\'s inward document, the provider\'s instructions, is AIGE-CTL-DEPLOY-002; this control is the outward notice to the person. Related: AIGE-CTL-AGENT-040, the notice about agents.',
     enforcementPoints: ['deploy', 'runtime'],
     verification: [
       v('observe', 'An auditor goes through the application or claim flow as an affected person and notes where the notice appears.'),
       v('inspect', 'An auditor compares the list of Annex III use cases with the deployer\'s AI inventory.'),
-      v('test', 'Take a sample of decisions and check that a notice was delivered, comparing its date with the date of the decision.'),
+      v('test', 'Take a sample of decisions and check that a notice reached the person and that its date is recorded.'),
     ],
     evidence: [
       {
@@ -405,14 +405,14 @@ export const transparencyRightsAndFairnessControls: readonly Control[] = [
         layer: 1,
       },
     ],
-    family: 'transparency',
-    secondaryFamilies: ['rights-and-redress'],
+    family: 'rights-and-redress',
+    secondaryFamilies: ['transparency'],
     appliesTo: ['deployer'],
     derivedFrom: origin(ART_26),
-    mappings: { obligations: [ART26_11, ART50, GDPR_13_14] },
+    mappings: { obligations: [ART26_11] },
     references: [ART_26, ART_50, GDPR, COLORADO],
     implementationNotes: [
-      'Art. 26(11) names no time for the notice. Giving it before or with the decision is a design choice taken from Colorado, whose notice must be clear and reasonably proximate to the interaction; Colorado covers decisions that automated technology materially influences in listed domains, which is not the same set as Annex III.',
+      'Art. 26(11) names no time for the notice. Colorado\'s design is a notice that is clear and reasonably proximate to the interaction, which is that law\'s choice and not the Act\'s; Colorado covers decisions that automated technology materially influences in listed domains, which is not the same set as Annex III.',
       'Where GDPR Art. 22 applies, Arts. 13(2)(f) and 14(2)(g) add meaningful information about the logic involved; this control does not restate them.',
     ],
     openQuestions: [
@@ -444,7 +444,7 @@ export const transparencyRightsAndFairnessControls: readonly Control[] = [
       },
     ],
     family: 'transparency',
-    secondaryFamilies: ['human-oversight'],
+    secondaryFamilies: [],
     appliesTo: ['deployer'],
     derivedFrom: origin(ART_26),
     mappings: { obligations: [ART26_7] },
@@ -468,7 +468,7 @@ export const transparencyRightsAndFairnessControls: readonly Control[] = [
       'Requests are answered late or never because no owner or time limit exists.',
     ],
     scope:
-      'Deployers of those systems, for each request. Art. 86(3) applies the right only where Union law does not otherwise provide it, so the data protection route (GDPR Art. 15(1)(h)) governs a decision it already covers; which route applies is decided per decision. Exceptions and restrictions from other law stay (Art. 86(2)). The provider\'s documentation is AIGE-CTL-HRP-009.',
+      'Deployers of those systems, for each request. Where the GDPR already gives the person this information, Art. 86(3) adds no second right; whether it does is decided per decision. Exceptions and restrictions from other law stay (Art. 86(2)). The provider\'s documentation is AIGE-CTL-HRP-009.',
     enforcementPoints: ['runtime', 'periodic'],
     verification: [
       v('test', 'File a request as an affected person for a past decision and compare the answer with the decision record.'),
@@ -484,10 +484,10 @@ export const transparencyRightsAndFairnessControls: readonly Control[] = [
     secondaryFamilies: ['transparency'],
     appliesTo: ['deployer'],
     derivedFrom: origin(ART_86),
-    mappings: { obligations: [ART86, ART13, GDPR_15_1H, GDPR_13_14] },
+    mappings: { obligations: [ART86, GDPR_15_1H] },
     references: [ART_86, ART_13, GDPR, COLORADO, COE],
     implementationNotes: [
-      'Art. 86 sets no deadline. Where personal data are processed, GDPR Art. 12(3) gives one month for the response, extendable by two further months where necessary, with the person told of the extension within the first month.',
+      'Art. 86 sets no deadline, and GDPR Art. 12(3) covers only requests under GDPR Arts. 15 to 22. A request that is also a GDPR Art. 15 access request carries the Art. 12(3) limit: one month, extendable by two further months, with the extension notified within the first month. Using that clock for every Art. 86 request is this profile\'s choice.',
       'The factors the deployer draws on come from the explanation capability the provider declares where applicable (Art. 13(3)(b)(iv)), so the procedure names that source.',
       'Colorado asks the deployer for a plain-language description of the decision and the role of the technology within thirty days after the decision, on its own initiative, not on request, and lets the deployer withhold trade secrets provided it tells the consumer; the AI Act text read has no such clause. The convention (Art. 14(2)(b)) binds the Parties.',
     ],
@@ -520,7 +520,7 @@ export const transparencyRightsAndFairnessControls: readonly Control[] = [
       },
     ],
     family: 'rights-and-redress',
-    secondaryFamilies: ['human-oversight'],
+    secondaryFamilies: [],
     appliesTo: ['deployer'],
     derivedFrom: origin(GDPR),
     mappings: { obligations: [GDPR_22], nistAiRmf: ['MEASURE 3.3'] },
@@ -536,9 +536,9 @@ export const transparencyRightsAndFairnessControls: readonly Control[] = [
   }),
 
   rights(9, {
-    title: 'Requests and complaints answered within the GDPR time limit, with reasons and remedies',
+    title: 'Data subject requests answered within the GDPR time limit; complaint routes kept apart',
     objective:
-      'The deployer as controller runs an intake route for requests under Arts. 15 to 22 GDPR, such as a request to contest a decision, answering in plain language, free of charge. It informs the person of the action taken without undue delay and within one month of receipt, extendable by two further months where necessary, with the extension and its reasons notified within the first month. If it does not act, it states the reasons and the possibility of complaint and judicial remedy.',
+      'The deployer as controller answers requests under Arts. 15 to 22 GDPR free of charge unless manifestly unfounded or excessive, without undue delay and within one month of receipt, extendable by two months with notice in the first month; if it does not act, it gives reasons and the complaint and judicial remedy routes. Where Art. 27 applies, its impact assessment describes the complaint mechanisms (Art. 27(1)(f)); that clock does not apply to them unless also a request under Arts. 15 to 22.',
     failureModes: [
       'Requests arrive in several mailboxes and no log shows the receipt date, so the one-month clock cannot be shown.',
       'A refusal gives no reason and no mention of the supervisory authority or of a court.',
@@ -546,11 +546,11 @@ export const transparencyRightsAndFairnessControls: readonly Control[] = [
       'The request form or the reply is not in an accessible form or in plain language, so the person cannot use the route.',
     ],
     scope:
-      'Deployers that are controllers, for requests under Arts. 15 to 22 GDPR; the one-month clock is the GDPR\'s and does not apply to every complaint. Where Art. 27 AI Act applies, the complaint arrangements are part of the fundamental rights impact assessment (Art. 27(1)(f)). Art. 85 lets a person complain to a market surveillance authority but binds the authority, not the deployer. Complaints of rightsholders about training data are AIGE-CTL-GPAI-006.',
+      'Deployers that are controllers, for requests under Arts. 15 to 22 GDPR; complaint routes are kept apart from that clock. Art. 85 lets a person complain to a market surveillance authority but binds the authority, not the deployer. Complaints of rightsholders about training data are AIGE-CTL-GPAI-006. Related: AIGE-CTL-AGENT-040, contact points for disputed decisions by agents.',
     enforcementPoints: ['runtime', 'periodic'],
     verification: [
-      v('test', 'Submit a request and a complaint and time the answers.'),
-      v('inspect', 'An auditor checks the register against the clocks and a sample of refusals for the reasons and the remedy wording.'),
+      v('test', 'Submit requests under Arts. 15 to 22 GDPR and time the answers; no clock is applied to complaints.'),
+      v('inspect', 'An auditor checks the register against the clocks, a sample of refusals for the reasons and the remedy wording, and that the complaint routes are described.'),
     ],
     evidence: [
       {
@@ -559,17 +559,17 @@ export const transparencyRightsAndFairnessControls: readonly Control[] = [
       },
     ],
     family: 'rights-and-redress',
-    secondaryFamilies: ['incidents-and-shutdown'],
+    secondaryFamilies: [],
     appliesTo: ['deployer'],
     derivedFrom: origin(GDPR, ART_27),
-    mappings: { obligations: [ART27, GDPR_22], nistAiRmf: ['MEASURE 3.3'] },
+    mappings: { obligations: [ART27, GDPR_22, GDPR_15_17_21, GDPR_15_1H], nistAiRmf: ['MEASURE 3.3'] },
     references: [GDPR, ART_27, ART_85, COE, NIST_RMF],
     implementationNotes: [
-      'GDPR Art. 12(1) asks for a concise, transparent, intelligible and easily accessible form in clear and plain language, and Art. 12(5) for the information and actions to be free of charge, which is how accessibility reaches this control. Test the route with a screen reader and in each language of the service.',
+      'GDPR Art. 12(1) asks for a concise, transparent, intelligible and easily accessible form in clear and plain language, and Art. 12(5) for the information and actions to be free of charge, except that where a request is manifestly unfounded or excessive the controller may charge a reasonable fee or refuse, and bears the burden of showing it; this is how accessibility reaches this control. Test the route with a screen reader and in each language of the service.',
       'The Council of Europe convention (Art. 14(2)(c)) asks the Parties for an effective possibility of complaint to the competent authorities; NIST AI RMF 1.0 MEASURE 3.3 asks for feedback and appeal processes. Neither is the origin.',
     ],
     openQuestions: [
-      'Art. 27 applies only to deployers that are public bodies, private entities providing public services and deployers of Annex III points 5(b) and (c).',
+      'Art. 27(1) applies to deployers that are bodies governed by public law or private entities providing public services, and to deployers of systems under Annex III points 5(b) and (c); systems used in the area of Annex III point 2 are excepted.',
       'Colorado sets no reconsideration deadline in its act and no complaint channel beyond enforcement by the attorney general, so the clock here is the GDPR\'s alone.',
     ],
   }),
@@ -652,14 +652,14 @@ export const transparencyRightsAndFairnessControls: readonly Control[] = [
   rights(12, {
     title: 'Fairness definitions, groups and thresholds fixed before testing',
     objective:
-      'Before fairness testing starts, the provider records which groups matter for the intended use, which fairness definitions and metrics apply and why, which data and benchmark limitations apply, and which thresholds count as a pass, so that the test cannot be tuned afterwards to its result.',
+      'Before fairness testing starts, the provider records which groups matter for the intended use, which fairness metrics apply and why, which data and benchmark limitations apply, and which thresholds count as a pass, so that the test cannot be tuned afterwards to its result.',
     failureModes: [
       'The team runs several fairness metrics after training and reports the one that passes.',
       'One metric is used with no statement of why it fits a case where it conflicts with accuracy by group.',
       'The thresholds are the vendor\'s defaults and no one tied them to the harm in the intended use.',
     ],
     scope:
-      'Providers of AI systems that decide about or affect people, for each system. This is the fairness part of two broader controls: AIGE-CTL-HRP-004 (testing a high-risk system against metrics set in advance) and AIGE-CTL-ASSURE-001 (the frozen test plan). Art. 9(8) AI Act names metrics and thresholds set in advance, not fairness. The NIST actions are suggested actions written for generative AI, not requirements.',
+      'Providers of AI systems that decide about or affect people, for each system. This is the fairness part of two broader controls: AIGE-CTL-HRP-004 (testing a high-risk system against metrics set in advance) and AIGE-CTL-ASSURE-001 (the frozen test plan). Art. 9(8) AI Act speaks of prior defined metrics and probabilistic thresholds, not of fairness.',
     enforcementPoints: ['pre_merge'],
     verification: [
       v('inspect', 'An auditor compares the date and version history of the plan with the test logs.'),
@@ -674,12 +674,13 @@ export const transparencyRightsAndFairnessControls: readonly Control[] = [
     family: 'fairness',
     secondaryFamilies: ['evaluation-and-testing', 'governance'],
     appliesTo: ['provider'],
-    derivedFrom: origin(NIST_600, NIST_RMF),
+    derivedFrom: origin(ART_9),
     mappings: { obligations: [ART9], nistAiRmf: ['MEASURE 2.11'] },
-    references: [NIST_600, NIST_RMF, ART_9],
+    references: [ART_9, NIST_600, NIST_RMF],
     implementationNotes: [
+      'Fixing fairness metrics and thresholds before testing is this profile\'s application of Art. 9(8) to fairness; NIST AI RMF 1.0 MEASURE 2.11 and the NIST AI 600-1 actions are the source for what to measure, and are suggested actions, not requirements.',
       'NIST AI RMF 1.0 section 3.7 notes that standards of fairness are hard to define and differ across cultures, and that a system with harmful bias mitigated is not necessarily fair, so the plan states why each metric fits the harm in the intended use.',
-      'NIST AI 600-1 suggests applying general fairness metrics (for example demographic parity and equalized odds) and documenting the assumptions and limitations of benchmarks (MS-2.11-001 and MS-2.11-002).',
+      'NIST AI 600-1 suggests applying general fairness metrics (for example demographic parity and equalized odds) and documenting the assumptions and limitations of benchmarks (MS-2.11-001 and MS-2.11-002); MS-2.11-003 suggests identifying the classes of individuals and groups that may be affected, which feeds the choice of groups.',
     ],
     openQuestions: [
       'No binding text read names a fairness metric or a threshold, and an appropriate threshold is a judgement the sources do not settle.',
@@ -688,16 +689,16 @@ export const transparencyRightsAndFairnessControls: readonly Control[] = [
   }),
 
   rights(13, {
-    title: 'Performance tested for the groups concerned before release and declared where appropriate',
+    title: 'Declared performance for specific groups comes from a test on suitable data',
     objective:
-      'Before placing the high-risk AI system on the market or putting it into service, the provider tests its performance for the persons or groups of persons the system is intended to be used on, as appropriate to the intended purpose, and states in the instructions for use, when appropriate, its performance regarding those specific persons or groups.',
+      'Where the provider declares performance regarding specific persons or groups of persons in the instructions for use (Art. 13(3)(b)(v)), the figures come from a test on data sets with the statistical properties Art. 10(3) asks for, as appropriate to the intended purpose.',
     failureModes: [
       'Only an aggregate accuracy figure is reported, hiding a large gap for one subgroup.',
       'The test data has too few people from a group to measure anything and the report is silent about that.',
       'The instructions for use declare overall accuracy and say nothing about group performance although the system decides about people.',
     ],
     scope:
-      'Providers of high-risk AI systems, for each version. The Act asks for data sets with appropriate statistical properties for the persons or groups concerned, where applicable (Art. 10(3)), and the declaration when appropriate (Art. 13(3)(b)(v)); measuring across demographic groups and subgroups, intersecting ones included, is NIST AI 600-1. Per-group accuracy figures are also AIGE-CTL-HRP-005, and the declaration in general AIGE-CTL-HRP-009.',
+      'Providers of high-risk AI systems, for each version. Art. 10(3) asks for data sets with appropriate statistical properties for the persons or groups concerned, where applicable; Art. 13(3)(b)(v) the declaration when appropriate. No article makes per-group testing a duty. Per-group accuracy figures are also AIGE-CTL-HRP-005, and the declaration in general AIGE-CTL-HRP-009.',
     enforcementPoints: ['pre_merge', 'deploy'],
     verification: [
       v('test', 'Recompute the group metrics from a held-out set on the shipped build.'),
@@ -712,11 +713,11 @@ export const transparencyRightsAndFairnessControls: readonly Control[] = [
     family: 'fairness',
     secondaryFamilies: ['evaluation-and-testing', 'transparency'],
     appliesTo: ['provider'],
-    derivedFrom: origin(ART_13, ART_10, NIST_600),
+    derivedFrom: origin(ART_13, ART_10),
     mappings: { obligations: [ART10, ART13], nistAiRmf: ['MEASURE 2.11'] },
     references: [ART_13, ART_10, NIST_600],
     implementationNotes: [
-      'NIST AI 600-1 suggests measuring performance across demographic groups and subgroups, covering quality of service and the allocation of services and resources, and comparing outcome distributions across and within groups, including intersecting groups (MS-2.11-002 and MS-2.11-004). Intersecting groups are a practice to apply where the data allow, not an article requirement.',
+      'Testing performance by group before release is voluntary practice drawn from NIST (AI RMF 1.0 MEASURE 2.11, AI 600-1), not a duty of any article. AI 600-1 suggests measuring performance across demographic groups and subgroups, covering quality of service and the allocation of services and resources, and comparing outcome distributions across and within groups, including intersecting groups (MS-2.11-002 and MS-2.11-004). Intersecting groups are a practice to apply where the data allow, not an article requirement.',
       'The same measurement by group after go-live, on the deployer side, is AIGE-CTL-DEPLOY-009.',
     ],
     openQuestions: [
@@ -735,7 +736,7 @@ export const transparencyRightsAndFairnessControls: readonly Control[] = [
       'The record of processing activities has no entry explaining why other data would not do.',
     ],
     scope:
-      'Providers and deployers of AI systems and models other than the high-risk systems of Art. 4a(1), and deployers of high-risk AI systems, including when they measure outcomes by group rather than build a dataset. Providers of high-risk systems and the dataset conditions are AIGE-CTL-DATA-007, which this control does not restate: its delta is the actors. Art. 4a(2) creates no obligation to detect and correct bias.',
+      'AIGE-CTL-DATA-007 already holds the Art. 4a(1) conditions for datasets with special-category data, whoever the actor. This control adds (1) the Art. 4a(2) purpose test for providers and deployers of other AI systems and models and deployers of high-risk systems, and (2) measuring outcomes by group where there is no dataset card. Art. 4a(2) creates no obligation to detect and correct bias.',
     enforcementPoints: ['pre_merge', 'periodic'],
     verification: [
       v('inspect', 'An auditor reads the necessity assessment, the access logs, the deletion evidence and the record of processing for each bias-detection exercise.'),
@@ -751,10 +752,10 @@ export const transparencyRightsAndFairnessControls: readonly Control[] = [
     secondaryFamilies: ['data-and-privacy'],
     appliesTo: ['provider', 'deployer'],
     derivedFrom: origin(ART_4A),
-    mappings: { obligations: [ART4A, ART10] },
+    mappings: { obligations: [ART4A] },
     references: [ART_4A, ART_10, GDPR],
     implementationNotes: [
-      'Art. 4a applies in addition to the GDPR, so a lawful basis under the GDPR is still needed; GDPR Art. 22(4) limits automated decisions based on special categories, so the sensitive labels kept for measuring bias stay out of the decision path.',
+      'Art. 4a applies in addition to the GDPR, so a lawful basis under the GDPR is still needed; Art. 4a(1)(b) requires technical limitations on the re-use of the data, so the sensitive labels kept for measuring bias are not re-used for other purposes.',
     ],
     openQuestions: [
       'GDPR Art. 9 was not read for this control, so which Art. 9(2) condition fits each exercise is for the reviewer.',
@@ -763,16 +764,16 @@ export const transparencyRightsAndFairnessControls: readonly Control[] = [
   }),
 
   rights(15, {
-    title: 'Identified biases mitigated or accepted with a reason, and the fix shown by a re-test',
+    title: 'Identified data biases met with appropriate detection, prevention and mitigation measures',
     objective:
-      'The provider of a high-risk AI system takes appropriate measures to detect, prevent and mitigate the possible biases it identified in examining its training, validation and testing data, records for each whether it was mitigated, accepted with a reason or found not applicable, and, where a measure was applied, tests before market placement whether it worked against the metrics and thresholds set in advance.',
+      'The provider of a high-risk AI system takes appropriate measures to detect, prevent and mitigate the possible biases identified in examining its training, validation and testing data sets (Art. 10(2)(g)).',
     failureModes: [
       'The examination finds a skew, for example under-representation of a group, and the ticket is closed as accepted with no recorded reason.',
       'The data is rebalanced but the results by group are never measured again, so the effect on outcomes is unknown.',
       'Mitigation is applied once for the first model version and not repeated when the data or the model change.',
     ],
     scope:
-      'Providers of high-risk AI systems. Examining the data is AIGE-CTL-DATA-008 and this control starts where it ends; the fairness plan is control 012. Art. 10(2)(g) asks only for appropriate measures: the decision record and the re-test are this profile\'s way of showing that a measure was appropriate. Art. 10(6) limits the data rules to testing data sets for systems not trained on data.',
+      'Providers of high-risk AI systems. Examining the data is AIGE-CTL-DATA-008 and this control starts where it ends; the fairness plan is control 012. Art. 10(6) limits the data rules to testing data sets for systems not trained on data.',
     enforcementPoints: ['pre_merge', 'periodic'],
     verification: [
       v('inspect', 'An auditor compares the findings register with the data examination records.'),
@@ -787,16 +788,17 @@ export const transparencyRightsAndFairnessControls: readonly Control[] = [
     family: 'fairness',
     secondaryFamilies: ['evaluation-and-testing', 'data-and-privacy'],
     appliesTo: ['provider'],
-    derivedFrom: origin(ART_10, ART_9),
-    mappings: { obligations: [ART10, ART9], nistAiRmf: ['MEASURE 2.11'] },
+    derivedFrom: origin(ART_10),
+    mappings: { obligations: [ART10], nistAiRmf: ['MEASURE 2.11'] },
     references: [ART_10, ART_9, NIST_RMF],
     implementationNotes: [
+      'Recording for each finding whether it was mitigated, accepted with a reason or found not applicable, and re-testing a measure against thresholds set in advance, are this profile\'s practice, not duties of Art. 10(2)(g); the re-test follows Art. 9(6) and 9(8) by analogy.',
       'The basis to process special categories of personal data for bias detection moved from Art. 10(5), now deleted, to Art. 4a; control 014 and AIGE-CTL-DATA-007 hold its conditions.',
       'NIST AI RMF 1.0 MEASURE 2.11 asks for fairness and bias to be evaluated and the results documented, which corroborates the record.',
     ],
     openQuestions: [
       'Art. 10(2)(g) asks for appropriate measures, not a stated outcome, so acceptance with a recorded reason must be allowed.',
-      'The re-test is not worded in the Regulation; it is read from Art. 9(6) and 9(8) (testing to select the most appropriate risk measures), and a reviewer may judge it stricter than the text.',
+      'The decision record and the re-test are not worded in Art. 10(2)(g), and a reviewer may judge them stricter than the text.',
     ],
   }),
 ];

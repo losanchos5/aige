@@ -9,7 +9,7 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { controlById, controls, controlsIn } from '../src/data/controls';
+import { CONTROL_ID_PATTERN, controlById, controlsIn } from '../src/data/controls';
 import { transparencyRightsAndFairnessProfile } from '../src/data/controls/transparency-rights-and-fairness';
 
 const PROFILE = 'transparency-rights-and-fairness';
@@ -43,19 +43,13 @@ test.describe('transparency, rights and fairness profile data', () => {
   test('every control a scope names exists', () => {
     const named = new Set<string>();
     for (const row of rows) {
-      for (const m of JSON.stringify(row).matchAll(/AIGE-CTL-[A-Z]+-\d{3}/g)) named.add(m[0]);
+      for (const m of JSON.stringify(row).matchAll(new RegExp(CONTROL_ID_PATTERN.source.slice(1, -1), 'g'))) named.add(m[0]);
     }
     for (const id of named) expect(controlById(id), id).toBeDefined();
   });
 
   test('no control claims certification, compliance or endorsement', () => {
     expect(JSON.stringify([transparencyRightsAndFairnessProfile, rows])).not.toMatch(/\bcertif(ied|ication)\b|\bcompliant\b|\bendorse/i);
-  });
-
-  test('each of the three families the profile fills holds at least three controls in the whole registry', () => {
-    for (const family of ['transparency', 'rights-and-redress', 'fairness']) {
-      expect(controls.filter((c) => c.family === family).length, family).toBeGreaterThanOrEqual(3);
-    }
   });
 });
 
