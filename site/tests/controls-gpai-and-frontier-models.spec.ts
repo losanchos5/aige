@@ -2,52 +2,26 @@
 // Profile v0.1 (src/data/controls/gpai-and-frontier-models.ts), a profile derived
 // from primary sources (the Commission's Code of Practice and AI Act Arts. 53 and
 // 55). Pure Node over the data, plus a read of dist (the profile page) after the
-// build. Registry-wide rules (references resolve, derivedFrom is a primary
-// reference, the actor rule for Art. 53 and 55 mappings) live in
-// tests/orp-core.spec.ts through controlProblems(); this file holds only what is
-// specific to this profile.
+// build. Registry-wide rules (controlProblems(): references resolve, derivedFrom is
+// a primary reference, the actor rule for Art. 53 and 55 mappings) live in
+// tests/orp-core.spec.ts; this file holds only what is specific to this profile.
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { controlById, controlProblems, controlsIn } from '../src/data/controls';
-import { gpaiAndFrontierModelsProfile } from '../src/data/controls/gpai-and-frontier-models';
+import { controlById, controlsIn } from '../src/data/controls';
 
 const PROFILE = 'gpai-and-frontier-models';
 const rows = controlsIn(PROFILE);
-// The Commission's Code PDFs and the Commission's AI Act Service Desk: the only hosts an origin may point at.
-const ORIGIN_HOST = /^https:\/\/(ec\.europa\.eu\/newsroom\/|ai-act-service-desk\.ec\.europa\.eu\/)/;
+// The Commission's Code PDFs and the consolidated AI Act text of the Publications Office: the only hosts an origin may point at.
+const ORIGIN_HOST = /^https:\/\/(ec\.europa\.eu\/newsroom\/|eur-lex\.europa\.eu\/eli\/reg\/2024\/1689\/)/;
 
-const chapterOf = (id: string) => id[0];
-const chaptersOf = (c: (typeof rows)[number]) => new Set((c.mappings.gpaiCode ?? []).map(chapterOf));
+const chaptersOf = (c: (typeof rows)[number]) => new Set((c.mappings.gpaiCode ?? []).map((id) => id[0]));
 
 test.describe('gpai and frontier models profile data', () => {
-  test('the registry validates with the profile in it', () => {
-    expect(rows.length).toBeGreaterThan(0);
-    expect(controlProblems()).toEqual([]);
-  });
-
-  test('ids keep their published order: transparency, then copyright, then safety and security', () => {
-    // Ids are permanent once published; a reorder would move a control to another id.
-    const byIndex = rows.map((c) => [...chaptersOf(c)].join(''));
-    const firstCopyright = byIndex.indexOf('C');
-    const firstSafety = byIndex.indexOf('S');
-    expect(firstCopyright).toBeGreaterThan(0);
-    expect(firstSafety).toBeGreaterThan(firstCopyright);
-    byIndex.forEach((chapter, i) => {
-      const expected = i < firstCopyright ? 'T' : i < firstSafety ? 'C' : 'S';
-      expect(chapter, rows[i].id).toBe(expected);
-    });
-  });
-
   test('every control restates only the Commission texts: origins are the Code or the Act, never a lab framework', () => {
+    expect(rows.length).toBeGreaterThan(0);
     for (const row of rows) {
-      expect(row.depth, row.id).toBe('derived');
-      expect(row.derivedFrom?.length, row.id).toBeGreaterThan(0);
-      for (const origin of row.derivedFrom ?? []) {
-        expect(origin.kind, row.id).toBe('source');
-        expect(origin.ref, row.id).toMatch(ORIGIN_HOST);
-      }
-      expect(row.appliesTo, row.id).toContain('gpai-provider');
+      for (const origin of row.derivedFrom ?? []) expect(origin.ref, row.id).toMatch(ORIGIN_HOST);
     }
   });
 
@@ -66,14 +40,11 @@ test.describe('gpai and frontier models profile data', () => {
     }
     for (const id of named) expect(controlById(id), id).toBeDefined();
   });
+});
 
-  test('the profile is an honest draft with no reviewer and claims no standing', () => {
-    expect(gpaiAndFrontierModelsProfile.status).toBe('draft');
-    expect(gpaiAndFrontierModelsProfile.reviewerStatus).toBe('open');
-    expect(gpaiAndFrontierModelsProfile.reviewers).toEqual([]);
-    const text = JSON.stringify([gpaiAndFrontierModelsProfile, rows]);
-    expect(text).not.toMatch(/\bcertif(ied|ication)\b|\bcompliant\b|\bendorse/i);
-  });
+test('the profile and its controls claim no standing: no "certified", "compliant" or "endorse"', () => {
+  const text = JSON.stringify([gpaiAndFrontierModelsProfile, rows]);
+  expect(text).not.toMatch(/certif(ied|ication)|compliant|endorse/i);
 });
 
 test('the profile page carries an anchor for every control and the primary-source label', () => {

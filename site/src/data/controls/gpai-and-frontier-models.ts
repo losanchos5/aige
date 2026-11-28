@@ -9,8 +9,9 @@
 //
 //   derivedFrom -> kind `source`, pointing at the control's own references: the
 //                  chapter PDF of the Commission's General-Purpose AI Code of
-//                  Practice and/or the AI Act article or annex (read in the AI
-//                  Act Service Desk text, because EUR-Lex could not be read)
+//                  Practice and/or the AI Act article or annex (read in the official
+//                  consolidated text as at 27 July 2026, from the EU Publications
+//                  Office)
 //   objective, failureModes, scope, verification, evidence, openQuestions
 //               -> the candidate sheet of task 4.1 (handoffs/controls-taxonomy/
 //                  phase1-gpai-candidates.md), written in this site's own words;
@@ -89,24 +90,25 @@ const codeChapter = (chapter: keyof typeof GPAI_CHAPTERS, gloss: string): Source
   verified: 'primary',
 });
 
-const CODE_T = codeChapter('T', 'documentation measures 1.1 to 1.3; the Model Documentation Form is not in the PDF text');
+const CODE_T = codeChapter('T', 'documentation measures 1.1 to 1.3; the Model Documentation Form that measure 1.1 refers to is a separate document on the Code page of the Commission (read there, not in the PDF text)');
 const CODE_C = codeChapter('C', 'copyright policy, measures 1.1 to 1.5');
 const CODE_S = codeChapter('S', 'commitments 1 to 10, glossary and appendices 1 to 4');
 
-/** An AI Act provision, in the Commission's AI Act Service Desk text (consolidated text as at 2026-07-27, read 2026-11-28). */
-const actText = (path: string, title: string, gloss: string): Source => ({
-  title: `Regulation (EU) 2024/1689 (AI Act), ${title}`,
-  gloss: `${gloss}; AI Act Service Desk text, based on the EUR-Lex consolidated version as at 2026-07-27, read ${READ}`,
-  publisher: 'European Commission, AI Act Service Desk',
+/** An AI Act provision, in the consolidated text of 2026-07-27 (Publications Office of the EU, EUR-Lex), the form the other profiles cite. */
+const actText = (fragment: string, title: string, gloss: string): Source => ({
+  title: `Regulation (EU) 2024/1689 (AI Act), consolidated text of 2026-07-27, ${title}`,
+  gloss,
+  publisher: 'Publications Office of the EU (EUR-Lex)',
   date: '2026-07-27',
-  url: `https://ai-act-service-desk.ec.europa.eu/en/ai-act/${path}`,
+  url: `https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng#${fragment}`,
   verified: 'primary',
 });
 
-const ART_53 = actText('article-53', 'Art. 53', 'obligations of providers of general-purpose AI models');
-const ART_55 = actText('article-55', 'Art. 55', 'obligations of providers of general-purpose AI models with systemic risk');
-const ANNEX_XI = actText('annex-11', 'Annex XI', 'information providers of general-purpose AI models draw up');
-const ANNEX_XII = actText('annex-12', 'Annex XII', 'information for providers of AI systems that integrate the model');
+const ART_3 = actText('art_3', 'Art. 3', 'definitions; point (49) defines a serious incident for an AI system');
+const ART_53 = actText('art_53', 'Art. 53', 'obligations of providers of general-purpose AI models');
+const ART_55 = actText('art_55', 'Art. 55', 'obligations of providers of general-purpose AI models with systemic risk');
+const ANNEX_XI = actText('anx_XI', 'Annex XI', 'technical documentation of general-purpose AI models: Section 1 for all providers; Section 2 for models with systemic risk, whose point 1 is the description of evaluation strategies and results');
+const ANNEX_XII = actText('anx_XII', 'Annex XII', 'information for providers of AI systems that integrate the model');
 
 const CORROBORATION = 'cited as corroborating practice, not as an origin of the control';
 
@@ -166,6 +168,7 @@ const RESPONSE_TO_SPECIFY = {
 
 function gpai(n: number, fields: Fields): Control {
   const { mappings, implementationNotes, failureResponse, ...rest } = fields;
+  if (rest.evidence.length === 0) throw new Error(`AIGE-CTL-GPAI-${String(n).padStart(3, '0')}: no evidence artefact`);
   const full: ControlMappings = { obligations: mappings.obligations, iso42001: [], nistAiRmf: [], owasp: [], gpaiCode: mappings.gpaiCode };
   return {
     id: `AIGE-CTL-GPAI-${String(n).padStart(3, '0')}`,
@@ -205,57 +208,59 @@ export const gpaiAndFrontierModelsControls: readonly Control[] = [
   gpai(1, {
     title: 'Model documentation kept current, intact and retained',
     objective:
-      'For every model placed on the market the provider holds documentation with at least the content of Annex XI Section 1, updates it when the model changes, keeps earlier versions for ten years after market placement and protects it from unintended alteration, so it can serve as evidence.',
+      'For every model placed on the market the provider has documented at least the information the Model Documentation Form lists, which covers Annex XI Section 1 and Annex XII, updates it when the model changes, keeps earlier versions until ten years after market placement and protects it from unintended alteration, so it can serve as evidence.',
     failureModes: [
+      'Items the Form lists are missing from the documentation when the model is placed on the market.',
       'Documentation exists for the first release but is not revised for an updated version of the same model.',
       'Earlier versions are overwritten or deleted before the end of the ten-year period.',
       'The documentation can be edited without a trace, so it cannot serve as evidence of compliance.',
     ],
     scope:
-      'Providers of general-purpose AI models, for each model version placed on the Union market. The Art. 53(2) exemption for certain open-source models is not examined here; it does not extend to models with systemic risk.',
+      'Providers of general-purpose AI models, for each model version placed on the Union market. The Art. 53(2) exemption for certain open-source models is not examined here; it does not extend to models with systemic risk. Overlap: AIGE-CTL-ASSURE-004 (a common signed evidence record) and AIGE-CTL-ASSURE-008 (evidence retention as code) can carry the integrity and retention of these documents; this control sets what the documentation must contain and how long earlier versions stay.',
     enforcementPoints: ['deploy', 'periodic'],
     verification: [
-      v('inspect', 'An auditor or the AI Office asks for the document set of a model and its earlier versions and compares each with Annex XI Section 1 and with the change history of the model.'),
+      v('inspect', 'An auditor or the AI Office asks for the document set of a model and its earlier versions and compares each with the sections of the Model Documentation Form (General information; Model properties; Methods of distribution and licences; Use; Training process; Information on the data used; Computational resources; Energy consumption), and the Form\'s version number and last-updated date with the change history of the model.'),
       v('attest', 'An integrity record, such as hashes or an access log, shows the documents were not altered.'),
     ],
-    evidence: [{ artefact: 'Model documentation for each model version, with version history and a retention record', layer: 2 }],
+    evidence: [{ artefact: 'Model documentation for each model version (the completed Form or an equivalent), with version history and a retention record', layer: 2 }],
     family: 'documentation-and-evidence',
     secondaryFamilies: ['lifecycle-and-change'],
     derivedFrom: origin(CODE_T, ART_53),
     mappings: { obligations: [ART53, CODE_TRANSPARENCY], gpaiCode: ['T1.1', 'T1.3'] },
-    references: [CODE_T, ART_53, ANNEX_XI],
+    references: [CODE_T, ART_53, ANNEX_XI, ANNEX_XII],
     openQuestions: [
       'What counts as a relevant change that triggers an update is not defined.',
       'The Code encourages established protocols and technical standards for integrity but does not say how integrity is to be shown.',
-      'The Model Documentation Form is not in the text of the chapter PDF, so its items were not read; Annex XI is the source of the content list.',
     ],
   }),
 
   gpai(2, {
     title: 'Model information available to the AI Office and downstream providers',
     objective:
-      'Downstream providers and the AI Office can obtain the model information the AI Act requires within the stated deadlines, because the provider publishes how to ask and has a working path to answer.',
+      'Downstream providers receive the Form fields marked for them without having to ask, can ask for more and get it within 14 days; the AI Office, acting on its own or for national competent authorities, gets the items it requests within the period its request sets; and the provider publishes how to ask.',
     failureModes: [
-      'No public contact route exists, so a downstream provider cannot find how to request information.',
-      'Requests from downstream providers are answered after the 14-day limit with no exceptional circumstance recorded.',
-      'The information sent comes from an outdated version of the documentation.',
+      'No public contact route exists, so a downstream provider or the AI Office cannot find how to request information.',
+      'Fields marked for downstream providers are held back until a provider asks.',
+      'A request from the AI Office is answered after the period it set, or with an outdated version of the documentation.',
+      'Additional information requested by a downstream provider is sent after 14 days with no exceptional circumstance recorded.',
     ],
     scope:
-      'Providers of general-purpose AI models. Information for the AI Office is given on request. What the provider must do to meet the confidentiality safeguards the Code cites is not specified.',
+      'Providers of general-purpose AI models. Items meant for the AI Office or national competent authorities are given only on a request from the AI Office, made on its own or at the request of a national authority, which states its legal basis and purpose. What the provider must do to meet the confidentiality safeguards the Code cites is not specified.',
     enforcementPoints: ['periodic'],
     verification: [
       v('observe', 'The public page exists and names a route for the AI Office and one for downstream providers.'),
-      v('test', 'A downstream provider files a request and the answer date is checked against the 14-day limit.'),
-      v('inspect', 'The request log is read for receipt and answer dates.'),
+      v('inspect', 'The Form fields marked for downstream providers were delivered to a downstream provider with no request made.'),
+      v('test', 'A downstream provider files a request for further information and the answer date is checked against the 14-day limit.'),
+      v('inspect', 'The request log is read for receipt dates and for answer dates against the period each AI Office request set.'),
     ],
-    evidence: [{ artefact: 'Public contact notice; request log with receipt and answer dates; the downstream-provider subset of the documentation as sent', layer: 2 }],
+    evidence: [{ artefact: 'Public contact notice; the Form fields marked for downstream providers (DP), as provided, with dates; request log with receipt and answer dates', layer: 2 }],
     family: 'transparency',
-    secondaryFamilies: ['third-party'],
     derivedFrom: origin(CODE_T, ART_53),
     mappings: { obligations: [ART53, CODE_TRANSPARENCY], gpaiCode: ['T1.2'] },
     references: [CODE_T, ART_53, ANNEX_XII],
     openQuestions: [
       'What is an exceptional circumstance for the 14-day limit is not defined.',
+      'How a provider shows that further information requested is necessary for a downstream provider to understand the model is left to the provider.',
       'The confidentiality safeguards cited (Arts. 53(7) and 78) are named without saying what a provider must do to meet them.',
     ],
   }),
@@ -293,14 +298,15 @@ export const gpaiAndFrontierModelsControls: readonly Control[] = [
   gpai(4, {
     title: 'Web crawling that respects access controls and rights reservations',
     objective:
-      'Training data collected by web crawlers excludes content behind circumvented technical protections and content whose rights are reserved in machine-readable form, and rightsholders can learn how the crawlers behave.',
+      'Training data collected by web crawlers excludes content behind circumvented technical protections, websites recognised as persistently infringing in the Union and the European Economic Area, and content whose rights are reserved in machine-readable form, and rightsholders can learn how the crawlers behave.',
     failureModes: [
       'A crawler fetches paywalled or access-restricted pages by getting round the restriction.',
+      'Websites that courts or public authorities in the Union have recognised as persistently infringing stay in the crawl.',
       'The crawler ignores robots.txt or another recognised machine-readable reservation.',
       'The provider publishes no description of its crawlers, so affected rightsholders cannot see which user agent to address.',
     ],
     scope:
-      'Providers of general-purpose AI models that collect training data with their own web crawlers. Data crawled by third parties is outside what the Code says here.',
+      'Providers of general-purpose AI models that collect training data with their own web crawlers. The Code leaves content crawled by third parties to general copyright law and adds no crawler duty for it.',
     enforcementPoints: ['runtime', 'periodic'],
     verification: [
       v('test', 'Set a robots.txt disallow and a paywall on a test site and check the crawler behaviour in that site\'s logs.'),
@@ -324,7 +330,7 @@ export const gpaiAndFrontierModelsControls: readonly Control[] = [
   gpai(5, {
     title: 'Safeguards and use terms against infringing outputs',
     objective:
-      'The model is protected, by technical means and by usage terms, from generating outputs that reproduce protected training content in an infringing manner, whether the provider integrates the model into its own system or supplies it to others.',
+      'The model, whether built into the provider\'s own system or supplied to others, is kept from reproducing protected training content in an infringing way, through technical safeguards fitted to the risk and through terms that forbid infringing use.',
     failureModes: [
       'No output-side safeguard exists and the model reproduces memorised protected text on request.',
       'The acceptable use policy does not prohibit infringing use.',
@@ -352,11 +358,11 @@ export const gpaiAndFrontierModelsControls: readonly Control[] = [
   gpai(6, {
     title: 'Rightsholder contact point and complaint handling',
     objective:
-      'Affected rightsholders have a published electronic contact point and a complaint channel, and complaints are acted on diligently, without arbitrariness and in reasonable time.',
+      'Rightsholders affected by the model, and those who act for them, can reach the provider by an electronic route that is easy to find and can lodge complaints electronically; the provider handles each complaint with care, fairly and in good time.',
     failureModes: [
       'The contact point exists but cannot be discovered.',
       'Complaints are received and never answered.',
-      'Complaints are dismissed without a recorded reason; the Code allows dismissal only when a complaint is manifestly unfounded or repeats one already answered.',
+      'Complaints are dismissed without a recorded reason; the Code allows dismissal only when a complaint is manifestly unfounded or repeats one already answered for the same rightsholder.',
     ],
     scope:
       'Providers of general-purpose AI models, toward rightsholders and their authorised representatives affected by the model\'s training or outputs.',
@@ -375,6 +381,7 @@ export const gpaiAndFrontierModelsControls: readonly Control[] = [
       'What reasonable time means is not defined.',
       'What makes a complaint sufficiently precise and adequately substantiated is not defined.',
       'Whether collective management organisations can file for many works is only implied by the wording on authorised representatives.',
+      'The family rights and redress is defined for people affected by an AI system\'s decisions; rightsholders as complainants are an extension of it, not its core case.',
     ],
   }),
 
@@ -386,9 +393,10 @@ export const gpaiAndFrontierModelsControls: readonly Control[] = [
     failureModes: [
       'The Framework is written but not confirmed through the provider\'s own approval procedure before market placement.',
       'It omits required contents: trigger points, acceptance criteria with tiers, timeline estimates, responsibility allocation or the update process.',
+      'The Framework is confirmed later than the Code allows, counted from the Art. 52(1) notification or from the market placement date.',
       'The AI Office receives a redacted copy, or is notified later than five business days after confirmation.',
     ],
-    scope: `${SYSTEMIC} The Framework is due two weeks before the model is placed on the market.`,
+    scope: `${SYSTEMIC} The Code has the Framework confirmed no later than two weeks before the model is placed on the market and no later than four weeks after the provider notified the Commission under Art. 52(1).`,
     enforcementPoints: ['deploy'],
     verification: [
       v('inspect', 'Check the Framework against the content list of measure 1.1 and the approval record against the provider\'s governance procedure.'),
@@ -403,26 +411,26 @@ export const gpaiAndFrontierModelsControls: readonly Control[] = [
     openQuestions: [
       'State of the art is defined only in the Code\'s glossary, as the forefront of research, governance and technology that goes beyond best practice.',
       'Which governance approvals are required is left to the provider.',
-      'The Code cites Art. 56(5) as legal text; Art. 56 was not read for this profile.',
     ],
   }),
 
   gpai(8, {
-    title: 'Framework adequacy and adherence assessed and updated',
+    title: 'Framework implemented, assessed and updated',
     objective:
-      'At least every 12 months, and sooner on reasonable grounds, the provider assesses whether the Framework is adequate and whether it was followed, updates it without undue delay, and records a changelog with version number and date.',
+      'Along the model lifecycle the provider runs the processes its Framework describes: lighter evaluations at trigger points it defines, and a full systemic risk assessment and mitigation process at least before market placement and whenever the grounds for a Model Report update arise. At least every 12 months, and sooner on reasonable grounds, it assesses whether the Framework is adequate and was followed, updates it without undue delay, and records a changelog with version number and date.',
     failureModes: [
+      'Only the full pre-market assessment is ever run: no lighter evaluation takes place at the trigger points the Framework names.',
       'No assessment is run at 12 months and none is triggered by a material change in how models are developed.',
       'Instances of non-adherence since the last assessment are not recorded or have no remediation plan.',
       'The Framework is edited with no changelog, version or date.',
     ],
-    scope: `${SYSTEMIC} The full assessment and mitigation process is due at least before the model is placed on the market; lighter evaluations may run at trigger points the provider chooses.`,
+    scope: `${SYSTEMIC} The lighter evaluations need not follow Appendix 3 and run at trigger points the provider chooses.`,
     enforcementPoints: ['periodic'],
     verification: [
       v('inspect', 'The assessment is dated within 12 months of market placement and of the previous assessment, and changelog entries match the differences between versions.'),
       v('test', 'Actual practice, for example the evaluation triggers in the record, is compared with the Framework text.'),
     ],
-    evidence: [{ artefact: 'The Framework assessment (adequacy part and adherence part) and the updated Framework with its changelog', layer: 5 }],
+    evidence: [{ artefact: 'The records of lighter evaluations at trigger points, the Framework assessment (adequacy part and adherence part) and the updated Framework with its changelog', layer: 5 }],
     family: 'governance',
     secondaryFamilies: ['lifecycle-and-change', 'documentation-and-evidence'],
     derivedFrom: origin(CODE_S, ART_55),
@@ -521,7 +529,7 @@ export const gpaiAndFrontierModelsControls: readonly Control[] = [
   gpai(12, {
     title: 'Proceed, restrict, withdraw or recall on the acceptance decision',
     objective:
-      'Development, market placement or use of the model continues only while its systemic risk is determined acceptable; when it is not, or is foreseeably about to stop being so, the provider restricts, withdraws or recalls the model or adds mitigations, and runs the assessment again before proceeding.',
+      'Development, market placement or use of the model continues only while its systemic risk is determined acceptable; when it is not, or is foreseeably about to stop being so, the provider adds mitigations and, as necessary, restricts, withdraws or recalls the model, and runs the assessment again before proceeding.',
     failureModes: [
       'A model is released although its determination was not acceptable, or no determination was made.',
       'A determination that acceptability is foreseeably about to be lost produces no action.',
@@ -537,7 +545,7 @@ export const gpaiAndFrontierModelsControls: readonly Control[] = [
     evidence: [{ artefact: 'The acceptance determination record and the decision record, plus records of any restriction, withdrawal or recall', layer: 5 }],
     failureResponse: {
       effect: 'deny',
-      text: 'The model is not developed further, placed on the market or used until the risk is determined acceptable again: the provider restricts, withdraws or recalls it as necessary, adds mitigations, and runs identification, analysis and acceptance again.',
+      text: 'The model is not developed further, placed on the market or used until a new determination finds the risk acceptable. Meanwhile the provider adds mitigations and, as necessary, restricts availability or withdraws or recalls the model, then repeats identification, analysis and acceptance.',
     },
     family: 'incidents-and-shutdown',
     secondaryFamilies: ['lifecycle-and-change', 'gpai-and-frontier'],
@@ -554,7 +562,7 @@ export const gpaiAndFrontierModelsControls: readonly Control[] = [
   gpai(13, {
     title: 'Model evaluations with open-ended testing and adequate elicitation',
     objective:
-      'The evaluations behind the acceptance determination measure the model\'s full attainable capability: state-of-the-art methods, open-ended testing, internal and external validity, reproducibility, and elicitation that matches realistic misuse actors and guards against the model hiding capability.',
+      'The evaluations behind the acceptance determination use state-of-the-art methods, open-ended testing, internal and external validity and reproducibility, and state-of-the-art elicitation that keeps under-elicitation as low as possible, matches realistic misuse actors and the expected use context, and guards against the model hiding capability.',
     failureModes: [
       'Evaluation results are reported with no description of how the model was elicited, so under-elicitation cannot be ruled out.',
       'A result comes from an environment with a software bug or with refusals that artificially lowered the capability estimate.',
@@ -571,7 +579,7 @@ export const gpaiAndFrontierModelsControls: readonly Control[] = [
     family: 'evaluation-and-testing',
     secondaryFamilies: ['gpai-and-frontier'],
     derivedFrom: origin(CODE_S, ART_55, ANNEX_XI),
-    mappings: { obligations: [ART55, CODE_SAFETY], gpaiCode: ['S3.2', 'S7.3'] },
+    mappings: { obligations: [ART55, CODE_SAFETY], gpaiCode: ['S3.2', 'S7.3', 'S10.1'] },
     references: [CODE_S, ART_55, ANNEX_XI, PF, FSF, METR],
     openQuestions: [
       'State-of-the-art elicitation has no defined bar.',
@@ -582,58 +590,62 @@ export const gpaiAndFrontierModelsControls: readonly Control[] = [
   }),
 
   gpai(14, {
-    title: 'Independent external evaluation with adequate access',
+    title: 'Independent external model evaluation, qualified and resourced',
     objective:
-      'Unless a stated exception applies, adequately qualified independent external evaluators run model evaluations, with access to the most capable version, to its chains of thought where available and to the version with the fewest safety mitigations; where none took part, the provider records why.',
+      'Unless a stated exception applies, adequately qualified independent external evaluators run model evaluations within the full assessment, with adequate access, information, time and other resources; where none took part, the provider records why.',
     failureModes: [
-      'No external evaluator is engaged and no exception is documented, whether a similarly safe or safer model or a failed appointment despite a public call.',
-      'Evaluators get only the safeguarded API, not the least-mitigated version, so mitigation failures are not tested.',
-      'The evaluator\'s access or time is inadequate; the Code gives at least 20 business days as appropriate for most risks.',
+      'No external evaluator is engaged and no exception is documented, whether a similarly safe or safer model or a failed appointment despite early search efforts such as a public call.',
+      'An evaluator counted as independent is a subsidiary of the provider, depends on it financially, or is not free of its control in reaching conclusions.',
+      'The evaluator lacks what the Code requires: domain expertise and evaluation skill, information security protocols, and a commitment to protect confidential information.',
+      'The evaluator gets too little access, information or time; the Code\'s own example is at least 20 business days for most risks, stated for evaluation teams in general (Appendix 3.4).',
+      'The provider stores or analyses the evaluators\' test inputs and outputs without their express permission.',
     ],
-    scope: `${SYSTEMIC} The Code does not require evaluators\' findings to be acted on, only taken into account in the decision, and findings are shared as far as confidentiality obligations allow.`,
+    scope: `${SYSTEMIC} The Code asks for the evaluators\' input to be described in the Model Report\'s account of the decision (Measure 7.2), not for their findings to be acted on, and reports are shared with the AI Office as far as confidentiality obligations allow (Measure 7.4). Access for outside researchers after market placement is AIGE-CTL-GPAI-015.`,
     enforcementPoints: ['deploy'],
     verification: [
-      v('inspect', 'Evaluator reports, the description of access, and the public call record are read.'),
-      v('attest', 'The evaluator confirms the access it received; the Code lets the provider arrange for it to tell the AI Office directly.'),
+      v('inspect', 'Evaluator reports, qualification evidence, the description of access, information and time given, and the public call record are read against Appendix 3.5.'),
+      v('inspect', 'Agreements and independence facts are read against the glossary definition of independent external.'),
+      v('attest', 'The evaluator confirms the access, information and time it received; the Code lets the provider arrange for evaluators to tell the AI Office directly (Measure 7.3).'),
     ],
-    evidence: [{ artefact: 'Evaluator reports (or the justification when none), the description of access and resources given to evaluators, and the public call with its selection criteria', layer: 3 }],
+    evidence: [{ artefact: 'Evaluator reports (or the justification when none), qualification and independence records, the description of access and resources given to evaluators, and the public call where one was run', layer: 3 }],
     family: 'evaluation-and-testing',
     secondaryFamilies: ['third-party'],
     derivedFrom: origin(CODE_S, ART_55),
-    mappings: { obligations: [ART55, CODE_SAFETY], gpaiCode: ['S3.2', 'S3.5', 'S7.2', 'S7.3', 'S7.4'] },
+    mappings: { obligations: [ART55, CODE_SAFETY], gpaiCode: ['S3.2', 'S7.2', 'S7.3', 'S7.4'] },
     references: [CODE_S, ART_55, PF, RSP, METR],
     openQuestions: [
-      'An adequate number of evaluators and adequate free access are not defined.',
-      'The Code does not require findings to be acted on, only taken into account.',
+      'What counts as adequate access, information and time is described by examples, not thresholds.',
+      'How to verify freedom from the provider\'s control in practice is left to contractual safeguards and conflict-of-interest policies.',
       'AIGE-CTL-EVAL-001 to 009 concern the evaluation environment, not who evaluates, and are not restated.',
     ],
   }),
 
   gpai(15, {
-    title: 'Evaluator independence, qualification and protection',
+    title: 'Post-market external research access and researcher protection',
     objective:
-      'The evaluators relied on are independent as the Code defines the term, are qualified and information-secure, are chosen on published criteria, and are protected from legal or technical retaliation and from indefinite delay of publication.',
+      'After the model is on the market, an adequate number of independent external evaluators, chosen on published criteria, have free access to the most capable version, to its chains of thought where available and to the version with the fewest safety mitigations, and are protected from legal or technical retaliation and from indefinite delay of publication.',
     failureModes: [
-      'An evaluator that is a subsidiary of the provider, or depends on it financially, is counted as independent.',
-      'Selection happens without published criteria.',
-      'The provider penalises an evaluator for testing or publishing, for example by revoking access, or blocks publication beyond 30 business days without the exceptional justification the Code names.',
+      'Researchers get only the safeguarded API, not the least-mitigated version, so mitigation failures cannot be tested after release.',
+      'Researchers are selected without published criteria for assessing applications.',
+      'The provider revokes access or takes legal action against a researcher for testing or publishing although the researcher stayed within the conditions the Code lists.',
+      'The disclosure procedure lets the provider delay or block publication for more than 30 business days with no exceptional justification, such as findings that would materially increase the systemic risk.',
     ],
-    scope: `${SYSTEMIC} The 30-business-day publication limit applies only to evaluators that meet the conditions the Code lists.`,
-    enforcementPoints: ['deploy', 'periodic'],
+    scope: `${SYSTEMIC} This is post-market external research access, part of post-market monitoring (Measure 3.5), not the independent evaluation run before market placement (AIGE-CTL-GPAI-014). The access duty does not apply to a similarly safe or safer model. The no-retaliation rule and the 30-business-day publication limit apply to researchers who stay within the conditions the Code lists.`,
+    enforcementPoints: ['runtime', 'periodic'],
     verification: [
-      v('inspect', 'Agreements and independence facts are read against the glossary definition, and the criteria are checked to be public.'),
-      v('observe', 'The evaluator publishes within the stated window.'),
-      v('attest', 'Evaluators confirm no retaliation, which the AI Office could ask them for.'),
+      v('inspect', 'The published criteria, the versions each selected researcher could use and the disclosure procedure are read against Measure 3.5.'),
+      v('observe', 'A researcher publishes within the stated window.'),
+      v('attest', 'Researchers confirm that they met no retaliation.'),
     ],
-    evidence: [{ artefact: 'Published selection criteria, evaluator agreements and the conflict-of-interest policy, the explanation of the choice in the Model Report, and the responsible disclosure procedure', layer: 1 }],
+    evidence: [{ artefact: 'Published criteria for assessing applications, the record of which versions each selected researcher could use, the responsible disclosure procedure, and the record of any access withdrawn and why', layer: 1 }],
     family: 'evaluation-and-testing',
     secondaryFamilies: ['third-party', 'governance'],
     derivedFrom: origin(CODE_S, ART_55),
-    mappings: { obligations: [ART55, CODE_SAFETY], gpaiCode: ['S3.2', 'S3.5', 'S7.4'] },
+    mappings: { obligations: [ART55, CODE_SAFETY], gpaiCode: ['S3.5'] },
     references: [CODE_S, ART_55, RSP, METR],
     openQuestions: [
-      'How to verify freedom from the provider\'s control in practice is left to contractual safeguards.',
-      'The Code does not say what a qualified evaluator must show beyond the three points it lists.',
+      'An adequate number of researchers and adequate free access are not defined.',
+      'The Code lets the number of researchers, the selection criteria and the security measures differ for each of the three kinds of access.',
     ],
   }),
 
@@ -668,13 +680,13 @@ export const gpaiAndFrontierModelsControls: readonly Control[] = [
   gpai(17, {
     title: 'Security goal and protection of model parameters',
     objective:
-      'The provider names the threat actors its security must resist and implements security mitigations (access, copy accounting, encryption, hardened interfaces, insider controls, independent validation) that meet that goal for a model until its parameters are released or securely deleted.',
+      'The provider names the threat actors its security must resist and implements security mitigations (access, copy accounting, encryption, hardened interfaces, insider controls, independent validation) that meet that goal for a model until its parameters are made publicly downloadable or securely deleted.',
     failureModes: [
       'No security goal exists, so there is no yardstick for an adequate level.',
       'Copies of the parameters exist on devices or in locations absent from the registry.',
       'A person or software keeps interface access to the parameters that was never re-authorised in the periodic check the Code describes.',
     ],
-    scope: `${SYSTEMIC} A model is exempt from the Code's security commitment when its capabilities are inferior to those of at least one model whose parameters are publicly available; alternative mitigations that meet the same objectives are allowed.`,
+    scope: `${SYSTEMIC} The Code exempts a model from its security commitment when some model with publicly downloadable parameters is more capable than it; where a provider departs from a listed mitigation, alternative mitigations that meet the same objective are allowed.`,
     enforcementPoints: ['runtime', 'periodic'],
     verification: [
       v('inspect', 'The registry is compared with an asset scan, and the access list with the authorisations.'),
@@ -713,9 +725,9 @@ export const gpaiAndFrontierModelsControls: readonly Control[] = [
     evidence: [{ artefact: 'The versioned Model Report with changelog, the external reports it links, and the AI Office access notification', layer: 5 }],
     family: 'documentation-and-evidence',
     secondaryFamilies: ['gpai-and-frontier'],
-    derivedFrom: origin(CODE_S, ART_55, ANNEX_XI),
+    derivedFrom: origin(CODE_S, ART_55),
     mappings: { obligations: [ART55, CODE_SAFETY], gpaiCode: ['S7.1', 'S7.2', 'S7.3', 'S7.4', 'S7.5', 'S7.6', 'S7.7'] },
-    references: [CODE_S, ART_55, ANNEX_XI, RSP, PF, FSF],
+    references: [CODE_S, ART_55, RSP, PF, FSF],
     openQuestions: [
       'What is a reasonable amount of time for updates is not defined.',
       'The Code allows redaction toward the AI Office only for national security law reasons; public summaries may be redacted (see AIGE-CTL-GPAI-022).',
@@ -726,10 +738,10 @@ export const gpaiAndFrontierModelsControls: readonly Control[] = [
   gpai(19, {
     title: 'Responsibility and resources for systemic risk management',
     objective:
-      'Responsibilities for oversight, ownership, support, monitoring and assurance of systemic risk are defined at every organisational level, the monitoring role is not held by anyone who runs the business that produces the risk, and management bodies oversee adequate human, financial, information and computational resources.',
+      'Responsibilities for oversight, ownership, support, monitoring and assurance of systemic risk are defined at every organisational level, and management bodies oversee adequate human, financial, information and computational resources. A provider that relies on the presumption of fulfilment in Measure 8.1 also meets its conditions on who oversees and who monitors.',
     failureModes: [
-      'No body of the supervisory function is assigned to oversee systemic risk management.',
-      'The executive responsible for support and monitoring is also responsible for research or product development.',
+      'Where the provider relies on the presumption of fulfilment in Measure 8.1, no committee of the supervisory function or suitable independent body is assigned to oversee systemic risk management.',
+      'Where the provider relies on the presumption of fulfilment in Measure 8.1, the executive member responsible for support and monitoring is also responsible for research or product development.',
       'The evaluation or safety function has no budget or compute allocation that management oversees.',
     ],
     scope: `${SYSTEMIC} The Code gives large providers a presumption of fulfilment and a lighter form for SMEs and small mid-caps, so the real requirement depends on size and structure.`,
@@ -746,7 +758,7 @@ export const gpaiAndFrontierModelsControls: readonly Control[] = [
     references: [CODE_S, ART_55, RSP, FSF, PF, METR],
     openQuestions: [
       'What resource level is appropriate is undefined.',
-      'The healthy risk culture measure (8.3) gives only examples of indicators and is not mapped by any control of this profile.',
+      'The healthy risk culture measure (8.3) states a general duty and gives only examples of indicators, so no control of this profile tests it and it is left unmapped.',
     ],
   }),
 
@@ -759,7 +771,7 @@ export const gpaiAndFrontierModelsControls: readonly Control[] = [
       'No channel exists by which downstream providers or users can report.',
       'Records are deleted before the five-year period ends.',
     ],
-    scope: `${SYSTEMIC} Serious incident is a term defined in the AI Act, which was not read for this profile; the Code says the Act's definition prevails.`,
+    scope: `${SYSTEMIC} Serious incident is defined at Art. 3(49) of the consolidated AI Act text, for an AI system; the Code applies the term to the model and says the Act's definition prevails.`,
     enforcementPoints: ['runtime', 'periodic'],
     verification: [
       v('test', 'A mock incident report is filed through each listed channel and followed through.'),
@@ -770,7 +782,7 @@ export const gpaiAndFrontierModelsControls: readonly Control[] = [
     secondaryFamilies: ['monitoring-and-logging', 'documentation-and-evidence'],
     derivedFrom: origin(CODE_S, ART_55),
     mappings: { obligations: [ART55, CODE_SAFETY, CODE_INCIDENTS], gpaiCode: ['S9.1', 'S9.2', 'S9.4', 'S3.5'] },
-    references: [CODE_S, ART_55, FSF, PF],
+    references: [CODE_S, ART_55, ART_3, FSF, PF],
     openQuestions: [
       'How far similar incidents and near misses must be tracked is described only by example.',
       'The Code defines no severity scale for appropriate resourcing.',
@@ -814,7 +826,7 @@ export const gpaiAndFrontierModelsControls: readonly Control[] = [
       'The public summary of a Model Report omits the high-level systemic risk assessment results and mitigations the Code says it must include.',
       'Redactions go beyond the two stated purposes.',
     ],
-    scope: `${SYSTEMIC} Publication of a Model Report is not necessary for a similarly safe or safer model in the Code's sense.`,
+    scope: `${SYSTEMIC} Publication of a Model Report is not necessary for a similarly safe or safer model in the Code's sense, nor of the Framework when every model of the provider is.`,
     enforcementPoints: ['periodic'],
     verification: [
       v('observe', 'Public pages exist for each current model and Framework version.'),
