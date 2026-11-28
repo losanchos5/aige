@@ -98,7 +98,7 @@ const CODE_C = codeChapter('C', 'copyright policy, measures 1.1 to 1.5');
 const CODE_S = codeChapter('S', 'commitments 1 to 10, glossary and appendices 1 to 4');
 
 /** An AI Act provision, in the consolidated text of 2026-07-27 (Publications Office of the EU, EUR-Lex), the form the other profiles cite. */
-const actText = (fragment: string, title: string, gloss: string): Source => ({
+export const actText = (fragment: string, title: string, gloss: string): Source => ({
   title: `Regulation (EU) 2024/1689 (AI Act), consolidated text of 2026-07-27, ${title}`,
   gloss,
   publisher: 'Publications Office of the EU (EUR-Lex)',

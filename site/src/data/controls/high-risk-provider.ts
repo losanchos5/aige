@@ -9,9 +9,9 @@
 // Each control is `derived` from a primary source and nothing else:
 //
 //   derivedFrom -> kind `source`, pointing at the control's own references: the
-//                  AI Act article or annex it restates, read in the AI Act
-//                  Service Desk text (the EUR-Lex consolidated version as at
-//                  2026-07-27, as amended by Regulation (EU) 2026/1744)
+//                  AI Act article or annex it restates, read in the official
+//                  consolidated text as at 27 July 2026 (EUR-Lex, Publications
+//                  Office of the EU), as amended by Regulation (EU) 2026/1744
 //   objective, failureModes, scope, verification, evidence, openQuestions
 //               -> the candidate sheet of task 9.1 (handoffs/controls-taxonomy/
 //                  phase1b-hrp-candidates.md), corrected by the second reading
@@ -45,6 +45,7 @@
 // claim of conformity, not legal advice. Types and rules: ./index.ts.
 import type { Control, ControlMappings, ControlProfile, ControlVerification, ObservationExample } from './index';
 import type { Source } from '../../lib/sources';
+import { actText } from './gpai-and-frontier-models';
 
 const PROFILE = 'high-risk-provider';
 
@@ -67,7 +68,7 @@ export const highRiskProviderProfile: ControlProfile = {
     {
       version: '0.1',
       date: '2026-11-28',
-      note: 'First draft: 24 controls derived from AI Act Arts. 9 to 17, 20 to 22, 43, 47 to 49, 72 and 73 and Annexes IV, V and VIII, each read in the Commission\'s AI Act Service Desk text; open for technical review.',
+      note: 'First draft: 24 controls derived from AI Act Arts. 9 to 17, 20 to 22, 43, 47 to 49, 72 and 73 and Annexes IV, V and VIII, each read in the official consolidated text as at 27 July 2026; open for technical review.',
     },
   ],
   issueTemplate: 'control-review.yml',
@@ -81,39 +82,29 @@ export const observationExamples: readonly ObservationExample[] = [];
 
 const READ = '2026-11-28';
 
-/** An AI Act provision, in the Commission's AI Act Service Desk text (consolidated text as at 2026-07-27, read 2026-11-28). */
-const actText = (path: string, title: string, gloss: string): Source => ({
-  title: `Regulation (EU) 2024/1689 (AI Act), ${title}`,
-  gloss: `${gloss}; AI Act Service Desk text, based on the EUR-Lex consolidated version as at 2026-07-27, read ${READ}`,
-  publisher: 'European Commission, AI Act Service Desk',
-  date: '2026-07-27',
-  url: `https://ai-act-service-desk.ec.europa.eu/en/ai-act/${path}`,
-  verified: 'primary',
-});
-
-const ART_3 = actText('article-3', 'Art. 3', 'definitions, including substantial modification, post-market monitoring system and serious incident');
-const ART_8 = actText('article-8', 'Art. 8', 'compliance with the requirements for high-risk AI systems');
-const ART_9 = actText('article-9', 'Art. 9', 'risk management system');
-const ART_11 = actText('article-11', 'Art. 11', 'technical documentation');
-const ART_12 = actText('article-12', 'Art. 12', 'record-keeping');
-const ART_13 = actText('article-13', 'Art. 13', 'transparency and provision of information to deployers');
-const ART_14 = actText('article-14', 'Art. 14', 'human oversight');
-const ART_15 = actText('article-15', 'Art. 15', 'accuracy, robustness and cybersecurity');
-const ART_16 = actText('article-16', 'Art. 16', 'obligations of providers of high-risk AI systems');
-const ART_17 = actText('article-17', 'Art. 17', 'quality management system');
-const ART_18 = actText('article-18', 'Art. 18', 'documentation keeping');
-const ART_20 = actText('article-20', 'Art. 20', 'corrective actions and duty of information');
-const ART_21 = actText('article-21', 'Art. 21', 'cooperation with competent authorities');
-const ART_22 = actText('article-22', 'Art. 22', 'authorised representatives of providers of high-risk AI systems');
-const ART_43 = actText('article-43', 'Art. 43', 'conformity assessment');
-const ART_47 = actText('article-47', 'Art. 47', 'EU declaration of conformity');
-const ART_48 = actText('article-48', 'Art. 48', 'CE marking');
-const ART_49 = actText('article-49', 'Art. 49', 'registration');
-const ART_72 = actText('article-72', 'Art. 72', 'post-market monitoring by providers and post-market monitoring plan');
-const ART_73 = actText('article-73', 'Art. 73', 'reporting of serious incidents');
-const ANNEX_IV = actText('annex-4', 'Annex IV', 'technical documentation');
-const ANNEX_V = actText('annex-5', 'Annex V', 'EU declaration of conformity');
-const ANNEX_VIII = actText('annex-8', 'Annex VIII', 'information submitted upon registration');
+const ART_3 = actText('art_3', 'Art. 3', 'definitions, including substantial modification, post-market monitoring system and serious incident');
+const ART_8 = actText('art_8', 'Art. 8', 'compliance with the requirements for high-risk AI systems');
+const ART_9 = actText('art_9', 'Art. 9', 'risk management system');
+const ART_11 = actText('art_11', 'Art. 11', 'technical documentation');
+const ART_12 = actText('art_12', 'Art. 12', 'record-keeping');
+const ART_13 = actText('art_13', 'Art. 13', 'transparency and provision of information to deployers');
+const ART_14 = actText('art_14', 'Art. 14', 'human oversight');
+const ART_15 = actText('art_15', 'Art. 15', 'accuracy, robustness and cybersecurity');
+const ART_16 = actText('art_16', 'Art. 16', 'obligations of providers of high-risk AI systems');
+const ART_17 = actText('art_17', 'Art. 17', 'quality management system');
+const ART_18 = actText('art_18', 'Art. 18', 'documentation keeping');
+const ART_20 = actText('art_20', 'Art. 20', 'corrective actions and duty of information');
+const ART_21 = actText('art_21', 'Art. 21', 'cooperation with competent authorities');
+const ART_22 = actText('art_22', 'Art. 22', 'authorised representatives of providers of high-risk AI systems');
+const ART_43 = actText('art_43', 'Art. 43', 'conformity assessment');
+const ART_47 = actText('art_47', 'Art. 47', 'EU declaration of conformity');
+const ART_48 = actText('art_48', 'Art. 48', 'CE marking');
+const ART_49 = actText('art_49', 'Art. 49', 'registration');
+const ART_72 = actText('art_72', 'Art. 72', 'post-market monitoring by providers and post-market monitoring plan');
+const ART_73 = actText('art_73', 'Art. 73', 'reporting of serious incidents');
+const ANNEX_IV = actText('anx_IV', 'Annex IV', 'technical documentation');
+const ANNEX_V = actText('anx_V', 'Annex V', 'EU declaration of conformity');
+const ANNEX_VIII = actText('anx_VIII', 'Annex VIII', 'information submitted upon registration');
 
 /**
  * The AESIA (Spanish Agency for the Supervision of Artificial Intelligence)
@@ -185,9 +176,8 @@ const ART15 = 'AIGE-OBL-EUAIA-ART15';
 const ART15_4 = 'AIGE-OBL-EUAIA-ART15-4';
 const ART17 = 'AIGE-OBL-EUAIA-ART17';
 const ART17_1M = 'AIGE-OBL-EUAIA-ART17-1M';
-const ART18 = 'AIGE-OBL-EUAIA-ART18';
-const ART19 = 'AIGE-OBL-EUAIA-ART19';
 const ART20 = 'AIGE-OBL-EUAIA-ART20';
+const ART21 = 'AIGE-OBL-EUAIA-ART21';
 const ART22 = 'AIGE-OBL-EUAIA-ART22';
 const ART43 = 'AIGE-OBL-EUAIA-ART43';
 const ART43_4 = 'AIGE-OBL-EUAIA-ART43-4';
@@ -204,7 +194,7 @@ export const highRiskProviderControls: readonly Control[] = [
   hrp(1, {
     title: 'Risk management system run as a continuous lifecycle process',
     objective:
-      'The provider establishes, implements, documents and maintains a risk management system for each high-risk AI system, run as a continuous, iterative process through the whole life cycle of the system, with regular systematic review and updating.',
+      'The provider runs a documented risk management system for each high-risk AI system, kept in place as a process that is carried out again and again across the whole life of the system and reviewed and updated on a regular, systematic basis.',
     failureModes: [
       'The risk analysis is a one-off document written before launch and never revisited.',
       'No scheduled or event-driven review exists, so the system is not reviewed regularly.',
@@ -291,22 +281,21 @@ export const highRiskProviderControls: readonly Control[] = [
   }),
 
   hrp(4, {
-    title: 'Testing against metrics and thresholds fixed beforehand, to select risk measures',
+    title: 'Test results used to select risk measures, before market placement',
     objective:
-      'The provider tests the high-risk AI system, as appropriate throughout development and in any event before it is placed on the market or put into service, against metrics and probabilistic thresholds defined beforehand and fitting its intended purpose, and uses the results to choose the most appropriate and targeted risk measures and to check consistent performance against the Section 2 requirements.',
+      'Before the high-risk AI system is placed on the market or put into service, and as fits during development, the provider tests it against metrics and probability thresholds set in advance for its intended purpose. The results select the risk measures that fit best and show that the system meets the Section 2 requirements and performs consistently.',
     failureModes: [
-      'Thresholds are set or changed after the results are seen.',
       'Tests measure accuracy only and do not check the other Section 2 requirements.',
       'No test result can be traced to a risk measure it selected or confirmed.',
     ],
     scope:
-      'Providers of high-risk AI systems. The delta from other controls is the link from test results to the choice of risk measures and the coverage of all Section 2 requirements. Freezing the test plan is AIGE-CTL-ASSURE-001 and the signed test report is AIGE-CTL-ASSURE-003; this control does not restate either.',
+      'Providers of high-risk AI systems. The delta from other controls is that test results select the risk measures, cover the Section 2 requirements and exist before placing on the market or putting into service. Freezing the test plan and thresholds is AIGE-CTL-ASSURE-001, and the dated and signed test report is AIGE-CTL-ASSURE-003; this control does not restate either.',
     enforcementPoints: ['pre_merge', 'deploy'],
     verification: [
-      v('inspect', 'An auditor compares the date the metrics and thresholds were defined with the date of the first result, and finds the risk measure each result selected or confirmed.'),
+      v('inspect', 'An auditor finds the risk measure each result selected or confirmed and checks that the results predate market placement.'),
       v('test', 'Re-run a sample test and compare the outcome with the report.'),
     ],
-    evidence: [{ artefact: 'Test logs and test reports, dated and signed by the responsible persons (Annex IV point 2(g)), with the metrics, the thresholds and the date they were defined', layer: 3 }],
+    evidence: [{ artefact: 'Test logs and test reports with the metrics and thresholds used, each linked to the risk measure it selected or confirmed (dating and signing of the reports, Annex IV point 2(g), is AIGE-CTL-ASSURE-003)', layer: 3 }],
     family: 'evaluation-and-testing',
     secondaryFamilies: ['risk-and-impact'],
     derivedFrom: origin(ART_9),
@@ -380,7 +369,7 @@ export const highRiskProviderControls: readonly Control[] = [
   hrp(7, {
     title: 'Annex IV content complete in the technical documentation',
     objective:
-      'The technical documentation contains at least the information Annex IV lists, as applicable to the system, including the description of the risk management system, the test reports, the description of changes made through the life cycle and the description of the post-market evaluation system, and the provider records why any applicable point is left out.',
+      'The technical documentation contains at least the information Annex IV lists, as applicable to the system, including the description of the risk management system, the test reports, the description of changes made through the life cycle and the description of the post-market evaluation system.',
     failureModes: [
       'One of the Annex IV points is missing, typically a later one, and nobody notices because no checklist exists.',
       'Test reports are present but undated or unsigned, contrary to Annex IV point 2(g).',
@@ -390,7 +379,7 @@ export const highRiskProviderControls: readonly Control[] = [
       'Providers of high-risk AI systems. The dataset documentation that feeds Annex IV point 2(d) is AIGE-CTL-DATA-002 and the AI bill of materials is AIGE-CTL-ASSURE-012; this control checks that the content is present, not how each part is produced.',
     enforcementPoints: ['deploy', 'periodic'],
     verification: [
-      v('inspect', 'An auditor ticks each Annex IV point against the document and reads the stated reason for any omission.'),
+      v('inspect', 'An auditor ticks each Annex IV point against the document and asks why any missing point does not apply.'),
       v('test', 'Pick a release and check that point 6 and point 2(g) have an entry for it.'),
     ],
     evidence: [{ artefact: 'Technical documentation with a completeness map from each Annex IV point to the section that holds it', layer: 2 }],
@@ -399,11 +388,13 @@ export const highRiskProviderControls: readonly Control[] = [
     derivedFrom: origin(ART_11),
     mappings: { obligations: [ART11], iso42001: ['A.6.2.7'] },
     references: [ART_11, ANNEX_IV, AESIA],
-    implementationNotes: [aesia('15, "Guía Documentación Técnica"')],
+    implementationNotes: [
+      aesia('15, "Guía Documentación Técnica"'),
+      "Recording why an Annex IV point does not apply to the system is this site's recommendation, not a duty stated in the Act.",
+    ],
     openQuestions: [
-      '"As applicable" lets the provider leave points out, so the rationale for an omission should be evidence too.',
+      '"As applicable" lets the provider leave points out, and the Act states no test for when a point does not apply.',
       'Art. 11(3) lets the Commission amend Annex IV by delegated act, so the list needs a re-read date.',
-      'The Annex IV page shows no consolidation tags, so whether Regulation (EU) 2026/1744 changed it cannot be said from that page.',
     ],
   }),
 
@@ -466,12 +457,12 @@ export const highRiskProviderControls: readonly Control[] = [
   }),
 
   hrp(10, {
-    title: 'Human oversight measures identified and built in by the provider',
+    title: 'Human oversight measures identified by the provider, built in or for the deployer',
     objective:
-      'Before placing the high-risk AI system on the market or putting it into service, the provider identifies oversight measures that fit its risks, level of autonomy and context of use, builds in those that are technically feasible and identifies the rest for the deployer to implement, so that the assigned people can understand, interpret, override and interrupt the system.',
+      'Before placing the high-risk AI system on the market or putting it into service, the provider identifies oversight measures that fit its risks, level of autonomy and context of use: measures built into the system where technically feasible, measures identified for the deployer to implement, or both. The measures let the assigned people understand, interpret, override and interrupt the system, including through a stop or similar procedure that brings it to a halt in a safe state.',
     failureModes: [
-      'All oversight is left to deployer procedure although a built-in measure was feasible, with no recorded reason.',
-      'The interface offers no way to disregard or override a result or to stop the system in a safe state.',
+      'No oversight measure of either type is identified: nothing is built in and nothing is identified for the deployer.',
+      'The measures give no way to disregard or override a result or to stop the system in a safe state.',
       'Overseers get nothing that helps them interpret the output or notice over-reliance on it, so the capacities in Art. 14(4) cannot be used.',
     ],
     scope:
@@ -490,14 +481,14 @@ export const highRiskProviderControls: readonly Control[] = [
     implementationNotes: [aesia('06, "Guía Vigilancia humana"')],
     openQuestions: [
       '"When technically feasible" is not defined.',
-      'The article asks for oversight measures commensurate with risk, autonomy and context but gives no scale, and the control joins the "built in" and "capacities" items, which a reviewer may split.',
+      'The article asks for oversight measures commensurate with risk, autonomy and context but gives no scale, and the control joins the two measure types and the Art. 14(4) capacities, which a reviewer may split.',
     ],
   }),
 
   hrp(11, {
     title: 'Accuracy levels and metrics declared in the instructions for use',
     objective:
-      'The provider designs and develops the high-risk AI system to reach an appropriate level of accuracy, robustness and cybersecurity and to perform consistently in those respects throughout its life cycle, and declares the levels of accuracy and the relevant accuracy metrics in the accompanying instructions for use.',
+      'The provider designs and develops the high-risk AI system to reach an appropriate level of accuracy and to perform consistently in that respect throughout its life cycle, and declares the levels of accuracy and the relevant accuracy metrics in the accompanying instructions for use.',
     failureModes: [
       'The declared level is not the level measured, or the metric is not named.',
       'Accuracy is declared once and never rechecked, although the article asks for consistent performance throughout the life cycle.',
@@ -516,7 +507,7 @@ export const highRiskProviderControls: readonly Control[] = [
     derivedFrom: origin(ART_15),
     mappings: { obligations: [ART15, ART13] },
     references: [ART_15, ART_13, ANNEX_IV, AESIA],
-    implementationNotes: [aesia('09, "Guía de Precisión", and guide 10, "Guía Solidez"')],
+    implementationNotes: [aesia('09, "Guía de Precisión"')],
     openQuestions: [
       'The article prescribes no numeric level.',
       'Art. 15(2) has the Commission encourage benchmarks and measurement methods; whether any exist was not checked.',
@@ -524,22 +515,22 @@ export const highRiskProviderControls: readonly Control[] = [
   }),
 
   hrp(12, {
-    title: 'Resilience to errors and faults, redundancy and feedback-loop mitigation',
+    title: 'Resilience to errors and faults, and feedback-loop mitigation',
     objective:
-      'The high-risk AI system is as resilient as possible to errors, faults or inconsistencies within the system or its environment, including interaction with people and other systems; technical redundancy, which may include backup or fail-safe plans, is used where it fits; and for a system that keeps learning after market placement the risk of biased output feeding future input (feedback loops) is eliminated or reduced as far as possible.',
+      'The high-risk AI system is as resilient as possible to errors, faults or inconsistencies within it or its environment, including interaction with people and other systems, through technical and organisational measures. Redundancy, including backup or fail-safe plans, is one permitted way to reach robustness, not a requirement. A system that keeps learning after market placement reduces or removes the risk of biased output feeding future input (feedback loops).',
     failureModes: [
       'No test covers behaviour under faulty input, component failure or interaction with other systems.',
-      'No fallback or safe state is defined, so a fault ends in an uncontrolled output.',
+      'No technical or organisational measure addresses faults, so a fault ends in an uncontrolled output.',
       'A system that learns after deployment feeds its own outputs back into training or input with no mitigation.',
     ],
     scope:
       'Providers of high-risk AI systems. The feedback-loop duty applies only to systems that continue to learn after being placed on the market. Deactivation and degraded modes on the deployer side are AIGE-CTL-DEPLOY-012.',
     enforcementPoints: ['pre_merge', 'runtime'],
     verification: [
-      v('test', 'Run fault-injection and malformed-input tests and observe the safe state.'),
+      v('test', 'Run fault-injection and malformed-input tests and observe how the system behaves.'),
       v('inspect', 'For a continuously learning system, an auditor reads the feedback-loop analysis.'),
     ],
-    evidence: [{ artefact: 'Robustness test results and a description of the redundancy and feedback-loop measures in the technical documentation', layer: 3 }],
+    evidence: [{ artefact: 'Robustness test results and a description of the resilience and feedback-loop measures in the technical documentation', layer: 3 }],
     family: 'evaluation-and-testing',
     secondaryFamilies: ['incidents-and-shutdown'],
     derivedFrom: origin(ART_15),
@@ -555,7 +546,7 @@ export const highRiskProviderControls: readonly Control[] = [
   hrp(13, {
     title: 'Cybersecurity against unauthorised third parties, including AI-specific attacks',
     objective:
-      'The high-risk AI system is resilient against attempts by unauthorised third parties to alter its use, outputs or performance by exploiting vulnerabilities, with technical solutions suited to the risks and, where appropriate, measures to prevent, detect, respond to, resolve and control attacks such as data poisoning, model poisoning, adversarial examples and confidentiality attacks.',
+      'The high-risk AI system withstands attempts by unauthorised third parties to change how it is used, what it outputs or how it performs by exploiting weaknesses. Its technical solutions fit the circumstances and risks and, where appropriate, prevent, detect, respond to, resolve and control attacks such as data poisoning, model poisoning, adversarial examples and confidentiality attacks.',
     failureModes: [
       'Security covers the hosting stack only and no test addresses poisoning or adversarial inputs.',
       'Pre-trained components used in training are accepted without checking, so model poisoning is open.',
@@ -602,11 +593,11 @@ export const highRiskProviderControls: readonly Control[] = [
     family: 'lifecycle-and-change',
     secondaryFamilies: ['governance', 'documentation-and-evidence'],
     derivedFrom: origin(ART_17),
-    mappings: { obligations: [ART17, ART17_1M, ART18] },
-    references: [ART_17, ART_16, ART_18, AESIA],
+    mappings: { obligations: [ART17, ART17_1M] },
+    references: [ART_17, ART_16, AESIA],
     implementationNotes: [aesia('04, "Guía del sistema de gestión de la calidad"')],
     openQuestions: [
-      'Art. 17(3) and (4) let quality rules under sectoral or financial-services law stand in; how equivalence is shown is open.',
+      'Art. 17(3) lets the aspects be part of a quality management system required by sectoral Union law, and Art. 17(4) deems the duty fulfilled for certain financial institutions by following their internal governance rules, except Art. 17(1) points (g), (h) and (i); how equivalence is shown is open.',
       'Harmonised standards for quality management systems were not read.',
     ],
   }),
@@ -614,11 +605,11 @@ export const highRiskProviderControls: readonly Control[] = [
   hrp(15, {
     title: 'Corrective actions and duty of information on non-conformity',
     objective:
-      'When the provider considers or has reason to consider that a high-risk AI system on the market is not in conformity, it immediately takes the necessary corrective action to bring it into conformity, withdraw it, disable it or recall it, informs distributors and, where applicable, deployers, the authorised representative and importers, and, where the system presents a risk, investigates the causes and informs the market surveillance authorities.',
+      'When the provider considers or has reason to consider that a system it placed on the market or put into service does not conform, it acts at once to correct, withdraw, disable or recall it, and tells distributors and, where applicable, deployers, the authorised representative and importers. If it presents a risk, it also investigates the causes, with the reporting deployer where applicable, and informs the market surveillance authorities and any notified body that issued a certificate.',
     failureModes: [
       'A suspected non-conformity sits in a ticket with no decision on withdrawing, disabling or recalling.',
       'Distributors and deployers are not told, so they keep supplying and using the system.',
-      'The authority is not told the nature of the non-compliance when the system presents a risk.',
+      'The authority, or the notified body that issued a certificate, is not told the nature of the non-compliance when the system presents a risk.',
     ],
     scope:
       'Providers of high-risk AI systems. The time limits for serious incidents are control 024. Deactivation and suspension on the deployer side are AIGE-CTL-DEPLOY-012.',
@@ -660,11 +651,10 @@ export const highRiskProviderControls: readonly Control[] = [
     family: 'documentation-and-evidence',
     secondaryFamilies: ['governance'],
     derivedFrom: origin(ART_21),
-    mappings: { obligations: [ART18, ART19] },
+    mappings: { obligations: [ART21] },
     references: [ART_21, ART_16, AESIA],
     implementationNotes: [aesia('04, "Guía del sistema de gestión de la calidad", guide 14, "Guía Gestión de Incidentes", and guide 15, "Guía Documentación Técnica"')],
     openQuestions: [
-      'The site has no obligation row for Art. 21, so the mapping names the nearest rows, Arts. 18 and 19.',
       'Art. 21 sets no deadline, confidentiality handling under Art. 78 was not read, and who judges a request to be reasoned is not stated.',
     ],
   }),
@@ -704,19 +694,19 @@ export const highRiskProviderControls: readonly Control[] = [
       'Before the high-risk AI system is placed on the market or put into service, the provider has completed the conformity assessment procedure that Art. 43 prescribes for it, and records which procedure it followed and why.',
     failureModes: [
       'The system is placed on the market before the procedure is closed.',
-      'The internal-control procedure is used although harmonised standards were applied only in part, which Art. 43(1) sends to the procedure with a notified body.',
+      'For a system under Annex III point 1, the internal-control procedure is used although harmonised standards were applied only in part, which Art. 43(1) sends to the procedure with a notified body (points 2 to 8 use internal control, Art. 43(2)).',
       'No record shows which procedure applied, so the choice cannot be reviewed.',
     ],
     scope:
-      'Providers of high-risk AI systems. Art. 43 sends systems under Annex III points 2 to 8 to internal control, lets systems under point 1 opt between internal control and the procedure with a notified body in set circumstances, and sends systems under Annex I Section A legislation to the sectoral procedure. In that last case, as amended, a manufacturer that uses an option without a third party must also have applied harmonised standards or common specifications covering all Section 2 requirements.',
+      'Providers of high-risk AI systems. Annex III points 2 to 8 use internal control; point 1 opts between internal control and a notified body in set circumstances. Annex I Section A systems follow the sectoral procedure; as amended, the quality management system of Art. 17 is also assessed (Art. 43(3)), and a manufacturer using a no-third-party option must have applied standards covering all Section 2 requirements. A system under both Annex I Section A and Annex III follows the sectoral procedure.',
     enforcementPoints: ['deploy'],
     verification: [
       v('inspect', 'An auditor compares the completion date with the market placement date and the procedure with the standards actually applied.'),
       v('attest', 'Where a notified body took part, its certificate and decisions are on file.'),
     ],
     evidence: [{ artefact: 'Conformity assessment record (procedure, standards applied, date of completion) and, where a notified body took part, the certificate and decisions it issued', layer: 5 }],
-    family: 'documentation-and-evidence',
-    secondaryFamilies: ['lifecycle-and-change'],
+    family: 'lifecycle-and-change',
+    secondaryFamilies: ['documentation-and-evidence'],
     derivedFrom: origin(ART_43),
     mappings: { obligations: [ART43] },
     references: [ART_43, ART_16, ART_18, ANNEX_VIII, AESIA],
@@ -731,7 +721,7 @@ export const highRiskProviderControls: readonly Control[] = [
   hrp(19, {
     title: 'New conformity assessment on substantial modification, with changes pre-determined',
     objective:
-      'The provider classifies each change to a high-risk AI system already assessed as a substantial modification or not, against the changes it pre-determined at the initial conformity assessment and documented, and repeats the conformity assessment for any substantial modification.',
+      'The provider classifies each change to a high-risk AI system already assessed as a substantial modification or not, and repeats the conformity assessment for any substantial modification. For a system that continues to learn after being placed on the market, changes the provider pre-determined at the initial conformity assessment and documented in the technical documentation are not substantial; for any other system the test is the definition of substantial modification.',
     failureModes: [
       'Engineering ships a change as minor and nobody compares it with the pre-determined changes.',
       'A continuously learning system drifts outside the documented pre-determined changes without a new assessment.',
@@ -759,7 +749,7 @@ export const highRiskProviderControls: readonly Control[] = [
   hrp(20, {
     title: 'EU declaration of conformity drawn up per system, with Annex V content',
     objective:
-      'The provider draws up a written, machine-readable, physical or electronically signed EU declaration of conformity for each high-risk AI system, with the Annex V information and a statement that the system meets the Section 2 requirements, thereby assumes responsibility for that compliance, and keeps the declaration up to date as appropriate.',
+      'For each high-risk AI system the provider writes an EU declaration of conformity that is machine-readable and signed, on paper or electronically. It carries the Annex V information and states that the system meets the Section 2 requirements; by drawing it up the provider takes responsibility for that compliance, and it keeps the declaration up to date as appropriate.',
     failureModes: [
       'The declaration is signed before the conformity assessment is complete.',
       'An Annex V point is missing, for instance the statement on personal data where personal data are processed.',
@@ -787,9 +777,9 @@ export const highRiskProviderControls: readonly Control[] = [
   hrp(21, {
     title: 'CE marking affixed correctly, digital marking accessible',
     objective:
-      'After the assessment and the declaration, the provider affixes the CE marking to the high-risk AI system, or to its packaging or accompanying documentation where that is not possible or warranted, visibly, legibly and indelibly, uses a digital CE marking for a system provided digitally only if it can easily be accessed, and follows the marking with the identification number of the notified body where one took part.',
+      'The provider affixes the CE marking to the high-risk AI system, or to its packaging or accompanying documentation where that is not possible or warranted, visibly, legibly and indelibly, uses a digital CE marking for a system provided digitally only if it can easily be accessed, and follows the marking with the identification number of the notified body where one took part.',
     failureModes: [
-      'The marking is affixed before the conformity assessment and declaration exist.',
+      'The marking is not visible, legible and indelible, and no packaging or documentation marking is used where affixing it to the system is not possible.',
       'A software-only system carries no digital marking that can easily be reached.',
       'The notified body number is missing from the marking or from promotional material that mentions meeting the CE marking requirements.',
     ],
@@ -798,7 +788,7 @@ export const highRiskProviderControls: readonly Control[] = [
     enforcementPoints: ['deploy'],
     verification: [
       v('observe', 'Open the interface or inspect the product, packaging or documentation and find the marking and the number.'),
-      v('inspect', 'An auditor compares the marking date with the declaration date.'),
+      v('inspect', 'An auditor checks that a digital marking can be reached from the interface or a machine-readable code.'),
     ],
     evidence: [{ artefact: 'The marked system, packaging or documentation: an observable artefact, since the article names no record', layer: 5 }],
     family: 'documentation-and-evidence',
@@ -844,7 +834,7 @@ export const highRiskProviderControls: readonly Control[] = [
   hrp(23, {
     title: 'Post-market monitoring system and plan',
     objective:
-      'The provider establishes and documents a post-market monitoring system in proportion to the nature of the AI technology and the risks, that actively and systematically collects, documents and analyses relevant data, including data from deployers, to evaluate continuous compliance with the Section 2 requirements, and bases it on a plan that is part of the technical documentation.',
+      'The provider sets up and documents a post-market monitoring system that is proportionate to the AI technology and its risks. The system actively and systematically collects, records and analyses relevant data, including data that deployers supply, to evaluate whether the Section 2 requirements continue to be met. It rests on a plan that forms part of the technical documentation.',
     failureModes: [
       'The provider monitors only its own telemetry and has no route for data supplied by deployers.',
       'The plan exists outside the technical documentation, so Annex IV point 9 is unmet.',
