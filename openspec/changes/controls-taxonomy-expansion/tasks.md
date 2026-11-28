@@ -38,9 +38,9 @@ memoria (cada afirmación con URL leída y fecha), tests bajo la skill `test-aud
 
 ## 5. Fase 2: perfil `governance-programme`
 
-- [ ] 5.1 Leer en fuente primaria NIST AI RMF (GOVERN, MAP), los arts. 4, 9, 25 a 27 y 49, SR 26-2, PRA SS1/23 y las áreas A.2 a A.5 y A.10 de ISO/IEC 42001 hasta donde sean públicas, y entregar la ficha de candidatos para gobierno, inventario, riesgo e impacto, terceros y alfabetización
-- [ ] 5.2 Escribir el perfil y sus controles `derived` (prefijo `ORG`) con origen, evidencia, pregunta abierta, familia, `appliesTo` y mapeos, y verificar que `controlProblems()` no devuelve nada
-- [ ] 5.3 Añadir `PAGE_META`, `llms.txt` y el test del perfil, y verificar página, twin, API y OSCAL en el build
+- [x] 5.1 Leer en fuente primaria NIST AI RMF (GOVERN, MAP), los arts. 4, 9, 25 a 27 y 49, SR 26-2, PRA SS1/23 y las áreas A.2 a A.5 y A.10 de ISO/IEC 42001 hasta donde sean públicas, y entregar la ficha de candidatos para gobierno, inventario, riesgo e impacto, terceros y alfabetización
+- [x] 5.2 Escribir el perfil y sus controles `derived` (prefijo `ORG`) con origen, evidencia, pregunta abierta, familia, `appliesTo` y mapeos, y verificar que `controlProblems()` no devuelve nada
+- [x] 5.3 Añadir `PAGE_META`, `llms.txt` y el test del perfil, y verificar página, twin, API y OSCAL en el build
 - [ ] 5.4 Revisión independiente contra fuentes y `code-reviewer`; suite en verde y PR de la fase 2 abierto
 
 ## 6. Fase 3: perfil `transparency-rights-and-fairness`

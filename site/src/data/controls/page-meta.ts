@@ -53,6 +53,11 @@ export const PAGE_META: Readonly<Record<string, ProfilePageMeta>> = {
     description:
       'An open control profile for what people are told about an AI system, what they can ask for and contest, and how unequal treatment is tested. Draft v0.1.',
   },
+  'governance-programme': {
+    seoTitle: 'AI governance programme controls',
+    description:
+      'An open control profile for the AI programme of an organisation: governance, inventory, risk and impact assessment, third parties and AI literacy. Draft v0.1.',
+  },
 };
 
 /** The page metadata of a profile; throws for a profile with none, so a new profile fails the build until it has its own. */

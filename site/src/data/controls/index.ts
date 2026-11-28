@@ -108,6 +108,11 @@ import {
   transparencyRightsAndFairnessControls,
   observationExamples as transparencyRightsAndFairnessObservationExamples,
 } from './transparency-rights-and-fairness';
+import {
+  governanceProgrammeProfile,
+  governanceProgrammeControls,
+  observationExamples as governanceProgrammeObservationExamples,
+} from './governance-programme';
 import { CONTROL_ID_PATTERN } from './ids';
 import { withImdaAgentic } from './imda-agentic';
 import { ACTORS, classification, familyById, familyProblems, isIsoDate, withClassification, type Actor } from './families';
@@ -362,6 +367,7 @@ export const profiles: readonly ControlProfile[] = [
   gpaiAndFrontierModelsProfile,
   highRiskProviderProfile,
   transparencyRightsAndFairnessProfile,
+  governanceProgrammeProfile,
 ];
 
 // Each control gains its IMDA Agentic AI cross-reference here (./imda-agentic.ts)
@@ -377,6 +383,7 @@ export const controls: readonly ClassifiedControl[] = ([
   ...gpaiAndFrontierModelsControls,
   ...highRiskProviderControls,
   ...transparencyRightsAndFairnessControls,
+  ...governanceProgrammeControls,
 ].map(withImdaAgentic) as Control[]).map(withClassification);
 
 /**
@@ -392,6 +399,7 @@ export const observationExamples: readonly ObservationExample[] = [
   ...gpaiAndFrontierModelsObservationExamples,
   ...highRiskProviderObservationExamples,
   ...transparencyRightsAndFairnessObservationExamples,
+  ...governanceProgrammeObservationExamples,
 ];
 
 // ---------------------------------------------------------------------------
