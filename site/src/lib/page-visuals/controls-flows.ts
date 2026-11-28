@@ -88,8 +88,8 @@ export function evidenceFlow(rows: readonly Control[] = controls): Omit<SankeyIn
 
 // ---- /controls/crosswalk ----------------------------------------------------
 
-/** Frameworks drawn by name in the profile flow; the rest become "Other (N)". */
-export const FLOW_FRAMEWORKS = 8;
+/** Frameworks drawn by name in the profile flow; the rest become "Other (N)". Six, to keep the chart under its 12 KB SVG budget with seven profiles. */
+export const FLOW_FRAMEWORKS = 6;
 /** Clauses in the most-covered lollipop. */
 export const TOP_CLAUSES = 15;
 
