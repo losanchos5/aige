@@ -31,9 +31,9 @@ memoria (cada afirmación con URL leída y fecha), tests bajo la skill `test-aud
 
 ## 4. Fase 1: perfil `gpai-and-frontier-models`
 
-- [ ] 4.1 Leer en fuente primaria el Código GPAI, los arts. 53 y 55, RSP v3.4, Preparedness Framework v2, Frontier Safety Framework v3.1 y los elementos comunes de METR, y entregar una ficha de candidatos a control (objetivo, fuente, URL, fecha)
-- [ ] 4.2 Escribir el perfil y sus controles `derived` (prefijo `GPAI`), cada uno con origen de fuente primaria, evidencia, pregunta abierta, familia, `appliesTo` y mapeo a medidas del Código GPAI, y verificar que `controlProblems()` no devuelve nada
-- [ ] 4.3 Añadir `PAGE_META`, la entrada de `llms.txt` y el test del perfil, y verificar página, twin Markdown, API y OSCAL en el build
+- [x] 4.1 Leer en fuente primaria el Código GPAI, los arts. 53 y 55, RSP v3.4, Preparedness Framework v2, Frontier Safety Framework v3.1 y los elementos comunes de METR, y entregar una ficha de candidatos a control (objetivo, fuente, URL, fecha)
+- [x] 4.2 Escribir el perfil y sus controles `derived` (prefijo `GPAI`), cada uno con origen de fuente primaria, evidencia, pregunta abierta, familia, `appliesTo` y mapeo a medidas del Código GPAI, y verificar que `controlProblems()` no devuelve nada
+- [x] 4.3 Añadir `PAGE_META`, la entrada de `llms.txt` y el test del perfil, y verificar página, twin Markdown, API y OSCAL en el build
 - [ ] 4.4 Revisión independiente de cada afirmación contra su fuente y `code-reviewer`; suite en verde y PR de la fase 1 abierto
 
 ## 5. Fase 2: perfil `governance-programme`

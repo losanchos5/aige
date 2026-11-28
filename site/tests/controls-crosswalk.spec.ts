@@ -353,7 +353,8 @@ test.describe('derivedFrom in the controls dataset', () => {
     for (const c of doc.controls as Json[]) {
       const sources = c.derivedFrom as { kind: string; ref: string; url: string }[];
       expect(Array.isArray(sources), String(c.id)).toBe(true);
-      for (const src of sources) {
+      // A `source` origin is a primary text outside the site: nothing to resolve in dist.
+      for (const src of sources.filter((s) => s.kind !== 'source')) {
         expect(resolves(src.url), `${c.id} ${src.kind} ${src.ref}: ${src.url}`).toBe(true);
       }
       // A derived control names its sources on the profile page and in its twin.
@@ -362,7 +363,8 @@ test.describe('derivedFrom in the controls dataset', () => {
       const twin = read(join(DIST, 'controls', `${c.profile}.md`));
       for (const src of sources) {
         const { pathname, hash } = new URL(src.url);
-        expect(page.includes(`href="${pathname}${hash}"`), `${c.id} page links ${src.url}`).toBe(true);
+        const href = src.kind === 'source' ? src.url : `${pathname}${hash}`;
+        expect(page.includes(`href="${href}"`), `${c.id} page links ${src.url}`).toBe(true);
         expect(twin.includes(`(${src.url})`), `${c.id} twin links ${src.url}`).toBe(true);
       }
     }

@@ -38,6 +38,11 @@ export const PAGE_META: Readonly<Record<string, ProfilePageMeta>> = {
     description:
       'An open control profile for AI systems in use: deployment decision, staged rollout, monitoring, incident clocks, deactivation and retirement. Draft v0.1.',
   },
+  'gpai-and-frontier-models': {
+    seoTitle: 'GPAI and frontier model controls',
+    description:
+      'An open control profile for providers of general-purpose AI models: documentation, copyright, and systemic-risk safety and security. Draft v0.1.',
+  },
 };
 
 /** The page metadata of a profile; throws for a profile with none, so a new profile fails the build until it has its own. */
