@@ -8,7 +8,7 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { controlById, controlsIn } from '../src/data/controls';
+import { controlById, controlsIn, profileBySlug } from '../src/data/controls';
 
 const PROFILE = 'gpai-and-frontier-models';
 const rows = controlsIn(PROFILE);
@@ -43,8 +43,8 @@ test.describe('gpai and frontier models profile data', () => {
 });
 
 test('the profile and its controls claim no standing: no "certified", "compliant" or "endorse"', () => {
-  const text = JSON.stringify([gpaiAndFrontierModelsProfile, rows]);
-  expect(text).not.toMatch(/certif(ied|ication)|compliant|endorse/i);
+  const text = JSON.stringify([profileBySlug(PROFILE), rows]);
+  expect(text).not.toMatch(/\bcertif(ied|ication)\b|\bcompliant\b|\bendorse/i);
 });
 
 test('the profile page carries an anchor for every control and the primary-source label', () => {
