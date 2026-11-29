@@ -677,14 +677,14 @@ export const governanceProgrammeControls: readonly Control[] = [
   org(14, {
     title: 'Fundamental rights impact assessment before first use, then notified and kept current',
     objective:
-      'A deployer that Art. 27(1) names assesses the impact on fundamental rights before it first uses the high-risk system, covers the six elements of Art. 27(1)(a) to (f), notifies the market surveillance authority of the result (a deployer may be exempt in the Art. 46(1) case, Art. 27(3)), and updates the assessment when an element changes or is no longer up to date.',
+      'A deployer that Art. 27(1) names assesses the impact on fundamental rights before it first uses the Annex III high-risk system (Art. 6(2)), covers the six elements of Art. 27(1)(a) to (f), notifies the market surveillance authority of the result (a deployer may be exempt in the Art. 46(1) case, Art. 27(3)), and updates the assessment when an element changes or is no longer up to date.',
     failureModes: [
       'A public hospital or a bank deploys an Annex III system for creditworthiness and nobody asks whether Art. 27 applies.',
       'The assessment describes the system and omits the categories of people affected and the specific harms to them.',
       'The system is retrained or the process changes and the assessment is neither updated nor notified again.',
     ],
     scope:
-      'Deployers of high-risk systems that are bodies governed by public law, private entities providing public services, or deployers of Annex III points 5(b) and 5(c), except Annex III point 2. The article does not define private entities providing public services. A Commission draft template is a consultation draft and not adopted; nothing here relies on it.',
+      'Deployers of Annex III high-risk systems (Art. 6(2)), except systems for the area of Annex III point 2, that are bodies governed by public law or private entities providing public services, and deployers of Annex III points 5(b) and 5(c). Annex I systems are outside Art. 27(1). The article does not define private entities providing public services. A Commission draft template is a consultation draft and not adopted; nothing here relies on it.',
     enforcementPoints: ['deploy'],
     verification: [
       v('inspect', 'An auditor compares the elements of the assessment with Art. 27(1)(a) to (f) and checks the notification record.'),
