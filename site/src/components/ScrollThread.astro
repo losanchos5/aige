@@ -19,11 +19,12 @@
   const played = new Set<number>();
   let paint: () => void = () => {};
   let queued = false;
+  let idleTimer = 0; // the looping glints and the drop pause 3 s after the last scroll
 
   type Pt = [number, number];
   const f = (a: Pt[]) => a.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L');
   // Filled outline of a stroke whose width at each point is widthAt(point, index) (brush pressure).
-  const outline = (pts: Pt[], widthAt: (p: Pt, k: number) => number) => {
+  const outline = (pts: Pt[], widthAt: (p: Pt, k: number) => number, minY = 0) => {
     const L: Pt[] = [];
     const R: Pt[] = [];
     pts.forEach(([x, y], k) => {
@@ -33,20 +34,18 @@
       const dy = q[1] - p[1];
       const n = Math.hypot(dx, dy) || 1;
       const w = widthAt([x, y], k) / 2;
-      L.push([x - (dy / n) * w, y + (dx / n) * w]);
-      R.push([x + (dy / n) * w, y - (dx / n) * w]);
+      L.push([x - (dy / n) * w, Math.max(minY, y + (dx / n) * w)]);
+      R.push([x + (dy / n) * w, Math.max(minY, y - (dx / n) * w)]);
     });
     return `M${f(L)} L${f(R.reverse())} Z`;
   };
 
   function mount() {
     const vw = root.clientWidth;
-    const docH = root.scrollHeight;
     const vh = innerHeight;
     const attr = root.getAttribute('data-theme');
     const dark = attr === 'dark' || (!attr && matchMedia('(prefers-color-scheme: dark)').matches);
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const mobile = vw < 700;
     // offsetTop ignores the reveal transforms that move not-yet-seen blocks.
     const absTop = (e: HTMLElement) => {
       let y = 0;
@@ -70,7 +69,9 @@
       .filter((l) => l.y > heroBottom + 60 && l.y < endY);
 
     // Lane: centre of the free gutter left of the content (paintings bleed 35 px past the container).
-    const contLeft = Math.min(...labels.map((l) => l.x), vw);
+    const contLeft = labels.length ? Math.min(...labels.map((l) => l.x)) : 16;
+    // Below 700 px, or when the gutter cannot hold the lane past the paintings' bleed, it is the thin edge thread.
+    const mobile = vw < 700 || contLeft - 35 < 24;
     const free = contLeft - (mobile ? 0 : 35);
     const laneX = mobile ? Math.max(6, free / 2 - 1) : free / 2;
     const A = mobile ? Math.max(2.5, free * 0.2) : Math.min(30, free * 0.27); // strand swing
@@ -140,7 +141,7 @@
       return outline(strand(i), ([, y]) => {
         const press = 0.55 + 0.3 * Math.sin(y / 97 + seed) + 0.15 * Math.sin(y / 31 + seed * 2);
         return base[i] * Math.max(0.25, press) * (0.55 + 0.45 * env(y));
-      });
+      }, heroBottom); // an edge never starts above the hero
     };
     // Inlets: from the knot towards the number, ending 10 px short of it (desktop only).
     const inlets = mobile
@@ -157,13 +158,17 @@
           return { d: outline(pts, (_, k) => 3.4 * (1 - k / 30) + 0.5), line: 'M' + f(pts), y: l.y };
         });
 
+    // A ring grows to 1.35x: keep that inside the free gutter, so it never reaches the section number.
+    const ringR = Math.max(3, Math.min(A + 16, (free / 2 - 1) / 1.35));
     const glintD = 'M' + f(strand(0));
     const glintTone = dark ? 'color-mix(in srgb, #ffffff 80%, var(--accent))' : 'color-mix(in srgb, var(--bg) 88%, #ffffff)';
+    // Sized to the river, not to the document: an SVG as tall as the page would keep the page from shrinking.
+    const h = Math.ceil(endY + 40);
     svg.setAttribute('width', String(vw));
-    svg.setAttribute('height', String(docH));
-    svg.setAttribute('viewBox', `0 0 ${vw} ${docH}`);
+    svg.setAttribute('height', String(h));
+    svg.setAttribute('viewBox', `0 0 ${vw} ${h}`);
     svg.innerHTML = `<defs>
-      <mask id="st-m" maskUnits="userSpaceOnUse" x="0" y="0" width="${vw}" height="${docH}">
+      <mask id="st-m" maskUnits="userSpaceOnUse" x="0" y="0" width="${vw}" height="${h}">
         <path class="st-draw st-main" pathLength="1" d="M${f(ys.map((y): Pt => [cx(y), y]))}" stroke="#fff" stroke-width="${2 * A + 14}" fill="none"/>
         ${inlets.map((t) => `<path class="st-draw st-in" pathLength="1" d="${t.line}" stroke="#fff" stroke-width="16" fill="none"/>`).join('')}
       </mask>
@@ -185,8 +190,8 @@
         : labels
             .map(
               (l) => `<g class="st-ripple" transform="translate(${cx(l.y).toFixed(1)} ${l.y.toFixed(1)})">
-      <ellipse rx="${A + 16}" ry="${mobile ? 4 : 8}" fill="none" stroke="${tones[1]}" stroke-width="1.2"/>
-      <ellipse rx="${A + 16}" ry="${mobile ? 4 : 8}" fill="none" stroke="${tones[2]}" stroke-width="0.9"/></g>`,
+      <ellipse rx="${ringR}" ry="${mobile ? 4 : 8}" fill="none" stroke="${tones[1]}" stroke-width="1.2"/>
+      <ellipse rx="${ringR}" ry="${mobile ? 4 : 8}" fill="none" stroke="${tones[2]}" stroke-width="0.9"/></g>`,
             )
             .join('')
     }
@@ -202,17 +207,20 @@
     const ins = [...svg.querySelectorAll<SVGPathElement>('.st-in')];
     const ripples = [...svg.querySelectorAll<SVGGElement>('.st-ripple')];
     const tip = svg.querySelector<SVGCircleElement>('.st-tip');
+    let lastY = -1;
     paint = () => {
       maxReach = reduce ? endY : Math.max(maxReach, scrollY + tipAt);
       const y = Math.min(endY, maxReach);
+      if (y === lastY) return;
+      lastY = y;
       main.style.strokeDashoffset = String(1 - (y <= heroBottom ? 0 : fracAt(y)));
       inlets.forEach((t, i) => (ins[i].style.strokeDashoffset = String(1 - Math.max(0, Math.min(1, (maxReach - t.y + 10) / 100)))));
-      // A ring plays once, the first time the river reaches its number; a re-trace keeps it spent.
+      // A ring plays once, the first time the river reaches its number; a re-trace does not replay it.
       ripples.forEach((r, i) => {
         if (maxReach >= labels[i].y && !played.has(i)) {
           played.add(i);
           r.classList.add('on');
-        } else if (played.has(i) && !r.classList.contains('on')) r.classList.add('done');
+        }
       });
       if (tip) {
         const live = y > heroBottom && y < endY - 4;
@@ -230,6 +238,9 @@
   addEventListener(
     'scroll',
     () => {
+      svg.classList.remove('idle');
+      clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(() => svg.classList.add('idle'), 3000);
       if (queued) return;
       queued = true;
       requestAnimationFrame(() => {
@@ -242,19 +253,21 @@
 
   // Re-trace when the document height or width changes (late fonts and images, resize) or the theme flips.
   let timer = 0;
-  let size = [root.clientWidth, root.scrollHeight];
+  let size = [root.clientWidth, document.body.offsetHeight];
   const retrace = () => {
     clearTimeout(timer);
     timer = window.setTimeout(mount, 150);
   };
   new ResizeObserver(() => {
-    const next = [root.clientWidth, root.scrollHeight];
+    const next = [root.clientWidth, document.body.offsetHeight];
     if (Math.abs(next[1] - size[1]) < 2 && next[0] === size[0]) return;
     size = next;
     retrace();
   }).observe(document.body);
   new MutationObserver(retrace).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retrace);
+  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', retrace);
+  idleTimer = window.setTimeout(() => svg.classList.add('idle'), 3000);
 
   document.body.prepend(svg);
   // Fonts and the hero image decide both the layout and the tones: trace once they are in.

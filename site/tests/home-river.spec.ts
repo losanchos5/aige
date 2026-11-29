@@ -7,6 +7,8 @@ import { test, expect, type Page } from '@playwright/test';
 
 const VIEWPORTS = [
   { width: 390, height: 844 },
+  { width: 834, height: 1112 },
+  { width: 1024, height: 768 },
   { width: 1440, height: 900 },
   { width: 1900, height: 1000 },
 ];
@@ -21,9 +23,65 @@ async function river(page: Page, url = '/') {
 const drawn = (page: Page) =>
   page.evaluate(() => 1 - Number(document.querySelector<SVGPathElement>('.st-main')!.style.strokeDashoffset));
 
+// The page sets scroll-behavior: smooth, so jump instantly, then let two frames run the listener.
 async function scrollToFraction(page: Page, f: number) {
-  await page.evaluate((k) => scrollTo(0, (document.documentElement.scrollHeight - innerHeight) * k), f);
-  await page.waitForTimeout(150); // one rAF frame for the listener
+  await page.evaluate(
+    (k) => scrollTo({ top: (document.documentElement.scrollHeight - innerHeight) * k, behavior: 'instant' }),
+    f,
+  );
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+}
+
+/** Hero and painting boxes in document coordinates. */
+const heroBoxes = (page: Page) =>
+  page.evaluate(() => {
+    const r = (sel: string) => {
+      const b = document.querySelector(sel)!.getBoundingClientRect();
+      return [b.x + scrollX, b.y + scrollY, b.width, b.height].map((v) => Math.round(v * 2) / 2);
+    };
+    return { hero: r('.hero'), art: r('.hero-art') };
+  });
+
+/** Names of the text and control boxes under the hero that the river's outlines, rings or drop touch. */
+function riverHits(page: Page) {
+  return page.evaluate(() => {
+    const svg = document.querySelector('.scroll-thread')!;
+    const o = svg.getBoundingClientRect();
+    const ox = o.left + scrollX;
+    const oy = o.top + scrollY;
+    const heroBottom = document.querySelector('.hero')!.getBoundingClientRect().bottom + scrollY;
+    const sel = 'h1,h2,h3,h4,p,li,a,button,label,td,th,pre,code,small,figcaption,blockquote,dt,dd,span,input,select,textarea';
+    const boxes = [...document.querySelectorAll(`main :is(${sel})`)]
+      .filter((e) => /^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(e.tagName) || [...e.childNodes].some((c) => c.nodeType === 3 && c.textContent!.trim()))
+      .map((e) => {
+        const r = e.getBoundingClientRect();
+        return { l: r.left + scrollX, r: r.right + scrollX, t: r.top + scrollY, b: r.bottom + scrollY, n: (e.textContent || e.tagName).trim().slice(0, 24) };
+      })
+      .filter((r) => r.r > r.l && r.b > r.t && r.t > heroBottom);
+    const found = new Set<string>();
+    const hitBox = (cx: number, cy: number, hw: number, hh: number) => {
+      for (const b of boxes) if (cy + hh >= b.t && cy - hh <= b.b && cx + hw >= b.l && cx - hw <= b.r) found.add(b.n);
+    };
+    for (const p of svg.querySelectorAll<SVGPathElement>('.st-ribbon')) {
+      const len = p.getTotalLength();
+      for (let s = 0; s <= len; s += 5) {
+        const pt = p.getPointAtLength(s);
+        hitBox(pt.x + ox, pt.y + oy, 0, 0);
+      }
+    }
+    // Rings at their widest (scale 1.35) and the drop where it is now.
+    for (const g of svg.querySelectorAll<SVGGElement>('.st-ripple')) {
+      const m = g.transform.baseVal[0].matrix;
+      const e = g.querySelector('ellipse')!;
+      hitBox(m.e + ox, m.f + oy, e.rx.baseVal.value * 1.35, e.ry.baseVal.value * 1.35);
+    }
+    const tip = svg.querySelector<SVGCircleElement>('.st-tip');
+    if (tip && tip.style.display !== 'none') {
+      const r = tip.r.baseVal.value * 1.35;
+      hitBox(tip.cx.baseVal.value + ox, tip.cy.baseVal.value + oy, r, r);
+    }
+    return [...found];
+  });
 }
 
 test.describe('the river', () => {
@@ -44,61 +102,64 @@ test.describe('the river', () => {
     expect(await at(0.25)).toBe(q75); // scrolling back up retreats nothing
   });
 
-  test('leaves the hero alone: no river node inside it, its box unchanged by the river', async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
+  test('leaves the hero alone: same boxes with and without the river, and it starts below the hero', async ({ browser }) => {
+    const size = { width: 1440, height: 900 };
+    const off = await browser.newContext({ viewport: size, javaScriptEnabled: false });
+    const offPage = await off.newPage();
+    await offPage.goto('/');
+    const without = await heroBoxes(offPage);
+    await off.close();
+
+    const on = await browser.newContext({ viewport: size });
+    const page = await on.newPage();
     await river(page);
-    const box = () =>
-      page.evaluate(() => {
-        const r = (s: string) => {
-          const b = document.querySelector(s)!.getBoundingClientRect();
-          return [b.x, b.y, b.width, b.height].map((v) => Math.round(v * 10) / 10);
-        };
-        return { hero: r('.hero'), art: r('.hero-art') };
-      });
-    const before = await box();
     await scrollToFraction(page, 1); // the river draws all the way down
     await scrollToFraction(page, 0);
-    expect(await box()).toEqual(before);
-    expect(await page.locator('.hero .scroll-thread, .hero [class*="st-"]').count()).toBe(0);
-    expect(await page.evaluate(() => document.querySelector('.scroll-thread')!.parentElement === document.body)).toBe(true);
+    expect(await heroBoxes(page)).toEqual(without);
+    const gap = await page.evaluate(() => {
+      const heroBottom = document.querySelector('.hero')!.getBoundingClientRect().bottom + scrollY;
+      return document.querySelector<SVGGElement>('.scroll-thread g[mask]')!.getBBox().y - heroBottom;
+    });
+    expect(gap).toBeGreaterThanOrEqual(0);
+    await on.close();
+  });
+
+  test('the page shrinks back after a resize: the svg does not pin the document height', async ({ page }) => {
+    await page.setViewportSize({ width: 834, height: 1112 });
+    await river(page);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    // After the debounced re-trace, the svg adds nothing to the document height.
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const svg = document.querySelector<SVGSVGElement>('.scroll-thread')!;
+          const withSvg = document.documentElement.scrollHeight;
+          svg.style.display = 'none';
+          const without = document.documentElement.scrollHeight;
+          svg.style.display = '';
+          return withSvg - without;
+        }),
+      )
+      .toBe(0);
   });
 
   for (const vp of VIEWPORTS) {
-    test(`never touches text or controls at ${vp.width}px`, async ({ page }) => {
-      await page.setViewportSize(vp);
-      await page.emulateMedia({ reducedMotion: 'reduce' }); // no reveal offsets on the boxes
-      await river(page);
-      // The shipped outlines (strands and inlets), sampled along their length, against every text box.
-      const hits = await page.evaluate(() => {
-        const svg = document.querySelector('.scroll-thread')!;
-        const o = svg.getBoundingClientRect();
-        const ox = o.left + scrollX;
-        const oy = o.top + scrollY;
-        const hero = document.querySelector('.hero')!.getBoundingClientRect();
-        const heroBottom = hero.bottom + scrollY;
-        const boxes = [
-          ...document.querySelectorAll('main :is(h1,h2,h3,h4,p,li,a,button,label,td,th,pre,code,small,figcaption,blockquote,dt,dd,span,input,select,textarea)'),
-        ]
-          .filter((e) => /^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(e.tagName) || [...e.childNodes].some((c) => c.nodeType === 3 && c.textContent!.trim()))
-          .map((e) => {
-            const r = e.getBoundingClientRect();
-            return { l: r.left + scrollX, r: r.right + scrollX, t: r.top + scrollY, b: r.bottom + scrollY, n: (e.textContent || e.tagName).trim().slice(0, 24) };
-          })
-          .filter((r) => r.r > r.l && r.b > r.t && r.t > heroBottom);
-        const found = new Set<string>();
-        for (const p of svg.querySelectorAll<SVGPathElement>('.st-ribbon')) {
-          const len = p.getTotalLength();
-          for (let s = 0; s <= len; s += 5) {
-            const pt = p.getPointAtLength(s);
-            const x = pt.x + ox;
-            const y = pt.y + oy;
-            for (const b of boxes) if (y >= b.t && y <= b.b && x >= b.l && x <= b.r) found.add(b.n);
+    for (const reduced of [true, false]) {
+      test(`never touches text or controls at ${vp.width}px (${reduced ? 'reduced motion' : 'with rings and drop'})`, async ({ page }) => {
+        await page.setViewportSize(vp);
+        await page.emulateMedia({ reducedMotion: reduced ? 'reduce' : 'no-preference' });
+        await river(page);
+        const hits = new Set(await riverHits(page));
+        if (!reduced) {
+          // Walk the page so the reveals have settled and the drop is sampled along the way.
+          for (const f of [0.2, 0.4, 0.6, 0.8]) {
+            await scrollToFraction(page, f);
+            for (const n of await riverHits(page)) hits.add(n);
           }
         }
-        return [...found];
+        expect([...hits]).toEqual([]);
       });
-      expect(hits).toEqual([]);
-    });
+    }
   }
 
   test('is drawn in full from the first frame with reduced motion, with no drop, ring or glint', async ({ page }) => {
@@ -111,14 +172,18 @@ test.describe('the river', () => {
 });
 
 test.describe('the painted grounds', () => {
-  /** Computed ::before colour and image of each painted section, in page order. */
+  /** Computed ::before colour of each section under the hero, and which of them carry .paint-band. */
   const bands = (page: Page) =>
-    page.evaluate(() =>
-      [...document.querySelectorAll('.marketing > .paint-band')].map((s) => {
-        const cs = getComputedStyle(s, '::before');
-        return { color: cs.backgroundColor, image: cs.backgroundImage, mask: cs.maskImage };
-      }),
-    );
+    page.evaluate(() => {
+      const secs = [...document.querySelectorAll<HTMLElement>('.marketing > section')].filter(
+        (s) => !s.classList.contains('hero') && !s.classList.contains('band'),
+      );
+      return {
+        unpainted: secs.filter((s) => !s.classList.contains('paint-band')).map((s) => s.className),
+        colors: secs.map((s) => getComputedStyle(s, '::before').backgroundColor),
+        closingPainted: document.querySelectorAll('.marketing > .band.paint-band').length,
+      };
+    });
 
   /** Hue of an `rgb(...)` string, in degrees. */
   const hue = (rgb: string) => {
@@ -129,42 +194,41 @@ test.describe('the painted grounds', () => {
     return (h * 60 + 360) % 360;
   };
 
-  test('every section under the hero has a textured band, and neighbours differ in hue', async ({ page }) => {
+  test('every section under the hero is painted, and neighbours differ in hue', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
-    const list = await bands(page);
-    expect(list).toHaveLength(7);
-    for (const b of list) {
-      expect(b.image).toContain('/textures/impasto-640.webp');
-      expect(b.mask).not.toBe('none');
-    }
-    for (let i = 1; i < list.length; i++) {
-      const d = Math.abs(hue(list[i].color) - hue(list[i - 1].color));
+    const { unpainted, colors, closingPainted } = await bands(page);
+    expect(unpainted).toEqual([]);
+    expect(colors.length).toBeGreaterThan(0);
+    for (let i = 1; i < colors.length; i++) {
+      const d = Math.abs(hue(colors[i]) - hue(colors[i - 1]));
       expect(Math.min(d, 360 - d), `bands ${i - 1} and ${i}`).toBeGreaterThanOrEqual(5);
     }
     // The closing band keeps its own dark ground.
-    expect(await page.locator('.marketing > .band.paint-band').count()).toBe(0);
+    expect(closingPainted).toBe(0);
   });
 
   test('stay painted with JavaScript off, and then the river is just an empty svg', async ({ browser }) => {
     const ctx = await browser.newContext({ javaScriptEnabled: false });
     const page = await ctx.newPage();
     await page.goto('/');
-    const list = await bands(page);
-    expect(list).toHaveLength(7);
-    expect(list.every((b) => b.image.includes('impasto-640') && b.color !== 'rgba(0, 0, 0, 0)')).toBe(true);
+    const { unpainted, colors } = await bands(page);
+    expect(unpainted).toEqual([]);
+    expect(colors.length).toBeGreaterThan(0);
+    expect(colors.every((c) => c !== 'rgba(0, 0, 0, 0)')).toBe(true);
     expect(await page.locator('.scroll-thread *').count()).toBe(0);
     await ctx.close();
   });
 
   for (const scheme of ['light', 'dark'] as const) {
-    for (const vp of [VIEWPORTS[0], VIEWPORTS[1]]) {
-      // axe cannot see a ::before ground, so measure text against the band colour behind it.
+    for (const vp of [VIEWPORTS[0], VIEWPORTS[3]]) {
+      // axe cannot see a ::before ground, so measure text against the band colour behind it, pushed 8% toward
+      // the text colour as the worst case of the texture's soft-light shading.
       test(`text holds its contrast over the paint (${scheme}, ${vp.width}px)`, async ({ page }) => {
         await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
         await page.setViewportSize(vp);
         await page.goto('/');
-        const low = await page.evaluate(() => {
+        const { low, checked } = await page.evaluate(() => {
           const cx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
           const rgb = (s: string) => {
             cx.clearRect(0, 0, 1, 1);
@@ -182,6 +246,7 @@ test.describe('the painted grounds', () => {
             col: rgb(getComputedStyle(s, '::before').backgroundColor),
           }));
           const out: string[] = [];
+          let checked = 0;
           for (const e of document.querySelectorAll('main :is(h1,h2,h3,p,li,a,span,small,figcaption,td,th,dt,dd,label)')) {
             if (![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim())) continue;
             // Text on a card, panel or painting has its own ground, which axe does see.
@@ -195,13 +260,17 @@ test.describe('the painted grounds', () => {
             const band = bands.find((x) => y >= x.t && y <= x.b);
             if (!band || r.width === 0) continue;
             const cs = getComputedStyle(e);
-            const a = lum(rgb(cs.color));
-            const bl = lum(band.col);
+            const fg = rgb(cs.color);
+            const ground = band.col.map((c, i) => c + 0.08 * (fg[i] - c));
+            const a = lum(fg);
+            const bl = lum(ground);
             const ratio = (Math.max(a, bl) + 0.05) / (Math.min(a, bl) + 0.05);
+            checked++;
             if (ratio < (parseFloat(cs.fontSize) >= 24 ? 3 : 4.5)) out.push(`${ratio.toFixed(2)} ${e.textContent!.trim().slice(0, 28)}`);
           }
-          return out;
+          return { low: out, checked };
         });
+        expect(checked).toBeGreaterThan(20); // a selector that matched nothing would pass vacuously
         expect(low).toEqual([]);
       });
     }

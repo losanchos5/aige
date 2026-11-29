@@ -28,9 +28,10 @@ interface Props {
   /** Section number for the mono label (e.g. "04"). */
   num?: string;
   class?: string;
+  style?: string;
 }
 
-const { today = isoToday(), num, class: className } = Astro.props;
+const { today = isoToday(), num, class: className, style } = Astro.props;
 const now = clauseLinks(inForce(today));
 const dates = nextDates(today, 3).map((d) => ({
   ...d,
@@ -43,6 +44,7 @@ const art = (n: number) => (n === 1 ? 'Art.' : 'Arts.');
 
 <Section
   id="what-applies-now"
+  style={style}
   class={['wan-sec', className].filter(Boolean).join(' ')}
   num={num}
   label="What applies now"

@@ -604,8 +604,19 @@
   }
 }
 
+/* Idle: the loops (glints, drop) pause 3 s after the last scroll, so a parked tab costs no frames. */
+.scroll-thread.idle :is(.st-glint, .st-tip) {
+  animation-play-state: paused;
+}
+
 /* Reduced motion: the whole river is drawn from load, with no drop, rings or glints. */
 @media (prefers-reduced-motion: reduce) {
+  .st-glint,
+  .st-tip,
+  .st-ripple {
+    display: none;
+  }
+
   .st-draw {
     stroke-dashoffset: 0 !important;
     transition: none;
