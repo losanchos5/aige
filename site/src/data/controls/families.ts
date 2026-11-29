@@ -61,7 +61,6 @@ export interface ControlFamily {
 /** Date the anchors of this file were read. */
 const READ = '2026-11-28';
 
-const AI_ACT_EXPLORER = 'https://ai-act-service-desk.ec.europa.eu/en/ai-act-explorer';
 const aiActArticle = (n: number) => `https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-${n}`;
 const NIST_RMF = 'https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf';
 const AICM = 'https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1';
@@ -143,7 +142,7 @@ export const families: readonly ControlFamily[] = [
       'Defined stages from design to retirement, with controlled changes, the release, rollout, rollback and retirement decisions themselves and a quality management system around them.',
     excludes: 'Gates on evaluation results (evaluation-and-testing) and the records a change leaves (documentation-and-evidence).',
     anchors: [
-      anchor('Regulation (EU) 2024/1689 (AI Act)', 'Article 17, Quality management system', AI_ACT_EXPLORER),
+      anchor('Regulation (EU) 2024/1689 (AI Act)', 'Article 17, Quality management system', aiActArticle(17)),
       anchor('CSA AI Controls Matrix v1.1', 'Domain CCC, Change Control and Configuration Management', AICM),
     ],
   },
@@ -276,7 +275,7 @@ export const families: readonly ControlFamily[] = [
       'Technical documentation, records and signed evidence that let a third party check what was built, tested and decided.',
     excludes: 'Disclosure to users (transparency) and the logs a running system emits (monitoring-and-logging).',
     anchors: [
-      anchor('Regulation (EU) 2024/1689 (AI Act)', 'Article 11, Technical documentation, and Article 18, Documentation keeping', AI_ACT_EXPLORER),
+      anchor('Regulation (EU) 2024/1689 (AI Act)', 'Article 11, Technical documentation, and Article 18, Documentation keeping', aiActArticle(11)),
       anchor('CSA AI Controls Matrix v1.1', 'Domain A&A, Audit & Assurance', AICM),
     ],
   },

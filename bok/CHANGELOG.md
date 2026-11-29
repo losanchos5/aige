@@ -73,8 +73,9 @@ technical review and none reviewed yet.
 - Open data API, 2026-11-28: in `/api/v1/controls.json` and `/api/v1/controls/<id>.json` every
   control gains `family`, `secondaryFamilies`, `appliesTo` and `mappingsReviewed`, and
   `controls.json` gains `families`. The ISO/IEC 42001 rows of its `crosswalk` now carry a source
-  `url` and a note where both were null. Clients that validate against a pinned copy of the
-  control schema must refresh it.
+  `url` and a note where both were null. The `derivedFrom` kinds also gain `source`. Control
+  objects are closed (`additionalProperties: false`), so these new fields make a pinned copy of
+  the control schema reject the new data: clients that validate against one must refresh it.
 
 ### First iteration (open-reference-project)
 

@@ -273,7 +273,11 @@ export const registerControls: Register = (server, deps) => {
         }
         if (family) {
           if (!docFamilies.some((f) => f.id === family)) {
-            return fail(`Unknown family "${family}". Families: ${docFamilies.map((f) => f.id).join(', ')}.`);
+            return fail(
+              docFamilies.length === 0
+                ? `Unknown family "${family}": the API response carries no family list yet.`
+                : `Unknown family "${family}". Families: ${docFamilies.map((f) => f.id).join(', ')}.`,
+            );
           }
           rows = rows.filter((row) => row.family === family || (row.secondaryFamilies ?? []).includes(family));
         }

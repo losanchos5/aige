@@ -40,7 +40,7 @@ import { iso42001Controls, iso42001Verified, ISO42001_SOURCE, taxonomies, threat
 import { nistAiRmfSubcategoryById, nistAiRmfSubcategoryIndex, NIST_AI_RMF_SOURCE } from '../data/nist-ai-rmf';
 import { aiuc1ById, AIUC1_INDEX } from '../data/aiuc1';
 import { aicmV11ControlById } from '../data/csa-aicm';
-import { gpaiMeasureById, GPAI_CODE_PAGE } from '../data/gpai-code';
+import { gpaiMeasureById, gpaiMeasures, GPAI_CODE_PAGE } from '../data/gpai-code';
 import { site } from '../data/site';
 
 /** Site path of the crosswalk page. */
@@ -295,7 +295,7 @@ function frameworkMetas(entries: readonly Entry[]): FrameworkMeta[] {
     id: 'gpai-code',
     name: 'EU General-Purpose AI Code of Practice',
     url: GPAI_CODE_PAGE,
-    note: "The 40 measures of the Code (T transparency, C copyright, S safety and security), by this site's own short titles; each row links to the chapter it was read in. The Code is voluntary.",
+    note: `The ${gpaiMeasures.length} measures of the Code (T transparency, C copyright, S safety and security), by this site's own short titles; each row links to the chapter it was read in. The Code is voluntary.`,
   });
   const others = new Map<string, string>();
   for (const e of entries) {

@@ -769,7 +769,7 @@ export function controlRegistryProblems(registry: ControlRegistry): string[] {
       else if (!aicmV11ControlById(id)) problems.push(`${at}: CSA AICM id ${id} is not in the v1.1 table (src/data/csa-aicm.ts)`);
     }
     for (const id of m.gpaiCode ?? []) {
-      if (!/^[TCS]\d+\.\d+$/.test(id)) problems.push(`${at}: malformed GPAI Code measure id ${id}`);
+      if (!/^[TCS]\d{1,2}\.\d{1,2}$/.test(id)) problems.push(`${at}: malformed GPAI Code measure id ${id}`);
       else if (!gpaiMeasureById(id)) problems.push(`${at}: GPAI Code measure ${id} is not in the table (src/data/gpai-code.ts)`);
     }
     for (const o of m.other ?? []) {
