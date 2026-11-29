@@ -9,7 +9,8 @@
   --line: #E3DFD5;
   --ink: #15171C;
   --ink-2: #3C4048;
-  --muted: #676C75;
+  --muted-base: #676C75; /* --muted before a band re-scopes it (effects.css .paint-band) */
+  --muted: var(--muted-base);
 
   /* Five stack layers (pastel + readable ink) */
   --l1: #CBD8F0;
@@ -129,7 +130,8 @@
   --line: #2A2D33;
   --ink: #ECEAE3;
   --ink-2: #C5C3BC;
-  --muted: #8E9199;
+  --muted-base: #8E9199;
+  --muted: var(--muted-base);
 
   --l1: color-mix(in srgb, #1F3A63 45%, #121417);
   --l1-ink: #CBD8F0;
@@ -179,7 +181,8 @@
     --line: #2A2D33;
     --ink: #ECEAE3;
     --ink-2: #C5C3BC;
-    --muted: #8E9199;
+    --muted-base: #8E9199;
+    --muted: var(--muted-base);
 
     --l1: color-mix(in srgb, #1F3A63 45%, #121417);
     --l1-ink: #CBD8F0;

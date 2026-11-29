@@ -16,6 +16,8 @@ interface Props {
   id?: string;
   /** Extra class(es) on the <section>. */
   class?: string;
+  /** Inline style (custom properties such as the home's painted ground). */
+  style?: string;
   /** Two-digit section number for the mono label (e.g. "01"). */
   num?: string;
   /** Mono label text beside the number (e.g. "The discipline"). */
@@ -38,6 +40,7 @@ const {
   tone = 'plain',
   id,
   class: className,
+  style,
   num,
   label,
   title,
@@ -53,7 +56,7 @@ const emAt = title && titleEm ? title.indexOf(titleEm) : -1;
 const hasHead = Boolean(hasLabel || title || lede);
 ---
 
-<section id={id} class:list={['section', 'sec', `sec--${tone}`, className]}>
+<section id={id} style={style} class:list={['section', 'sec', `sec--${tone}`, className]}>
   <div class:list={['container', 'sec-inner', wide && 'sec-inner--wide']}>
     {
       hasHead && (
