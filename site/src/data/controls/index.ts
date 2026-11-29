@@ -93,6 +93,11 @@ import {
   deploymentAndMonitoringControls,
   observationExamples as deploymentAndMonitoringObservationExamples,
 } from './deployment-and-monitoring';
+import {
+  gpaiAndFrontierModelsProfile,
+  gpaiAndFrontierModelsControls,
+  observationExamples as gpaiAndFrontierModelsObservationExamples,
+} from './gpai-and-frontier-models';
 import { CONTROL_ID_PATTERN } from './ids';
 import { withImdaAgentic } from './imda-agentic';
 import { ACTORS, classification, familyById, familyProblems, isIsoDate, withClassification, type Actor } from './families';
@@ -344,6 +349,7 @@ export const profiles: readonly ControlProfile[] = [
   dataAdmissionAndPrivacyProfile,
   assuranceAndEvidenceProfile,
   deploymentAndMonitoringProfile,
+  gpaiAndFrontierModelsProfile,
 ];
 
 // Each control gains its IMDA Agentic AI cross-reference here (./imda-agentic.ts)
@@ -356,6 +362,7 @@ export const controls: readonly ClassifiedControl[] = ([
   ...dataAdmissionAndPrivacyControls,
   ...assuranceAndEvidenceControls,
   ...deploymentAndMonitoringControls,
+  ...gpaiAndFrontierModelsControls,
 ].map(withImdaAgentic) as Control[]).map(withClassification);
 
 /**
@@ -368,6 +375,7 @@ export const observationExamples: readonly ObservationExample[] = [
   ...dataAdmissionAndPrivacyObservationExamples,
   ...assuranceAndEvidenceObservationExamples,
   ...deploymentAndMonitoringObservationExamples,
+  ...gpaiAndFrontierModelsObservationExamples,
 ];
 
 // ---------------------------------------------------------------------------

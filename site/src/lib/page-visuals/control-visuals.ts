@@ -241,13 +241,14 @@ export const COVERAGE_COLUMNS: readonly { key: CoverageKey; label: string; short
   { key: 'owasp', label: 'OWASP', short: 'OWASP' },
   { key: 'atlas', label: 'MITRE ATLAS', short: 'ATLAS' },
   { key: 'aiuc1', label: 'AIUC-1', short: 'AIUC-1' },
-  { key: 'other', label: 'Other frameworks (CSA AICM, NIST SP 800-53, ATLAS mitigations, RFCs...)', short: 'Other' },
+  { key: 'other', label: 'Other frameworks (CSA AICM, GPAI Code, NIST SP 800-53, ATLAS mitigations, RFCs...)', short: 'Other' },
 ];
 
 /** Ids a control maps to in one framework column; 'other' gathers the CSA
- *  AICM ids and the `other` mappings (less IMDA, which has its own column). */
+ *  AICM ids, the GPAI Code measure ids and the `other` mappings (less IMDA,
+ *  which has its own column). */
 export const coverageCount = (c: Pick<Control, 'mappings'>, key: CoverageKey): number =>
-  key === 'other' ? (c.mappings.csaAicm ?? []).length + otherMappings(c).length : (c.mappings[key] ?? []).length;
+  key === 'other' ? (c.mappings.csaAicm ?? []).length + (c.mappings.gpaiCode ?? []).length + otherMappings(c).length : (c.mappings[key] ?? []).length;
 
 /** The control's IMDA Agentic AI fit, if it has a cross-reference. */
 export const imdaFit = (c: Pick<Control, 'id'>): 'direct' | 'partial' | undefined => imdaAgenticXrefs[c.id]?.fit;
