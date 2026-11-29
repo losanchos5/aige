@@ -1,9 +1,11 @@
 // controls/gpai-and-frontier-models.ts: the GPAI and Frontier Models Control
-// Profile, v0.1 (draft). Twenty-two reference controls, AIGE-CTL-GPAI-001 to
-// 022, for providers of general-purpose AI models: model documentation,
+// Profile, v0.1 (draft). Twenty-four reference controls, AIGE-CTL-GPAI-001 to
+// 024, for providers of general-purpose AI models: model documentation,
 // copyright, and, for models with systemic risk only, the Safety and Security
 // chapter of the Code (framework, risk identification and analysis, acceptance,
-// mitigations, security, reports, responsibility, incidents, public summaries).
+// mitigations, security, reports, responsibility, incidents, public summaries),
+// and two duties of Arts. 53 and 54 the Code does not cover (the public summary
+// of training content, 023, and the authorised representative, 024).
 //
 // Each control is `derived` from a primary source and nothing else:
 //
@@ -17,7 +19,7 @@
 //                  phase1-gpai-candidates.md), written in this site's own words;
 //                  the Code is the Commission's text, so no passage is copied
 //   mappings    -> the measures of ../gpai-code.ts the control restates, and the
-//                  obligation rows of ../frameworks.ts for Arts. 53 and 55 and
+//                  obligation rows of ../frameworks.ts for Arts. 53, 54 and 55 and
 //                  the Code chapters; nothing the sheet does not support
 //   references  -> the Code chapter, the Act article, and, where the sheet lists
 //                  them as corroboration, the Anthropic, OpenAI and Google
@@ -26,7 +28,8 @@
 //
 // Order is deliberate and permanent once published: transparency and
 // documentation (001 to 002), copyright (003 to 006), then the Safety and
-// Security chapter in the Code's own commitment order (007 to 022).
+// Security chapter in the Code's own commitment order (007 to 022), then the two
+// controls added after review (023 to 024).
 //
 // Safety and Security controls concern providers of models with systemic risk
 // only; each says so in its scope. The Code is voluntary: following it is a way
@@ -65,7 +68,7 @@ export const gpaiAndFrontierModelsProfile: ControlProfile = {
     {
       version: '0.1',
       date: '2026-11-28',
-      note: 'First draft: 22 controls derived from the Transparency, Copyright and Safety and Security chapters of the General-Purpose AI Code of Practice and from AI Act Arts. 53 and 55, each read in the primary text; open for technical review.',
+      note: 'First draft: 24 controls derived from the Transparency, Copyright and Safety and Security chapters of the General-Purpose AI Code of Practice and from AI Act Arts. 53, 54 and 55, each read in the primary text; open for technical review.',
     },
   ],
   issueTemplate: 'control-review.yml',
@@ -106,6 +109,7 @@ const actText = (fragment: string, title: string, gloss: string): Source => ({
 
 const ART_3 = actText('art_3', 'Art. 3', 'definitions; point (49) defines a serious incident for an AI system');
 const ART_53 = actText('art_53', 'Art. 53', 'obligations of providers of general-purpose AI models');
+const ART_54 = actText('art_54', 'Art. 54', 'authorised representatives of providers of general-purpose AI models');
 const ART_55 = actText('art_55', 'Art. 55', 'obligations of providers of general-purpose AI models with systemic risk');
 const ANNEX_XI = actText('anx_XI', 'Annex XI', 'technical documentation of general-purpose AI models: Section 1 for all providers; Section 2 for models with systemic risk, whose point 1 is the description of evaluation strategies and results');
 const ANNEX_XII = actText('anx_XII', 'Annex XII', 'information for providers of AI systems that integrate the model');
@@ -193,6 +197,7 @@ const origin = (...sources: Source[]) => sources.map((s) => ({ kind: 'source' as
 const v = (kind: ControlVerification['kind'], text: string): ControlVerification => ({ kind, text });
 
 const ART53 = 'AIGE-OBL-EUAIA-ART53';
+const ART54 = 'AIGE-OBL-EUAIA-ART54';
 const ART53C = 'AIGE-OBL-EUAIA-ART53-1C';
 const ART55 = 'AIGE-OBL-EUAIA-ART55';
 const CODE_TRANSPARENCY = 'AIGE-OBL-GPAICOP-TRANSPARENCY';
@@ -841,6 +846,63 @@ export const gpaiAndFrontierModelsControls: readonly Control[] = [
     openQuestions: [
       'If and insofar as necessary leaves the publication decision to the provider.',
       'The Code gives no timing for publication and does not say whether summaries must be updated at the pace of the full documents.',
+    ],
+  }),
+
+  gpai(23, {
+    title: 'Public summary of the content used for training',
+    objective:
+      'The provider draws up and makes publicly available a sufficiently detailed summary about the content used for training of each general-purpose AI model it places on the Union market, according to the template provided by the AI Office.',
+    failureModes: [
+      'A model is placed on the market and no summary of its training content is published.',
+      'A summary is published but does not follow the AI Office template.',
+      'A summary exists only as an internal document or is available only on request.',
+    ],
+    scope:
+      'Providers of general-purpose AI models. The open-source exception of Art. 53(2) covers points (a) and (b) only, so it does not lift this duty, and the duty does not depend on systemic risk. The copyright policy of point (c) is covered by AIGE-CTL-GPAI-003 to 006.',
+    enforcementPoints: ['deploy'],
+    verification: [
+      v('observe', 'A public page holds a training content summary for each model placed on the Union market.'),
+      v('inspect', 'The summary is read against the sections of the AI Office template, once the template is known.'),
+    ],
+    evidence: [{ artefact: 'The published training content summary for each model, with its public address and publication date', layer: 2 }],
+    family: 'transparency',
+    secondaryFamilies: ['gpai-and-frontier'],
+    derivedFrom: origin(ART_53),
+    mappings: { obligations: [ART53], gpaiCode: [] },
+    references: [ART_53],
+    openQuestions: [
+      'Whether the AI Office has published the template, and what it contains, was not checked.',
+      'The article does not say what makes a summary sufficiently detailed, nor whether it is revised when the model changes.',
+    ],
+  }),
+
+  gpai(24, {
+    title: 'Authorised representative in the Union',
+    objective:
+      'Before placing a general-purpose AI model on the Union market, a provider established in a third country appoints by written mandate an authorised representative established in the Union and enables it to perform the tasks of the mandate, which empowers it to be addressed by the AI Office or competent authorities in addition to or instead of the provider.',
+    failureModes: [
+      'The model is placed on the Union market before a mandate exists.',
+      'The mandate omits one of the four tasks the article lists: verifying the documentation and obligations, keeping the documentation and provider contact details for ten years, supplying information on a reasoned request, and cooperating with authorities.',
+      'The provider gives the representative no access to the documentation, so the tasks cannot be done.',
+      'A representative with reason to think the provider acts contrary to its obligations neither ends the mandate nor informs the AI Office.',
+    ],
+    scope:
+      'Providers of general-purpose AI models established in third countries. Art. 54(6) lifts the obligation for providers of models under a free and open-source licence with public parameters, architecture and usage information, unless the model presents systemic risks. Whether a provider counts as established in a third country is not tested here.',
+    enforcementPoints: ['deploy'],
+    verification: [
+      v('inspect', 'The mandate is read against the four tasks and the power to be addressed in Art. 54(3) and (4), and its date against the market placement date of the model.'),
+      v('test', 'The representative is asked for a copy of the mandate and of the Annex XI documentation, as the AI Office would ask.'),
+    ],
+    evidence: [{ artefact: 'The written mandate, the representative\'s record of the documentation copy and provider contact details with their retention end date, and the log of requests received', layer: 1 }],
+    family: 'governance',
+    secondaryFamilies: ['gpai-and-frontier'],
+    derivedFrom: origin(ART_54),
+    mappings: { obligations: [ART54], gpaiCode: [] },
+    references: [ART_54, ART_53],
+    openQuestions: [
+      'The article gives no form for the mandate beyond its tasks and the power to be addressed; the AI Office\'s expectations were not checked.',
+      'What makes a provider established in a third country is not defined in the article.',
     ],
   }),
 ];
