@@ -5,10 +5,10 @@
 //   /controls            evidenceFlow: the evidence climbs the stack, a flow
 //                        from each control's home layer to the layer of every
 //                        artefact it leaves (one link unit = one artefact)
-//   /controls/crosswalk  profileFlow: the five profiles to the frameworks
+//   /controls/crosswalk  profileFlow: every profile to the frameworks
 //                        (one unit = one clause-and-control pair, a "mapping"
-//                        on the page), the eight largest frameworks drawn and
-//                        the rest grouped as "Other (N)"
+//                        on the page), the largest FLOW_FRAMEWORKS frameworks
+//                        drawn and the rest grouped as "Other (N)"
 //                        crosswalkIndex: framework x profile mapping counts
 //                        for the heat index (HTML, see ControlsCrosswalkIndex)
 //                        topClauses: the clauses with the most controls
@@ -26,7 +26,7 @@ import {
   type CrosswalkFramework,
   type CrosswalkRow,
 } from '../controls-crosswalk';
-import { FLOW_MAX_NODES, type SankeyInput, type Tone } from '../charts';
+import type { SankeyInput, Tone } from '../charts';
 import { fitName, shortenToFit } from './labels';
 
 const SOURCE = 'Open control profiles (data/controls)';
@@ -88,8 +88,8 @@ export function evidenceFlow(rows: readonly Control[] = controls): Omit<SankeyIn
 
 // ---- /controls/crosswalk ----------------------------------------------------
 
-/** Frameworks drawn by name in the profile flow; the rest become "Other (N)". Four: with nine profiles the wide SVG is 12845 bytes at five, over the 12288-byte budget; with eight it was 12.4 KB at six (it was 11.7 KB at six with seven profiles); the narrow one must draw the same table, so no per-layout cap. */
-export const FLOW_FRAMEWORKS = 4;
+/** Frameworks drawn by name in the profile flow; the rest become "Other (N)". Three: the narrow list (one row per profile and framework) is the binding layout, 11.2 KB at three and 12.4 KB at four of the 12288-byte budget; the wide SVG alone would hold six (12.1 KB; seven is 12.5 KB). Both layouts must draw the same table, so no per-layout cap. */
+export const FLOW_FRAMEWORKS = 3;
 /** Clauses in the most-covered lollipop. */
 export const TOP_CLAUSES = 15;
 
@@ -143,20 +143,12 @@ export function profileFlow(): Omit<SankeyInput, 'id' | 'title' | 'desc' | 'asOf
   const shown = ranked.slice(0, FLOW_FRAMEWORKS);
   const rest = ranked.slice(FLOW_FRAMEWORKS);
   const labels = new Set<string>();
-  // Stopgap (task 7.3): a column holds FLOW_MAX_NODES, so the profiles with the fewest mappings share one node.
-  const profileTotal = (c: number) => rows.reduce((n, r) => n + r.values[c], 0);
-  const keep = profiles.length > FLOW_MAX_NODES ? new Set(profiles.map((p, c) => ({ p, c })).sort((a, b) => profileTotal(b.c) - profileTotal(a.c) || a.c - b.c).slice(0, FLOW_MAX_NODES - 1).map((x) => x.p.slug)) : null;
-  const profileNode = (slug: string) => (keep && !keep.has(slug) ? 'p-other' : `p-${slug}`);
-  const nodes: SankeyInput['nodes'] = profiles
-    .filter((p) => !keep || keep.has(p.slug))
-    .map((p) => ({ id: `p-${p.slug}`, column: 'profile', label: p.shortTitle, href: `#by-profile-${p.slug}` }));
-  if (keep) nodes.push({ id: 'p-other', column: 'profile', label: `Other profiles (${profiles.length - keep.size})`, name: `Other profiles (${profiles.length - keep.size})`, href: '#by-profile' });
+  const nodes: SankeyInput['nodes'] = profiles.map((p) => ({ id: `p-${p.slug}`, column: 'profile', label: p.shortTitle, href: `#by-profile-${p.slug}` }));
   const links: Link[] = [];
-  // Links of the grouped profiles to one framework node add up.
   const addLinks = (to: string, value: (c: number) => number) => {
-    const sums = new Map<string, number>();
-    profiles.forEach((p, c) => sums.set(profileNode(p.slug), (sums.get(profileNode(p.slug)) ?? 0) + value(c)));
-    for (const [from, v] of sums) if (v > 0) links.push({ from, to, value: v });
+    profiles.forEach((p, c) => {
+      if (value(c) > 0) links.push({ from: `p-${p.slug}`, to, value: value(c) });
+    });
   };
   for (const r of shown) {
     const label = frameworkShort(r.fw);
@@ -181,6 +173,12 @@ export function profileFlow(): Omit<SankeyInput, 'id' | 'title' | 'desc' | 'asOf
     links,
     unit: 'mappings',
     unitOne: 'mapping',
+    // One node per profile, past the default nine of a column; the SVG stays
+    // in the 12 KB budget with printed names in the ribbon titles and ribbons
+    // in whole pixels.
+    maxNodes: profiles.length,
+    rowNames: 'short',
+    roundRibbons: true,
     fromHeader: 'Profile',
     toHeader: 'Framework',
     valueHeader: 'Mappings',
