@@ -442,7 +442,7 @@ export const atlasMitigationNames: Readonly<Record<string, string>> = {
   'AML.M0021': 'Generative AI Guidelines',
   'AML.M0022': 'Generative AI Model Alignment',
   'AML.M0023': 'AI Bill of Materials',
-  'AML.M0024': 'AI Telemetry Logging',
+  'AML.M0024': 'AI Telemetry Logging and Monitoring',
   'AML.M0025': 'Maintain AI Dataset Provenance',
   'AML.M0026': 'Privileged AI Agent Permissions Configuration',
   'AML.M0027': 'Single-User AI Agent Permissions Configuration',

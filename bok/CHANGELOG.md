@@ -76,6 +76,10 @@ technical review and none reviewed yet.
   `url` and a note where both were null. The `derivedFrom` kinds also gain `source`. Control
   objects are closed (`additionalProperties: false`), so these new fields make a pinned copy of
   the control schema reject the new data: clients that validate against one must refresh it.
+- Open data API, 2026-11-29: `/api/v1/threats.json` corrects published values under
+  `schemaVersion` 1, following CSA AICM v1.1: the AICM domain id `IVS` becomes `I&S`
+  (Infrastructure Security) and the title of `MDS` becomes "Model Security". Clients that keyed on
+  the old id or title must update.
 
 ### First iteration (open-reference-project)
 
