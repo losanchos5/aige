@@ -583,7 +583,7 @@ export const aiSecurityControls: readonly Control[] = [
     mappings: {
       obligations: [ART15],
       owasp: ['llm02-2026'],
-      atlas: ['aml-t0024'],
+      atlas: ['aml-t0024', 'aml-t0005-001'],
       csaAicm: ['AIS-08', 'IAM-13', 'LOG-15', 'LOG-16'],
     },
     references: [E_12, E_14, N_45, N_61, M_0002, M_0004, M_0019, M_0040, OWASP, GPAI_S, COSAI, ART_15],
@@ -622,7 +622,7 @@ export const aiSecurityControls: readonly Control[] = [
     derivedFrom: origin(E_12, N_64, S_21, M_0004, M_0036),
     mappings: {
       owasp: ['llm06-2026'],
-      atlas: ['aml-t0034'],
+      atlas: ['aml-t0034', 'aml-t0029'],
       csaAicm: [],
     },
     references: [E_12, N_64, S_21, M_0004, M_0036, OWASP, COSAI],
@@ -662,13 +662,12 @@ export const aiSecurityControls: readonly Control[] = [
     mappings: {
       obligations: [ART15],
       owasp: ['llm02-2026'],
-      atlas: [],
+      atlas: ['aml-t0137'],
       csaAicm: ['DSP-22'],
     },
     references: [E_14, N_45, M_0008, M_0041, OWASP, COSAI, ART_15],
     implementationNotes: [
       'The standard words the evaluation of outputs for what they reveal about training data as "should", so the test of this control is a recommendation, not a requirement.',
-      'No ATLAS technique row of this site maps here: the techniques for training data privacy attacks exist only in the newer ATLAS release, and the older row on the site for this topic was removed from it.',
     ],
     openQuestions: [
       'NIST says differential privacy costs accuracy, that the privacy actually obtained is hard to estimate and that it gives no guarantee against model extraction; no source gives pass thresholds.',

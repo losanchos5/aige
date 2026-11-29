@@ -69,7 +69,7 @@ export function frameworkMosaic(): Pair {
     tableCaption: 'Obligation rows per instrument, by type',
   };
   return {
-    wide: treemap({ ...base, id: 'fw-mosaic-w', width: 760, plotHeight: 520 }),
+    wide: treemap({ ...base, id: 'fw-mosaic-w', width: 760, plotHeight: 560 }),
     narrow: treemap({ ...base, id: 'fw-mosaic-n', width: NARROW_WIDTH, layout: 'narrow', plotHeight: 560 }),
   };
 }

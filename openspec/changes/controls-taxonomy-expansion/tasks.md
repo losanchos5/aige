@@ -27,39 +27,39 @@ memoria (cada afirmación con URL leída y fecha), tests bajo la skill `test-aud
 - [x] 3.3 Añadir los `prop` `family`, `secondary-family` y `applies-to` al catálogo OSCAL y verificar con `scripts/oscal-check.mjs` y `tests/oscal.spec.ts`
 - [x] 3.4 Añadir los filtros de familia y actor y el listado de familias al servidor MCP, regenerar los fixtures y verificar con los tests de `tools/mcp-server`
 - [x] 3.5 Sustituir las cifras escritas de controles, perfiles y familias por valores derivados del registro (o una comprobación que falle si difieren) en el sitio, README y `llms.txt`, y verificar que un `grep` de "79 controls" y "93 controls" no deja cifras fijas
-- [ ] 3.6 Revisión con `code-reviewer`, build y suite completa en verde, y PR de la fase 0 abierto para que Jordi lo fusione
+- [x] 3.6 Revisión con `code-reviewer`, build y suite completa en verde, y PR de la fase 0 abierto para que Jordi lo fusione
 
 ## 4. Fase 1: perfil `gpai-and-frontier-models`
 
 - [x] 4.1 Leer en fuente primaria el Código GPAI, los arts. 53 y 55, RSP v3.4, Preparedness Framework v2, Frontier Safety Framework v3.1 y los elementos comunes de METR, y entregar una ficha de candidatos a control (objetivo, fuente, URL, fecha)
 - [x] 4.2 Escribir el perfil y sus controles `derived` (prefijo `GPAI`), cada uno con origen de fuente primaria, evidencia, pregunta abierta, familia, `appliesTo` y mapeo a medidas del Código GPAI, y verificar que `controlProblems()` no devuelve nada
 - [x] 4.3 Añadir `PAGE_META`, la entrada de `llms.txt` y el test del perfil, y verificar página, twin Markdown, API y OSCAL en el build
-- [ ] 4.4 Revisión independiente de cada afirmación contra su fuente y `code-reviewer`; suite en verde y PR de la fase 1 abierto
+- [x] 4.4 Revisión independiente de cada afirmación contra su fuente y `code-reviewer`; suite en verde y PR de la fase 1 abierto
 
 ## 5. Fase 2: perfil `governance-programme`
 
 - [x] 5.1 Leer en fuente primaria NIST AI RMF (GOVERN, MAP), los arts. 4, 9, 25 a 27 y 49, SR 26-2, PRA SS1/23 y las áreas A.2 a A.5 y A.10 de ISO/IEC 42001 hasta donde sean públicas, y entregar la ficha de candidatos para gobierno, inventario, riesgo e impacto, terceros y alfabetización
 - [x] 5.2 Escribir el perfil y sus controles `derived` (prefijo `ORG`) con origen, evidencia, pregunta abierta, familia, `appliesTo` y mapeos, y verificar que `controlProblems()` no devuelve nada
 - [x] 5.3 Añadir `PAGE_META`, `llms.txt` y el test del perfil, y verificar página, twin, API y OSCAL en el build
-- [ ] 5.4 Revisión independiente contra fuentes y `code-reviewer`; suite en verde y PR de la fase 2 abierto
+- [x] 5.4 Revisión independiente contra fuentes y `code-reviewer`; suite en verde y PR de la fase 2 abierto
 
 ## 6. Fase 3: perfil `transparency-rights-and-fairness`
 
 - [x] 6.1 Leer en fuente primaria los arts. 13, 50 y 86, el Convenio marco del CoE (arts. 8, 10, 14, 15), Colorado SB26-189, la Ley básica de IA de Corea (arts. 31, 34) y NIST MEASURE 2.11, y entregar la ficha de candidatos
 - [x] 6.2 Escribir el perfil y sus controles `derived` (prefijo `RIGHTS`) y verificar que `controlProblems()` no devuelve nada
 - [x] 6.3 Añadir `PAGE_META`, `llms.txt` y el test del perfil, y verificar página, twin, API y OSCAL en el build
-- [ ] 6.4 Revisión independiente contra fuentes y `code-reviewer`; suite en verde y PR de la fase 3 abierto
+- [x] 6.4 Revisión independiente contra fuentes y `code-reviewer`; suite en verde y PR de la fase 3 abierto
 
 ## 7. Fase 4: perfil `ai-security`
 
 - [x] 7.1 Leer en fuente primaria las mitigaciones de MITRE ATLAS v2026.11, ETSI TS 104 223, los dominios MDS, TVM y CEK de AICM, SAIF y el compromiso de seguridad del Código GPAI, y entregar la ficha de candidatos sin duplicar ASSURE-010 a 012 ni EVAL-002 y 003
 - [x] 7.2 Escribir el perfil y sus controles `derived` (prefijo `SEC`) con mapeos a ATLAS y AICM, y verificar que `controlProblems()` no devuelve nada
 - [x] 7.3 Añadir `PAGE_META`, `llms.txt` y el test del perfil, y verificar página, twin, API y OSCAL en el build
-- [ ] 7.4 Revisión independiente contra fuentes y `code-reviewer`; suite en verde y PR de la fase 4 abierto
+- [x] 7.4 Revisión independiente contra fuentes y `code-reviewer`; suite en verde y PR de la fase 4 abierto
 
 ## 8. Cierre
 
-- [ ] 8.1 Verificar que cada una de las 18 familias tiene al menos tres controles y que ningún id publicado antes del cambio ha desaparecido o cambiado de perfil
+- [x] 8.1 Verificar que cada una de las 18 familias tiene al menos tres controles y que ningún id publicado antes del cambio ha desaparecido o cambiado de perfil
 - [ ] 8.2 Verificar en producción, tras la última fusión, `/controls/families`, `/api/v1/controls.json`, `/oscal/catalog.json` y el servidor MCP, y avisar a la sesión de herramientas de los ids y campos nuevos
 
 ## 9. Fase 1b: perfil `high-risk-provider` (añadido el 2026-11-28; se entrega tras la fase 1)
@@ -67,4 +67,4 @@ memoria (cada afirmación con URL leída y fecha), tests bajo la skill `test-aud
 - [x] 9.1 Leer en fuente oficial los arts. 9 a 21, 43, 47 a 49, 72 y 73 y el Anexo IV del Reglamento de IA, cruzar con los 31 candidatos sin perfil de `D:/Documents/aige-wt/handoffs/aesia-trial/aesia-mapping.md`, y entregar la ficha de candidatos (objetivo, fuente, URL, fecha, cita) sin duplicar controles de DATA, ASSURE ni DEPLOY
 - [x] 9.2 Escribir el perfil y sus controles `derived` (prefijo `HRP`, `appliesTo` con `provider`) con origen de fuente primaria, evidencia, pregunta abierta, familia y mapeos, y verificar que `controlProblems()` no devuelve nada
 - [x] 9.3 Añadir `PAGE_META`, `llms.txt` y el test del perfil, y verificar página, twin, API y OSCAL en el build
-- [ ] 9.4 Revisión independiente contra fuentes y `code-reviewer`; suite en verde y PR de la fase 1b abierto
+- [x] 9.4 Revisión independiente contra fuentes y `code-reviewer`; suite en verde y PR de la fase 1b abierto

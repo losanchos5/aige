@@ -82,7 +82,7 @@ export type AicmDomainId =
   | 'HRS'
   | 'IAM'
   | 'IPY'
-  | 'IVS'
+  | 'I&S'
   | 'LOG'
   | 'MDS'
   | 'SEF'
@@ -379,7 +379,7 @@ export const iso42001Controls: Readonly<Record<string, string>> = {
   'A.10.4': 'Obligations toward customers',
 };
 
-/** CSA AICM v1.1 domains: id -> title. */
+/** CSA AICM v1.1 domains: id -> title. Same names and codes as aicmV11Domains (csa-aicm.ts, read from the v1.1 Model Provider page); the order is the grids' column order. */
 export const aicmDomains: Readonly<Record<AicmDomainId, string>> = {
   'A&A': 'Audit & Assurance',
   AIS: 'Application & Interface Security',
@@ -392,9 +392,9 @@ export const aicmDomains: Readonly<Record<AicmDomainId, string>> = {
   HRS: 'Human Resources',
   IAM: 'Identity & Access Management',
   IPY: 'Interoperability & Portability',
-  IVS: 'Infrastructure & Virtualization Security',
+  'I&S': 'Infrastructure Security',
   LOG: 'Logging and Monitoring',
-  MDS: 'Model Development Security',
+  MDS: 'Model Security',
   SEF: 'Security Incident Management, E-Discovery, & Cloud Forensics',
   STA: 'Supply Chain Management, Transparency, and Accountability',
   TVM: 'Threat & Vulnerability Management',
@@ -422,9 +422,10 @@ export const cosaisUseCases: Readonly<Record<CosaisUseCase, string>> = {
   developers: 'Security controls for AI developers',
 };
 
-/** ATLAS mitigations (v2026.09) used below: id -> name. */
+/** ATLAS mitigations used below: id -> name (v2026.09; M0002, M0040 and M0041 from v2026.11). */
 export const atlasMitigationNames: Readonly<Record<string, string>> = {
   'AML.M0001': 'Limit Model Artifact Release',
+  'AML.M0002': 'Predictive AI Output Obfuscation',
   'AML.M0003': 'Predictive AI Model Hardening',
   'AML.M0004': 'Limit AI Service Query Volume and Rate',
   'AML.M0005': 'Control Access to AI Models and Data at Rest',
@@ -454,6 +455,8 @@ export const atlasMitigationNames: Readonly<Record<string, string>> = {
   'AML.M0034': 'Deepfake Detection',
   'AML.M0035': 'AI Red Team',
   'AML.M0036': 'Limit AI Workload Resource Consumption',
+  'AML.M0040': 'Adaptive AI Response Degradation',
+  'AML.M0041': 'Privacy-Preserving AI Training and Inference',
 };
 
 /** Harness names to the threatSources row that documents their checks. */
@@ -839,7 +842,7 @@ export const threats: readonly Threat[] = [
     ],
     obligations: ['AIGE-OBL-EUAIA-ART15', 'AIGE-OBL-OWASP-AGENTIC', 'AIGE-OBL-ETSI-304223'],
     iso42001: ['A.6.2.5', 'A.6.2.6'],
-    aicm: ['AIS', 'IVS'],
+    aicm: ['AIS', 'I&S'],
     ssdf: [],
     cosais: ['single-agent'],
     atlasMitigations: [],
@@ -1366,6 +1369,71 @@ export const threats: readonly Threat[] = [
     atlasMitigations: [],
     related: ['llm07-2026', 'llm04-2026'],
     layers: [3, 4],
+  },
+
+  // Rows below are read from ATLAS data release 2026.11 (dist/v6/ATLAS-2026.11.yaml,
+  // Apache-2.0, (c) MITRE), added for the AI security control profile; the rows
+  // above stay at 2026.09 until AML.T0056 and AML.T0057, which 2026.11 moved
+  // under AML.T0085.003 and AML.T0085.002, are re-read.
+  {
+    id: 'aml-t0137',
+    taxonomy: 'mitre-atlas',
+    externalId: 'AML.T0137',
+    name: 'Training Data Information from AI Models',
+    url: atlasUrl('AML.T0137'),
+    summary:
+      'The adversary learns sensitive things about the data a model was trained or fine-tuned on by analysing its outputs or behaviour: whether a sample was in the training set (.000 Infer Membership), global properties of the data (.001 Infer Properties), reconstructed or representative examples (.002 Invert AI Model), or memorised content (.003 Extract Memorized Data).',
+    control: 'Privacy attacks tested before release and after retraining, limits on what an output reveals about training data, and privacy-preserving training where the use case allows.',
+    patterns: ['eval-gate-in-ci', 'adversarial-red-team-suite'],
+    evals: [{ tool: 'garak', check: 'leakreplay', note: 'replay attacks that test whether a document was in the training data' }],
+    obligations: ['AIGE-OBL-EUAIA-ART15', 'AIGE-OBL-EUAIA-ART10', 'AIGE-OBL-ISO42001-A7'],
+    iso42001: ['A.7.4', 'A.6.2.6'],
+    aicm: ['DSP'],
+    ssdf: [],
+    cosais: ['genai-assistant', 'predictive'],
+    atlasMitigations: ['AML.M0040', 'AML.M0041'],
+    related: ['llm02-2026', 'nistaml-032', 'nistaml-033', 'nistaml-038'],
+    layers: [4],
+  },
+  {
+    id: 'aml-t0005-001',
+    taxonomy: 'mitre-atlas',
+    externalId: 'AML.T0005.001',
+    name: 'Replicate Behavior from Model Outputs',
+    url: atlasUrl('AML.T0005.001'),
+    summary:
+      'The adversary trains or adapts another model on outputs or other supervision obtained from the target (labels, scores, probabilities, generated responses, reasoning explanations, preference signals or agent trajectories) to copy its behaviour or selected capabilities.',
+    control: 'Rate and volume limits per identity, access control on the API, query-pattern monitoring, and output obfuscation or degraded responses where accuracy allows.',
+    patterns: ['runtime-guardrail', 'continuous-assurance-telemetry', 'adversarial-red-team-suite'],
+    evals: [{ tool: 'custom', check: 'extraction probe', note: 'a scripted query campaign against the rate limits and the detector' }],
+    obligations: ['AIGE-OBL-EUAIA-ART15', 'AIGE-OBL-GPAICOP-SAFETY'],
+    iso42001: ['A.6.2.6'],
+    aicm: ['AIS', 'LOG'],
+    ssdf: [],
+    cosais: ['predictive', 'genai-assistant'],
+    atlasMitigations: ['AML.M0002', 'AML.M0004', 'AML.M0024', 'AML.M0040'],
+    related: ['aml-t0024', 'nistaml-031'],
+    layers: [4],
+  },
+  {
+    id: 'aml-t0029',
+    taxonomy: 'mitre-atlas',
+    externalId: 'AML.T0029',
+    name: 'Denial of AI Service',
+    url: atlasUrl('AML.T0029'),
+    summary:
+      'The adversary floods an AI-enabled system with requests, or crafts inputs that need heavy useless compute, to degrade or shut down the service; specialised compute is often the bottleneck.',
+    control: 'Query and resource limits per identity and per request, input checks for compute-heavy inputs, and alerts on load anomalies.',
+    patterns: ['runtime-guardrail', 'kill-switch-circuit-breaker', 'continuous-assurance-telemetry'],
+    evals: [{ tool: 'promptfoo', check: 'reasoning-dos', note: 'resource exhaustion through excessive reasoning' }],
+    obligations: ['AIGE-OBL-EUAIA-ART15', 'AIGE-OBL-CSA-AICM'],
+    iso42001: ['A.6.2.6'],
+    aicm: ['BCR', 'AIS'],
+    ssdf: [],
+    cosais: ['genai-assistant', 'predictive'],
+    atlasMitigations: ['AML.M0004', 'AML.M0015', 'AML.M0019', 'AML.M0035', 'AML.M0036'],
+    related: ['aml-t0034', 'llm06-2026', 'nistaml-014'],
+    layers: [4],
   },
 
   // ---- NIST AI 100-2 E2025 attack classes -----------------------------------
