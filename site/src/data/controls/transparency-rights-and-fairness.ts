@@ -546,7 +546,7 @@ export const transparencyRightsAndFairnessControls: readonly Control[] = [
       'The request form or the reply is not in an accessible form or in plain language, so the person cannot use the route.',
     ],
     scope:
-      'Deployers that are controllers, for requests under Arts. 15 to 22 GDPR; complaint routes are kept apart from that clock. Art. 85 lets a person complain to a market surveillance authority but binds the authority, not the deployer. Complaints of rightsholders about training data are AIGE-CTL-GPAI-006. Related: AIGE-CTL-AGENT-040, contact points for disputed decisions by agents.',
+      'Deployers that are controllers, for requests under Arts. 15 to 22 GDPR; complaint routes are kept apart from that clock. Art. 85 binds the authority, not the deployer. Complaints of rightsholders about training data are AIGE-CTL-GPAI-006. Related: AIGE-CTL-AGENT-040, contact points for disputed decisions by agents. Art. 27(1) covers bodies governed by public law, private entities providing public services and Annex III points 5(b) and (c); Annex III point 2 is excepted.',
     enforcementPoints: ['runtime', 'periodic'],
     verification: [
       v('test', 'Submit requests under Arts. 15 to 22 GDPR and time the answers; no clock is applied to complaints.'),
@@ -569,7 +569,7 @@ export const transparencyRightsAndFairnessControls: readonly Control[] = [
       'The Council of Europe convention (Art. 14(2)(c)) asks the Parties for an effective possibility of complaint to the competent authorities; NIST AI RMF 1.0 MEASURE 3.3 asks for feedback and appeal processes. Neither is the origin.',
     ],
     openQuestions: [
-      'Art. 27(1) applies to deployers that are bodies governed by public law or private entities providing public services, and to deployers of systems under Annex III points 5(b) and (c); systems used in the area of Annex III point 2 are excepted.',
+      'How should one message that is both a complaint and a request under Arts. 15 to 22 GDPR be split, so that the one-month clock runs for the request part only?',
       'Colorado sets no reconsideration deadline in its act and no complaint channel beyond enforcement by the attorney general, so the clock here is the GDPR\'s alone.',
     ],
   }),
@@ -736,7 +736,7 @@ export const transparencyRightsAndFairnessControls: readonly Control[] = [
       'The record of processing activities has no entry explaining why other data would not do.',
     ],
     scope:
-      'AIGE-CTL-DATA-007 already holds the Art. 4a(1) conditions for datasets with special-category data, whoever the actor. This control adds (1) the Art. 4a(2) purpose test for providers and deployers of other AI systems and models and deployers of high-risk systems, and (2) measuring outcomes by group where there is no dataset card. Art. 4a(2) creates no obligation to detect and correct bias.',
+      'AIGE-CTL-DATA-007 already holds the Art. 4a(1) conditions for datasets with special-category data, whoever the actor. This control adds the Art. 4a(2) purpose test for providers and deployers of other AI systems and models and deployers of high-risk systems. Art. 4a(2) creates no obligation to detect and correct bias.',
     enforcementPoints: ['pre_merge', 'periodic'],
     verification: [
       v('inspect', 'An auditor reads the necessity assessment, the access logs, the deletion evidence and the record of processing for each bias-detection exercise.'),
@@ -755,6 +755,7 @@ export const transparencyRightsAndFairnessControls: readonly Control[] = [
     mappings: { obligations: [ART4A] },
     references: [ART_4A, ART_10, GDPR],
     implementationNotes: [
+      'This profile\'s practice, not part of what Art. 4a(2) provides: where there is no dataset card, outcomes are also measured by group.',
       'Art. 4a applies in addition to the GDPR, so a lawful basis under the GDPR is still needed; Art. 4a(1)(b) requires technical limitations on the re-use of the data, so the sensitive labels kept for measuring bias are not re-used for other purposes.',
     ],
     openQuestions: [
