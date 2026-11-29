@@ -141,14 +141,14 @@ const atlas = (id: string, name: string): Source => ({
 const E_10 = etsi(10, '5.1.2-2');
 const E_11 = etsi(11, '5.1.3-1 to 5.1.3-2');
 const E_12 = etsi(12, '5.2.1-3 to 5.2.1-4.2 and 5.2.2-1 to 5.2.2-5');
-const E_13 = etsi(13, '5.2.3-2 to 5.2.3-3, 5.2.4-2 to 5.2.4-2.1 and 5.2.5-1');
+const E_13 = etsi(13, '5.2.3-2 to 5.2.3-3, 5.2.4-2 to 5.2.4-2.1 and 5.2.5-1 to 5.2.5-2');
 const E_14 = etsi(14, '5.2.5-2.1 to 5.2.5-4, 5.3.1-3 and 5.4.1-1 to 5.4.1-2');
 const E_15 = etsi(15, '5.4.2-1 to 5.4.2-4');
 
 const N_30 = nistAml(30, 'Section 2.2.5 (evasion, mitigations)');
 const N_35 = nistAml(35, 'Section 2.3.2 (targeted poisoning, mitigations)');
 const N_37 = nistAml(37, 'Section 2.3.3 (model inspection, poison forensics)');
-const N_40 = nistAml(40, 'Section 2.3.5 (poisoning of continuously updated models)');
+const N_40 = nistAml(40, 'Section 2.3.5 (Poisoning Attacks in Real World)');
 const N_45 = nistAml(45, 'Section 2.4.5 (model extraction and privacy, mitigations)');
 const N_55 = nistAml(55, 'Section 3.2 (GenAI supply chain, 3.2.1 and 3.2.3)');
 const N_61 = nistAml(61, 'Section 3.3.3 (direct prompting, mitigations)');
@@ -164,7 +164,8 @@ const S_22 = ssdf(22, 'PW.1.1.C1 and PW.3.1.R1 (task PW.3.1)');
 const S_23 = ssdf(23, 'PW.3.2 and PW.4.4.R1');
 const S_24 = ssdf(24, 'PW.4.4.R2, PW.5.1.R2, PW.5.1.R3 and PW.7.2.R1');
 const S_25 = ssdf(25, 'PW.8.1.R1, PW.8.2.R2 and RV.1.1.R1');
-const S_26 = ssdf(26, 'RV.1.1.R3, RV.1.3.R1, RV.1.3.R2, RV.2.2.R1 and RV.2.2.R2');
+const S_26 = ssdf(26, 'RV.1.1.R3, RV.1.3.R1, RV.1.3.R2 and RV.2.2.R1');
+const S_27 = ssdf(27, 'RV.2.2.R2 and RV.3.1.N1');
 
 const M_0002 = atlas('AML.M0002', 'Predictive AI Output Obfuscation');
 const M_0004 = atlas('AML.M0004', 'Limit AI Service Query Volume and Rate');
@@ -227,7 +228,7 @@ type Fields = Omit<
   'id' | 'profile' | 'version' | 'status' | 'reviewerStatus' | 'depth' | 'seeds' | 'patterns' | 'layer' | 'mappingsReviewed' | 'mappings' | 'appliesTo' | 'implementationNotes' | 'failureResponse'
 > & {
   appliesTo: readonly Actor[];
-  mappings: { obligations?: readonly string[]; owasp: readonly string[]; atlas: readonly string[]; csaAicm: readonly string[] };
+  mappings: { obligations?: readonly string[]; nistAiRmf?: readonly string[]; owasp: readonly string[]; atlas: readonly string[]; csaAicm: readonly string[] };
   implementationNotes?: readonly string[];
   failureResponse?: Control['failureResponse'];
 };
@@ -242,7 +243,7 @@ function sec(n: number, fields: Fields): Control {
   const full: ControlMappings = {
     obligations: mappings.obligations ?? [],
     iso42001: [],
-    nistAiRmf: [],
+    nistAiRmf: mappings.nistAiRmf ?? [],
     owasp: mappings.owasp,
     atlas: mappings.atlas,
     csaAicm: mappings.csaAicm,
@@ -275,10 +276,10 @@ export const aiSecurityControls: readonly Control[] = [
   sec(1, {
     title: 'Threat model that names AI-specific attack classes, reviewed on change',
     objective:
-      'The provider or operator keeps a threat model of the AI system, covering the model, its data and its training and inference pipeline, that names the AI-specific attack classes that apply (such as data poisoning, model inversion and membership inference), reviews it regularly and when a setting, configuration option or model version changes, and passes threats it cannot resolve itself to the operators who deploy the system.',
+      'The provider or operator analyses threats to the AI system (the model, its data, its training and inference pipeline) and repeats the analysis when a setting or configuration option is added or changed. Where the standard recommends it, the threat model names the AI-specific attack classes that apply (such as data poisoning, model inversion and membership inference) and is reviewed regularly. Threats the provider cannot resolve are passed to the operators who deploy the system.',
     failureModes: [
       'The only threat model is the general application one and names no AI-specific attack class.',
-      'A new setting, configuration option or model version ships and the threat model keeps its old date.',
+      'A new setting or configuration option ships and the threat model keeps its old date.',
       'A threat the developer cannot resolve is not passed to the operators, who therefore cannot model it for their own deployment.',
       'A multi-modal model serves one modality, the unused ones stay enabled and no risk decision is recorded for them.',
     ],
@@ -305,7 +306,8 @@ export const aiSecurityControls: readonly Control[] = [
     },
     references: [E_11, S_21, S_22, M_0035, GPAI_S],
     openQuestions: [
-      'The standard words the regular review as "should" and the update on a change as "shall", so a second reader must say which interval is mandatory for a given system.',
+      'The standard words the regular review as "should" and the update on a new setting or configuration option as "shall", so a second reader must say which interval applies to a given system.',
+      'SP 800-218A asks only that periodic updates for future model versions be considered; no source makes a model version change a trigger for review.',
       'AIGE-CTL-AGENT-042 is the agent instance of this control: whether the agent control links here or this control generalises it is open.',
       'The sources do not say how a recorded decision on unused modalities is evidenced.',
     ],
@@ -315,7 +317,7 @@ export const aiSecurityControls: readonly Control[] = [
   sec(2, {
     title: 'Training data screened for poisoning and tampering, with recorded provenance',
     objective:
-      'Before a training, testing, fine-tuning or aligning dataset is used, and again when the model is revised (including from feedback or continuous learning), the provider screens the data for poisoning and tampering, records the source and time of public data, lists data of unknown provenance and can trace a poisoning report to the models that used the data. Screening is done, recorded and repeated; it is not claimed to remove all poison.',
+      'Before a training, testing, fine-tuning or aligning dataset is used, and again when the model is revised (including from feedback or continuous learning), the provider screens the data for poisoning and tampering, records how public data was obtained and where it came from, and lists data of unknown provenance. Where the standard recommends it, the record holds the page URL and collection time, so a poisoning report can be traced to the models that used the data.',
     failureModes: [
       'A scraped or bought dataset is used and nothing records the URL and date, so a later poisoning report cannot be checked against the data.',
       'Screening ran once on the first snapshot and not on later revisions, appended batches or feedback data.',
@@ -356,7 +358,7 @@ export const aiSecurityControls: readonly Control[] = [
   sec(3, {
     title: 'Acquired models inspected for backdoors and malicious content before use',
     objective:
-      'Before an acquired model, adapter or other AI component is used, the operator verifies it beyond signature and digest: it is scanned and tested for malicious content and backdoors, the operator re-runs its own evaluations on it, and where the component is poorly documented or secured the choice to use it is justified in writing with mitigating controls and a risk assessment. Inspection reduces risk; it does not prove there is no backdoor.',
+      'Before a provider or operator uses an acquired model, adapter or other AI component, it scans and tests the component for malicious content and backdoors, as SP 800-218A recommends, and re-runs its own evaluations on it. An operator that adopts a poorly documented or secured component justifies the choice in writing, and both keep mitigating controls and a risk assessment for it. Inspection reduces risk; it does not prove there is no backdoor.',
     failureModes: [
       'A model passes signature and digest checks and still carries a backdoor, because no inspection or behavioural test ran.',
       'A poorly documented third-party model is adopted and no record justifies the choice or lists mitigating controls.',
@@ -373,7 +375,7 @@ export const aiSecurityControls: readonly Control[] = [
     ],
     evidence: [
       { artefact: 'An inspection record per acquired component and version (scanner and test names and versions, results, decision) and the re-run evaluation results', layer: 3 },
-      { artefact: 'The written justification and mitigating controls for each poorly documented component', layer: 1 },
+      { artefact: 'The written justification, mitigating controls and risk assessment for each poorly documented component', layer: 1 },
     ],
     family: 'ai-security',
     secondaryFamilies: ['third-party'],
@@ -389,14 +391,14 @@ export const aiSecurityControls: readonly Control[] = [
     openQuestions: [
       'NIST says that backdoor detection methods generally assume fixed trigger patterns and that robust models here are an open problem, so the control can ask for inspection and testing, not proof.',
       'The NIST task names no scanner or test set, so what counts as a sufficient scan is left to the operator.',
-      'The standard binds operators on the written justification and both providers and operators on re-running evaluations.',
+      'The standard words the written justification as "shall" for operators only, the mitigating controls with a risk assessment and the re-run of evaluations as "shall" for both; whether an acquiring provider also writes a justification is not stated.',
     ],
   }),
 
   sec(4, {
     title: 'Dedicated, separated environments for development and model tuning',
     objective:
-      'Development and model-tuning work runs in environments dedicated to it, kept apart by technical controls and least privilege. Non-public training data is stored only in approved locations inside them, training pipelines and model registries are least-privilege, and training activity and registry changes are monitored, with alerts above a risk threshold.',
+      'Development and model-tuning work is done in environments set up for that purpose, separated from other systems by technical controls and limited to least privilege. Training data that is not based on public sources is held only inside those environments and in approved locations. Pipelines and model registries are least-privilege too, and training activity and registry changes are monitored, with alerts above a risk threshold.',
     failureModes: [
       'Model tuning runs on shared general-purpose compute with production credentials in reach.',
       'Non-public training data sits outside the training and development environments.',
@@ -416,7 +418,7 @@ export const aiSecurityControls: readonly Control[] = [
       { artefact: 'The registry audit log, the alert rules and the alert records', layer: 5 },
     ],
     family: 'ai-security',
-    secondaryFamilies: ['lifecycle-and-change'],
+    secondaryFamilies: [],
     appliesTo: ['provider'],
     derivedFrom: origin(E_12, S_18, S_19),
     mappings: {
@@ -435,7 +437,7 @@ export const aiSecurityControls: readonly Control[] = [
   sec(5, {
     title: 'Model weights and configuration protected against unauthorised access',
     objective:
-      'The weights and configuration parameters of a model whose confidentiality or integrity matters are kept apart from training data, reachable only by named people and services under least privilege (indirect access where feasible), protected in proportion to the risk (for example by encryption) and monitored. For a model trained on sensitive data, the operator decides whether access to the model should be limited to those who can already access that data.',
+      'The weights and configuration parameters of a model whose confidentiality or integrity matters are kept apart from training data, reachable only by authorised personnel, tools and services under least privilege (indirect access where feasible), protected in proportion to the risk (for example by encryption) and monitored. The provider tracks models trained on sensitive data and decides for each whether access should be limited to people who can already access that data.',
     failureModes: [
       'Weights sit in the same store and under the same access as training data.',
       'Broad internal read access to weights in storage, notebooks or serving hosts.',
@@ -456,7 +458,7 @@ export const aiSecurityControls: readonly Control[] = [
       { artefact: 'Periodic access reviews, monitoring alerts and their handling, and the register of models trained on sensitive data with the access rule chosen', layer: 5 },
     ],
     family: 'ai-security',
-    secondaryFamilies: ['data-and-privacy'],
+    secondaryFamilies: [],
     appliesTo: ['provider', 'deployer'],
     derivedFrom: origin(E_12, S_19, S_20, S_21, M_0005, M_0012, M_0017),
     mappings: {
@@ -468,7 +470,7 @@ export const aiSecurityControls: readonly Control[] = [
     openQuestions: [
       'The sources name key management only as "encryption", and export controls on weights are not addressed by them, so neither is stated here.',
       'Screening of insiders with access to weights appears only in the systemic-risk chapter of the GPAI Code, so it is not part of this control.',
-      'The NIST items are "should" or "consider" while the standard says "shall" with "proportionate": which strength binds is for the second reader.',
+      'The NIST items are "should" or "consider" while the standard words the protection as "shall", proportionate to the risk: which of the two strengths a given system follows is for the second reader.',
     ],
   }),
 
@@ -554,7 +556,7 @@ export const aiSecurityControls: readonly Control[] = [
   sec(8, {
     title: 'Model API hardened against extraction and inversion',
     objective:
-      'A model offered through an API is reachable only by authenticated callers, limited in request volume and rate per identity, returns only the output fields the use needs (withholding or lowering the precision of confidence scores, logits and similar), and is monitored for extraction patterns; the provider evaluates whether outputs let callers reverse engineer non-public aspects of the model or its training data.',
+      'A model offered through an API is reachable only by authenticated callers, limited in request volume and rate per identity, returns only the output fields the use needs (withholding or lowering the precision of confidence scores, logits and similar), and is monitored for extraction patterns. Where the standard recommends it, the provider also evaluates whether outputs disclose details of the model or its training data that are not public.',
     failureModes: [
       'The endpoint answers unauthenticated or shared-key callers and sets no limit per identity.',
       'Confidence scores, logits or embeddings are returned although the application does not use them.',
@@ -595,10 +597,10 @@ export const aiSecurityControls: readonly Control[] = [
   sec(9, {
     title: 'Resource and cost limits on inference against denial of service and cost exhaustion',
     objective:
-      'Each AI request and workload is bounded (input size, context and output tokens, execution time, compute), usage is limited per identity and tenant with quotas and cost ceilings that halt rather than only alert, and resource-intensive or looping workloads are stopped by timeouts and circuit breakers.',
+      'Each AI request and workload is bounded (input size, context and output tokens, execution time, compute), usage is limited per identity and tenant with quotas and cost ceilings, and timeouts and circuit breakers stop runaway workloads.',
     failureModes: [
       'One request can start an unbounded chain of model calls or an over-long context with no timeout.',
-      'Spend per key or tenant is only alerted on, and a spike runs past the budget.',
+      'Spend per key or tenant has no ceiling, and a spike runs past the budget.',
       'Limits count requests but not tokens or cost, so a few expensive requests exhaust capacity.',
       'An injected prompt makes the model loop or run a long task and no timeout stops it.',
     ],
@@ -621,7 +623,7 @@ export const aiSecurityControls: readonly Control[] = [
     mappings: {
       owasp: ['llm06-2026'],
       atlas: ['aml-t0034'],
-      csaAicm: ['I&S-02'],
+      csaAicm: [],
     },
     references: [E_12, N_64, S_21, M_0004, M_0036, OWASP, COSAI],
     openQuestions: [
@@ -661,10 +663,11 @@ export const aiSecurityControls: readonly Control[] = [
       obligations: [ART15],
       owasp: ['llm02-2026'],
       atlas: [],
-      csaAicm: ['DSP-22', 'MDS-06'],
+      csaAicm: ['DSP-22'],
     },
     references: [E_14, N_45, M_0008, M_0041, OWASP, COSAI, ART_15],
     implementationNotes: [
+      'The standard words the evaluation of outputs for what they reveal about training data as "should", so the test of this control is a recommendation, not a requirement.',
       'No ATLAS technique row of this site maps here: the techniques for training data privacy attacks exist only in the newer ATLAS release, and the older row on the site for this topic was removed from it.',
     ],
     openQuestions: [
@@ -677,12 +680,12 @@ export const aiSecurityControls: readonly Control[] = [
   sec(11, {
     title: 'Security testing and red teaming of AI systems, repeated on change',
     objective:
-      'Each model, application and system released to operators or end users goes through a security assessment that includes AI-specific testing (red teaming, adversarial testing, penetration testing), scoped from the threat model and run by independent testers where possible. Findings are tracked to remediation and retested and shared with operators, and the testing is repeated when the model is retrained, a data source is added or a major update ships.',
+      'Each model, application and system released to operators or end users goes through a security assessment with AI-specific testing (red teaming, adversarial testing, penetration testing) scoped from the threat model, and operators test before deployment. Findings are tracked to remediation; testing repeats when the model is retrained or a data source is added. Where the standard recommends it, testers are independent, findings go to operators and testing repeats after a major update.',
     failureModes: [
       'The release gate holds functional tests only and the security assessment has no adversarial or red-team test.',
       'The red team is the team that built the model.',
       'The model is retrained or a data source is added and no retest runs.',
-      'Findings are fixed ad hoc, not tracked to closure and not retested after the fix.',
+      'Findings are fixed ad hoc and not tracked to closure.',
       'Defences are evaluated only against well-known attacks, never against attacks adapted to the defence, including adversarial examples against a predictive model.',
     ],
     scope:
@@ -690,13 +693,13 @@ export const aiSecurityControls: readonly Control[] = [
     enforcementPoints: ['pre_merge', 'deploy', 'periodic'],
     verification: [
       v('inspect', 'An auditor reads the assessment report, the remediation tracker and the statement on tester independence.'),
-      v('test', 'Take a retraining, data-source or major-update event and look for the retest; take a closed finding and check its retest; for a predictive model run an adaptive attack of the reviewer\'s choice on a held-out sample and compare with the reported robustness.'),
+      v('test', 'Take a retraining, data-source or major-update event and look for the retest; follow a finding to closure in the tracker; for a predictive model run an adaptive attack of the reviewer\'s choice on a held-out sample and compare with the reported robustness.'),
       v('observe', 'An auditor watches a red-team exercise.'),
       v('attest', 'The testers state their independence from the builders.'),
     ],
     evidence: [
       { artefact: 'A security assessment report per release (scope taken from the threat model, methods, testers, results)', layer: 3 },
-      { artefact: 'The remediation tracker with retest results, the retest log tied to retraining, data-source and update events, and the notice of findings sent to operators', layer: 5 },
+      { artefact: 'The remediation tracker, the retest log tied to retraining, data-source and update events, and the notice of findings sent to operators', layer: 5 },
     ],
     family: 'ai-security',
     secondaryFamilies: ['evaluation-and-testing'],
@@ -704,13 +707,14 @@ export const aiSecurityControls: readonly Control[] = [
     derivedFrom: origin(E_13, E_14, S_25, M_0035, M_0008, N_30, N_61, N_70),
     mappings: {
       obligations: [ART15],
+      nistAiRmf: ['MEASURE 2.7'],
       owasp: ['llm01-2026', 'llm05-2026'],
       atlas: ['aml-t0051', 'aml-t0020', 'aml-t0024', 'aml-t0015', 'aml-t0034'],
       csaAicm: ['TVM-07', 'AIS-05', 'MDS-06'],
     },
     references: [E_13, E_14, S_25, M_0035, M_0008, N_30, N_61, N_70, OWASP, COSAI, GPAI_S, ART_15],
     openQuestions: [
-      'The standard words independence as "should"; ATLAS gives no interval for "recurring"; NIST says evaluations may underestimate vulnerabilities and that measures beyond adversarial testing may be needed.',
+      'The standard words independence, sharing findings with operators and retesting after a major update as "should"; ATLAS gives no interval for "recurring"; NIST says evaluations may underestimate vulnerabilities and that measures beyond adversarial testing may be needed.',
       'NIST says many proposed defences against evasion were ineffective against stronger attacks and that resisting evasion while keeping accuracy is an open problem, so a passing test is not a claim of robustness.',
       'The evaluation guidance the standard points to (ETSI TS 104 216) was not read.',
     ],
@@ -720,7 +724,7 @@ export const aiSecurityControls: readonly Control[] = [
   sec(12, {
     title: 'Vulnerability disclosure for AI components, with updates and contingency plans',
     objective:
-      'The provider or operator publishes a vulnerability disclosure policy that covers AI model vulnerabilities and gives a way to report, looks into credible reports, watches vulnerability and incident databases for AI-related concerns (including the machine learning frameworks in use), provides security updates and patches where possible and tells operators, and has contingency plans for systems that cannot be updated.',
+      'The provider and the operator publish a vulnerability disclosure policy that covers AI model vulnerabilities, gives a way to report them, investigates credible reports and watches vulnerability and incident databases for AI-related concerns (including the machine learning frameworks in use). The provider issues security updates and patches where possible and notifies operators, who pass them to end users; the provider also has contingency plans for systems that cannot be updated.',
     failureModes: [
       'The disclosure policy covers software only and AI model vulnerabilities (extraction, poisoning, injection bypass) have no route in.',
       'There is no published reporting channel, or one that reaches nobody.',
@@ -759,31 +763,32 @@ export const aiSecurityControls: readonly Control[] = [
   sec(13, {
     title: 'Logging and detection tuned to AI attacks, with protected telemetry',
     objective:
-      'Operators log system and user actions and the inputs and outputs of AI models in a form that supports detecting AI attacks (extraction query patterns, injection attempts, signs of poisoning, changes in behaviour), monitor model performance over time, raise alerts above risk thresholds, and protect the telemetry from tampering and gaps.',
+      'Operators log system and user actions and the inputs and outputs of AI models in a form that supports detecting AI attacks (extraction query patterns, injection attempts, signs of poisoning), and protect the telemetry from tampering and gaps. Where the standard recommends it, they analyse the logs for anomalies and unexpected behaviour and raise alerts above risk thresholds.',
     failureModes: [
       'Logs record requests but not model inputs and outputs, so extraction or injection cannot be seen.',
-      'Logs exist and nobody analyses them for anomalies in outputs, drift or signs of poisoning.',
-      'A sudden or gradual change in model behaviour passes unnoticed.',
+      'Logs exist and nobody analyses them for anomalies in outputs or signs of poisoning.',
+      'A burst of near-identical queries or a planted instruction in an input passes unnoticed.',
       'The telemetry can be altered or deleted by the actors it watches.',
       'Logging captures sensitive content with no redaction rule.',
     ],
     scope:
-      'Operators of AI systems, and providers that run them. Drift classes, thresholds and owners are AIGE-CTL-DEPLOY-008, anomalies in agent trajectories AIGE-CTL-AGENT-012 and event logging built into a high-risk system AIGE-CTL-HRP-008; this control adds detection of AI attack signals and protection of the telemetry. Decoy AI services are not included.',
+      'Operators of AI systems, and providers that run them. Related: performance monitoring and drift (classes, thresholds, owners) is AIGE-CTL-DEPLOY-008 and telemetry integrity in evaluation runs AIGE-CTL-EVAL-005; agent trajectories are AIGE-CTL-AGENT-012 and event logging of a high-risk system AIGE-CTL-HRP-008. This control keeps to attack signals and protection of the telemetry. Decoy AI services are not included.',
     enforcementPoints: ['runtime', 'periodic'],
     verification: [
-      v('test', 'Replay a scripted extraction burst, an injection attempt and a drifted input into staging and check that alerts fire and are handled.'),
+      v('test', 'Replay a scripted extraction burst and an injection attempt into staging and check that alerts fire and are handled.'),
       v('inspect', 'An auditor reads the log schema, the detection rules and the integrity protections.'),
       v('observe', 'An auditor follows an alert to closure.'),
     ],
     evidence: [
       { artefact: 'The log schema and retention rules, the detection rules and thresholds per AI attack class, and the log integrity protections', layer: 4 },
-      { artefact: 'Alert records and their handling, and model performance monitoring reports', layer: 5 },
+      { artefact: 'Alert records and their handling', layer: 5 },
     ],
     family: 'ai-security',
     secondaryFamilies: ['monitoring-and-logging'],
     appliesTo: ['provider', 'deployer'],
     derivedFrom: origin(E_15, S_19, S_25, M_0024),
     mappings: {
+      nistAiRmf: ['MEASURE 2.4'],
       owasp: [],
       atlas: ['aml-t0024', 'aml-t0051'],
       csaAicm: ['LOG-03', 'LOG-14', 'LOG-15', 'LOG-16', 'LOG-02', 'MDS-10'],
@@ -791,43 +796,42 @@ export const aiSecurityControls: readonly Control[] = [
     references: [E_15, S_19, S_25, M_0024, COSAI, GPAI_S],
     openQuestions: [
       'The standard words logging as "shall" and the monitoring of anomalies, internal states and performance as "should"; internal-state monitoring applies only where it could better enable addressing threats.',
-      'Whether to extend the drift control of the deployment profile instead of keeping a separate control is for the reviewer.',
+      'Whether to fold the attack-signal detection into the performance monitoring control of the deployment profile instead of keeping a separate control is for the reviewer.',
     ],
   }),
 
   sec(14, {
     title: 'Incident management and recovery plans for AI attacks, tested, with a known-good state',
     objective:
-      'Provider and operator keep a tested AI-system incident management plan and recovery plan that cover AI attack classes (poisoned data or model, model compromise, extraction), including disaster recovery tailored to attacks on AI systems, a restorable known-good state of models and data, criteria for when to stop using a model or roll back, a route from a detected poisoning back to its source in the training data, and support for end users and affected entities.',
+      'Provider and operator keep a tested AI-system incident management plan and recovery plan that cover AI attack classes (poisoned data or model, model compromise, extraction), the operator tailors its disaster recovery plan to attacks on AI systems, and a detected poisoning can be traced to its source in the training data. Where the standard recommends it, a known-good state of models and data can be restored and end users and affected entities are supported during and after an incident.',
     failureModes: [
       'The incident plan is the generic IT one and names no AI attack (poisoned model, stolen weights, extraction).',
       'No known-good model and dataset version can be restored, or the restore was never tried.',
       'A poisoning is detected in production and nobody can trace it to the training data.',
-      'No stop or rollback criteria exist and a model under attack stays in service.',
       'Affected users are not told how to contain the impact.',
     ],
     scope:
-      'Providers (GPAI model providers included) and operators of AI systems. Deactivation triggers and degraded modes are AIGE-CTL-DEPLOY-012, pinned versions and a path back AIGE-CTL-DEPLOY-006, reporting clocks AIGE-CTL-DEPLOY-011 and evidence preservation AIGE-CTL-EVAL-007; this control adds the attack-class playbooks, the tested restore and the route to the training data.',
+      'Providers (GPAI model providers included) and operators of AI systems. Criteria for when to stop using a model or roll back, and degraded modes, are AIGE-CTL-DEPLOY-012 (SP 800-218A RV.2.2.R2 makes the same point), pinned versions and a path back AIGE-CTL-DEPLOY-006, reporting clocks AIGE-CTL-DEPLOY-011 and evidence preservation AIGE-CTL-EVAL-007; this control adds the attack-class playbooks, the tested restore and the route to the training data.',
     enforcementPoints: ['periodic'],
     verification: [
       v('test', 'Run a tabletop or live exercise per playbook; restore the known-good model into staging and compare its digest with the recorded one.'),
-      v('inspect', 'An auditor reads the plan, the known-good register and the stop and rollback criteria.'),
+      v('inspect', 'An auditor reads the plan and the known-good register.'),
       v('observe', 'An auditor watches an exercise.'),
     ],
     evidence: [
-      { artefact: 'The incident plan with its AI playbooks, exercise records with dates and findings, and the stop and rollback criteria', layer: 1 },
+      { artefact: 'The incident plan with its AI playbooks, exercise records with dates and findings', layer: 1 },
       { artefact: 'The known-good version register with restore test results, and user communication templates', layer: 5 },
     ],
     family: 'ai-security',
     secondaryFamilies: ['incidents-and-shutdown'],
     appliesTo: ['provider', 'deployer', 'gpai-provider'],
-    derivedFrom: origin(E_12, E_14, S_26, N_37, M_0023),
+    derivedFrom: origin(E_12, E_14, S_26, S_27, N_37, M_0023),
     mappings: {
       owasp: [],
       atlas: ['aml-t0020', 'aml-t0018'],
       csaAicm: ['SEF-03', 'SEF-04', 'SEF-07', 'BCR-09', 'CCC-09'],
     },
-    references: [E_12, E_14, S_26, N_37, M_0023, GPAI_S, COSAI],
+    references: [E_12, E_14, S_26, S_27, N_37, M_0023, GPAI_S, COSAI],
     openQuestions: [
       'The standard words the known-good state as "should", and NIST notes that rebuilding a model costs time and money, so recovery time targets are the operator\'s choice.',
       'Whether to add the attack-class playbooks to the deactivation control of the deployment profile instead of keeping a separate control is for the reviewer.',

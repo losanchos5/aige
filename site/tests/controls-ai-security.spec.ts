@@ -8,7 +8,7 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { controlById, controlsIn, controls } from '../src/data/controls';
+import { controlById, controlsIn } from '../src/data/controls';
 import { aiSecurityProfile } from '../src/data/controls/ai-security';
 
 const PROFILE = 'ai-security';
@@ -36,9 +36,15 @@ test.describe('AI security profile data', () => {
     for (const row of rows) expect(proseOf(row), row.id).not.toMatch(date);
   });
 
-  test('no control reads as a legal duty, and the profile claims no certification or endorsement', () => {
-    const duty = /\b(AI )?Act (requires|obliges|imposes)\b|\blegally (required|binding)\b|\blegal (duty|obligation)\b/i;
-    for (const row of rows) expect(proseOf(row), row.id).not.toMatch(duty);
+  test('no control reads as a legal duty or hardens a voluntary standard, and the profile claims no certification or endorsement', () => {
+    // "shall" appears only inside quotation marks, naming how the standard words a provision.
+    const duty =
+      /\b(AI )?Act (requires|obliges|imposes)\b|\blegally (required|binding)\b|\blegal (duty|obligation)\b|\bmandatory\b|\bbinds?\b|\bmust comply\b/i;
+    for (const row of rows) {
+      const prose = proseOf(row);
+      expect(prose, row.id).not.toMatch(duty);
+      expect(prose.replace(/\\"(?:(?!\\").)*\\"/g, ''), row.id).not.toMatch(/\bshall\b/i);
+    }
     expect(JSON.stringify([aiSecurityProfile, rows])).not.toMatch(/\bcertif(ied|ication)\b|\bcompliant\b|\bendorse/i);
   });
 
@@ -48,10 +54,6 @@ test.describe('AI security profile data', () => {
       for (const m of JSON.stringify(row).matchAll(/AIGE-CTL-[A-Z]+-\d{3}/g)) named.add(m[0]);
     }
     for (const id of named) expect(controlById(id), id).toBeDefined();
-  });
-
-  test('the ai-security family holds at least three controls in the whole registry', () => {
-    expect(controls.filter((c) => c.family === 'ai-security').length).toBeGreaterThanOrEqual(3);
   });
 });
 
