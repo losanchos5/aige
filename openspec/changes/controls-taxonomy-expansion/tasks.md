@@ -52,9 +52,9 @@ memoria (cada afirmación con URL leída y fecha), tests bajo la skill `test-aud
 
 ## 7. Fase 4: perfil `ai-security`
 
-- [ ] 7.1 Leer en fuente primaria las mitigaciones de MITRE ATLAS v2026.11, ETSI TS 104 223, los dominios MDS, TVM y CEK de AICM, SAIF y el compromiso de seguridad del Código GPAI, y entregar la ficha de candidatos sin duplicar ASSURE-010 a 012 ni EVAL-002 y 003
-- [ ] 7.2 Escribir el perfil y sus controles `derived` (prefijo `SEC`) con mapeos a ATLAS y AICM, y verificar que `controlProblems()` no devuelve nada
-- [ ] 7.3 Añadir `PAGE_META`, `llms.txt` y el test del perfil, y verificar página, twin, API y OSCAL en el build
+- [x] 7.1 Leer en fuente primaria las mitigaciones de MITRE ATLAS v2026.11, ETSI TS 104 223, los dominios MDS, TVM y CEK de AICM, SAIF y el compromiso de seguridad del Código GPAI, y entregar la ficha de candidatos sin duplicar ASSURE-010 a 012 ni EVAL-002 y 003
+- [x] 7.2 Escribir el perfil y sus controles `derived` (prefijo `SEC`) con mapeos a ATLAS y AICM, y verificar que `controlProblems()` no devuelve nada
+- [x] 7.3 Añadir `PAGE_META`, `llms.txt` y el test del perfil, y verificar página, twin, API y OSCAL en el build
 - [ ] 7.4 Revisión independiente contra fuentes y `code-reviewer`; suite en verde y PR de la fase 4 abierto
 
 ## 8. Cierre

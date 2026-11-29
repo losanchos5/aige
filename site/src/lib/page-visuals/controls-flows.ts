@@ -26,7 +26,7 @@ import {
   type CrosswalkFramework,
   type CrosswalkRow,
 } from '../controls-crosswalk';
-import type { SankeyInput, Tone } from '../charts';
+import { FLOW_MAX_NODES, type SankeyInput, type Tone } from '../charts';
 import { fitName, shortenToFit } from './labels';
 
 const SOURCE = 'Open control profiles (data/controls)';
@@ -143,13 +143,21 @@ export function profileFlow(): Omit<SankeyInput, 'id' | 'title' | 'desc' | 'asOf
   const shown = ranked.slice(0, FLOW_FRAMEWORKS);
   const rest = ranked.slice(FLOW_FRAMEWORKS);
   const labels = new Set<string>();
-  const nodes: SankeyInput['nodes'] = profiles.map((p) => ({
-    id: `p-${p.slug}`,
-    column: 'profile',
-    label: p.shortTitle,
-    href: `#by-profile-${p.slug}`,
-  }));
+  // Stopgap (task 7.3): a column holds FLOW_MAX_NODES, so the profiles with the fewest mappings share one node.
+  const profileTotal = (c: number) => rows.reduce((n, r) => n + r.values[c], 0);
+  const keep = profiles.length > FLOW_MAX_NODES ? new Set(profiles.map((p, c) => ({ p, c })).sort((a, b) => profileTotal(b.c) - profileTotal(a.c) || a.c - b.c).slice(0, FLOW_MAX_NODES - 1).map((x) => x.p.slug)) : null;
+  const profileNode = (slug: string) => (keep && !keep.has(slug) ? 'p-other' : `p-${slug}`);
+  const nodes: SankeyInput['nodes'] = profiles
+    .filter((p) => !keep || keep.has(p.slug))
+    .map((p) => ({ id: `p-${p.slug}`, column: 'profile', label: p.shortTitle, href: `#by-profile-${p.slug}` }));
+  if (keep) nodes.push({ id: 'p-other', column: 'profile', label: `Other profiles (${profiles.length - keep.size})`, name: `Other profiles (${profiles.length - keep.size})`, href: '#by-profile' });
   const links: Link[] = [];
+  // Links of the grouped profiles to one framework node add up.
+  const addLinks = (to: string, value: (c: number) => number) => {
+    const sums = new Map<string, number>();
+    profiles.forEach((p, c) => sums.set(profileNode(p.slug), (sums.get(profileNode(p.slug)) ?? 0) + value(c)));
+    for (const [from, v] of sums) if (v > 0) links.push({ from, to, value: v });
+  };
   for (const r of shown) {
     const label = frameworkShort(r.fw);
     if (labels.has(label)) throw new Error(`controls-flows: two frameworks draw as "${label}"; add a short name`);
@@ -158,16 +166,11 @@ export function profileFlow(): Omit<SankeyInput, 'id' | 'title' | 'desc' | 'asOf
     // instrument and a threat catalogue): the register's carries its group.
     const name = r.obligation ? `${r.fw.name} (obligation register)` : r.fw.name;
     nodes.push({ id: `f-${r.fw.id}`, column: 'framework', label, name, href: `#${r.fw.id}` });
-    profiles.forEach((p, c) => {
-      if (r.values[c] > 0) links.push({ from: `p-${p.slug}`, to: `f-${r.fw.id}`, value: r.values[c] });
-    });
+    addLinks(`f-${r.fw.id}`, (c) => r.values[c]);
   }
   if (rest.length > 0) {
     nodes.push({ id: 'f-other', column: 'framework', label: `Other (${rest.length})`, name: `Other frameworks (${rest.length})`, href: '#frameworks' });
-    profiles.forEach((p, c) => {
-      const value = rest.reduce((n, r) => n + r.values[c], 0);
-      if (value > 0) links.push({ from: `p-${p.slug}`, to: 'f-other', value });
-    });
+    addLinks('f-other', (c) => rest.reduce((n, r) => n + r.values[c], 0));
   }
   return {
     columns: [

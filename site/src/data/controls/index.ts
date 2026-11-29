@@ -113,6 +113,11 @@ import {
   governanceProgrammeControls,
   observationExamples as governanceProgrammeObservationExamples,
 } from './governance-programme';
+import {
+  aiSecurityProfile,
+  aiSecurityControls,
+  observationExamples as aiSecurityObservationExamples,
+} from './ai-security';
 import { CONTROL_ID_PATTERN } from './ids';
 import { withImdaAgentic } from './imda-agentic';
 import { ACTORS, classification, familyById, familyProblems, isIsoDate, withClassification, type Actor } from './families';
@@ -368,6 +373,7 @@ export const profiles: readonly ControlProfile[] = [
   highRiskProviderProfile,
   transparencyRightsAndFairnessProfile,
   governanceProgrammeProfile,
+  aiSecurityProfile,
 ];
 
 // Each control gains its IMDA Agentic AI cross-reference here (./imda-agentic.ts)
@@ -384,6 +390,7 @@ export const controls: readonly ClassifiedControl[] = ([
   ...highRiskProviderControls,
   ...transparencyRightsAndFairnessControls,
   ...governanceProgrammeControls,
+  ...aiSecurityControls,
 ].map(withImdaAgentic) as Control[]).map(withClassification);
 
 /**
@@ -400,6 +407,7 @@ export const observationExamples: readonly ObservationExample[] = [
   ...highRiskProviderObservationExamples,
   ...transparencyRightsAndFairnessObservationExamples,
   ...governanceProgrammeObservationExamples,
+  ...aiSecurityObservationExamples,
 ];
 
 // ---------------------------------------------------------------------------
