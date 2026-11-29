@@ -885,7 +885,7 @@ export const highRiskProviderControls: readonly Control[] = [
     implementationNotes: [aesia('14, "Guía Gestión de Incidentes"')],
     openQuestions: [
       'Shorter limits apply for a widespread infringement or a serious incident of the Art. 3(49)(b) kind and for the death of a person; a reviewer should decide whether to state them or leave them to the article.',
-      'Commission guidance under Art. 73(7) is to be issued; whether it was issued was not checked.',
+      'Art. 73(7) provides for Commission guidance; whether it has been issued was not checked.',
     ],
   }),
 ];
