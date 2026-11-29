@@ -88,8 +88,8 @@ export function evidenceFlow(rows: readonly Control[] = controls): Omit<SankeyIn
 
 // ---- /controls/crosswalk ----------------------------------------------------
 
-/** Frameworks drawn by name in the profile flow; the rest become "Other (N)". */
-export const FLOW_FRAMEWORKS = 8;
+/** Frameworks drawn by name in the profile flow; the rest become "Other (N)". Six: the wide SVG is 11.7 KB at six, 12.3 KB at seven and 12.9 KB at eight, over the 12 KB budget; the narrow one must draw the same table, so no per-layout cap. */
+export const FLOW_FRAMEWORKS = 6;
 /** Clauses in the most-covered lollipop. */
 export const TOP_CLAUSES = 15;
 

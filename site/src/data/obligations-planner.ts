@@ -210,6 +210,7 @@ export const plannerDuties: Readonly<Record<string, RowDuty>> = {
   'AIGE-OBL-EUAIA-ART18': { roles: P },
   'AIGE-OBL-EUAIA-ART19': { roles: P },
   'AIGE-OBL-EUAIA-ART20': { roles: P },
+  'AIGE-OBL-EUAIA-ART21': { roles: P },
   'AIGE-OBL-EUAIA-ART22': {
     roles: ['provider', 'authorised-representative'],
     notes: {

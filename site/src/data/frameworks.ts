@@ -1564,6 +1564,27 @@ export const obligations: readonly Obligation[] = [
     reviewed: REVIEWED_V050,
   },
   {
+    id: 'AIGE-OBL-EUAIA-ART21',
+    frameworkId: EU_ID,
+    framework: EU,
+    clause: 'Art. 21',
+    obligation: 'EU AI Act Art. 21 cooperation with competent authorities',
+    requirement:
+      'On a reasoned request from a competent authority, a provider supplies the information and documentation needed to demonstrate conformity with the Section 2 requirements, in a language the authority can easily understand, and gives access to the automatically generated logs it controls',
+    artefact:
+      'Authority-request register; compiled conformity file that can be handed over; log-extract procedure; translation route',
+    layerN: [2, 5],
+    anchor: EU_ANCHOR,
+    dutyHolder: 'Provider',
+    authority: MSA,
+    appliesFrom: '2027-12-02',
+    appliesStatus: 'deferred',
+    appliesNote: ANNEX_III_NOTE,
+    milestones: HIGH_RISK_STEPS,
+    systemClass: HIGH_RISK,
+    reviewed: '2026-11-28',
+  },
+  {
     id: 'AIGE-OBL-EUAIA-ART22',
     frameworkId: EU_ID,
     framework: EU,
