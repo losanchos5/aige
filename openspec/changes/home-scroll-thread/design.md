@@ -25,10 +25,10 @@ SVG va `position: absolute` en una capa bajo el contenido del `main` con altura 
 CLS 0.
 
 ### D2. Dibujo con scroll
-`pathLength="1"`, `stroke-dasharray: 1` y `stroke-dashoffset` de 1 a 0 con `animation-timeline:
-scroll(root)` acotado por `animation-range` al tramo de la home bajo la hero. Fallback:
-`@supports not (animation-timeline: scroll())` activa un script con un listener pasivo que calcula
-el progreso y escribe una custom property en un `requestAnimationFrame`.
+`pathLength="1"`, `stroke-dasharray: 1` y `stroke-dashoffset` de 1 a 0. El motor es el mismo en todos
+los navegadores (ver D6): un listener de scroll pasivo agenda un `requestAnimationFrame` que calcula
+la marca de máximo alcanzado y escribe `stroke-dashoffset`. No se usa `animation-timeline` (D6
+explica por qué: retrocede al subir).
 
 ### D3. Tres variantes para la puerta visual
 1. **Tinta**: una línea de grosor variable (dos trazos superpuestos, el interior más fino y oscuro),

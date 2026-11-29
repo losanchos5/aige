@@ -16,9 +16,9 @@ Va aparte del observatorio porque no nombra labs ni depende del flag del registr
 - Nuevo componente decorativo `ScrollThread` en la home, bajo la hero (que no se toca): uno o varios
   trazos SVG con el azul de la paleta (`--accent`, `#1F3A63` en claro, `#CBD8F0` en oscuro, y
   matices derivados con `color-mix`) cuyo trazo se dibuja según el progreso de scroll.
-- Técnica: `stroke-dasharray`/`stroke-dashoffset` animados con CSS scroll-driven animations
-  (`animation-timeline: view()` o `scroll()`), con un fallback JS mínimo (un listener de scroll
-  pasivo que solo agenda un `requestAnimationFrame`) donde no hay soporte.
+- Técnica: `stroke-dasharray`/`stroke-dashoffset` escritos por un único listener de scroll pasivo que
+  solo agenda un `requestAnimationFrame` y guarda la marca de máximo alcanzado, igual en todos los
+  navegadores (sin `animation-timeline`).
 - Textura de pintura opcional mediante filtro SVG (`feTurbulence` + `feDisplacementMap`) o máscara
   de grano ya usada en el papel, calculada una vez, nunca por frame.
 - Decorativo (`aria-hidden`), nunca encima de texto, CLS 0, estático completo con

@@ -9,7 +9,7 @@
 ## 2. Implementación
 
 - [x] 2.1 `ScrollThread.astro` con trazado derivado de las bandas y montaje bajo la hero. Verificar: escenarios "El trazo crece con el scroll" y "Hero intacta".
-- [x] 2.2 Motor de máximo alcanzado (listener pasivo + rAF), gota, ondas, destellos y movimiento reducido (D6). Verificar: escenarios de movimiento reducido y navegador sin soporte (Playwright con `animation-timeline` desactivado).
+- [x] 2.2 Motor de máximo alcanzado (listener pasivo + rAF), gota, ondas, destellos y movimiento reducido (D6). Verificar: escenarios de movimiento reducido y "Mismo motor en todos los navegadores" (sin errores en consola).
 - [x] 2.3 Test de no solape con texto a 390, 1440 y 1900. Verificar: escenario "Sin solape con texto".
 - [x] 2.4 Tema oscuro y axe. Verificar: escenario "Modo oscuro".
 

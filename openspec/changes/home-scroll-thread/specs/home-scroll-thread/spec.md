@@ -54,9 +54,9 @@ El componente SHALL avanzar el trazo con un único listener de scroll pasivo que
 superar 4 KB gzip, los filtros de textura MUST calcularse una sola vez (sin recalcular por frame) y
 lhci de la home MUST pasar los umbrales actuales de CI.
 
-#### Scenario: Navegador sin scroll-driven animations
-- **WHEN** se abre la home en un navegador sin `animation-timeline`
-- **THEN** el trazo se dibuja con el scroll igual que en Chromium y no hay errores en consola
+#### Scenario: Mismo motor en todos los navegadores
+- **WHEN** se abre la home y se hace scroll, con o sin soporte de `animation-timeline`
+- **THEN** el trazo se dibuja con el listener de scroll pasivo y el `requestAnimationFrame` (marca de máximo alcanzado) y no hay errores en consola
 
 #### Scenario: lhci
 - **WHEN** se ejecuta lhci sobre la home

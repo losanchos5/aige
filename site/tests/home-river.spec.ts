@@ -143,23 +143,20 @@ test.describe('the river', () => {
       .toBe(0);
   });
 
+  // The geometry is the same with or without reduced motion; only the rings and the drop add to it, so the
+  // matrix runs once, with motion, and walks the page to sample them.
   for (const vp of VIEWPORTS) {
-    for (const reduced of [true, false]) {
-      test(`never touches text or controls at ${vp.width}px (${reduced ? 'reduced motion' : 'with rings and drop'})`, async ({ page }) => {
-        await page.setViewportSize(vp);
-        await page.emulateMedia({ reducedMotion: reduced ? 'reduce' : 'no-preference' });
-        await river(page);
-        const hits = new Set(await riverHits(page));
-        if (!reduced) {
-          // Walk the page so the reveals have settled and the drop is sampled along the way.
-          for (const f of [0.2, 0.4, 0.6, 0.8]) {
-            await scrollToFraction(page, f);
-            for (const n of await riverHits(page)) hits.add(n);
-          }
-        }
-        expect([...hits]).toEqual([]);
-      });
-    }
+    test(`never touches text or controls at ${vp.width}px`, async ({ page }) => {
+      await page.setViewportSize(vp);
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await river(page);
+      const hits = new Set(await riverHits(page));
+      for (const f of [0.2, 0.4, 0.6, 0.8]) {
+        await scrollToFraction(page, f);
+        for (const n of await riverHits(page)) hits.add(n);
+      }
+      expect([...hits]).toEqual([]);
+    });
   }
 
   test('is drawn in full from the first frame with reduced motion, with no drop, ring or glint', async ({ page }) => {

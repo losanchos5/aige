@@ -498,9 +498,9 @@
 }
 
 /* The tokens' --muted would sit under 4.5:1 on a tinted ground: light darkens it toward the ink, dark
-   lifts it. Literals, because a custom property cannot refer to itself. */
+   lifts it. Built from --muted-base, because --muted cannot refer to itself. */
 .paint-band {
-  --muted: color-mix(in srgb, #676c75 62%, var(--ink));
+  --muted: color-mix(in srgb, var(--muted-base) 62%, var(--ink));
 }
 
 :root[data-theme='dark'] .paint-band::before {
@@ -508,7 +508,7 @@
   background-blend-mode: overlay;
 }
 :root[data-theme='dark'] .paint-band {
-  --muted: color-mix(in srgb, #8e9199 62%, var(--ink));
+  --muted: color-mix(in srgb, var(--muted-base) 62%, var(--ink));
 }
 
 @media (prefers-color-scheme: dark) {
@@ -517,7 +517,7 @@
     background-blend-mode: overlay;
   }
   :root:not([data-theme='light']) .paint-band {
-    --muted: color-mix(in srgb, #8e9199 62%, var(--ink));
+    --muted: color-mix(in srgb, var(--muted-base) 62%, var(--ink));
   }
 }
 

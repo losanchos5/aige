@@ -17,6 +17,7 @@
   // The high-water mark and the played ripples outlive a re-trace (late fonts, resize, theme).
   let maxReach = 0;
   const played = new Set<number>();
+  const toneCache = new Map<boolean, string[]>();
   let paint: () => void = () => {};
   let queued = false;
   let idleTimer = 0; // the looping glints and the drop pause 3 s after the last scroll
@@ -78,8 +79,8 @@
     const base = mobile ? [2.4, 1.7, 1.2] : [6, 4, 2.8]; // strand widths
 
     // Three tones from the lower part of the hero painting; the accent's own blues if the canvas fails.
-    let tones = dark ? ['#cbd8f0', '#8fa3c9', '#6c7fa6'] : ['#1f3a63', '#4f6b96', '#8a9cc0'];
-    try {
+    let tones = toneCache.get(dark) ?? (dark ? ['var(--accent)', '#8fa3c9', '#6c7fa6'] : ['var(--accent)', '#4f6b96', '#8a9cc0']);
+    if (!toneCache.has(dark)) try {
       const img = document.querySelector<HTMLImageElement>('.hero-art-img')!;
       const c = document.createElement('canvas');
       c.width = 120;
@@ -105,6 +106,7 @@
         tones = dark
           ? ['var(--accent)', `color-mix(in srgb, ${light} 75%, #cbd8f0)`, `color-mix(in srgb, ${mid} 70%, #cbd8f0)`]
           : ['var(--accent)', `color-mix(in srgb, ${mid} 70%, var(--accent))`, `color-mix(in srgb, ${light} 80%, var(--accent))`];
+        toneCache.set(dark, tones); // sampled once per theme: a re-trace reuses it
       }
     } catch {
       /* image not decoded yet or canvas blocked: keep the fallback tones */
