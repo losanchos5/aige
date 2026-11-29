@@ -1,0 +1,263 @@
+---
+/**
+ * ScrollThread: the river of the home page (openspec change home-scroll-thread). An empty decorative SVG
+ * that the script below fills and moves under <body>: one lane in the left margin, three ribbon strands
+ * that knot beside every section number, drawn down to the furthest point the reader has reached. The
+ * geometry is read from the live layout, so it is re-traced when the document height, width or theme
+ * changes. Mount it on the home only, never inside .hero. Styles: effects.css (.scroll-thread, .st-*).
+ */
+---
+
+<svg class="scroll-thread" aria-hidden="true" focusable="false"></svg>
+
+<script>
+  const STEP = 6;
+  const root = document.documentElement;
+  const svg = document.querySelector<SVGSVGElement>('.scroll-thread')!;
+  // The high-water mark and the played ripples outlive a re-trace (late fonts, resize, theme).
+  let maxReach = 0;
+  const played = new Set<number>();
+  let paint: () => void = () => {};
+  let queued = false;
+
+  type Pt = [number, number];
+  const f = (a: Pt[]) => a.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L');
+  // Filled outline of a stroke whose width at each point is widthAt(point, index) (brush pressure).
+  const outline = (pts: Pt[], widthAt: (p: Pt, k: number) => number) => {
+    const L: Pt[] = [];
+    const R: Pt[] = [];
+    pts.forEach(([x, y], k) => {
+      const p = pts[Math.max(0, k - 1)];
+      const q = pts[Math.min(pts.length - 1, k + 1)];
+      const dx = q[0] - p[0];
+      const dy = q[1] - p[1];
+      const n = Math.hypot(dx, dy) || 1;
+      const w = widthAt([x, y], k) / 2;
+      L.push([x - (dy / n) * w, y + (dx / n) * w]);
+      R.push([x + (dy / n) * w, y - (dx / n) * w]);
+    });
+    return `M${f(L)} L${f(R.reverse())} Z`;
+  };
+
+  function mount() {
+    const vw = root.clientWidth;
+    const docH = root.scrollHeight;
+    const vh = innerHeight;
+    const attr = root.getAttribute('data-theme');
+    const dark = attr === 'dark' || (!attr && matchMedia('(prefers-color-scheme: dark)').matches);
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mobile = vw < 700;
+    // offsetTop ignores the reveal transforms that move not-yet-seen blocks.
+    const absTop = (e: HTMLElement) => {
+      let y = 0;
+      for (let n: HTMLElement | null = e; n; n = n.offsetParent as HTMLElement | null) y += n.offsetTop;
+      return y;
+    };
+    const hero = document.querySelector<HTMLElement>('.hero')!;
+    const heroBottom = absTop(hero) + hero.offsetHeight;
+    const endEl = document.querySelector<HTMLElement>('.marketing > .band') ?? document.querySelector<HTMLElement>('footer')!;
+    const endY = absTop(endEl) + Math.min(endEl.offsetHeight, 160);
+
+    // Section numbers are the knots: the first line of the first .label of every section.
+    const labels = [...document.querySelectorAll<HTMLElement>('.marketing > section .label')]
+      .filter((l, i, all) => all.findIndex((m) => m.closest('section') === l.closest('section')) === i)
+      .map((l) => {
+        const rg = document.createRange();
+        rg.selectNodeContents(l);
+        const r = rg.getClientRects()[0] || l.getBoundingClientRect();
+        return { x: r.left, y: absTop(l) + (r.top - l.getBoundingClientRect().top) + r.height / 2 };
+      })
+      .filter((l) => l.y > heroBottom + 60 && l.y < endY);
+
+    // Lane: centre of the free gutter left of the content (paintings bleed 35 px past the container).
+    const contLeft = Math.min(...labels.map((l) => l.x), vw);
+    const free = contLeft - (mobile ? 0 : 35);
+    const laneX = mobile ? Math.max(6, free / 2 - 1) : free / 2;
+    const A = mobile ? Math.max(2.5, free * 0.2) : Math.min(30, free * 0.27); // strand swing
+    const base = mobile ? [2.4, 1.7, 1.2] : [6, 4, 2.8]; // strand widths
+
+    // Three tones from the lower part of the hero painting; the accent's own blues if the canvas fails.
+    let tones = dark ? ['#cbd8f0', '#8fa3c9', '#6c7fa6'] : ['#1f3a63', '#4f6b96', '#8a9cc0'];
+    try {
+      const img = document.querySelector<HTMLImageElement>('.hero-art-img')!;
+      const c = document.createElement('canvas');
+      c.width = 120;
+      c.height = 60;
+      const g = c.getContext('2d', { willReadFrequently: true })!;
+      g.drawImage(img, 0, img.naturalHeight * 0.55, img.naturalWidth, img.naturalHeight * 0.45, 0, 0, 120, 60);
+      const px = g.getImageData(0, 0, 120, 60).data;
+      const blues: number[][] = [];
+      for (let i = 0; i < px.length; i += 4) {
+        const [r, gg, b] = [px[i], px[i + 1], px[i + 2]];
+        if (b > r + 6 && b > gg - 4) blues.push([r, gg, b, 0.3 * r + 0.59 * gg + 0.11 * b]);
+      }
+      if (blues.length > 50) {
+        blues.sort((a, b) => a[3] - b[3]);
+        const hex = (q: number) =>
+          '#' +
+          blues[Math.floor(q * (blues.length - 1))]
+            .slice(0, 3)
+            .map((v) => Math.round(v).toString(16).padStart(2, '0'))
+            .join('');
+        const mid = hex(0.35);
+        const light = hex(0.7);
+        tones = dark
+          ? ['var(--accent)', `color-mix(in srgb, ${light} 75%, #cbd8f0)`, `color-mix(in srgb, ${mid} 70%, #cbd8f0)`]
+          : ['var(--accent)', `color-mix(in srgb, ${mid} 70%, var(--accent))`, `color-mix(in srgb, ${light} 80%, var(--accent))`];
+      }
+    } catch {
+      /* image not decoded yet or canvas blocked: keep the fallback tones */
+    }
+
+    // Centre line: born under the painting, eases into the lane, then wanders a little.
+    const startX = mobile ? vw * 0.18 : Math.min(vw * 0.22, contLeft + 140);
+    const firstTop = labels.length ? labels[0].y - (mobile ? 60 : 90) : heroBottom + 400;
+    const entry = Math.max(80, Math.min(mobile ? 260 : 420, firstTop - heroBottom));
+    const knots = [heroBottom, ...labels.map((l) => l.y), endY];
+    const cx = (y: number) => {
+      const t = Math.min(1, (y - heroBottom) / entry);
+      const e = t * t * (3 - 2 * t);
+      return startX + (laneX - startX) * e + (mobile ? 0.6 : 3) * Math.sin(y / 230) * e;
+    };
+    // Swing envelope: 0 at every knot (strands meet), widest mid-section.
+    const env = (y: number) => {
+      const j = knots.findIndex((k) => k >= y);
+      if (j <= 0) return 1;
+      const t = (y - knots[j - 1]) / (knots[j] - knots[j - 1]);
+      return j === 1 ? Math.max(1 - t, Math.sin(Math.PI * t)) : Math.sin(Math.PI * t);
+    };
+    const phase = (y: number) => {
+      const j = Math.max(1, knots.findIndex((k) => k >= y));
+      const a = knots[j - 1];
+      const turns = Math.max(1, Math.round((knots[j] - a) / (mobile ? 650 : 520))); // a weave per half screen
+      return ((y - a) / (knots[j] - a)) * turns * 2 * Math.PI;
+    };
+    const ys: number[] = [];
+    for (let y = heroBottom; y <= endY; y += STEP) ys.push(y);
+    const strand = (i: number): Pt[] => ys.map((y) => [cx(y) + A * env(y) * Math.sin(phase(y) + (i * 2 * Math.PI) / 3), y]);
+    const ribbon = (i: number) => {
+      const seed = i * 1.7;
+      return outline(strand(i), ([, y]) => {
+        const press = 0.55 + 0.3 * Math.sin(y / 97 + seed) + 0.15 * Math.sin(y / 31 + seed * 2);
+        return base[i] * Math.max(0.25, press) * (0.55 + 0.45 * env(y));
+      });
+    };
+    // Inlets: from the knot towards the number, ending 10 px short of it (desktop only).
+    const inlets = mobile
+      ? []
+      : labels.map((l) => {
+          const y0 = l.y - 70;
+          const x0 = cx(y0);
+          const x1 = l.x - 10;
+          const pts: Pt[] = [];
+          for (let k = 0; k <= 30; k++) {
+            const t = k / 30;
+            pts.push([x0 + (x1 - x0) * t, y0 + (l.y - y0) * (1 - (1 - t) * (1 - t))]);
+          }
+          return { d: outline(pts, (_, k) => 3.4 * (1 - k / 30) + 0.5), line: 'M' + f(pts), y: l.y };
+        });
+
+    const glintD = 'M' + f(strand(0));
+    const glintTone = dark ? 'color-mix(in srgb, #ffffff 80%, var(--accent))' : 'color-mix(in srgb, var(--bg) 88%, #ffffff)';
+    svg.setAttribute('width', String(vw));
+    svg.setAttribute('height', String(docH));
+    svg.setAttribute('viewBox', `0 0 ${vw} ${docH}`);
+    svg.innerHTML = `<defs>
+      <mask id="st-m" maskUnits="userSpaceOnUse" x="0" y="0" width="${vw}" height="${docH}">
+        <path class="st-draw st-main" pathLength="1" d="M${f(ys.map((y): Pt => [cx(y), y]))}" stroke="#fff" stroke-width="${2 * A + 14}" fill="none"/>
+        ${inlets.map((t) => `<path class="st-draw st-in" pathLength="1" d="${t.line}" stroke="#fff" stroke-width="16" fill="none"/>`).join('')}
+      </mask>
+      <radialGradient id="st-bead"><stop offset="0" stop-color="${tones[0]}"/><stop offset="0.35" stop-color="${tones[1]}" stop-opacity="0.55"/><stop offset="1" stop-color="${tones[2]}" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g mask="url(#st-m)">
+      ${[2, 1, 0].map((i) => `<path class="st-ribbon" d="${ribbon(i)}" fill="${tones[i]}"/>`).join('')}
+      ${inlets.map((t) => `<path class="st-ribbon" d="${t.d}" fill="${tones[0]}"/>`).join('')}
+      ${
+        reduce
+          ? ''
+          : `<path class="st-glint" d="${glintD}" stroke="${glintTone}" stroke-width="${mobile ? 1 : 1.6}" fill="none" stroke-linecap="round"/>
+      <path class="st-glint st-glint2" d="${glintD}" stroke="${glintTone}" stroke-width="${mobile ? 0.8 : 1.1}" fill="none" stroke-linecap="round"/>`
+      }
+    </g>
+    ${
+      reduce
+        ? ''
+        : labels
+            .map(
+              (l) => `<g class="st-ripple" transform="translate(${cx(l.y).toFixed(1)} ${l.y.toFixed(1)})">
+      <ellipse rx="${A + 16}" ry="${mobile ? 4 : 8}" fill="none" stroke="${tones[1]}" stroke-width="1.2"/>
+      <ellipse rx="${A + 16}" ry="${mobile ? 4 : 8}" fill="none" stroke="${tones[2]}" stroke-width="0.9"/></g>`,
+            )
+            .join('')
+    }
+    ${reduce ? '' : `<circle class="st-tip" r="${mobile ? 6 : 11}" fill="url(#st-bead)"/>`}`;
+
+    // The drawn length is a high-water mark: it fills to the furthest point reached and never retreats.
+    const tipAt = vh * 0.62;
+    const cum = [0];
+    for (let k = 1; k < ys.length; k++) cum.push(cum[k - 1] + Math.hypot(cx(ys[k]) - cx(ys[k - 1]), ys[k] - ys[k - 1]));
+    const total = cum[cum.length - 1] || 1;
+    const fracAt = (y: number) => cum[Math.max(0, Math.min(ys.length - 1, Math.floor((y - heroBottom) / STEP)))] / total;
+    const main = svg.querySelector<SVGPathElement>('.st-main')!;
+    const ins = [...svg.querySelectorAll<SVGPathElement>('.st-in')];
+    const ripples = [...svg.querySelectorAll<SVGGElement>('.st-ripple')];
+    const tip = svg.querySelector<SVGCircleElement>('.st-tip');
+    paint = () => {
+      maxReach = reduce ? endY : Math.max(maxReach, scrollY + tipAt);
+      const y = Math.min(endY, maxReach);
+      main.style.strokeDashoffset = String(1 - (y <= heroBottom ? 0 : fracAt(y)));
+      inlets.forEach((t, i) => (ins[i].style.strokeDashoffset = String(1 - Math.max(0, Math.min(1, (maxReach - t.y + 10) / 100)))));
+      // A ring plays once, the first time the river reaches its number; a re-trace keeps it spent.
+      ripples.forEach((r, i) => {
+        if (maxReach >= labels[i].y && !played.has(i)) {
+          played.add(i);
+          r.classList.add('on');
+        } else if (played.has(i) && !r.classList.contains('on')) r.classList.add('done');
+      });
+      if (tip) {
+        const live = y > heroBottom && y < endY - 4;
+        tip.style.display = live ? '' : 'none';
+        if (live) {
+          tip.setAttribute('cx', cx(y).toFixed(1));
+          tip.setAttribute('cy', y.toFixed(1));
+        }
+      }
+    };
+    paint();
+  }
+
+  // One passive scroll listener, one frame per burst.
+  addEventListener(
+    'scroll',
+    () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        paint();
+      });
+    },
+    { passive: true },
+  );
+
+  // Re-trace when the document height or width changes (late fonts and images, resize) or the theme flips.
+  let timer = 0;
+  let size = [root.clientWidth, root.scrollHeight];
+  const retrace = () => {
+    clearTimeout(timer);
+    timer = window.setTimeout(mount, 150);
+  };
+  new ResizeObserver(() => {
+    const next = [root.clientWidth, root.scrollHeight];
+    if (Math.abs(next[1] - size[1]) < 2 && next[0] === size[0]) return;
+    size = next;
+    retrace();
+  }).observe(document.body);
+  new MutationObserver(retrace).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retrace);
+
+  document.body.prepend(svg);
+  // Fonts and the hero image decide both the layout and the tones: trace once they are in.
+  const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise((r) => addEventListener('load', r, { once: true }));
+  Promise.all([loaded, document.fonts.ready]).then(mount);
+</script>

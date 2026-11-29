@@ -46,6 +46,8 @@ import { layers } from '../data/stack';
 import { frameworks } from '../data/frameworks';
 import { patterns } from '../data/patterns';
 import { paintings, type PaintingId } from '../data/paintings';
+import { paintStyle } from '../lib/paint';
+import ScrollThread from '../components/ScrollThread.astro';
 
 // The home title already names the site, so Seo appends no ` · {site.name}`
 // suffix (titleSuffix={false} on <Marketing> below); it uses the same ` · `
@@ -133,6 +135,22 @@ const surfaces = [
     ],
   },
 ];
+
+// The painted ground of each section under the hero, in page order (styles/effects.css .paint-band): the
+// painting inside the section sets its hue; "What applies now" has none and borrows the next one down, the
+// newsletter borrows the closing band's. Resources takes its second card, so no two neighbours share a hue.
+const bandPaintings: PaintingId[] = [
+  'charing-cross-bridge',
+  'pourville-misty-morning',
+  'ice-floes',
+  'pourville-cliff-morning',
+  'vetheuil-fog',
+  'vernon-church-fog',
+  'seine-giverny',
+];
+const paintCss = bandPaintings
+  .map((id, i) => `.paint-${i}{${paintStyle(paintings[id].color, i)}}`)
+  .join('');
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -296,6 +314,9 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
   preloadFonts={heroFonts}
   preloadImage={HERO_ART ? heroArt : undefined}
 >
+  <ScrollThread />
+  <style is:inline set:html={paintCss}></style>
+
   <section
     class:list={['hero', 'hero--field', { 'hero--art': HERO_ART }]}
     data-hero-field={HERO_ART ? undefined : ''}
@@ -353,7 +374,7 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
   </section>
 
   <Section
-    class="home-sec loop-sec"
+    class="home-sec paint-band paint-0 loop-sec"
     num="01"
     label="The discipline"
     title="The discipline, defined."
@@ -411,7 +432,7 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
 
   <Section
     id="stack"
-    class="home-sec stack-sec"
+    class="home-sec paint-band paint-1 stack-sec"
     num="02"
     label="The stack"
     title="A build order, from policy to proof."
@@ -558,7 +579,7 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
   </Section>
 
   <Section
-    class="home-sec parts-sec"
+    class="home-sec paint-band paint-2 parts-sec"
     num="03"
     label="Body of Knowledge"
     title={chaptersTitle}
@@ -574,7 +595,7 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
     <p class="sec-foot"><a class="tlink" href="/bok">Browse the chapters by part</a></p>
   </Section>
 
-  <Section class="home-sec feature-sec">
+  <Section class="home-sec paint-band paint-3 feature-sec">
     <p class="label feature-label">The verdict</p>
     <div class="feature">
       <figure class="feature-pic">
@@ -600,10 +621,10 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
     </div>
   </Section>
 
-  <WhatAppliesNow num="04" class="home-sec" />
+  <WhatAppliesNow num="04" class="home-sec paint-band paint-4" />
 
   <Section
-    class="home-sec res-sec"
+    class="home-sec paint-band paint-5 res-sec"
     num="05"
     label="Resources"
     title="Curated resources, cross-referenced, in the open."
@@ -651,7 +672,7 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
   </Section>
 
   <Section
-    class="home-sec nl-sec"
+    class="home-sec paint-band paint-6 nl-sec"
     num="06"
     label="Follow the changes"
     title="Follow the changes."
