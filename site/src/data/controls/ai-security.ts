@@ -192,7 +192,7 @@ const CORROBORATION = 'cited as corroborating practice, not as an origin of the 
 
 const OWASP: Source = {
   title: 'OWASP Top 10 for LLM Applications 2026',
-  gloss: `the Prevention and Mitigation sections of the entries LLM01, LLM02, LLM05, LLM06, LLM09 and LLM10 read, published 2026-08-03; licence CC BY-SA 4.0, so no text is copied here; ${CORROBORATION}`,
+  gloss: `the Prevention and Mitigation sections of the entries LLM01, LLM02, LLM04, LLM05, LLM06 and LLM10 read, published 2026-08-03; licence CC BY-SA 4.0, so no text is copied here; ${CORROBORATION}`,
   publisher: 'OWASP GenAI Security Project',
   date: '2026-08-03',
   url: 'https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/',
