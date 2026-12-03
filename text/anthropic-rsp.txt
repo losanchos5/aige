@@ -1,4 +1,4 @@
-Last updated Aug 14, 2026
+Last updated Dec 2, 2026
 Read Anthropic's Responsible Scaling Policy [https://assets.claude.com/<token>.pdf]
 Read the current version of the RSP
 Version 3.4 [https://assets.claude.com/<token>.pdf] and redline [https://assets.claude.com/<token>.pdf] (effective July 8, 2026)
