@@ -396,7 +396,7 @@ chapter and recorded once below._
 | 17 | NSA CSI "MCP: Security Design Considerations" | MCP: Security Design Considerations | NSA | 2026-05-20 | https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4496698/ | primary | Reading list (standards) |
 | 18 | California SB 53 (TFAIA) explainer: the first US frontier-AI transparency law | California's SB 53 explained | Future of Privacy Forum | 2025-10-03 | https://fpf.org/blog/californias-sb-53-the-first-frontier-ai-law-explained/ | secondary | Reading list (standards) |
 | 19 | Making AI compliance evidence machine-readable (OSCAL for AI) | arXiv 2604.13767 | UC3M | 2026-04-15 | https://arxiv.org/html/2604.13767v1 | primary | Reading list (papers) |
-| 20 | Audit-as-code: assured readiness score, proceed/remediate/block gates | Frontiers in AI | Frontiers | 2026-02-26 | https://pubmed.ncbi.nlm.nih.gov/41837238/ | primary | Reading list (papers) |
+| 20 | Audit-as-code: assured readiness score, proceed/remediate/block gates | Frontiers in AI | Frontiers | 2026-02-26 | https://doi.org/10.3389/frai.2026.1759211 | primary | Reading list (papers) |
 | 21 | Policy Cards: machine-readable runtime governance artefacts for agents | arXiv 2510.24383 | Wong et al. | 2025-10 | https://arxiv.org/abs/2510.24383 | primary | Reading list (papers) |
 | 22 | TAIP: NIST TEVV outputs as AI assurance objects | arXiv 2603.03340 | n/a | 2026-03 | https://arxiv.org/abs/2603.03340 | primary | Reading list (papers) |
 | 23 | AI Trust OS: operating-system framing for continuous AI trust | arXiv 2604.04749 | n/a | 2026-04 | https://arxiv.org/abs/2604.04749 | primary | Reading list (papers) |

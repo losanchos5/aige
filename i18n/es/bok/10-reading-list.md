@@ -373,7 +373,7 @@ sitio. No se incluye ninguna guía de estudio comercial para ninguna certificaci
   investigación; jurisdicción: global)
 - **"Auditoría como código" (Frontiers in AI)**: una puntuación de preparación asegurada con puertas
   proceder/remediar/bloquear; salida de auditoría como artefacto de compilación.
-  `https://pubmed.ncbi.nlm.nih.gov/41837238/` (verificado: primario) (audiencia: ingeniería,
+  `https://doi.org/10.3389/frai.2026.1759211` (verificado: primario) (audiencia: ingeniería,
   investigación; jurisdicción: global)
 - **Fichas de política (arXiv 2510.24383)**: artefactos de gobernanza en tiempo de ejecución
   legibles por máquina con esquema JSON para agentes. `https://arxiv.org/abs/2510.24383`

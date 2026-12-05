@@ -312,6 +312,12 @@ base of adversary tactics and techniques against AI, including agent-specific te
 system](/bok/governing-deployment#threat-modelling-the-deployed-system); [ch. 23, Threats mapped to
 controls](/bok/governing-agents#threats-mapped-to-controls). (ch. 05, 10, 15, 23)
 
+**Audit-as-code.** A release gate that evaluates a versioned assurance policy (risk tiers, minimum
+scores, blockers no score can override) against a schema-checked evidence bundle in CI/CD and
+returns PASS, WARN or BLOCK with remediation steps. An application of
+[Policy-as-code](/glossary/policy-as-code) to assurance evidence. See [ch. 04, Layer 05: Assurance &
+Continuous Compliance](/bok/the-stack#layer-05-assurance--continuous-compliance). (ch. 04)
+
 **Audit-ready evidence.** Evidence emitted as a by-product of the build in a form an auditor can
 read directly (machine-readable, signed, timestamped), so the audit is a query, not a collection
 project. See [ch. 01, Three clarifiers](/bok/definition#three-clarifiers). (ch. 01, 04)
