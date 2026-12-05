@@ -1271,7 +1271,7 @@ export const nodes: readonly PathNode[] = [
       },
       {
         title: 'Audit-as-code (Frontiers in AI)',
-        url: 'https://pubmed.ncbi.nlm.nih.gov/41837238/',
+        url: 'https://doi.org/10.3389/frai.2026.1759211',
         type: 'article',
         cost: 'free',
       },

@@ -36,6 +36,8 @@ export const glossaryDescriptions: Readonly<Record<string, string>> = {
     'AI system impact assessment: an AI impact assessment (AIIA), per ISO/IEC 42005, of how a system and its foreseeable uses may affect people and society.',
   'ai-system-lifecycle-oecd':
     'AI system lifecycle (OECD): the iterative phases of an AI system, from design and data through building, testing and deployment to operation and retirement.',
+  'audit-as-code':
+    'Audit-as-code: a CI/CD release gate that checks assurance evidence against a versioned policy and returns PASS, WARN or BLOCK with fixes.',
   'authorised-representative':
     'Authorised representative: an EU-established person mandated in writing to carry out the AI Act obligations of a non-EU provider of high-risk AI or GPAI.',
   'bias-audit-nyc-local-law-144':

@@ -373,7 +373,7 @@ Website. Kein kommerzieller Studienführer für eine Zertifizierung ist aufgefü
   jurisdiction: global)
 - **"Audit-as-code" (Frontiers in AI)**: ein sicherheitsbereites Bewertungssystem mit Tore für
   Fortfahren/Behebung/Blockierung; Audit-Ausgabe als Build-Artefakt.
-  `https://pubmed.ncbi.nlm.nih.gov/41837238/` (verified: primary) (audience: engineering, research;
+  `https://doi.org/10.3389/frai.2026.1759211` (verified: primary) (audience: engineering, research;
   jurisdiction: global)
 - **Policy Cards (arXiv 2510.24383)**: JSON-Schema, maschinenlesbare Runtime-Governance-Artefakte
   für Agenten. `https://arxiv.org/abs/2510.24383` (verified: primary) (audience: engineering,

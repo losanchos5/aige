@@ -366,7 +366,7 @@ comercial para qualquer certificação é listado.
   investigação; jurisdição: global)
 - **"Auditoria como código" (Frontiers in AI)**: uma pontuação de prontidão assegurada com portas de
   proceder/remediar/bloquear; resultado de auditoria como artefato de construção.
-  `https://pubmed.ncbi.nlm.nih.gov/41837238/` (verificado: primário) (audiência: engenharia,
+  `https://doi.org/10.3389/frai.2026.1759211` (verificado: primário) (audiência: engenharia,
   investigação; jurisdição: global)
 - **Fichas de Política (arXiv 2510.24383)**: artefatos de governação em tempo de execução legíveis
   por máquina em esquema JSON para agentes. `https://arxiv.org/abs/2510.24383` (verificado:

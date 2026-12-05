@@ -375,7 +375,7 @@ ressources du site. Aucun guide d'étude commercial pour une certification n'est
   recherche ; juridiction : mondiale)
 - **« Audit-as-code » (Frontiers in AI)** : un score de préparation auditée avec des portes
   proceed/remediate/block ; résultat d'audit comme artefact de construction.
-  `https://pubmed.ncbi.nlm.nih.gov/41837238/` (vérifié : source primaire) (audience : ingénierie,
+  `https://doi.org/10.3389/frai.2026.1759211` (vérifié : source primaire) (audience : ingénierie,
   recherche ; juridiction : mondiale)
 - **Policy Cards (arXiv 2510.24383)** : artefacts de gouvernance d'exécution lisibles par machine en
   schéma JSON pour les agents. `https://arxiv.org/abs/2510.24383` (vérifié : source primaire)

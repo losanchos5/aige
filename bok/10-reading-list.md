@@ -302,7 +302,7 @@ frameworks to the NIST AI RMF and ISO/IEC 42001 across 13 governance dimensions.
   argues frameworks specify *what* to assure but no executable *how*. `https://arxiv.org/html/2604.13767v1`
   (verified: primary) (audience: engineering, research; jurisdiction: global)
 - **"Audit-as-code" (Frontiers in AI)**: an assured-readiness score with proceed/remediate/block
-  gates; audit output as a build artefact. `https://pubmed.ncbi.nlm.nih.gov/41837238/` (verified:
+  gates; audit output as a build artefact. `https://doi.org/10.3389/frai.2026.1759211` (verified:
   primary) (audience: engineering, research; jurisdiction: global)
 - **Policy Cards (arXiv 2510.24383)**: JSON-schema, machine-readable runtime governance artefacts for
   agents. `https://arxiv.org/abs/2510.24383` (verified: primary) (audience: engineering, research;
