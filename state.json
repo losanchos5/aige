@@ -60,7 +60,7 @@
       "observedAt": "2026-09-26T11:28:20Z",
       "previousSha256": null,
       "changedAt": null,
-      "failures": 61,
+      "failures": 62,
       "failingSince": "2026-10-06T13:21:23Z",
       "lastError": "HTTP 403"
     },
@@ -72,7 +72,7 @@
       "observedAt": "2026-09-26T11:28:19Z",
       "previousSha256": null,
       "changedAt": null,
-      "failures": 61,
+      "failures": 62,
       "failingSince": "2026-10-06T13:21:23Z",
       "lastError": "HTTP 403"
     },
@@ -167,10 +167,10 @@
       "url": "https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai",
       "fingerprint": "d18788511588e58b",
       "kind": "html",
-      "sha256": "6aa9da6940aa708b523ce68775b86c13c8df78cdf102d89fecf96a446e66273d",
-      "observedAt": "2026-10-07T13:27:38Z",
-      "previousSha256": "796cb9b6eac9ea541fe337cc562da49be610e743434b57166c18125843eb13f9",
-      "changedAt": "2026-10-07T13:27:38Z",
+      "sha256": "aef0a02d653253d15f806e5daded3b9d529c12eb195183683d53f9da20be8bc2",
+      "observedAt": "2026-12-07T19:38:49Z",
+      "previousSha256": "6aa9da6940aa708b523ce68775b86c13c8df78cdf102d89fecf96a446e66273d",
+      "changedAt": "2026-12-07T19:38:49Z",
       "failures": 0,
       "failingSince": null,
       "lastError": null
@@ -243,7 +243,7 @@
       "observedAt": "2026-09-26T11:27:35Z",
       "previousSha256": null,
       "changedAt": null,
-      "failures": 1,
+      "failures": 2,
       "failingSince": "2026-12-06T15:42:14Z",
       "lastError": "The server returned a bot challenge or access-denied page instead of the content"
     },
@@ -255,7 +255,7 @@
       "observedAt": "2026-09-26T11:27:34Z",
       "previousSha256": null,
       "changedAt": null,
-      "failures": 1,
+      "failures": 2,
       "failingSince": "2026-12-06T15:42:14Z",
       "lastError": "The server returned a bot challenge or access-denied page instead of the content"
     },
@@ -267,7 +267,7 @@
       "observedAt": "2026-09-26T11:27:36Z",
       "previousSha256": null,
       "changedAt": null,
-      "failures": 1,
+      "failures": 2,
       "failingSince": "2026-12-06T15:42:15Z",
       "lastError": "The server returned a bot challenge or access-denied page instead of the content"
     },
@@ -315,9 +315,9 @@
       "observedAt": "2026-09-26T11:28:27Z",
       "previousSha256": null,
       "changedAt": null,
-      "failures": 1,
-      "failingSince": "2026-12-06T15:42:47Z",
-      "lastError": "Normalised text is 51 characters, below the minimum of 200"
+      "failures": 0,
+      "failingSince": null,
+      "lastError": null
     },
     "kr-ai-basic-act": {
       "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=282791",
@@ -396,7 +396,7 @@
       "fingerprint": "e588314ac823c9b6",
       "kind": null,
       "sha256": null,
-      "failures": 71,
+      "failures": 72,
       "failingSince": "2026-09-26T11:28:22Z",
       "lastError": "HTTP 403"
     },
@@ -405,7 +405,7 @@
       "fingerprint": "10d744b170c204fe",
       "kind": null,
       "sha256": null,
-      "failures": 71,
+      "failures": 72,
       "failingSince": "2026-09-26T11:28:21Z",
       "lastError": "HTTP 403"
     },
