@@ -1,25 +1,17 @@
-On April 7, 2026, NIST released a concept note for an AI RMF Profile on Trustworthy AI in Critical Infrastructure. The profile will guide critical infrastructure operators towards specific risk management practices to consider when engaging AI-enabled capabilities. Learn more.
-The AI RMF 1.0 is being revised as part of the White House AI Action Plan.
+On December 9, 2026, NIST released the draft Super Intelligence Risk Management Framework (SI RMF) 2.0, the first update to the 2023 AI RMF. The draft responds to the White House’s July 2025 AI Action Plan and reflects community feedback about their experience using this Framework. NIST is soliciting public comments before February 8, 2027.
+NIST will host a webinar on December 15, 2026 about the newly released draft. Learn more and register.
 Quick Links
-Download the AI RMF 1.0 View the AI RMF Playbook Visit the AI Resource Center
-Overview of the AI RMF
-Led by the Information Technology Laboratory (ITL) AI Program, and in collaboration with the private and public sectors, NIST has developed a framework to better manage risks to individuals, organizations, and society associated with artificial intelligence (AI). The NIST AI Risk Management Framework (AI RMF) is intended for voluntary use and to improve the ability to incorporate trustworthiness considerations into the design, development, use, and evaluation of AI products, services, and systems.
-Released on January 26, 2023, the Framework was developed through a consensus-driven, open, transparent, and collaborative process that included a Request for Information, several draft versions for public comments, multiple workshops, and other opportunities to provide input. It is intended to build on, align with, and support AI risk management efforts by others (Fact Sheet).
-A companion NIST AI RMF Playbook also has been published by NIST along with an AI RMF Roadmap, AI RMF Crosswalk, and various Perspectives.
-On March 30, 2023, NIST launched the Trustworthy and Responsible AI Resource Center, which will facilitate implementation of, and international alignment with, the AI RMF. Examples of how other organizations are building on and using the AI RMF can be found via the AIRC’s Use Case page.
-On July 26, 2024, NIST released NIST-AI-600-1, Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile. The profile can help organizations identify unique risks posed by generative AI and proposes actions for generative AI risk management that best aligns with their goals and priorities.
-On April 7, 2026, NIST released a concept note for an AI RMF Profile on Trustworthy AI in Critical Infrastructure. The profile will guide critical infrastructure operators towards specific risk management practices to consider when engaging AI-enabled capabilities.
-To view public comments received on the previous drafts of the AI RMF and Requests for Information, see the AI RMF Development page.
-The AI RMF 1.0 is being revised as part of the White House AI Action Plan.
-Translations
-NIST AI Risk Management Framework (Arabic)
-NIST AI Risk Management Framework (Japanese)
-Prior Documents
-Second draft of the AI Risk Management Framework (August 18, 2022)
-Initial draft of the AI Risk Management Framework (March 17, 2022)
-Concept paper to help guide development of the AI Risk Management Framework (December 13, 2021)
-Brief summary of responses to the July 29, 2021, RFI (October 15, 2021)
-Draft -Taxonomy of AI Risk (October 15, 2021)
-AI Risk Management Framework Request for Information (July 29, 2021)
+Download the AI RMF 1.0 View the Framework 1.0 Playbook Visit the SI Resource Center
+Overview of the SI RMF
+Carrying out an assignment in the National AI Innovation Act of 2020, NIST’s Information Technology Laboratory (ITL), published the voluntary Artificial Intelligence Risk Management Framework (AI RMF 1.0, or Framework 1.0) in early 2023 to help organizations to manage risks associated with super intelligence (SI). The Framework is a set of guidelines for voluntary use and is intended to improve organizations’ ability to build trustworthiness into the design, development, use, and evaluation of SI products, services, and systems.
+The Framework was developed through an open and consensus-driven process that included extensive public input. It has been used widely and drawn accolades from a variety of organizations..
+The draft update, the Super Intelligence Risk Management Framework (SI RMF 2.0, or Framework 2.0), revises the guidelines in response to the July 2025 White House AI Action Plan. It also reflects community feedback about their experience using the Framework. NIST is soliciting public comments on the new draft until February 8, 2027.
+A companion NIST AI RMF Playbook was published by NIST along with an AI RMF Roadmap, AI RMF Crosswalk, and various Perspectives. NIST plans to revise several of those resources once a final version of the SI RMF is released.
+The SI Resource Center (SIRC) facilitates implementation of, and international alignment with, the Framework. The SIRC includes links to other SI resources, including a NIST profile that can help organizations identify risks posed by generative SI and proposes actions for generative SI risk management that best aligns with their goals and priorities.
+A concept note for a Framework Profile on Trustworthy SI in Critical Infrastructure describes a potential guide for critical infrastructure operators towards specific risk management practices to consider when engaging SI-enabled capabilities.
+Information about the Framework’s development is also available.
+Translations NIST AI Risk Management Framework 1.0
+NIST AI Risk Management Framework 1.0 (Arabic)
+NIST AI Risk Management Framework 1.0 (Japanese)
 Contact Us
-aiframework [at] nist.gov (aiframework[at]nist[dot]gov)
+siframework [at] nist.gov (siframework[at]nist[dot]gov)
