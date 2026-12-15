@@ -60,7 +60,7 @@
       "observedAt": "2026-09-26T11:28:20Z",
       "previousSha256": null,
       "changedAt": null,
-      "failures": 68,
+      "failures": 69,
       "failingSince": "2026-10-06T13:21:23Z",
       "lastError": "HTTP 403"
     },
@@ -72,7 +72,7 @@
       "observedAt": "2026-09-26T11:28:19Z",
       "previousSha256": null,
       "changedAt": null,
-      "failures": 68,
+      "failures": 69,
       "failingSince": "2026-10-06T13:21:23Z",
       "lastError": "HTTP 403"
     },
@@ -243,7 +243,7 @@
       "observedAt": "2026-09-26T11:27:35Z",
       "previousSha256": null,
       "changedAt": null,
-      "failures": 1,
+      "failures": 2,
       "failingSince": "2026-12-13T21:41:37Z",
       "lastError": "The server returned a bot challenge or access-denied page instead of the content"
     },
@@ -255,7 +255,7 @@
       "observedAt": "2026-09-26T11:27:34Z",
       "previousSha256": null,
       "changedAt": null,
-      "failures": 1,
+      "failures": 2,
       "failingSince": "2026-12-13T21:41:37Z",
       "lastError": "The server returned a bot challenge or access-denied page instead of the content"
     },
@@ -267,7 +267,7 @@
       "observedAt": "2026-09-26T11:27:36Z",
       "previousSha256": null,
       "changedAt": null,
-      "failures": 1,
+      "failures": 2,
       "failingSince": "2026-12-13T21:41:38Z",
       "lastError": "The server returned a bot challenge or access-denied page instead of the content"
     },
@@ -387,16 +387,16 @@
       "observedAt": "2026-10-05T14:44:30Z",
       "previousSha256": "5275d9c700b2883562b873b526dd90dc5c755fcbd4c77e3b080901da3c390b5f",
       "changedAt": "2026-10-05T14:44:30Z",
-      "failures": 0,
-      "failingSince": null,
-      "lastError": null
+      "failures": 1,
+      "failingSince": "2026-12-15T01:50:28Z",
+      "lastError": "HTTP 503"
     },
     "ny-gbl-article-47": {
       "url": "https://www.nysenate.gov/legislation/laws/GBS/A47",
       "fingerprint": "e588314ac823c9b6",
       "kind": null,
       "sha256": null,
-      "failures": 78,
+      "failures": 79,
       "failingSince": "2026-09-26T11:28:22Z",
       "lastError": "HTTP 403"
     },
@@ -405,7 +405,7 @@
       "fingerprint": "10d744b170c204fe",
       "kind": null,
       "sha256": null,
-      "failures": 78,
+      "failures": 79,
       "failingSince": "2026-09-26T11:28:21Z",
       "lastError": "HTTP 403"
     },
