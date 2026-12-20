@@ -60,7 +60,7 @@
       "observedAt": "2026-09-26T11:28:20Z",
       "previousSha256": null,
       "changedAt": null,
-      "failures": 74,
+      "failures": 75,
       "failingSince": "2026-10-06T13:21:23Z",
       "lastError": "HTTP 403"
     },
@@ -72,7 +72,7 @@
       "observedAt": "2026-09-26T11:28:19Z",
       "previousSha256": null,
       "changedAt": null,
-      "failures": 74,
+      "failures": 75,
       "failingSince": "2026-10-06T13:21:23Z",
       "lastError": "HTTP 403"
     },
@@ -243,7 +243,7 @@
       "observedAt": "2026-09-26T11:27:35Z",
       "previousSha256": null,
       "changedAt": null,
-      "failures": 7,
+      "failures": 8,
       "failingSince": "2026-12-13T21:41:37Z",
       "lastError": "The server returned a bot challenge or access-denied page instead of the content"
     },
@@ -255,7 +255,7 @@
       "observedAt": "2026-09-26T11:27:34Z",
       "previousSha256": null,
       "changedAt": null,
-      "failures": 7,
+      "failures": 8,
       "failingSince": "2026-12-13T21:41:37Z",
       "lastError": "The server returned a bot challenge or access-denied page instead of the content"
     },
@@ -267,7 +267,7 @@
       "observedAt": "2026-09-26T11:27:36Z",
       "previousSha256": null,
       "changedAt": null,
-      "failures": 7,
+      "failures": 8,
       "failingSince": "2026-12-13T21:41:38Z",
       "lastError": "The server returned a bot challenge or access-denied page instead of the content"
     },
@@ -291,7 +291,7 @@
       "observedAt": "2026-12-12T22:14:37Z",
       "previousSha256": "b5be1c2df00c8842828ffbf651e1be1821a09e3d68cd9e374b14dd5e8fe51691",
       "changedAt": "2026-12-12T22:14:37Z",
-      "failures": 2,
+      "failures": 3,
       "failingSince": "2026-12-18T12:50:07Z",
       "lastError": "HTTP 403"
     },
@@ -303,7 +303,7 @@
       "observedAt": "2026-12-12T22:14:35Z",
       "previousSha256": "b5be1c2df00c8842828ffbf651e1be1821a09e3d68cd9e374b14dd5e8fe51691",
       "changedAt": "2026-12-12T22:14:35Z",
-      "failures": 2,
+      "failures": 3,
       "failingSince": "2026-12-18T12:50:07Z",
       "lastError": "HTTP 403"
     },
@@ -315,7 +315,7 @@
       "observedAt": "2026-09-26T11:28:27Z",
       "previousSha256": null,
       "changedAt": null,
-      "failures": 1,
+      "failures": 2,
       "failingSince": "2026-12-19T12:14:32Z",
       "lastError": "Normalised text is 51 characters, below the minimum of 200"
     },
@@ -327,9 +327,9 @@
       "observedAt": "2026-11-17T16:03:53Z",
       "previousSha256": "ddccbe9ebf6e1b047b4cf165360ad4e63ada9930f39b07661d4022321baa164b",
       "changedAt": "2026-11-17T16:03:53Z",
-      "failures": 0,
-      "failingSince": null,
-      "lastError": null
+      "failures": 1,
+      "failingSince": "2026-12-20T12:22:05Z",
+      "lastError": "Network error: UND_ERR_CONNECT_TIMEOUT"
     },
     "kr-ai-basic-act-decree": {
       "url": "https://www.law.go.kr/LSW/lsInfoP.do?efYd=20260122&lsiSeq=282879",
@@ -339,9 +339,9 @@
       "observedAt": "2026-11-17T16:03:56Z",
       "previousSha256": "e54f96d8aecad6351ebaef22cc8bc5eb78ca82cf7cfc75dde64435aa61c7a8aa",
       "changedAt": "2026-11-17T16:03:56Z",
-      "failures": 0,
-      "failingSince": null,
-      "lastError": null
+      "failures": 1,
+      "failingSince": "2026-12-20T12:22:43Z",
+      "lastError": "Network error: UND_ERR_CONNECT_TIMEOUT"
     },
     "nist-ai-800-1": {
       "url": "https://www.nist.gov/news-events/news/2025/01/updated-guidelines-managing-misuse-risk-dual-use-foundation-models",
@@ -396,7 +396,7 @@
       "fingerprint": "e588314ac823c9b6",
       "kind": null,
       "sha256": null,
-      "failures": 84,
+      "failures": 85,
       "failingSince": "2026-09-26T11:28:22Z",
       "lastError": "HTTP 403"
     },
@@ -405,7 +405,7 @@
       "fingerprint": "10d744b170c204fe",
       "kind": null,
       "sha256": null,
-      "failures": 84,
+      "failures": 85,
       "failingSince": "2026-09-26T11:28:21Z",
       "lastError": "HTTP 403"
     },
@@ -468,9 +468,9 @@
       "observedAt": "2026-09-26T11:28:24Z",
       "previousSha256": null,
       "changedAt": null,
-      "failures": 0,
-      "failingSince": null,
-      "lastError": null,
+      "failures": 1,
+      "failingSince": "2026-12-20T12:23:25Z",
+      "lastError": "Network error: ECONNREFUSED",
       "bytes": 191805,
       "etag": "\"592ca2813ad2db1:0\"",
       "lastModified": "Sat, 31 May 2025 14:44:26 GMT"
