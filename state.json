@@ -60,7 +60,7 @@
       "observedAt": "2026-09-26T11:28:20Z",
       "previousSha256": null,
       "changedAt": null,
-      "failures": 76,
+      "failures": 77,
       "failingSince": "2026-10-06T13:21:23Z",
       "lastError": "HTTP 403"
     },
@@ -72,7 +72,7 @@
       "observedAt": "2026-09-26T11:28:19Z",
       "previousSha256": null,
       "changedAt": null,
-      "failures": 76,
+      "failures": 77,
       "failingSince": "2026-10-06T13:21:23Z",
       "lastError": "HTTP 403"
     },
@@ -243,7 +243,7 @@
       "observedAt": "2026-09-26T11:27:35Z",
       "previousSha256": null,
       "changedAt": null,
-      "failures": 9,
+      "failures": 10,
       "failingSince": "2026-12-13T21:41:37Z",
       "lastError": "The server returned a bot challenge or access-denied page instead of the content"
     },
@@ -255,7 +255,7 @@
       "observedAt": "2026-09-26T11:27:34Z",
       "previousSha256": null,
       "changedAt": null,
-      "failures": 9,
+      "failures": 10,
       "failingSince": "2026-12-13T21:41:37Z",
       "lastError": "The server returned a bot challenge or access-denied page instead of the content"
     },
@@ -267,7 +267,7 @@
       "observedAt": "2026-09-26T11:27:36Z",
       "previousSha256": null,
       "changedAt": null,
-      "failures": 9,
+      "failures": 10,
       "failingSince": "2026-12-13T21:41:38Z",
       "lastError": "The server returned a bot challenge or access-denied page instead of the content"
     },
@@ -291,7 +291,7 @@
       "observedAt": "2026-12-12T22:14:37Z",
       "previousSha256": "b5be1c2df00c8842828ffbf651e1be1821a09e3d68cd9e374b14dd5e8fe51691",
       "changedAt": "2026-12-12T22:14:37Z",
-      "failures": 4,
+      "failures": 5,
       "failingSince": "2026-12-18T12:50:07Z",
       "lastError": "HTTP 403"
     },
@@ -303,7 +303,7 @@
       "observedAt": "2026-12-12T22:14:35Z",
       "previousSha256": "b5be1c2df00c8842828ffbf651e1be1821a09e3d68cd9e374b14dd5e8fe51691",
       "changedAt": "2026-12-12T22:14:35Z",
-      "failures": 4,
+      "failures": 5,
       "failingSince": "2026-12-18T12:50:07Z",
       "lastError": "HTTP 403"
     },
@@ -396,7 +396,7 @@
       "fingerprint": "e588314ac823c9b6",
       "kind": null,
       "sha256": null,
-      "failures": 86,
+      "failures": 87,
       "failingSince": "2026-09-26T11:28:22Z",
       "lastError": "HTTP 403"
     },
@@ -405,7 +405,7 @@
       "fingerprint": "10d744b170c204fe",
       "kind": null,
       "sha256": null,
-      "failures": 86,
+      "failures": 87,
       "failingSince": "2026-09-26T11:28:21Z",
       "lastError": "HTTP 403"
     },
