@@ -396,6 +396,36 @@ for (const width of [1440, 390]) {
   });
 }
 
+// ---- 9b. Frames that scroll are marked (reading-layout spec) -----------------
+// At the desktop column a frame is either whole or, when its drawing needs more
+// than 662px, a keyboard-scrollable region named after the diagram (the shadow on
+// its edge is CSS). A frame that fits adds no tab stop. The thesis figure is
+// laid out to fit: the scoring of layouts in diagrams-readable.mjs must keep it so.
+test.describe('overflowing frames at 1440', () => {
+  for (const { id, route } of PLACEMENTS) {
+    test(`${id} on ${route} is whole, or a named, focusable region when it scrolls`, async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(route);
+      const canvas = page.locator(`figure.diagram[data-diagram="${id}"] .diagram-canvas`);
+      await expect(canvas).toBeVisible();
+      const { scrolls, minW } = await canvas.evaluate((el) => ({
+        scrolls: el.scrollWidth > el.clientWidth + 1,
+        minW: parseFloat(el.querySelector('svg')!.style.getPropertyValue('--min-w')),
+      }));
+      if (id === 'aige-in-the-org') expect(scrolls, `${id} is cut at the frame`).toBe(false);
+      // Marked by the build from its min width (a wider page, /role or the
+      // resources, can still show it whole), and never left unmarked when it scrolls.
+      if (scrolls || minW > 662) {
+        await expect(canvas).toHaveAttribute('role', 'region');
+        await expect(canvas).toHaveAttribute('tabindex', '0');
+        await expect(canvas).toHaveAttribute('aria-label', TITLES[id]);
+      } else {
+        await expect(canvas).not.toHaveAttribute('tabindex', /.*/);
+      }
+    });
+  }
+});
+
 // ---- 10. Content preserved ---------------------------------------------------
 // Every regenerated inline SVG carries exactly its IR's nodes and edges (one
 // drawn path per IR edge, same endpoints, a unique id each so diagram.js can

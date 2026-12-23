@@ -15,4 +15,5 @@ de 16 páginas comprobadas).
 
 ## Impact
 - Spec: `reading-layout`. Código: `scripts/diagrams-readable.mjs`, `diagrams.css`, `lib/diagrams.ts`.
-- Cambia el dibujo de varios diagramas: se revisan uno a uno con capturas antes y después.
+- Cambia el dibujo de 14 diagramas, revisados uno a uno con capturas antes y después. Caben 33 de 41;
+  antes, 19. Los ocho que siguen siendo más anchos avisan en el borde.

@@ -30,6 +30,12 @@ const CH_BOT = 22; // channel: last track to the next row (or its header)
 const HEAD_H = 30; // row header band: text, hairline, gap
 const GPAD = 6; // group frame padding around its nodes
 const SAFETY = 1.05; // measured advances ignore kerning and hinting
+// The tight variant of a grid: longer edge labels leave the column gaps, narrower
+// gaps and nodes that start narrower (a column still grows until its text fits).
+const TIGHT = { direct: 96, gap: 20, minNw: 104 };
+const TIGHT_COST = 10; // the tight variant only wins when it buys real width (a layout that already fits keeps its look)
+const NO_FIT = 90; // score cost of a canvas wider than TARGET_W
+const TOO_TALL = 1.6; // a layout this many times taller than the shortest candidate pays NO_FIT too
 const TRANSPOSE_COST = 20; // a third of an upward edge; no other diagram is within it
 
 // Advance widths (1/1000 em) measured once in Chromium from
@@ -164,15 +170,15 @@ const groupWidth = (g, cw, gaps) => sum(cw.slice(g.c0, g.c1 + 1)) + sum(gaps.sli
 const directW = (e) => textWidth(e.label, 'mono') + 8;
 // An edge between neighbours in one row runs straight across the gap when its
 // label fits there; the gap widens to hold it.
-const isDirect = (e, s, t) => s.r === t.r && Math.abs(s.c - t.c) === 1 && (!e.label || directW(e) <= MAX_DIRECT);
+const isDirect = (e, s, t, tight) => s.r === t.r && Math.abs(s.c - t.c) === 1 && (!e.label || directW(e) <= (tight ? TIGHT.direct : MAX_DIRECT));
 
 function gapWidths(m) {
-  const gaps = Array.from({ length: Math.max(0, m.cols.length - 1) }, () => GAP_X);
+  const gaps = Array.from({ length: Math.max(0, m.cols.length - 1) }, () => (m.tight ? TIGHT.gap : GAP_X));
   const byId = Object.fromEntries(m.nodes.map((nd) => [nd.id, nd]));
   for (const e of m.edges) {
     const s = byId[e.from];
     const t = byId[e.to];
-    if (s && t && e.label && isDirect(e, s, t)) gaps[Math.min(s.c, t.c)] = Math.max(gaps[Math.min(s.c, t.c)], directW(e) + 20);
+    if (s && t && e.label && isDirect(e, s, t, m.tight)) gaps[Math.min(s.c, t.c)] = Math.max(gaps[Math.min(s.c, t.c)], directW(e) + 20);
   }
   return gaps;
 }
@@ -183,7 +189,7 @@ const twoLines = (lines) => lines !== null && lines.length <= 2;
 function columnWidths(m, gaps) {
   const n = m.cols.length;
   const cw = m.cols.map((col, c) => {
-    let w = MIN_NW;
+    let w = m.tight ? TIGHT.minNw : MIN_NW;
     const fits = (x) =>
       m.nodes.every((nd) => nd.c !== c || nodeText(nd, x)) &&
       (!col.head || twoLines(wrap(col.head.text, 'mono', x - (col.head.layer ? SW : 0))));
@@ -224,7 +230,7 @@ function routeGrid(m) {
     const t = byId[e.to];
     if (!s || !t) throw new Error(`diagrams-readable: edge "${e.id}" references a missing node`);
     const dir = Math.sign(t.c - s.c);
-    if (isDirect(e, s, t)) {
+    if (isDirect(e, s, t, m.tight)) {
       const y = { k: 'mid', r: s.r, ids: [s.id, t.id] };
       return [{ x: side(s.c, dir > 0 ? 'cr' : 'cl'), y }, { x: side(t.c, dir > 0 ? 'cl' : 'cr'), y }];
     }
@@ -469,17 +475,22 @@ const edgePath = (e, d) =>
   `<path class="${edgeClass(e.variant)}" data-edge-id="${esc(e.id)}" data-edge-from="${esc(e.from)}" data-edge-to="${esc(e.to)}" d="${d}" marker-end="${marker(e.variant)}"/>`;
 
 function renderGrid(m0) {
-  // Lay the grid out both ways (unless fixed) and keep the one with fewer
-  // upward edges, then the one that needs less scrolling in the column. The
-  // authored orientation wins a near tie (TRANSPOSE_COST): a few units of width
-  // must not swap lanes and phases (vendor-due-diligence-gate did, by 2).
-  const candidates = (m0.fixed ? [m0] : [m0, { ...transpose(m0), transposed: true }]).map(uncollide);
+  // Lay the grid out both ways (unless fixed), once with edge labels allowed in
+  // the column gaps and once with them kept out of it (narrower gaps), and keep
+  // the best by score: upward edges first, then fitting the column. The authored
+  // orientation wins a near tie (TRANSPOSE_COST): a few units of width must not
+  // swap lanes and phases (vendor-due-diligence-gate did, by 2).
+  const base = m0.fixed ? [m0] : [m0, { ...transpose(m0), transposed: true }];
+  const candidates = base.flatMap((m) => [m, { ...m, tight: true }]).map(uncollide);
   const score = (m, L) => {
     const r = Object.fromEntries(m.nodes.map((n) => [n.id, n.r]));
     const back = m.edges.filter((e) => r[e.to] < r[e.from]).length;
-    return back * 60 + Math.max(0, L.W - TARGET_W) / 4 + L.W / 50 + (m.transposed ? TRANSPOSE_COST : 0);
+    // NO_FIT: not fitting costs about one and a half upward edges, so a layout
+    // that fits wins unless it needs two more of them; the excess width still
+    // counts, so of two that do not fit the narrower one wins.
+    return back * 60 + (L.W > TARGET_W ? NO_FIT : 0) + Math.max(0, L.W - TARGET_W) / 4 + L.W / 50 + (m.transposed ? TRANSPOSE_COST : 0) + (m.tight ? TIGHT_COST : 0);
   };
-  let best = null;
+  const all = [];
   const errors = [];
   for (const m of candidates) {
     const extra = {};
@@ -502,11 +513,19 @@ function renderGrid(m0) {
         errors.push(`no free place for edge label(s) ${failed.map((i) => mm.edges[i].id).join(', ')}`);
         break;
       }
-      const sc = score(mm, L);
-      if (!best || sc < best.sc) best = { m: mm, L, placed, sc };
+      all.push({ m: mm, L, placed, sc: score(mm, L) });
       break;
     }
   }
+  // A tight layout that still does not fit only reads worse (more wrapped nodes) for
+  // no gain in the frame, so it is kept only when it fits.
+  if (all.some((c) => !c.m.tight)) all.splice(0, all.length, ...all.filter((c) => !c.m.tight || c.L.W <= TARGET_W));
+  // TOO_TALL: a layout much taller than the shortest one reads worse than it
+  // fits (the reader scrolls the page instead of the frame): it must be clearly
+  // better elsewhere.
+  const minH = Math.min(...all.map((c) => c.L.H));
+  for (const c of all) if (c.L.H > TOO_TALL * minH) c.sc += NO_FIT;
+  const best = all.reduce((a, c) => (!a || c.sc < a.sc ? c : a), null);
   if (!best) throw new Error(`diagrams-readable: "${m0.title}": ${errors.join('; ')}`);
   const { m, L, placed } = best;
   const edges = m.edges.map((e, i) => edgePath(e, pathD(L.paths[i]))).join('');

@@ -20,6 +20,7 @@ import { getDiagram } from '../data/diagrams';
 const GENERATED_DIR = resolve(process.cwd(), 'src/generated/diagrams');
 const DIAGRAMS_SRC = resolve(process.cwd(), 'diagrams');
 const MANIFEST_PATH = resolve(GENERATED_DIR, 'manifest.json');
+const DESKTOP_FRAME = 662; // content width of the frame in a 704px reading column
 
 interface ManifestNode {
   id: string;
@@ -154,7 +155,12 @@ export function renderDiagramFigure(id: string, opts?: { bare?: boolean }): stri
   const notesJson = JSON.stringify(payload).replace(/</g, '\\u003c');
 
   const openTag = `<figure class="diagram${bare ? ' diagram--bare' : ''}" data-diagram="${id}"${vbStyle}>`;
-  const canvas = `<div class="diagram-canvas">${svg}</div>`;
+  // A frame that scrolls at the desktop column (the 662px frame of a 704px column,
+  // as the build sizes the layout) is a keyboard-scrollable, named region; a frame
+  // that fits adds no tab stop. A phone scrolls more frames than this marks.
+  const minW = Number(svg.match(/--min-w:(\d+)px/)?.[1] ?? 0);
+  const region = minW > DESKTOP_FRAME ? ` tabindex="0" role="region" aria-label="${escapeAttr(title)}"` : '';
+  const canvas = `<div class="diagram-canvas"${region}>${svg}</div>`;
   const notePanel = `<div class="diagram-note" aria-live="polite" hidden></div>`;
   const notesScript = `<script type="application/json" data-diagram-notes>${notesJson}</script>`;
 
