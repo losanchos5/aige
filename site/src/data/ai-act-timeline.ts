@@ -7,7 +7,7 @@
 // (bok/18-eu-ai-act.md), which is the canonical table; every date the
 // obligation register (src/data/frameworks.ts) uses for an EU AI Act row is one
 // of them (tests/ai-act-deadlines.spec.ts checks it). The Spanish entries
-// follow chapter 21 § Spain: the national AI bill is a bill, never law.
+// follow chapter 21 § Spain: the national AI bill is a bill (now lapsed), never law.
 //
 // Updated by milestone: when a milestone's date passes, set its `status` to
 // 'applied', move its `reviewed` to the day it was checked, move
@@ -60,7 +60,7 @@ export interface TimelineMilestone {
   obligationIds?: readonly string[];
 }
 
-export type SpainStatus = 'bill' | 'lapsed' | 'in-force' | 'call' | 'guidance';
+export type SpainStatus = 'bill' | 'lapsed' | 'expired' | 'in-force' | 'call' | 'guidance';
 
 export interface SpainEntry {
   id: string;
@@ -355,7 +355,7 @@ export const aiActMilestones: readonly TimelineMilestone[] = [
     },
     applies: {
       en: 'The new prohibited practices in Art. 5(1)(ba) and (bb) (AI-generated non-consensual intimate imagery and child sexual abuse material) now apply, and generative systems placed on the market before 2 Aug 2026 must now mark their outputs under Art. 50(2).',
-      es: 'Ya se aplican las nuevas prácticas prohibidas del art. 5, apartado 1, letras b bis) y b ter) (imágenes íntimas no consentidas y material de abuso sexual infantil generados por IA), y los sistemas generativos introducidos en el mercado antes del 2 de agosto de 2026 ya deben marcar sus resultados conforme al art. 50, apartado 2.',
+      es: 'Ya se aplican las nuevas prohibiciones del art. 5, apartado 1, párrafo primero, letras b bis) y b ter) (imágenes íntimas no consentidas y material de abuso sexual infantil generados por IA), y los sistemas generativos introducidos en el mercado antes del 2 de agosto de 2026 ya deben marcar sus resultados conforme al art. 50, apartado 2.',
     },
     who: {
       en: 'Providers of generative AI systems; anyone using the new banned practices.',
@@ -566,13 +566,13 @@ export const spain: readonly SpainEntry[] = [
   },
   {
     id: 'sandbox',
-    date: '2023-11-09',
+    date: '2026-11-10',
     title: { en: 'The sandbox, Royal Decree 817/2023', es: 'El espacio controlado de pruebas, Real Decreto 817/2023' },
     body: {
-      en: 'Royal Decree 817/2023 set up a controlled testing environment for AI Act compliance. Its first call, published on 20 Dec 2024, sought up to 12 high-risk systems for about 12 months; 44 applied and 12 were selected. No second call had been published by 30 Sep 2026. The lapsed bill would have had AESIA run the sandbox every Member State must have operational by 2 Aug 2027, and would have repealed the decree.',
-      es: 'El Real Decreto 817/2023 creó un espacio controlado de pruebas para el cumplimiento del Reglamento de IA. Su primera convocatoria, publicada el 20 de diciembre de 2024, buscaba hasta 12 sistemas de alto riesgo durante unos 12 meses; se presentaron 44 y se seleccionaron 12. A 30 de septiembre de 2026 no se había publicado una segunda convocatoria. El proyecto de ley caducado habría encargado a la AESIA el espacio controlado de pruebas que cada Estado miembro debe tener operativo antes del 2 de agosto de 2027, y habría derogado el real decreto.',
+      en: 'Royal Decree 817/2023 set up a controlled testing environment for AI Act compliance. Its first call, published on 20 Dec 2024, sought up to 12 high-risk systems for about 12 months; 44 applied and 12 were selected. By its final provision the decree applied for at most 36 months from 10 Nov 2023, or until the AI Act applied in Spain. No second call had been published by 30 Sep 2026. The lapsed bill would have had AESIA run the sandbox every Member State must have operational by 2 Aug 2027, and would have repealed the decree.',
+      es: 'El Real Decreto 817/2023 creó un espacio controlado de pruebas para el cumplimiento del Reglamento de IA. Su primera convocatoria, publicada el 20 de diciembre de 2024, buscaba hasta 12 sistemas de alto riesgo durante unos 12 meses; se presentaron 44 y se seleccionaron 12. Por su disposición final, el real decreto se aplicaba como máximo durante 36 meses desde el 10 de noviembre de 2023, o hasta que el Reglamento de IA fuera aplicable en España. A 30 de septiembre de 2026 no se había publicado una segunda convocatoria. El proyecto de ley caducado habría encargado a la AESIA el espacio controlado de pruebas que cada Estado miembro debe tener operativo antes del 2 de agosto de 2027, y habría derogado el real decreto.',
     },
-    status: 'in-force',
+    status: 'expired',
     sources: [7, 8, 9, 13, 2],
   },
   {
@@ -583,11 +583,11 @@ export const spain: readonly SpainEntry[] = [
       es: 'El proyecto de ley orgánica de IA, caducado',
     },
     body: {
-      en: 'The Council of Ministers approved a first draft on 11 Mar 2025 and, on 26 May 2026, the bill for an organic law on the good use and governance of AI, published by the Congreso on 12 Jun 2026 (BOCG-15-A-97-1, file 121/000096). Royal Decree 806/2026 of 5 Oct 2026 dissolved the Congreso and the Senado and called elections for 29 Nov 2026, and the Congreso file now reads "Caducado" (lapsed). The bill would have named the market surveillance authorities (AESIA, the data-protection agency AEPD, the judiciary council CGPJ, Banco de España, CNMV and the insurance directorate DGSFP), set fines of up to EUR 35 million or 7% of turnover, and made failing to disclose a deepfake a serious infringement. A new Government would have to approve and send a bill again; until then Spain has no statute that designates its authorities or sets its penalties under the AI Act. The AI Act applies regardless.',
-      es: 'El Consejo de Ministros aprobó un anteproyecto el 11 de marzo de 2025 y, el 26 de mayo de 2026, el proyecto de Ley Orgánica para el buen uso y la gobernanza de la inteligencia artificial, publicado por el Congreso el 12 de junio de 2026 (BOCG-15-A-97-1, expediente 121/000096). El Real Decreto 806/2026, de 5 de octubre de 2026, disolvió el Congreso y el Senado y convocó elecciones para el 29 de noviembre de 2026, y el expediente del Congreso figura ahora como "Caducado". El proyecto habría designado las autoridades de vigilancia del mercado (AESIA, AEPD, CGPJ, Banco de España, CNMV y la DGSFP), habría fijado multas de hasta 35 millones de euros o el 7 % del volumen de negocios y habría calificado como infracción grave no advertir de una ultrasuplantación. Un nuevo Gobierno tendría que aprobar y enviar un proyecto otra vez; hasta entonces España no tiene una ley que designe sus autoridades ni fije sus sanciones en aplicación del Reglamento de IA. El Reglamento de IA se aplica igualmente.',
+      en: 'The Council of Ministers approved a first draft on 11 Mar 2025 and, on 26 May 2026, the bill for an organic law on the good use and governance of AI, published by the Congreso on 12 Jun 2026 (BOCG-15-A-97-1, file 121/000096). Royal Decree 806/2026 of 5 Oct 2026 dissolved the Congreso and the Senado and called elections for 29 Nov 2026, and the Congreso file now reads "Caducado" (lapsed). The bill would have named the market surveillance authorities, among them AESIA (also the default authority), the data-protection agency AEPD, the judiciary council CGPJ, Banco de España, CNMV and the insurance directorate DGSFP; set fines of up to EUR 35 million or 7% of turnover; and made failing to disclose a deepfake a serious infringement. A new Government would have to approve and send a bill again. Until a law is adopted, the split of market surveillance between AESIA and the sector authorities and the national fines the bill set out are not law; AESIA\'s statute (Royal Decree 729/2023) already gives it supervisory and sanctioning functions in general terms. The AI Act applies regardless.',
+      es: 'El Consejo de Ministros aprobó un anteproyecto el 11 de marzo de 2025 y, el 26 de mayo de 2026, el proyecto de Ley Orgánica para el buen uso y la gobernanza de la inteligencia artificial, publicado por el Congreso el 12 de junio de 2026 (BOCG-15-A-97-1, expediente 121/000096). El Real Decreto 806/2026, de 5 de octubre de 2026, disolvió el Congreso y el Senado y convocó elecciones para el 29 de noviembre de 2026, y el expediente del Congreso figura ahora como "Caducado". El proyecto habría designado las autoridades de vigilancia del mercado, entre ellas la AESIA (también autoridad por defecto), la AEPD, el CGPJ, el Banco de España, la CNMV y la DGSFP; habría fijado multas de hasta 35 millones de euros o el 7 % del volumen de negocios; y habría calificado como infracción grave no advertir de una ultrasuplantación. Un nuevo Gobierno tendría que aprobar y enviar un proyecto otra vez. Mientras no se apruebe una ley, el reparto de la vigilancia del mercado entre la AESIA y las autoridades sectoriales y las multas nacionales que preveía el proyecto no son derecho vigente; el estatuto de la AESIA (Real Decreto 729/2023) ya le atribuye funciones de supervisión y sanción en términos generales. El Reglamento de IA se aplica igualmente.',
     },
     status: 'lapsed',
-    sources: [11, 12, 13, 14, 17],
+    sources: [11, 12, 13, 14, 17, 6],
   },
 ];
 
@@ -602,8 +602,8 @@ export const updates: readonly TimelineUpdate[] = [
   {
     date: '2026-12-23',
     note: {
-      en: 'The 2 Dec 2026 milestone now applies (new prohibitions in Art. 5 and the Art. 50(2) marking duty for earlier generative systems), checked against the consolidated text and the Commission notice. The Spanish AI bill lapsed with the dissolution of the Cortes by Royal Decree 806/2026 of 5 Oct 2026.',
-      es: 'El hito del 2 de diciembre de 2026 ya se aplica (nuevas prohibiciones del art. 5 y deber de marcado del art. 50, apartado 2, para los sistemas generativos anteriores), contrastado con el texto consolidado y el comunicado de la Comisión. El proyecto de ley español de IA caducó con la disolución de las Cortes por el Real Decreto 806/2026, de 5 de octubre de 2026.',
+      en: 'The 2 Dec 2026 milestone now applies (new prohibitions in Art. 5 and the Art. 50(2) marking duty for earlier generative systems), checked against the consolidated text and the Commission notice. The Spanish AI bill lapsed with the dissolution of the Cortes by Royal Decree 806/2026 of 5 Oct 2026. The Spanish sandbox decree (Royal Decree 817/2023) ran out under its own final provision.',
+      es: 'El hito del 2 de diciembre de 2026 ya se aplica (nuevas prohibiciones del art. 5 y deber de marcado del art. 50, apartado 2, para los sistemas generativos anteriores), contrastado con el texto consolidado y el comunicado de la Comisión. El proyecto de ley español de IA caducó con la disolución de las Cortes por el Real Decreto 806/2026, de 5 de octubre de 2026. El real decreto del espacio controlado de pruebas (Real Decreto 817/2023) perdió vigencia por su propia disposición final.',
     },
   },
 ];

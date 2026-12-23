@@ -486,7 +486,7 @@ export const figures: readonly FigureDef[] = [
       'Twenty jurisdictions as equal tiles in rough geographic order, shaded by how binding their AI-specific regime is, with the US states and New York City in an inset, as of 2026-09-24 (Spain as of 2026-12-23). Find each jurisdiction you operate in, then read its section for the trigger, the clock and the enforcer. Drawn from chapter 21.',
     alt: 'Twenty jurisdictions as equal tiles in rough geographic layout, shaded by how binding their AI-specific regime is, as of 2026-09-24 (Spain as of 2026-12-23).',
     description:
-      'Twenty jurisdictions, one equal tile each, in rough geographic order, as of 2026-09-24 (Spain as of 2026-12-23). Binding, horizontal (a statute in force that applies across sectors): the European Union, South Korea, Japan (a promotional act with no penalties) and Italy. Binding, targeted (rules limited to a use, a sector, a class of developer or the public sector): the United States federal agencies, Canada\'s directive, China\'s departmental rules and, in the United States inset, California, Colorado, Illinois, New York, Texas, Utah and New York City. Voluntary (frameworks and guidance with no penalty attached): the United Kingdom, India, Singapore, Australia and Spain (a sandbox and guidance; its national AI bill lapsed in October 2026). Bill (not law yet): Brazil. The status is a reading aid, not legal advice; the table lists each jurisdiction\'s main instrument and its key date.',
+      'Twenty jurisdictions, one equal tile each, in rough geographic order, as of 2026-09-24 (Spain as of 2026-12-23). Binding, horizontal (a statute in force that applies across sectors): the European Union, South Korea, Japan (a promotional act with no penalties) and Italy. Binding, targeted (rules limited to a use, a sector, a class of developer or the public sector): the United States federal agencies, Canada\'s directive, China\'s departmental rules and, in the United States inset, California, Colorado, Illinois, New York, Texas, Utah and New York City. Voluntary (frameworks and guidance with no penalty attached): the United Kingdom, India, Singapore, Australia and Spain (guidance; its national AI bill lapsed in October 2026). Bill (not law yet): Brazil. The status is a reading aid, not legal advice; the table lists each jurisdiction\'s main instrument and its key date.',
     placements: [{ chapter: 'ai-laws-worldwide', section: 'The landscape at a glance', at: 'head' }],
     pages: ['/ai-governance'],
     kind: 'data-viz',
@@ -513,12 +513,12 @@ export const figures: readonly FigureDef[] = [
         ['India', 'IND', 'Voluntary', 'India AI Governance Guidelines', '2025-11-05'],
         ['United Kingdom', 'GBR', 'Voluntary', 'A pro-innovation approach to AI regulation: government response', '2024-02-06'],
         ['Italy', 'ITA', 'Binding, horizontal', 'Law No. 132 of 23 September 2025 on artificial intelligence', '2025-10-10'],
-        ['Spain', 'ESP', 'Voluntary', 'Royal Decree 817/2023, AI regulatory sandbox', '2023-11-09'],
+        ['Spain', 'ESP', 'Voluntary', 'AESIA guides from the sandbox pilot', '2026-12-23'],
         ['Singapore', 'SGP', 'Voluntary', 'Model AI Governance Framework for Agentic AI (v1.5)', '2026-05-20'],
         ['Australia', 'AUS', 'Voluntary', 'National AI Plan', '2025-12'],
         ['European Union', 'EU', 'Binding, horizontal', 'Regulation (EU) 2024/1689 (AI Act), as amended by Regulation (EU) 2026/1744', '2024-08-01'],
       ],
-      source: 'Chapter 21 and site/src/data/jurisdictions.ts, as of 2026-09-24',
+      source: 'Chapter 21 and site/src/data/jurisdictions.ts, as of 2026-09-24 (Spain as of 2026-12-23)',
     },
   },
   {
