@@ -49,5 +49,5 @@
 
 ## 5. Tras el merge
 
-- [ ] 5.1 Comprobar producción: `/role/competencies` responde 200, tiene los 28 ids y el nodo final
+- [x] 5.1 Comprobar producción: `/role/competencies` responde 200, tiene los 28 ids y el nodo final
       enlaza a `#function`.
