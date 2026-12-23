@@ -19,7 +19,7 @@
 import Chart from '../Chart.astro';
 import { NARROW_WIDTH, relationRadial, radialLabelWidth } from '../../lib/charts';
 import { constellationFamilies } from '../../lib/page-visuals/control-visuals';
-import { CONTROLS_AS_OF, type Control, type ControlProfile } from '../../data/controls';
+import { controlsIn, mappingsAsOf, type Control, type ControlProfile } from '../../data/controls';
 
 interface Props {
   control: Control;
@@ -35,7 +35,7 @@ const base = {
   title,
   centre,
   source: `${profile.shortTitle} v${profile.version}, ${c.id} mappings`,
-  asOf: CONTROLS_AS_OF,
+  asOf: mappingsAsOf(controlsIn(profile.slug)),
   mode: 'figc' as const,
   tableCaption: `${c.id}: cases, patterns, obligations, threats, standards and IMDA fit`,
   relationLabels: { core: 'Mapped', related: 'Partial fit' },

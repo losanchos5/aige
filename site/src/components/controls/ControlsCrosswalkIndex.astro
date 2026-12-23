@@ -24,7 +24,7 @@
  */
 import '../../styles/chart.css';
 import ChartTipScript from '../ChartTipScript.astro';
-import { CONTROLS_AS_OF } from '../../data/controls';
+import { mappingsAsOf } from '../../data/controls';
 import { crosswalkIndex } from '../../lib/page-visuals/controls-flows';
 
 const { profiles, rows } = crosswalkIndex();
@@ -117,7 +117,7 @@ const groups = [
       <span class="cwx-sq" style={`--sq:${side(max)}px`} aria-hidden="true"></span>
       Square area grows with the mappings (1 to {max}); the count is printed beside it.
     </p>
-    <p class="cwx-stamp">Source: open control profiles (data/controls) · As of {CONTROLS_AS_OF}</p>
+    <p class="cwx-stamp">Source: open control profiles (data/controls) · As of {mappingsAsOf()}</p>
   </div>
   <figcaption class="chart-caption">
     <span class="chart-title" id="cwx-title">{title}</span>

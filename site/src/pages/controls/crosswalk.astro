@@ -21,7 +21,7 @@ import ContributeCta from '../../components/ContributeCta.astro';
 import Chart from '../../components/Chart.astro';
 import ControlsCrosswalkIndex from '../../components/controls/ControlsCrosswalkIndex.astro';
 import {
-  CONTROLS_AS_OF,
+  mappingsAsOf,
   type Control,
   controlById,
   controlPath,
@@ -97,7 +97,7 @@ const flowChart = {
   ...profileFlowInput,
   title: flowTitle,
   desc: 'A flow from each control profile to the frameworks its controls map to, band width the number of mappings.',
-  asOf: CONTROLS_AS_OF,
+  asOf: mappingsAsOf(),
 };
 const flowWide = flow({ ...flowChart, id: 'cw-flow-w', width: 640, layout: 'wide' });
 // Rows and ribbons are named as printed ("Agent runtime to AIUC-1: 14", set in
@@ -121,7 +121,7 @@ const clauseChart = {
   title: 'The most covered clauses',
   desc: `The ${TOP_CLAUSES} clauses or ids that the most controls map to, largest first, ties in the order of the framework tables.`,
   source: 'Open control profiles (data/controls)',
-  asOf: CONTROLS_AS_OF,
+  asOf: mappingsAsOf(),
   items: clauseItems,
   unit: 'controls',
   itemHeader: 'Clause or id',

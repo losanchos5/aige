@@ -25,7 +25,7 @@
  */
 import '../styles/chart.css';
 import ChartTipScript from './ChartTipScript.astro';
-import { controls, profiles, controlPath, isResponseToSpecify, CONTROLS_AS_OF, type Control } from '../data/controls';
+import { controls, profiles, controlPath, isResponseToSpecify, mappingsAsOf, type Control } from '../data/controls';
 import { layers } from '../data/stack';
 
 type Response = 'hold' | 'alert' | 'tbs';
@@ -138,7 +138,7 @@ const tableCaption = 'Every control by profile, with its home layer and failure 
         }
       </ul>
     </div>
-    <p class="cmo-stamp">Source: open control profiles (data/controls) · As of {CONTROLS_AS_OF}</p>
+    <p class="cmo-stamp">Source: open control profiles (data/controls) · As of {mappingsAsOf()}</p>
   </div>
   <figcaption class="chart-caption">
     <span class="chart-title" id="cmo-title">{title}</span>

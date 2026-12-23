@@ -21,7 +21,7 @@
 import '../../styles/chart.css';
 import '../../styles/control-marks.css';
 import '../../styles/control-visuals.css';
-import { controlsIn, depthLabels, depthLabel, CONTROLS_AS_OF, type Control, type ControlDepth, type ControlProfile } from '../../data/controls';
+import { controlsIn, depthLabels, depthLabel, mappingsAsOf, type Control, type ControlDepth, type ControlProfile } from '../../data/controls';
 import { layers } from '../../data/stack';
 import { STAGES, RESPONSES, responseOf, responseWords, responseClass, tileHref } from '../../lib/page-visuals/control-visuals';
 
@@ -122,7 +122,7 @@ const tableCaption = `The ${profile.shortTitle.toLowerCase()} controls with thei
         }
       </ul>
     </div>
-    <p class="cpt-stamp">Source: {profile.title} v{profile.version} (data/controls) · As of {CONTROLS_AS_OF}</p>
+    <p class="cpt-stamp">Source: {profile.title} v{profile.version} (data/controls) · As of {mappingsAsOf(rows)}</p>
   </div>
   <figcaption class="chart-caption">
     <span class="chart-title" id="cpt-title">{title}</span>

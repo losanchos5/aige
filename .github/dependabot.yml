@@ -10,10 +10,10 @@ updates:
     schedule:
       interval: weekly
     ignore:
-      # 0.9.12 needs a compiler that Astro 5 does not bring: `astro check` stops the build.
+      # From 0.9.11 it needs a compiler that Astro 5 does not bring: `astro check` stops the build.
       # Remove with the move to Astro 7.
       - dependency-name: "@astrojs/check"
-        versions: [">=0.9.12"]
+        versions: [">=0.9.11"]
       # axe 4.14 checks that a name contains the visible text (WCAG 2.5.3). The diagrams, the phone
       # menu and the controls crosswalk do not pass yet: fix them, then remove this.
       - dependency-name: "@axe-core/playwright"

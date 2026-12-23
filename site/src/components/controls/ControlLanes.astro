@@ -34,7 +34,7 @@ import '../../styles/chart.css';
 import '../../styles/control-marks.css';
 import '../../styles/control-visuals.css';
 import ChartTipScript from '../ChartTipScript.astro';
-import { controls, profiles, profilePath, controlPath, CONTROLS_AS_OF, type Control } from '../../data/controls';
+import { controls, profiles, profilePath, controlPath, mappingsAsOf, type Control } from '../../data/controls';
 import { layers } from '../../data/stack';
 import { layerName } from '../../lib/charts/core';
 import {
@@ -188,7 +188,7 @@ const tableCaption = 'Every control by profile and enforcement point, with its f
         </div>
       </div>
     </div>
-    <p class="clx-stamp">Source: open control profiles (data/controls) · As of {CONTROLS_AS_OF}</p>
+    <p class="clx-stamp">Source: open control profiles (data/controls) · As of {mappingsAsOf()}</p>
   </div>
   <figcaption class="chart-caption">
     <span class="chart-title" id="clx-title">{title}</span>

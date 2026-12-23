@@ -123,6 +123,7 @@ import { CONTROL_ID_PATTERN } from './ids';
 import { withImdaAgentic } from './imda-agentic';
 import { ACTORS, classification, familyById, familyProblems, isIsoDate, withClassification, type Actor } from './families';
 
+/** The oldest review of the mappings in the catalogue: the date the API states. */
 export const CONTROLS_AS_OF = '2026-09-26';
 
 /** The shape every control id must match (./ids.ts). */
@@ -443,6 +444,11 @@ export function controlById(id: string): ClassifiedControl | undefined {
 /** Controls of one profile, in id order. */
 export function controlsIn(slug: string): ClassifiedControl[] {
   return controls.filter((c) => c.profile === slug);
+}
+
+/** When the mappings of a set of controls were last reviewed: the "As of" of a chart that draws them. */
+export function mappingsAsOf(list: readonly ClassifiedControl[] = controls): string {
+  return list.reduce((max, c) => (c.mappingsReviewed > max ? c.mappingsReviewed : max), '');
 }
 
 /** URL slug of a control: its id in lower case. */
