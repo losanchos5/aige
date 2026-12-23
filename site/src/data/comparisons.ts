@@ -368,7 +368,7 @@ export const comparisons: readonly ComparisonDef[] = [
       },
       {
         q: 'Is there a NIST AI RMF 2.0?',
-        a: "Not as a final version. On 2026-12-09 NIST published the initial public draft of a 2.0, titled 'Super Intelligence Risk Management Framework (SI RMF 2.0)' (NIST SP 2400-101 ipd); NIST takes comments by 8 February 2027. AI RMF 1.0 (NIST AI 100-1, 26 January 2023) remains the final, citable version. By our count the draft has the same 19 categories and 72 subcategory identifiers as 1.0, with rewritten text; NIST says the updates are meant to be backwards compatible with existing mappings and profiles. Pin the version in control metadata.",
+        a: "Not as a final version. On 2026-12-09 NIST published the initial public draft of a 2.0, titled 'Super Intelligence Risk Management Framework (SI RMF 2.0)' (NIST SP 2400-101 ipd); NIST takes comments by 8 February 2027. AI RMF 1.0 (NIST AI 100-1, 26 January 2023) remains the final, citable version. By our count the draft has the same 19 categories and 72 subcategory identifiers as 1.0, with rewritten text; NIST says the updates are meant to be backwards compatible with mappings and profiles. Pin the version in control metadata.",
         sources: [NIST_100_1, NIST_PAGE, NIST_SI_RMF_DRAFT],
       },
       {
@@ -422,7 +422,7 @@ export const comparisons: readonly ComparisonDef[] = [
       },
       {
         q: 'Is there a NIST AI RMF 2.0?',
-        a: "Not as a final version. On 2026-12-09 NIST published the initial public draft of a 2.0, titled 'Super Intelligence Risk Management Framework (SI RMF 2.0)' (NIST SP 2400-101 ipd); NIST takes comments by 8 February 2027. AI RMF 1.0 (NIST AI 100-1, 26 January 2023) remains the final, citable version. By our count the draft has the same 19 categories and 72 subcategory identifiers as 1.0, with rewritten text; NIST says the updates are meant to be backwards compatible with existing mappings and profiles. Pin the version in control metadata.",
+        a: "Not as a final version. On 2026-12-09 NIST published the initial public draft of a 2.0, titled 'Super Intelligence Risk Management Framework (SI RMF 2.0)' (NIST SP 2400-101 ipd); NIST takes comments by 8 February 2027. AI RMF 1.0 (NIST AI 100-1, 26 January 2023) remains the final, citable version. By our count the draft has the same 19 categories and 72 subcategory identifiers as 1.0, with rewritten text; NIST says the updates are meant to be backwards compatible with mappings and profiles. Pin the version in control metadata.",
         sources: [NIST_100_1, NIST_PAGE, NIST_SI_RMF_DRAFT],
       },
     ],

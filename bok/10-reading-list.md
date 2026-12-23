@@ -55,8 +55,9 @@ tags, is on the site's resources page. No commercial study guide for any certifi
   safety and security chapter whose signatories commit to model evaluations. `https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai`
   (verified: primary) (audience: legal, engineering; jurisdiction: EU)
 - **Standardisation of the AI Act (European Commission)**: the Commission's own status page for the
-  harmonised standards that grant a presumption of conformity; as of 2026-12-23, only EN 18286
-  (presented as the Art. 17 standard) is OJ-cited, and none for Arts. 8 to 15.
+  harmonised standards that grant a presumption of conformity; as of 2026-12-23 it
+  links the Implementing Decision that cites EN 18286, which it presents as the Art. 17 standard; no
+  other standard is cited.
   `https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation` (verified:
   primary) (audience: governance, legal; jurisdiction: EU)
 - **"ISO/IEC 42001 and the AI Act: why certification is not yet a presumption of conformity"**: the

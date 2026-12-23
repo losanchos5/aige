@@ -37,7 +37,8 @@ Read each row as a sentence: *this obligation is answered by this artefact, whic
 Three cautions apply throughout.
 
 - **Mappings are illustrative, not a claim of conformity.** No artefact in this book guarantees
-  compliance, and the one cited standard, EN 18286, is presented by the Commission as the Article 17 standard; no
+  compliance, and the one standard cited in the Official
+  Journal, EN 18286, is presented by the Commission as the Article 17 standard; no
   standard is cited for Articles 8 to 15 (see "What is NOT harmonised yet"). An artefact
   *supports* and *evidences* an obligation; the legal judgement of
   conformity stays with lawyers, notified bodies and authorities.
@@ -419,7 +420,7 @@ On 2026-12-09 NIST published the initial public draft of a 2.0 under the title "
 Risk Management Framework (SI RMF 2.0)" (NIST SP 2400-101 ipd; comments by 8 February 2027) [122]. It
 is a draft, so 1.0 remains the final version to cite and to pin in control metadata [59]. By our
 count the draft has the same 19 categories and 72 subcategory identifiers as 1.0, with rewritten
-text; NIST says the updates are meant to be backwards compatible with existing mappings and
+text; NIST says the updates are meant to be backwards compatible with mappings and
 profiles [122]. Chapter 22 covers
 [the NIST AI RMF in depth](/bok/principles-and-standards#nist-ai-rmf-10-in-depth): the seven
 trustworthy characteristics, the 19 categories of the Core, the Playbook and the profiles.

@@ -486,7 +486,7 @@ public draft of a 2.0 under the title "Super Intelligence Risk Management Framew
 (NIST SP 2400-101 ipd; comments by 8 February 2027) [24][62]. It is a draft, so 1.0 remains the
 final, citable text (verify before relying on category wording). By our count the draft has the same
 19 categories and 72 subcategory identifiers as 1.0, with rewritten text; NIST says the updates are
-meant to be backwards compatible with existing mappings and profiles [62]. Two engineering
+meant to be backwards compatible with mappings and profiles [62]. Two engineering
 consequences follow. Pin the version in control metadata
 (`nist_ai_rmf@1.0`), so a revision is a diff you review rather than a silent change of meaning. And
 prefer the category and subcategory identifiers over their prose, because identifiers tend to
