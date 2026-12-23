@@ -9,6 +9,15 @@ updates:
     directory: /site
     schedule:
       interval: weekly
+    ignore:
+      # 0.9.12 needs a compiler that Astro 5 does not bring: `astro check` stops the build.
+      # Remove with the move to Astro 7.
+      - dependency-name: "@astrojs/check"
+        versions: [">=0.9.12"]
+      # 0.64.3 lays the social cards out taller than their frame, so all 278 lose part of the title.
+      # No test sees it: compare the cards in dist/og before removing this.
+      - dependency-name: satori
+        versions: [">=0.13.0"]
     groups:
       minor-and-patch:
         update-types:
