@@ -1,5 +1,5 @@
 // controls-deployment-and-monitoring.spec.ts: the Deployment and Monitoring
-// Control Profile v0.2 (src/data/controls/deployment-and-monitoring.ts). Pure
+// Control Profile v0.3 (src/data/controls/deployment-and-monitoring.ts). Pure
 // Node over the data, plus reads of dist/ for the pattern pages and the profile
 // page anchors (run after the build). Block orp2-deploy
 // (open-reference-project-2, wave 1).
@@ -45,13 +45,13 @@ test.describe('deployment and monitoring profile data', () => {
     expect(controlProblems()).toEqual([]);
   });
 
-  test('every control is a derived draft, open for review, with no invented verification', () => {
+  test('every control is a derived draft, open for review; only 007, reviewed from outside, has a verification', () => {
     for (const row of rows) {
       expect(row.depth, row.id).toBe('derived');
       expect(row.status, row.id).toBe('draft');
       expect(row.reviewerStatus, row.id).toBe('open');
       expect(row.seeds, row.id).toEqual([]);
-      expect(row.verification, row.id).toEqual([]);
+      expect(row.verification.length > 0, row.id).toBe(row.id === 'AIGE-CTL-DEPLOY-007');
       expect(row.failureModes.length, row.id).toBeGreaterThan(0);
       expect(row.enforcementPoints.length, row.id).toBeGreaterThan(0);
       expect(row.openQuestions.length, row.id).toBeGreaterThan(1);

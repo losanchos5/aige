@@ -293,7 +293,7 @@ question will be asked.
 | Trigger | How it happens in practice | Detection | Artefact |
 |---|---|---|---|
 | Name or trademark (`Art. 25(1)(a)`) | White-labelling a vendor's high-risk system | Brand check in the release checklist | Role decision in the registry entry |
-| Substantial modification (`Art. 25(1)(b)`) | Retraining, new data sources, thresholds moved beyond the provider's pre-determined changes | Change classification in CI against the pre-determined changes in the instructions for use [18] | Change record |
+| Substantial modification (`Art. 25(1)(b)`) | Retraining, new data sources, thresholds moved beyond the provider's pre-determined changes | Change classification in CI against the pre-determined changes in the instructions for use, measured from the reference they set and not from the last release [18] | Change record |
 | Changed intended purpose (`Art. 25(1)(c)`) | A general assistant put to work on hiring or credit | Intake; the downstream use register | Re-classification; amended DDR |
 | GPAI modification | Fine-tuning a GPAI model with more than a third of its original training compute | Compute log | Compute estimate filed with the AIBOM |
 
