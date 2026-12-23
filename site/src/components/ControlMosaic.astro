@@ -214,6 +214,8 @@ const tableCaption = 'Every control by profile, with its home layer and failure 
   .cmo-kpis > div {
     display: flex;
     flex-direction: column-reverse;
+    /* Reversed column: flex-end packs the number at the top whether or not the label wraps. */
+    justify-content: flex-end;
     gap: var(--s-1);
     border-top: 2px solid var(--ink);
     padding-top: var(--s-2);

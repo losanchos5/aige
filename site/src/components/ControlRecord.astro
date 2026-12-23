@@ -38,6 +38,7 @@ import {
   statusLabels,
   reviewerStatusLabels,
   sourceNumber,
+  isResponseToSpecify,
 } from '../data/controls';
 import { enforcementLabels, effectLabels } from '../data/policy-card';
 import { layers, type Layer } from '../data/stack';
@@ -177,7 +178,15 @@ const pagePath = standalone ? null : controlPagePath(c);
 
     <dt>Failure response</dt>
     <dd>
-      <strong>{effectLabels[c.failureResponse.effect]}.</strong> {c.failureResponse.text}
+      {
+        isResponseToSpecify(c.failureResponse) ? (
+          TBD
+        ) : (
+          <>
+            <strong>{effectLabels[c.failureResponse.effect]}.</strong> {c.failureResponse.text}
+          </>
+        )
+      }
     </dd>
 
     <dt>{layerRows.length > 1 ? 'Layers' : 'Layer'}</dt>

@@ -106,7 +106,7 @@ const sources = [
                 </span>
                 <span class="tc-row">
                   <span class="tc-key">You get:</span>{' '}
-                  {tool.outputs.map((output, i) => (i === 0 ? output : output.charAt(0).toLowerCase() + output.slice(1))).join('; ')}.
+                  {tool.outputs.map((output, i) => (i === 0 ? output : /^.[A-Z]/.test(output) ? output : output.charAt(0).toLowerCase() + output.slice(1))).join('; ')}.
                 </span>
                 <span class="tc-status">{tool.status === 'live' ? 'Open the tool' : 'Planned'}</span>
               </Fragment>

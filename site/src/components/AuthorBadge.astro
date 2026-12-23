@@ -138,9 +138,10 @@ const src = `/images/author/jorge-garcia-aibar-${size === 'lg' ? 320 : 96}.webp`
     color: var(--ink-2);
   }
 
-  .ab-sub > :global(* + *)::before {
+  /* The separator trails the item before it, so a wrapped line never opens with it. */
+  .ab-sub > :global(:not(:last-child))::after {
     content: '·' / '';
-    margin-right: var(--s-3);
+    margin-left: var(--s-3);
     color: var(--ink-2);
   }
 

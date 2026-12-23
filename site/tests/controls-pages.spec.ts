@@ -7,7 +7,7 @@
 // and review links, and a Markdown twin. No page is a stub, none says it is
 // certified and none carries an em dash.
 import { test, expect } from '@playwright/test';
-import { profiles, controlsIn, controlAnchor, profilePath, statusLabels } from '../src/data/controls';
+import { profiles, controlsIn, controlAnchor, profilePath, statusLabels, isResponseToSpecify } from '../src/data/controls';
 import { profilePageMeta } from '../src/data/controls/page-meta';
 
 const ORIGIN = 'https://aigovernanceengineer.com';
@@ -130,6 +130,19 @@ for (const profile of profiles) {
 test('the evaluation environment TOC has the nine EVAL controls', async ({ page }) => {
   await page.goto('/controls/evaluation-environment');
   await expect(page.locator('[data-toc-link^="aige-ctl-eval-"]')).toHaveCount(9);
+});
+
+test('a control whose response is still to be specified prints no alert effect on the page or in its twin', async ({ page, request }) => {
+  const pending = controlsIn('agent-runtime').find((c) => isResponseToSpecify(c.failureResponse));
+  expect(pending, 'agent-runtime has a control with a response to be specified').toBeTruthy();
+  const c = pending!;
+  await page.goto('/controls/agent-runtime');
+  const row = page.locator(`h2#${controlAnchor(c)} ~ dl dt`, { hasText: 'Failure response' }).first();
+  await expect(row.locator('xpath=following-sibling::dd[1]')).toHaveText('To be specified.');
+
+  const md = await (await request.get('/controls/agent-runtime.md')).text();
+  const section = md.split(`\n## ${c.id} `)[1].split('\n## ')[0];
+  expect(section).toContain('\n- Failure response: To be specified.\n');
 });
 
 test.describe('/controls', () => {
