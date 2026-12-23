@@ -77,10 +77,12 @@ body {
 
 /* Cap the SVG at its natural width (--vb-w on the figure) so a wide well
    centres it rather than upscaling its text past 1:1. The bare hero frame opts
-   out (the host page sizes it). */
+   out (the host page sizes it). A group frame around the outermost nodes sits
+   6 units outside the viewBox: it is drawn over the canvas padding, not cut. */
 .diagram:not(.diagram--bare) .diagram-canvas svg {
   max-width: calc(var(--vb-w, 100000) * 1px);
   margin-inline: auto;
+  overflow: visible;
 }
 
 @media (max-width: 559px) {

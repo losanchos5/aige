@@ -5,5 +5,5 @@
 
 ## 2. Verificación
 - [x] 2.1 Capturas antes y después de cada diagrama que cambia
-- [ ] 2.2 Revisión de código y CI en verde
-- [ ] 2.3 Comprobación en producción
+- [x] 2.2 Revisión de código y CI en verde
+- [x] 2.3 Comprobación en producción
