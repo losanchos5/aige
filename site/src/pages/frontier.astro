@@ -199,7 +199,7 @@ const aiucNarrow = dotMatrix({ ...aiucBase, id: 'fr-aiuc-n', width: NARROW_WIDTH
   <PageHero variant="res" crumbs={crumbs} title={frontierHero.title} lede={frontierHero.lede} />
 
   <Section tone="plain" id="who" title="Who this route is for.">
-    <div class="well fr-who" data-pagefind-body>
+    <div class="well fr-who">
       {frontierOpening.map((p) => <p>{p}</p>)}
       <ul class="chips" aria-label="Written for">
         {frontierRoles.map((role) => <li class="chip">{role}</li>)}
@@ -228,7 +228,7 @@ const aiucNarrow = dotMatrix({ ...aiucBase, id: 'fr-aiuc-n', width: NARROW_WIDTH
             <EvalBoundary id="fr-eval-boundary" />
           </div>
         )}
-        <div class="prose fr-prose" data-pagefind-body>
+        <div class="prose fr-prose">
           {block.paragraphs.map((p) => (
             <p>
               <CitedText text={p} />
@@ -288,7 +288,7 @@ const aiucNarrow = dotMatrix({ ...aiucBase, id: 'fr-aiuc-n', width: NARROW_WIDTH
   </Section>
 
   <Section id="open-questions" title="Open questions.">
-    <div class="well fr-questions" data-pagefind-body>
+    <div class="well fr-questions">
       <ol class="fr-qlist">
         {frontierOpenQuestions.map((q) => <li>{q}</li>)}
       </ol>

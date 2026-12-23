@@ -93,7 +93,7 @@ const obligationName = (o: (typeof obligations)[number]) =>
   <PageHero variant="res" crumbs={crumbs} title={a.title} lede={a.lede} />
 
   <Section tone="plain" id="who" title="Who this is for.">
-    <div class="well au-who" data-pagefind-body>
+    <div class="well au-who">
       <p>{a.who}</p>
       <ul class="chips" aria-label="Written for">
         {a.roles.map((role) => <li class="chip">{role}</li>)}
@@ -116,7 +116,7 @@ const obligationName = (o: (typeof obligations)[number]) =>
     title="Three questions you bring."
     lede="Each one answered in brief here, and in full in the Body of Knowledge."
   >
-    <ol class="au-questions" data-pagefind-body>
+    <ol class="au-questions">
       {
         a.questions.map((q, i) => (
           <li class="au-q card-lum">
@@ -144,7 +144,7 @@ const obligationName = (o: (typeof obligations)[number]) =>
     title="Your route through the site."
     lede="In reading order: chapters at the section that matters, then the patterns, tools, templates, datasets and figures that turn them into work."
   >
-    <div class="au-route" data-pagefind-body>
+    <div class="au-route">
       {
         route.map((phase) => (
           <div class="au-phase">
@@ -167,7 +167,7 @@ const obligationName = (o: (typeof obligations)[number]) =>
   </Section>
 
   <Section id="this-week" title="Start this week.">
-    <ol class="au-week" data-pagefind-body>
+    <ol class="au-week">
       {
         a.thisWeek.map((w, i) => (
           <li>

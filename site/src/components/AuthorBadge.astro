@@ -32,7 +32,7 @@ const px = size === 'lg' ? 160 : 40;
 const src = `/images/author/jorge-garcia-aibar-${size === 'lg' ? 320 : 96}.webp`;
 ---
 
-<span class:list={['ab', `ab--${size}`, { 'ab--framed': framed }]}>
+<span class:list={['ab', `ab--${size}`, { 'ab--framed': framed }]} data-pagefind-ignore>
   {framed && <Painting id="morning-seine-giverny" crop="byline" sizes="(max-width: 540px) 92vw, 480px" eager highPriority={false} class="ab-paint" />}
   {/* Empty alt: the name sits right next to the photo, so the image adds nothing for a screen reader. */}
   <img class="ab-photo" src={src} width={px} height={px} alt="" decoding="async" fetchpriority={size === 'lg' ? 'high' : undefined} />
