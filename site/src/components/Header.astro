@@ -587,9 +587,9 @@ const isDirect = (group: NavGroup) => panelItems(group).length === 0;
       linear-gradient(
         to top,
         rgba(var(--card-veil), 0.86) 0,
-        rgba(var(--card-veil), 0.78) 96px,
-        rgba(var(--card-veil), 0.32) 190px,
-        rgba(var(--card-veil), 0) 270px
+        rgba(var(--card-veil), 0.78) 6rem,
+        rgba(var(--card-veil), 0.32) 12rem,
+        rgba(var(--card-veil), 0) 17rem
       ),
       color-mix(in srgb, var(--band) calc(var(--veil) * 100%), transparent);
   }
@@ -605,12 +605,10 @@ const isDirect = (group: NavGroup) => panelItems(group).length === 0;
     outline: none;
   }
 
-  .nav-card:has(.nav-lead:focus-visible) {
+  .nav-card .nav-lead:focus-visible::after {
+    border-radius: var(--r-lg);
     outline: 2px solid var(--card-title);
     outline-offset: -4px;
-  }
-
-  .nav-card:has(.nav-lead:focus-visible)::after {
     box-shadow: inset 0 0 0 2px rgb(var(--card-veil));
   }
 

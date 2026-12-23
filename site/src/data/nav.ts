@@ -423,7 +423,11 @@ const reference = nav.find((group) => group.id === 'reference')!;
 reference.sections = referenceGroups.map(([label, labels]) => ({
   id: label.toLowerCase().replace(/[^a-z]+/g, '-'),
   label,
-  items: labels.map((name) => reference.items.find((item) => item.label === name)!),
+  items: labels.map((name) => {
+    const item = reference.items.find((i) => i.label === name);
+    if (!item) throw new Error(`nav.ts: no Reference item "${name}"`);
+    return item;
+  }),
 }));
 
 // Off-site project links.

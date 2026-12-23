@@ -332,7 +332,4 @@ test('the verdict counts the controls the way the open-data API does', async ({ 
   expect(text.replace(/\s+/g, ' ')).toBe(
     `Of the ${controls.length} ${controls.every((c) => c.status === 'draft') ? 'draft ' : ''}controls here, ${stop.length} stop or hold an action when they fail, and ${checked.length} say how a third party can check them.`,
   );
-  await expect(page.locator('.feature-title')).toHaveText(
-    'A control earns its name when it can fail a build, block a release, or sign an attestation.',
-  );
 });

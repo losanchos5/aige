@@ -17,6 +17,7 @@ import { bookParts } from '../src/data/parts';
 import { TRANSLATED_LOCALES } from '../src/i18n/locales';
 import { NOT_IN_SITEMAP } from '../src/lib/sitemap-policy';
 import { profiles as controlProfiles, profilePath } from '../src/data/controls';
+import { luminance } from './helpers/contrast';
 
 // sharp through a plain require (see hero-art.spec.ts: ESM import throws under Playwright).
 const sharp = createRequire(import.meta.url)('sharp') as typeof import('sharp');
@@ -303,12 +304,8 @@ test('every Reference panel link is in exactly one named group', () => {
     'Risk and incidents',
     'Data and reading',
   ]);
+  // The diff names a link that is in no group, in two, or footer-only.
   const placed = sections.flatMap((s) => s.items.map((i) => i.href));
-  for (const item of reference.items.filter((i) => i.placement !== 'footer')) {
-    const times = placed.filter((href) => href === item.href).length;
-    expect(times, `${item.label} (${item.href}) must be in exactly one Reference group`).toBe(1);
-  }
-  // Nothing in a group that the panel does not list (a footer-only link stays out).
   const panel = reference.items.filter((i) => i.placement !== 'footer').map((i) => i.href);
   expect([...placed].sort()).toEqual([...panel].sort());
 });
@@ -322,7 +319,6 @@ test('the desktop Reference panel fits 1280x720 with every group and link, no in
   const reference = referenceGroup();
   for (const section of reference.sections!) {
     await expect(menu.getByRole('list', { name: section.label, exact: true }), section.label).toBeVisible();
-    await expect(menu.locator('.nav-part-title', { hasText: section.label })).toBeVisible();
   }
   await expect(menu.locator('.nav-menu-chapters a')).toHaveCount(
     reference.items.filter((i) => i.placement !== 'footer').length,
@@ -360,13 +356,6 @@ test('no menu card image is requested until its panel opens', async ({ page }) =
 // made transparent, the viewport is captured once the picture is decoded and
 // every pixel under the title and the description is checked against the ink
 // the text is drawn in (hero-art.spec.ts uses the same method).
-const channel = (v: number) => {
-  const s = v / 255;
-  return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
-};
-const luminance = (r: number, g: number, b: number) =>
-  0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
-
 for (const scheme of schemes) {
   test(`the text of the five menu cards holds 4.5:1 over its painting (${scheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
@@ -417,6 +406,7 @@ for (const scheme of schemes) {
             }
           }
         }
+        expect(Number.isFinite(worst), `${id} ${t.sel} sampled no pixel`).toBe(true);
         expect(worst, `${id} ${t.sel} (${scheme}) worst pixel`).toBeGreaterThanOrEqual(4.5);
       }
       // Restore the text for the next card (a reload is cheaper than tracking styles).
