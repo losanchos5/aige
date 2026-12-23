@@ -215,7 +215,8 @@ Los perfiles `data-admission-and-privacy` (`AIGE-CTL-DATA-NNN`, de 8 a 12 contro
 vacíos. Cada control SHALL ser `derived` (o `specified` si cumple ese nivel) y MUST reformular
 material existente del sitio: `derivedFrom` MUST nombrar al menos un slug de patrón o id de esquema
 de registro publicado que el control reformula, y la derivación MUST NOT añadir requisitos que ese
-material (el patrón, el esquema o el capítulo nombrado) no contiene. Los mapeos MUST usar solo ids
+material (el patrón, el esquema o el capítulo nombrado) no contiene, salvo lo que entre por una
+revisión externa aceptada, que el changelog del perfil MUST citar. Los mapeos MUST usar solo ids
 presentes en `frameworks.ts`, `threats.ts`, la lista de controles ISO/IEC 42001 y el índice público
 de AIUC-1; las referencias MUST reutilizar filas existentes de `sources/SOURCES.md` o secciones del
 Body of Knowledge.

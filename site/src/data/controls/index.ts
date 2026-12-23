@@ -36,8 +36,9 @@
 // (`observationExamples`) and a page title and description of their own;
 // `derived` controls restate material the site already publishes (a seed from
 // ./tool-agent-controls.ts, or a pattern, record schema or chapter named in
-// `derivedFrom`) and add nothing that material does not say; `stub` controls
-// are skeletons with open questions.
+// `derivedFrom`) and add nothing that material does not say, except what an
+// accepted outside review adds, which the profile changelog cites; `stub`
+// controls are skeletons with open questions.
 //
 // Every reference resolves: pattern slugs (./patterns.ts), seeds
 // (./tool-agent-controls.ts), `derivedFrom` sources (./patterns.ts,
