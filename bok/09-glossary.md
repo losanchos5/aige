@@ -83,7 +83,8 @@ ratio](/bok/fairness-and-explainability#the-four-fifths-rule-and-the-adverse-imp
 
 **AESIA.** Spain's Agencia Española de Supervisión de Inteligencia Artificial, a state agency based
 in A Coruña whose statute was approved by Royal Decree 729/2023, created to act as Spain's national
-supervisory authority for the AI Act [1]. See [ch. 21, Spain: AESIA, the sandbox and a
+supervisory authority for the AI Act [1]. The bill that would have named it the main market
+surveillance authority lapsed in October 2026 [146]. See [ch. 21, Spain: AESIA, the sandbox and a
 bill](/bok/ai-laws-worldwide#spain-aesia-the-sandbox-and-a-bill). (ch. 08, 21)
 
 **Agent (agentic AI).** An AI system that acts (browses, executes code, calls APIs, moves data or
@@ -2322,3 +2323,4 @@ Runtime Controls & Observability](/bok/the-stack#layer-04-runtime-controls--obse
 [143] Responsible Scaling Policy, Version 3.4 (effective 2026-07-08; capability-threshold table, Risk Reports, Appendix B on AI Safety Levels). Anthropic. 2026-07-08. https://www-cdn.anthropic.com/files/4zrzovbb/website/0bacdc8440ea96e62a8766d99ebe1d4eea6d5f3a.pdf (verified: primary)
 [144] Preparedness Framework, Version 2 (last updated 2025-04-15; Tracked Categories, High and Critical thresholds, Safeguards Reports, Safety Advisory Group). OpenAI. 2025-04-15. https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf (verified: primary)
 [145] Frontier Safety Framework, Version 3.1 (Critical and Tracked Capability Levels, security and deployment mitigations, annual review). Google DeepMind. 2026-04-17. https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/strengthening-our-frontier-safety-framework/frontier-safety-framework_3-1.pdf (verified: primary)
+[146] Iniciativa 121/000096, Proyecto de Ley Orgánica para el buen uso y la gobernanza de la inteligencia artificial (result of the procedure "Caducado", read 2026-12-23; dissolution of the Cortes by Real Decreto 806/2026 of 5 October 2026). Congreso de los Diputados. 2026-12-23. https://www.congreso.es/es/busqueda-de-iniciativas?p_p_id=iniciativas&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_iniciativas_mode=mostrarDetalle&_iniciativas_legislatura=XV&_iniciativas_id=121%2F000096 (verified: primary)

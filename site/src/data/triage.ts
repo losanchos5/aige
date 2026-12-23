@@ -1835,11 +1835,11 @@ export const noteRules: readonly NoteRule[] = [
     id: 'marking-grace',
     kind: 'info',
     when: { q: 'art50', in: ['synthetic'] },
-    reason: 'Generative systems already on the market before 2026-08-02 have until 2026-12-02 to mark their outputs.',
+    reason: 'Generative systems already on the market before 2026-08-02 had until 2026-12-02 to mark their outputs and must now do so.',
     article: 'Art. 111(4)',
     section: 'Transparency cases (Article 50)',
     basis: [
-      'generative systems already on the market before that date have until 2 Dec 2026 to mark outputs',
+      'generative systems already on the market before that date had until 2 Dec 2026 to mark outputs',
     ],
     explain: 'The system generates synthetic content.',
   },

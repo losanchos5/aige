@@ -78,7 +78,7 @@ export function deadlinesIcs(lang: DeadlinesLang): string {
 export function deadlinesRecord() {
   return {
     notice:
-      'Indicative summary of the EU AI Act application dates after the Digital Omnibus (Regulation (EU) 2026/1744). Not legal advice. The Spanish AI bill is a bill in parliament, not law.',
+      'Indicative summary of the EU AI Act application dates after the Digital Omnibus (Regulation (EU) 2026/1744). Not legal advice. The Spanish AI bill lapsed in October 2026 and is not law.',
     asOf: AI_ACT_TIMELINE_AS_OF,
     reviewBy: AI_ACT_TIMELINE_REVIEW_BY,
     version: site.bokVersion,

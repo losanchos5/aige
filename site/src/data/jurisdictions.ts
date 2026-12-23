@@ -480,15 +480,8 @@ export const jurisdictions: readonly Jurisdiction[] = [
   {
     code: 'ES',
     name: 'Spain',
-    status: 'bill',
+    status: 'voluntary',
     instruments: [
-      {
-        name: 'Draft bill for the good use and governance of AI (first reading 11 March 2025)',
-        date: '2025-03-11',
-        status: 'bill',
-        url: 'https://www.lamoncloa.gob.es/consejodeministros/referencias/paginas/2025/20250311-referencia-rueda-de-prensa-ministros.aspx',
-        verified: 'primary',
-      },
       {
         name: 'Royal Decree 817/2023, AI regulatory sandbox',
         date: '2023-11-09',
@@ -498,16 +491,24 @@ export const jurisdictions: readonly Jurisdiction[] = [
       },
       {
         name: 'AESIA guides from the sandbox pilot',
-        date: '2026-09-24',
+        date: '2026-12-23',
         status: 'voluntary',
         url: 'https://aesia.digital.gob.es/es/guias',
         verified: 'primary',
         note: 'Living page; the date is the check date, not the publication date.',
       },
+      {
+        name: 'Bill for an organic law on the good use and governance of AI (file 121/000096)',
+        date: '2026-10-06',
+        status: 'lapsed',
+        url: 'https://www.congreso.es/es/busqueda-de-iniciativas?p_p_id=iniciativas&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_iniciativas_mode=mostrarDetalle&_iniciativas_legislatura=XV&_iniciativas_id=121%2F000096',
+        verified: 'primary',
+        note: 'Lapsed with the dissolution of the Cortes (Royal Decree 806/2026, BOE 2026-10-06); the date is that of the dissolution.',
+      },
     ],
     summary:
-      'The EU AI Act applies; the national bill that sets sanctions and allocates supervisors to AESIA and sector authorities was not adopted as of the check date, while the sandbox and 16 non-binding guides are live.',
-    asOf: AS_OF,
+      'The EU AI Act applies; the national bill that would have set sanctions and allocated supervisors to AESIA and sector authorities lapsed with the dissolution of the Cortes in October 2026, so Spain\'s own AI-specific regime is the sandbox and 16 non-binding AESIA guides.',
+    asOf: '2026-12-23',
     anchor: `${CH}#spain-aesia-the-sandbox-and-a-bill`,
   },
   {
