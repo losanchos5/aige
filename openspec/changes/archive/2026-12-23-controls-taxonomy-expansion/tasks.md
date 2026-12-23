@@ -60,7 +60,7 @@ memoria (cada afirmación con URL leída y fecha), tests bajo la skill `test-aud
 ## 8. Cierre
 
 - [x] 8.1 Verificar que cada una de las 18 familias tiene al menos tres controles y que ningún id publicado antes del cambio ha desaparecido o cambiado de perfil
-- [ ] 8.2 Verificar en producción, tras la última fusión, `/controls/families`, `/api/v1/controls.json`, `/oscal/catalog.json` y el servidor MCP, y avisar a la sesión de herramientas de los ids y campos nuevos
+- [x] 8.2 Verificar en producción, tras la última fusión, `/controls/families`, `/api/v1/controls.json`, `/oscal/catalog.json` y el servidor MCP. Hecho el 2026-12-23. A la sesión de herramientas no se le avisó: lee los ids y los campos nuevos de la API. Los filtros `family` y `actor` del servidor MCP llegan con su próximo despliegue
 
 ## 9. Fase 1b: perfil `high-risk-provider` (añadido el 2026-11-28; se entrega tras la fase 1)
 

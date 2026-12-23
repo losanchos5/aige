@@ -76,5 +76,5 @@
 
 ## 6. Tras el merge
 
-- [ ] 6.1 Comprobar producción: `/for/certifications` responde 200, tiene las 84 anclas `cert-` y el
+- [x] 6.1 Comprobar producción: `/for/certifications` responde 200, tiene las 84 anclas `cert-` y el
       enlace desde `/role/competencies` resuelve.
