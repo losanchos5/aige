@@ -84,6 +84,10 @@ const SOURCE_BY_PATH = new Map<string, readonly string[]>([
   // Block b-nav-shell (navigation and site shell): the methodology page states
   // the versions and DOIs from site.ts.
   ['/about/methodology', ['src/pages/about/methodology.astro', 'src/data/site.ts']],
+  // Block listings-readiness: the independence statement, and the privacy page
+  // that names the contact address from site.ts.
+  ['/about/independence', ['src/pages/about/independence.astro']],
+  ['/privacy', ['src/pages/privacy.astro', 'src/data/site.ts']],
   // Block b-c23-agents: the /agents hub routes into chapter 23 and reads the
   // runtime tool categories from the stack data.
   [
@@ -165,6 +169,10 @@ const SOURCE_BY_PATH = new Map<string, readonly string[]>([
       'src/data/nist-ai-rmf.ts',
     ],
   ],
+  [
+    '/resources/frontier-framework-changes',
+    ['src/pages/resources/frontier-framework-changes.astro', 'src/data/frontier-changes.ts'],
+  ],
   // The "<A> vs <B>" comparison pages, dated by the files that also date their byline.
   ['/resources/crosswalk/iso-42001-vs-eu-ai-act', comparisonSourceFiles('iso-42001-vs-eu-ai-act')],
   ['/resources/crosswalk/nist-ai-rmf-vs-iso-42001', comparisonSourceFiles('nist-ai-rmf-vs-iso-42001')],
@@ -196,6 +204,7 @@ const SOURCE_BY_PATH = new Map<string, readonly string[]>([
   ],
   ['/resources/tools', ['src/pages/resources/tools.astro', 'src/data/stack.ts']],
   ['/role', ['src/pages/role.astro', 'src/data/role.ts', 'src/data/maturity.ts']],
+  ['/role/competencies', ['src/pages/role/competencies.astro', 'src/data/competencies.ts', 'src/data/role.ts']],
   // The layer matrix on /stack also counts obligations, patterns, controls,
   // path nodes and workflows per layer.
   [

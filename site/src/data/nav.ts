@@ -126,6 +126,11 @@ export const nav: NavGroup[] = [
         description: 'What an AI Governance Engineer does: seven workflows, skills, market.',
       },
       {
+        label: 'Competency matrix',
+        href: '/role/competencies',
+        description: 'Seven workflows by four rungs: what a person can own, with the evidence.',
+      },
+      {
         label: 'The Stack',
         href: '/stack',
         description: 'Five layers, one evidence chain: the reference architecture.',
@@ -257,6 +262,11 @@ export const nav: NavGroup[] = [
         description: 'Three frontier safety frameworks mapped to NIST AI RMF and ISO/IEC 42001.',
       },
       {
+        label: 'Frontier framework changes',
+        href: '/resources/frontier-framework-changes',
+        description: 'Version history of the three frontier safety frameworks and what changed between versions.',
+      },
+      {
         label: 'National DPIA lists',
         href: '/resources/dpia-lists',
         description: 'The GDPR Art. 35(4) lists by country, read for AI and mapped to Annex III.',
@@ -357,9 +367,20 @@ export const nav: NavGroup[] = [
         description: 'How sources are chosen and tagged, dates kept current and errors corrected.',
       },
       {
+        label: 'Independence',
+        href: '/about/independence',
+        description: 'Who pays for the site, what ties its author has and how paid work is announced.',
+      },
+      {
         label: 'Contribute',
         href: '/contribute',
         description: 'Propose a control, an implementation, a mapping or a correction; how review works.',
+      },
+      {
+        label: 'Privacy',
+        href: '/privacy',
+        description: 'What the site, the newsletter and the MCP server collect, and how to delete it.',
+        placement: 'footer',
       },
     ],
   },

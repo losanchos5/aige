@@ -399,10 +399,10 @@ export const figures: readonly FigureDef[] = [
       'AI governance instruments in rising order of force, from principles and soft law through voluntary and harmonised standards to the treaty and the law, with the links the chapter traces between them, as of 2026-09-24. Build each control once and tag it with every instrument it serves, because standards support and do not confer. Drawn from chapter 22.',
     alt: 'AI governance instruments in rising order of force, from principles to binding law, with the definition, lifecycle and presumption links between them.',
     description:
-      'In rough order of force, weakest first, as of 2026-09-24. Principles and soft law (the OECD AI Principles, the UNESCO Recommendation, the G7 Hiroshima Code of Conduct and the EU High-Level Expert Group guidelines) set the target and the shared vocabulary. Standards and frameworks (the NIST AI RMF, the ISO/IEC 42001 family and the IEEE 7000 series) are voluntary; ISO/IEC 42001 is certifiable, evidences a management system and confers no AI Act presumption of conformity. The NIST AI RMF adapts the OECD lifecycle and dimensions. Harmonised standards, written by CEN-CENELEC JTC 21 on a Commission request, give a presumption of conformity under Article 40 only once their reference is cited in the Official Journal; the chapter found none cited. The Council of Europe Framework Convention (CETS No. 225) binds the Parties that ratify it and is not in force; the EU AI Act is binding law and recalls the HLEG principles in recital 27. The OECD definition of an AI system, the Convention\'s Article 2 and the AI Act\'s Article 3(1) use near-identical wording. The engineering rule: build each control once, tag it with every instrument it serves and generate each instrument\'s view from the tags.',
+      'In rough order of force, weakest first, as of 2026-09-24 (harmonised-standards status re-read 2026-12-23). Principles and soft law (the OECD AI Principles, the UNESCO Recommendation, the G7 Hiroshima Code of Conduct and the EU High-Level Expert Group guidelines) set the target and the shared vocabulary. Standards and frameworks (the NIST AI RMF, the ISO/IEC 42001 family and the IEEE 7000 series) are voluntary; ISO/IEC 42001 is certifiable, evidences a management system and confers no AI Act presumption of conformity. The NIST AI RMF adapts the OECD lifecycle and dimensions. Harmonised standards, written by CEN-CENELEC JTC 21 on a Commission request, give a presumption of conformity under Article 40 only once their reference is cited in the Official Journal; the only one cited, since 14 October 2026, is EN 18286, which the Commission presents as the Article 17 standard. The Council of Europe Framework Convention (CETS No. 225) binds the Parties that ratify it and is not in force; the EU AI Act is binding law and recalls the HLEG principles in recital 27. The OECD definition of an AI system, the Convention\'s Article 2 and the AI Act\'s Article 3(1) use near-identical wording. The engineering rule: build each control once, tag it with every instrument it serves and generate each instrument\'s view from the tags.',
     placements: [{ chapter: 'principles-and-standards', section: 'A short lineage of AI soft law', at: 'head' }],
     pages: ['/resources/frameworks'],
-    // Statuses (Convention not in force, no OJ citation): re-check with chapter 22.
+    // Statuses (Convention not in force, only EN 18286 OJ-cited): re-check with chapter 22.
     asOf: '2026-09-24',
     reviewBy: '2027-03-24',
   },
@@ -483,10 +483,10 @@ export const figures: readonly FigureDef[] = [
     id: 'jurisdiction-tiles',
     title: 'AI laws by jurisdiction',
     caption:
-      'Twenty jurisdictions as equal tiles in rough geographic order, shaded by how binding their AI-specific regime is, with the US states and New York City in an inset, as of 2026-09-24. Find each jurisdiction you operate in, then read its section for the trigger, the clock and the enforcer. Drawn from chapter 21.',
-    alt: 'Twenty jurisdictions as equal tiles in rough geographic layout, shaded by how binding their AI-specific regime is, as of 2026-09-24.',
+      'Twenty jurisdictions as equal tiles in rough geographic order, shaded by how binding their AI-specific regime is, with the US states and New York City in an inset, as of 2026-09-24 (Spain as of 2026-12-23). Find each jurisdiction you operate in, then read its section for the trigger, the clock and the enforcer. Drawn from chapter 21.',
+    alt: 'Twenty jurisdictions as equal tiles in rough geographic layout, shaded by how binding their AI-specific regime is, as of 2026-09-24 (Spain as of 2026-12-23).',
     description:
-      'Twenty jurisdictions, one equal tile each, in rough geographic order, as of 2026-09-24. Binding, horizontal (a statute in force that applies across sectors): the European Union, South Korea, Japan (a promotional act with no penalties) and Italy. Binding, targeted (rules limited to a use, a sector, a class of developer or the public sector): the United States federal agencies, Canada\'s directive, China\'s departmental rules and, in the United States inset, California, Colorado, Illinois, New York, Texas, Utah and New York City. Voluntary (frameworks and guidance with no penalty attached): the United Kingdom, India, Singapore and Australia. Bill (not law yet): Brazil and Spain\'s national AI bill. The status is a reading aid, not legal advice; the table lists each jurisdiction\'s main instrument and its key date.',
+      'Twenty jurisdictions, one equal tile each, in rough geographic order, as of 2026-09-24 (Spain as of 2026-12-23). Binding, horizontal (a statute in force that applies across sectors): the European Union, South Korea, Japan (a promotional act with no penalties) and Italy. Binding, targeted (rules limited to a use, a sector, a class of developer or the public sector): the United States federal agencies, Canada\'s directive, China\'s departmental rules and, in the United States inset, California, Colorado, Illinois, New York, Texas, Utah and New York City. Voluntary (frameworks and guidance with no penalty attached): the United Kingdom, India, Singapore, Australia and Spain (guidance; its national AI bill lapsed in October 2026). Bill (not law yet): Brazil. The status is a reading aid, not legal advice; the table lists each jurisdiction\'s main instrument and its key date.',
     placements: [{ chapter: 'ai-laws-worldwide', section: 'The landscape at a glance', at: 'head' }],
     pages: ['/ai-governance'],
     kind: 'data-viz',
@@ -494,7 +494,7 @@ export const figures: readonly FigureDef[] = [
     asOf: '2026-09-24',
     reviewBy: '2026-12-24',
     data: {
-      caption: 'AI-specific regime by jurisdiction, as of 2026-09-24',
+      caption: 'AI-specific regime by jurisdiction, as of 2026-09-24 (Spain as of 2026-12-23)',
       columns: ['Jurisdiction', 'Tile', 'Status', 'Main instrument', 'Key date'],
       rows: [
         ['South Korea', 'KOR', 'Binding, horizontal', 'Basic Act on the Development of AI and the Establishment of a Foundation for Trust (Act No. 20676, as amended by Act No. 21311)', '2026-01-22'],
@@ -513,12 +513,12 @@ export const figures: readonly FigureDef[] = [
         ['India', 'IND', 'Voluntary', 'India AI Governance Guidelines', '2025-11-05'],
         ['United Kingdom', 'GBR', 'Voluntary', 'A pro-innovation approach to AI regulation: government response', '2024-02-06'],
         ['Italy', 'ITA', 'Binding, horizontal', 'Law No. 132 of 23 September 2025 on artificial intelligence', '2025-10-10'],
-        ['Spain', 'ESP', 'Bill', 'Draft bill for the good use and governance of AI (first reading 11 March 2025)', '2025-03-11'],
+        ['Spain', 'ESP', 'Voluntary', 'AESIA guides from the sandbox pilot', '2026-12-23'],
         ['Singapore', 'SGP', 'Voluntary', 'Model AI Governance Framework for Agentic AI (v1.5)', '2026-05-20'],
         ['Australia', 'AUS', 'Voluntary', 'National AI Plan', '2025-12'],
         ['European Union', 'EU', 'Binding, horizontal', 'Regulation (EU) 2024/1689 (AI Act), as amended by Regulation (EU) 2026/1744', '2024-08-01'],
       ],
-      source: 'Chapter 21 and site/src/data/jurisdictions.ts, as of 2026-09-24',
+      source: 'Chapter 21 and site/src/data/jurisdictions.ts, as of 2026-09-24 (Spain as of 2026-12-23)',
     },
   },
   {

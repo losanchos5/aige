@@ -125,15 +125,24 @@ Every setting comes from the environment; invalid values stop the process at sta
   later is served by name anyway (`/schemas/<name>.v1.json` is tried). Run `npm run catalogue`
   after adding a schema or template; `test/resources.test.ts` fails until you do.
 - **Privacy.** Logs are JSON lines: method, path, status, duration and, when the client sends them,
-  the `Mcp-Method` and `Mcp-Name` headers (a tool or resource name). No IP address, user agent,
-  request body or tool argument is logged. The rate limiter keys clients by an HMAC of their
+  the `Mcp-Protocol-Version`, `Mcp-Method` and `Mcp-Name` headers. The last two are logged only when
+  they hold a known method or one of this server's tool names; a resource address or any other text
+  is written as `[other]`. For a POST to `/mcp` they add, from the body, the
+  JSON-RPC method (`rpc`), the tool a `tools/call` names (`tool`) and the name and version the client
+  announces in `initialize` (`client`, `clientVersion`). Each is checked against a list of known
+  values or a strict pattern and written as `[other]` if it fails; nothing else from the body is
+  read into the log. A client can mark its own traffic with `?tag=<label>` on the URL (lowercase
+  letters, digits and hyphens, up to 24 characters; logged as `tag`), so an operator can leave
+  their own use out when counting. The tag is not a secret: anyone can send it, so a count that
+  leaves a tag out is a lower bound. The client address, the user agent and what was asked (tool
+  arguments, search text, the resource read) are never logged. The rate limiter keys clients by an HMAC of their
   address with a secret drawn at start-up, drops each entry when its window closes and forgets
   everything on restart. A client past its limit is logged once per window, not on every refused
   request.
 - **Stateless.** No sessions, no storage, no background jobs. Any number of replicas can run side by
   side; each keeps its own cache and its own rate-limit table.
-- **Routes.** `POST /mcp` (MCP), `GET /healthz` (liveness and cache counters; never calls the site,
-  never host-checked, never rate limited), `GET /` (a discovery document).
+- **Routes.** `POST /mcp` (MCP), `GET /healthz` (liveness and cache counters; `503` while
+  `/mcp` is at `MAX_CONCURRENT_REQUESTS`; never calls the site, never host-checked, never rate limited), `GET /` (a discovery document).
 
 ## Run it locally
 
@@ -207,7 +216,7 @@ server's log at three files of 10 MB:
 services:
   aige-mcp:
     build: ./tools/mcp-server
-    image: aige-mcp:0.6.0
+    image: aige-mcp:0.6.2
     restart: unless-stopped
     init: true
     read_only: true
@@ -263,6 +272,26 @@ mcp.aigovernanceengineer.com {
 
 After a deploy, check `curl -s https://mcp.aigovernanceengineer.com/healthz` and list the tools
 from a client. Nothing here needs a secret.
+
+## Registry entry
+
+`server.json` is the entry for the official MCP Registry (name `com.aigovernanceengineer/reference`,
+one streamable-http remote). Its `version` must follow the server version in `src/server.ts`;
+`npm test` fails when they differ.
+
+The registry verifies the domain through
+`https://aigovernanceengineer.com/.well-known/mcp-registry-auth`, which holds the public key. The
+private key stays outside the repository. To publish, from `tools/mcp-server`, with `key.pem` being
+that Ed25519 private key (mcp-publisher v1.8.9 takes it as a flag; it ignores the
+`MCP_PRIVATE_KEY` variable some docs mention):
+
+```bash
+HEX="$(openssl pkey -in key.pem -noout -text | sed -n '/priv:/,/pub:/p' | sed '1d;$d' | tr -d ' :\n')"
+mcp-publisher login http --domain aigovernanceengineer.com --private-key "$HEX"
+mcp-publisher publish
+```
+
+First published on 2026-11-18 as `com.aigovernanceengineer/reference` 0.6.1.
 
 ## Licence and attribution
 

@@ -152,7 +152,7 @@ export const GET: APIRoute = async (context) => {
       page(
         'EU AI Act deadlines',
         '/resources/ai-act-deadlines',
-        `What applies when under the EU AI Act after the Digital Omnibus (Regulation (EU) 2026/1744): ${aiActMilestones.length} dated milestones with the articles they switch on, what the Omnibus moved, and the Spanish supervisor (AESIA), sandbox and national AI bill (not yet law). Updated by milestone; also in Spanish at /es/resources/ai-act-deadlines, with JSON and ICS downloads. Indicative, not legal advice.`,
+        `What applies when under the EU AI Act after the Digital Omnibus (Regulation (EU) 2026/1744): ${aiActMilestones.length} dated milestones with the articles they switch on, what the Omnibus moved, and the Spanish supervisor (AESIA), sandbox and national AI bill (lapsed in October 2026). Updated by milestone; also in Spanish at /es/resources/ai-act-deadlines, with JSON and ICS downloads. Indicative, not legal advice.`,
       ),
       page(
         'Frameworks',
@@ -178,6 +178,11 @@ export const GET: APIRoute = async (context) => {
         'Frontier safety crosswalk',
         '/resources/frontier-safety-crosswalk',
         'Three published frontier safety frameworks (Anthropic RSP, OpenAI Preparedness Framework, Google DeepMind Frontier Safety Framework) mapped to NIST AI RMF and ISO/IEC 42001 across 13 governance dimensions. A coverage map, not a conformity claim. Also as .csv and .json.',
+      ),
+      page(
+        'Frontier framework changes',
+        '/resources/frontier-framework-changes',
+        "The published versions of the same three frontier safety frameworks, each with its date and file hash, and the material changes between consecutive versions, described from the text of the documents. Not exhaustive, and no claim about any lab's conduct. Also as .csv and .json.",
       ),
       described('/resources/dpia-lists', 'National DPIA lists and the EU AI Act'),
       page(
@@ -252,6 +257,16 @@ export const GET: APIRoute = async (context) => {
       ),
       page('OpenAPI description', '/api/v1/openapi.json', 'The /api/v1 datasets described as OpenAPI.'),
       page(
+        'OSCAL catalog of the open controls (JSON)',
+        '/oscal/catalog.json',
+        'OSCAL 1.2.3 catalog of the open controls, grouped by control profile. One OSCAL profile per control profile is at /oscal/profiles/<profile>.json.',
+      ),
+      page(
+        'OSCAL mapping of the controls (JSON)',
+        '/oscal/mappings/controls.json',
+        'OSCAL 1.2.3 mapping collection of the controls to the frameworks of the controls crosswalk. Illustrative, not a claim of conformity.',
+      ),
+      page(
         'Glossary (JSON)',
         '/glossary.json',
         'Every term with its definition, chapter references and page URL, as JSON.',
@@ -259,7 +274,7 @@ export const GET: APIRoute = async (context) => {
       page(
         'MCP server: how to connect',
         '/mcp',
-        'How to connect Claude, Claude Code or any MCP client to the public read-only server, and the ten tools it offers.',
+        'How to connect Claude, Claude Code or any MCP client to the public read-only server, and the twelve tools it offers.',
       ),
       linkLine(
         'Remote MCP server (read-only)',
@@ -293,6 +308,11 @@ export const GET: APIRoute = async (context) => {
     section('Interactive views', [
       described('/stack', 'The stack'),
       described('/role', 'The role'),
+      page(
+        'Competency matrix',
+        '/role/competencies',
+        "A competency matrix for the AI governance engineer: the seven workflows of the role by four rungs of the career ladder in chapter 06, each cell with what a person can own and the evidence that shows it. The author's model, not an industry standard.",
+      ),
       described('/path', 'The learning path'),
       page(
         'Discipline map',
@@ -389,9 +409,19 @@ export const GET: APIRoute = async (context) => {
       described('/about/changelog', 'Changelog'),
       described('/about/contributors', 'Contributors'),
       described(
+        '/about/independence',
+        'Independence',
+        'Who pays for the site, what ties its author has and what paid work he may do in the field.',
+      ),
+      described(
         '/contribute',
         'Contribute to open AI controls',
         'How to contribute to the open controls and research notes: issue forms for a control review, a mapping or a correction, and how review works.',
+      ),
+      described(
+        '/privacy',
+        'Privacy',
+        'What the site, the newsletter and the MCP server collect, who receives it, how long it is kept and how to delete it.',
       ),
     ]),
   ];

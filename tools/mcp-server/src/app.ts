@@ -1,7 +1,7 @@
 // app.ts: the HTTP surface. One Hono app with:
 //   POST /mcp      the MCP endpoint (Streamable HTTP, stateless; 2025-era
 //                  clients are served by the SDK's stateless legacy leg)
-//   GET  /healthz  liveness and cache statistics (no upstream call)
+//   GET  /healthz  liveness and cache statistics, 503 while /mcp is at its cap (no upstream call)
 //   GET  /         a small discovery document
 // Guards, in order: Host allowlist (DNS-rebinding guard, all routes but
 // /healthz), CORS (public, read-only, no credentials), Origin allowlist on /mcp
@@ -10,6 +10,7 @@
 // revision 2025-06-18, and one POST of 100 messages would count as one request
 // against the rate limit) and a cap on the requests handled at once.
 
+import type { HttpBindings } from '@hono/node-server';
 import { getConnInfo } from '@hono/node-server/conninfo';
 import { createMcpHandler, type McpHttpHandler } from '@modelcontextprotocol/server';
 import { Hono, type Context } from 'hono';
@@ -30,7 +31,7 @@ export interface AppDeps {
 }
 
 export interface App {
-  app: Hono;
+  app: Hono<{ Bindings: HttpBindings }>;
   handler: McpHttpHandler;
   limiter: RateLimiter;
   close(): Promise<void>;
@@ -45,10 +46,53 @@ const EXPOSED_HEADERS = [
   'Retry-After',
 ];
 
-/** A value from a client header that is safe to log (tool names, method names, our own URIs). */
+/** A protocol version from a client header, safe to log. */
 function loggable(value: string | undefined): string | undefined {
   if (value === undefined) return undefined;
   return /^[A-Za-z0-9_./:#-]{1,120}$/.test(value) ? value : '[other]';
+}
+
+/** A client header logged only as a member of a closed list: a resource URI or free text would say what was asked. */
+function listed(value: string | undefined, list: ReadonlySet<string>): string | undefined {
+  if (value === undefined) return undefined;
+  return list.has(value) ? value : '[other]';
+}
+
+const RPC_METHODS: ReadonlySet<string> = new Set([
+  'initialize',
+  'ping',
+  'tools/list',
+  'tools/call',
+  'resources/list',
+  'resources/templates/list',
+  'resources/read',
+  'subscriptions/listen',
+  'notifications/initialized',
+  'notifications/cancelled',
+]);
+const TOOLS: ReadonlySet<string> = new Set(TOOL_NAMES);
+const CLIENT_TEXT = /^[A-Za-z0-9 _./:()+@-]{1,64}$/;
+const TAG = /^[a-z0-9-]{1,24}$/;
+
+type BodyLog = { rpc?: string; tool?: string; client?: string; clientVersion?: string };
+
+/** The only parts of a POST body that may reach the log: each is from a closed list or a strict pattern. */
+function bodyLog(body: string, kind: 'batch' | 'listen' | 'other'): BodyLog {
+  if (kind === 'batch') return { rpc: '[batch]' };
+  try {
+    const msg = JSON.parse(body) as { method?: unknown; params?: { name?: unknown; clientInfo?: { name?: unknown; version?: unknown } } };
+    if (msg.method === undefined) return {};
+    const out: BodyLog = { rpc: typeof msg.method === 'string' && RPC_METHODS.has(msg.method) ? msg.method : '[other]' };
+    if (msg.method === 'tools/call') out.tool = typeof msg.params?.name === 'string' && TOOLS.has(msg.params.name) ? msg.params.name : '[other]';
+    if (msg.method === 'initialize') {
+      const text = (v: unknown): string => (typeof v === 'string' && CLIENT_TEXT.test(v) ? v : '[other]');
+      out.client = text(msg.params?.clientInfo?.name);
+      out.clientVersion = text(msg.params?.clientInfo?.version);
+    }
+    return out;
+  } catch {
+    return {};
+  }
 }
 
 function hostOf(header: string | undefined): string | null {
@@ -76,30 +120,8 @@ export function messageKind(body: string): 'batch' | 'listen' | 'other' {
   }
 }
 
-/** The body passed through, calling `done` once when it ends, fails or is cancelled. */
-function untilDone(body: ReadableStream<Uint8Array>, done: () => void): ReadableStream<Uint8Array> {
-  const reader = body.getReader();
-  return new ReadableStream<Uint8Array>({
-    async pull(controller) {
-      try {
-        const chunk = await reader.read();
-        if (chunk.done) {
-          done();
-          controller.close();
-        } else {
-          controller.enqueue(chunk.value);
-        }
-      } catch (error) {
-        done();
-        controller.error(error);
-      }
-    },
-    cancel(reason) {
-      done();
-      return reader.cancel(reason);
-    },
-  });
-}
+/** How long an answer may stall, on top of FETCH_TIMEOUT_MS, before its connection is closed. */
+const IDLE_RESPONSE_MS = 60_000;
 
 export function createApp(deps: AppDeps): App {
   const { config, data, logger } = deps;
@@ -136,20 +158,26 @@ export function createApp(deps: AppDeps): App {
     return peer ?? 'unknown';
   };
 
-  const app = new Hono();
+  const app = new Hono<{ Bindings: HttpBindings }>();
 
-  // Access log: no IP, no user agent, no body, no arguments.
+  // What the /mcp handler read from each POST body, for the access log.
+  const bodyLogs = new WeakMap<Request, BodyLog>();
+
+  // Access log: no IP, no user agent, no arguments; of the body only bodyLog()'s fields.
   app.use('*', async (c, next) => {
     const started = performance.now();
     await next();
+    const tag = c.req.query('tag');
     const fields = {
       method: c.req.method,
       path: c.req.path,
       status: c.res.status,
       ms: Math.round(performance.now() - started),
-      mcpMethod: loggable(c.req.header('mcp-method')),
-      mcpName: loggable(c.req.header('mcp-name')),
+      mcpMethod: listed(c.req.header('mcp-method'), RPC_METHODS),
+      mcpName: listed(c.req.header('mcp-name'), TOOLS),
       protocol: loggable(c.req.header('mcp-protocol-version')),
+      ...bodyLogs.get(c.req.raw),
+      ...(tag !== undefined && TAG.test(tag) ? { tag } : {}),
     };
     if (c.req.path === '/healthz') logger.debug('request', fields);
     else logger.info('request', fields);
@@ -208,7 +236,13 @@ export function createApp(deps: AppDeps): App {
     let longLived = false;
     if (c.req.method === 'POST') {
       // The body is at most MAX_BODY_BYTES here (bodyLimit ran first); the SDK reads the original.
-      const kind = messageKind(await c.req.raw.clone().text());
+      // An upload that aborts must not fail the request here: the SDK answers it.
+      const text = await c.req.raw
+        .clone()
+        .text()
+        .catch(() => '');
+      const kind = messageKind(text);
+      bodyLogs.set(c.req.raw, bodyLog(text, kind));
       if (kind === 'batch') {
         return c.json(jsonRpcError(-32600, 'JSON-RPC batch requests are not supported; send one message per POST.'), 400);
       }
@@ -221,42 +255,41 @@ export function createApp(deps: AppDeps): App {
       logger.debug('busy', { path: c.req.path, inFlight });
       return c.json(jsonRpcError(-32000, 'Server busy; retry in 1 s.'), 503);
     }
-    let released = longLived;
-    const release = (): void => {
-      if (!released) {
-        released = true;
+    // Freed on the response's own close event, which fires however the request
+    // ends: answered, HEAD (Hono never reads its body) or a client that leaves.
+    // A client that stops reading is cut off.
+    // shortcut: a pipelined request still queued when its client leaves keeps its
+    // slot; Caddy never pipelines, so free on the socket close too if served without it.
+    const { outgoing } = c.env;
+    if (!longLived && !outgoing.destroyed) {
+      inFlight += 1;
+      outgoing.once('close', () => {
         inFlight -= 1;
-      }
-    };
-    if (!longLived) inFlight += 1;
-    let response: Response;
-    try {
-      response = await handler.fetch(c.req.raw);
-    } catch (error) {
-      release();
-      throw error;
+      });
+      outgoing.setTimeout(config.fetchTimeoutMs + IDLE_RESPONSE_MS);
     }
+    const response = await handler.fetch(c.req.raw);
     const headers = new Headers(response.headers);
     for (const [key, value] of c.res.headers) {
       if (!headers.has(key)) headers.set(key, value);
     }
     if (!headers.has('cache-control')) headers.set('Cache-Control', 'no-store');
-    // An SSE answer is still being produced after fetch() returns: the request
-    // counts as in progress until its body ends or the client goes away.
-    const body = response.body ? untilDone(response.body, release) : null;
-    if (!body) release();
-    return new Response(body, { status: response.status, statusText: response.statusText, headers });
+    return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
   });
 
-  app.get('/healthz', (c) =>
-    c.json({
-      status: 'ok',
-      name: SERVER_NAME,
-      version: SERVER_VERSION,
-      uptimeSeconds: Math.round((Date.now() - startedAt) / 1000),
-      upstream: data.upstream.getStats(),
-    }),
-  );
+  app.get('/healthz', (c) => {
+    const busy = inFlight >= config.maxConcurrentRequests;
+    return c.json(
+      {
+        status: busy ? 'busy' : 'ok',
+        name: SERVER_NAME,
+        version: SERVER_VERSION,
+        uptimeSeconds: Math.round((Date.now() - startedAt) / 1000),
+        upstream: data.upstream.getStats(),
+      },
+      busy ? 503 : 200,
+    );
+  });
 
   app.get('/', (c) =>
     c.json({
