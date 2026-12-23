@@ -170,7 +170,7 @@ test.describe('comparison pages', () => {
     const crosswalk = html('/resources/crosswalk');
     for (const c of comparisons) {
       const page = html(comparisonPath(c));
-      const start = page.indexOf('data-pagefind-body');
+      const start = page.indexOf('res-page cmp');
       const main = page.slice(start, page.indexOf('</main>', start));
       const hrefs = internalHrefs(main);
       const obligationLinks = hrefs.filter((h) => h.startsWith('/obligations/'));
@@ -449,7 +449,7 @@ test.describe('comparison pages: In short, pillar link, OG card, Markdown twin',
   test('each page links the /ai-governance pillar and has its own OG card', () => {
     for (const c of comparisons) {
       const page = html(comparisonPath(c));
-      const start = page.indexOf('data-pagefind-body');
+      const start = page.indexOf('res-page cmp');
       const main = page.slice(start, page.indexOf('</main>', start));
       expect(main, c.slug).toMatch(/data-pillar-link[\s\S]*?href="\/ai-governance"/);
 

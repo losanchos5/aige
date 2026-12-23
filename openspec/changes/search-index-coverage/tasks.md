@@ -5,7 +5,7 @@
 - [x] 1.4 Test de cobertura y de cinco búsquedas de ejemplo
 
 ## 2. Verificación
-- [x] 2.1 Build local: páginas indexadas y tamaño del índice, antes y después (674 a 699
+- [x] 2.1 Build local: páginas indexadas y tamaño del índice, antes y después (674 a 697
       páginas; 7,1 a 7,7 MB)
 - [ ] 2.2 Revisión de código y CI en verde
 - [ ] 2.3 Tras fusionar: las cinco búsquedas en producción
