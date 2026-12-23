@@ -207,7 +207,7 @@ const jsonLd = [
   </PageHero>
 
   <div class="container res-page">
-    <article class="gt-body" data-pagefind-body>
+    <article class="gt-body">
       <div class="prose">
         <p class="gt-def"><CitedText text={definition} /></p>
       </div>
@@ -398,7 +398,7 @@ const jsonLd = [
             </div>
             {neighbourhood && <TermNeighbourhood chart={neighbourhood} />}
             {related.length > 0 && (
-              <ul class="gt-related">
+              <ul class="gt-related" data-pagefind-ignore>
                 {related.map((other) => (
                   <li>
                     <a href={other.url}>{other.term}</a>

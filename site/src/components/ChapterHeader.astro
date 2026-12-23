@@ -103,14 +103,14 @@ if (updated) metaBits.push({ text: site.license });
   <h1 data-pagefind-meta="title">{title}</h1>
   {
     byline && (
-      <div class="ch-byline">
+      <div class="ch-byline" data-pagefind-ignore>
         <AuthorBadge placement="chapter" lang={lang} framed />
       </div>
     )
   }
   {
     metaBits.length > 0 && (
-      <ul class="ch-meta">
+      <ul class="ch-meta" data-pagefind-ignore>
         {metaBits.map((bit) => (
           <li>
             {bit.datetime ? (

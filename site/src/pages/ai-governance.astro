@@ -244,7 +244,7 @@ if (emitDiagramScript) Astro.locals.diagramScript = true;
           </ul>
         </details>
 
-        <article class="prose" data-pagefind-body>
+        <article class="prose">
           <ChapterHeader title={h1} summary={answer} />
           <p class="byline" data-testid="byline">
             <AuthorBadge placement="chapter">
@@ -286,7 +286,7 @@ if (emitDiagramScript) Astro.locals.diagramScript = true;
           <Fragment set:html={segments[3]} />
         </article>
 
-        <footer class="pillar-foot">
+        <footer class="pillar-foot" data-pagefind-ignore>
           <p class="pillar-licence">
             This work is licensed under <a href={site.licenseUrl}>{site.license}</a>. You may share
             and adapt it provided you give appropriate credit, link to the licence and indicate

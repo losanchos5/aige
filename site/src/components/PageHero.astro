@@ -33,9 +33,12 @@ interface Props {
   variant?: 'page' | 'res';
   /** Page language, for the breadcrumb landmark's name. */
   lang?: string;
+  /** Search weight of the title (Pagefind default 7): raises a landing that a
+      swarm of short child pages would otherwise outrank for its own name. */
+  weight?: number;
 }
 
-const { title, lede, crumbs, related, variant = 'page', lang = 'en' } = Astro.props;
+const { title, lede, crumbs, related, variant = 'page', lang = 'en', weight } = Astro.props;
 
 const landing = variant === 'page';
 ---
@@ -52,12 +55,12 @@ const landing = variant === 'page';
           </div>
         )
       }
-      <h1 class="hero-title">{title}</h1>
+      <h1 class="hero-title" data-pagefind-weight={weight}>{title}</h1>
       {lede && <p class="hero-lede">{lede}</p>}
       <slot name="lede" />
       {
         related && (
-          <p class="hero-related">
+          <p class="hero-related" data-pagefind-ignore>
             <a href={related.href}>{related.label}</a>
           </p>
         )
