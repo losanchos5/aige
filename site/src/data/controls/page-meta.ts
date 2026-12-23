@@ -38,6 +38,31 @@ export const PAGE_META: Readonly<Record<string, ProfilePageMeta>> = {
     description:
       'An open control profile for AI systems in use: deployment decision, staged rollout, monitoring, incident clocks, deactivation and retirement. Draft v0.1.',
   },
+  'gpai-and-frontier-models': {
+    seoTitle: 'GPAI and frontier model controls',
+    description:
+      'An open control profile for providers of general-purpose AI models: documentation, copyright, and systemic-risk safety and security. Draft v0.1.',
+  },
+  'high-risk-provider': {
+    seoTitle: 'High-risk AI provider controls',
+    description:
+      'An open control profile for providers of high-risk AI systems: risk management, technical requirements, conformity and incident reporting. Draft v0.1.',
+  },
+  'transparency-rights-and-fairness': {
+    seoTitle: 'AI transparency, rights and fairness controls',
+    description:
+      'An open control profile for what people are told about an AI system, what they can ask for and contest, and how unequal treatment is tested. Draft v0.1.',
+  },
+  'governance-programme': {
+    seoTitle: 'AI governance programme controls',
+    description:
+      'An open control profile for the AI programme of an organisation: governance, inventory, risk and impact assessment, third parties and AI literacy. Draft v0.1.',
+  },
+  'ai-security': {
+    seoTitle: 'AI system security controls',
+    description:
+      'An open control profile for the security of an AI system itself: threat model, training data and model integrity, weights, inference, red teaming. Draft v0.1.',
+  },
 };
 
 /** The page metadata of a profile; throws for a profile with none, so a new profile fails the build until it has its own. */

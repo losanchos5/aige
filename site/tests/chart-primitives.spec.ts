@@ -1191,7 +1191,7 @@ test('treemap: tile areas are proportional to the obligations per instrument, no
   const groupOf = new Map(groups.flatMap((g) => g.items.map((it) => [it.name, g.label])));
   const total = (g: (typeof groups)[number]) => g.items.reduce((a, it) => a + it.value, 0);
   const LAYOUTS = [
-    { layout: 'wide' as const, width: 760, plotHeight: 520 },
+    { layout: 'wide' as const, width: 760, plotHeight: 560 },
     { layout: 'narrow' as const, width: NARROW_WIDTH, plotHeight: 560 },
   ];
   for (const { layout, width, plotHeight } of LAYOUTS) {
@@ -1726,4 +1726,30 @@ test('a linked label or row carries the same name as the mark it goes with', () 
   const miniLinks = mini.filter((n) => n.tag === 'a').map((n) => n.name);
   expect(miniLinks.length).toBeGreaterThan(0);
   for (const name of miniLinks) expect(cells, name).toContain(name);
+});
+
+test('a flow chart may opt past nine nodes a column and into short ribbon titles and whole-pixel ribbons, and no default changes', () => {
+  const extra = Array.from({ length: 7 }, (_, i) => ({ id: `x${i}`, column: 'f', label: `Clause ${i}` }));
+  const input = {
+    ...base,
+    id: 'ch-x',
+    title,
+    desc,
+    ...flowInput,
+    nodes: [...flowNodes, ...extra],
+    links: [...flowLinks, ...extra.map((n) => ({ from: 'ev', to: n.id, value: 1 }))],
+  };
+  const paths = (svg: string) => [...svg.matchAll(/<path d="([^"]+)"[^>]*><title>([^<]*)<\/title>/g)].map((m) => ({ d: m[1], title: m[2] }));
+  const decimals = /\d\.\d/;
+  // The ceiling is the chart's own: ten nodes pass with maxNodes and still throw without it.
+  expect(() => flow(input)).toThrow(/at most 9 fit/);
+  const plain = flow({ ...input, maxNodes: 10 });
+  const compact = flow({ ...input, maxNodes: 10, roundRibbons: true, rowNames: 'short' });
+  expect(paths(plain.svg).some((p) => decimals.test(p.d))).toBe(true);
+  expect(paths(compact.svg).every((p) => !decimals.test(p.d))).toBe(true);
+  // The default title names both ends in full with the unit; the short one as printed, without it.
+  expect(paths(plain.svg).map((p) => p.title)).toContain('Evals to ISO/IEC 42001 Annex A: 4 pairs');
+  expect(paths(compact.svg).map((p) => p.title)).toContain('Evals to ISO 42001: 4');
+  expect(compact.table).toEqual(plain.table);
+  expect(Buffer.byteLength(compact.svg)).toBeLessThan(Buffer.byteLength(plain.svg));
 });

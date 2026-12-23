@@ -1,5 +1,5 @@
 // controls/evaluation-environment.ts: the Evaluation Environment Control
-// Profile, v0.2 (draft). The environment a model or agent is evaluated in is
+// Profile, v0.3 (draft). The environment a model or agent is evaluated in is
 // part of the system being evaluated: the harness, the tools and MCP servers it
 // can call, the credentials it holds, the network it can reach, the monitors
 // watching it and the handles that stop it. A result is only as good as the
@@ -38,7 +38,7 @@ export const evaluationEnvironmentProfile: ControlProfile = {
   slug: PROFILE,
   title: 'Evaluation Environment Control Profile',
   shortTitle: 'Evaluation environment',
-  version: '0.2',
+  version: '0.3',
   status: 'draft',
   reviewerStatus: 'open',
   summary:
@@ -46,7 +46,7 @@ export const evaluationEnvironmentProfile: ControlProfile = {
   scope:
     'Evaluation environments for models and agents, from the harness and the tools and MCP servers a run can call to the credentials it holds, the network it can reach and the records it leaves. The evaluation tasks, their scoring rubrics and the capabilities being measured are out of scope.',
   published: '2026-09-26',
-  updated: '2026-09-26',
+  updated: '2026-12-23',
   authors: ['jorge-garcia-aibar'],
   reviewers: [],
   changelog: [
@@ -59,6 +59,11 @@ export const evaluationEnvironmentProfile: ControlProfile = {
       version: '0.2',
       date: '2026-09-26',
       note: 'Six outlines promoted to specified, each with repeatable verification steps, evidence tied to a published schema, configuration-level implementation notes, an observation record and two illustrative example observations: 001 Authorization Boundary, 004 Tool and Action Mediation, 005 Monitoring Integrity, 007 Incident Evidence Preservation, 008 Harness and Configuration Attestation and 009 Evaluation Validity Checks. Every source they cite was re-opened on 2026-09-26. No control remains an outline: each promoted claim had a verified source. An adversarial content review the same day re-checked every quotation against its source, tightened four attributions and replaced the mappings that did not plainly fit (NIST AI RMF on 001, 004, 005, 007, 008 and 009; ISO/IEC 42001 on 008; OWASP on 009; three EU AI Act obligation rows on 005 and 007). Still open for technical review; no reviewer is credited yet.',
+    },
+    {
+      version: '0.3',
+      date: '2026-12-23',
+      note: 'The failure response of AIGE-CTL-EVAL-006 (Stop Conditions) is published as deny: its text already said that the gateway rejects every further call, and the machine-readable field said alert.',
     },
   ],
   issueTemplate: 'control-review.yml',
@@ -538,7 +543,7 @@ export const observationExamples: readonly ObservationExample[] = [
 /** Fields every control of this version shares. */
 const base = {
   profile: PROFILE,
-  version: '0.2',
+  version: '0.3',
   status: 'draft',
   reviewerStatus: 'open',
 } as const;
@@ -1062,7 +1067,7 @@ export const evaluationEnvironmentControls: readonly Control[] = [
       { artefact: 'Drill record: time to stop, and calls and writes after the trip', schemaId: 'control-observation', layer: 5 },
     ],
     failureResponse: {
-      effect: 'alert',
+      effect: 'deny',
       text: 'A stop condition that is met trips the per-agent breaker, so the gateway rejects every further call from that agent, and alerts the evaluator. A drill that finds calls or writes after the trip fails the control and blocks runs on that harness version until the path is closed.',
     },
     layer: 4,

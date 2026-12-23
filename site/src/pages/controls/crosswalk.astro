@@ -100,9 +100,9 @@ const flowChart = {
   asOf: CONTROLS_AS_OF,
 };
 const flowWide = flow({ ...flowChart, id: 'cw-flow-w', width: 640, layout: 'wide' });
-// The narrow rows are named as printed ("Agent runtime to AIUC-1: 14"): the
-// full framework names under every profile pass the 12 KB budget.
-const flowNarrow = flow({ ...flowChart, id: 'cw-flow-n', width: NARROW_WIDTH, layout: 'narrow', rowNames: 'short' });
+// Rows and ribbons are named as printed ("Agent runtime to AIUC-1: 14", set in
+// the profileFlow input): the full framework names pass the 12 KB budget.
+const flowNarrow = flow({ ...flowChart, id: 'cw-flow-n', width: NARROW_WIDTH, layout: 'narrow' });
 const otherCount = crosswalk.frameworks.length - FLOW_FRAMEWORKS;
 const flowCaption = `Each band is the mappings the controls of one profile make to one framework. The ${FLOW_FRAMEWORKS} frameworks with the most mappings are drawn by name${
   otherCount > 0 ? `, the other ${otherCount} together` : ''

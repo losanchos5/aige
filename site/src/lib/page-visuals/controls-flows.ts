@@ -5,10 +5,10 @@
 //   /controls            evidenceFlow: the evidence climbs the stack, a flow
 //                        from each control's home layer to the layer of every
 //                        artefact it leaves (one link unit = one artefact)
-//   /controls/crosswalk  profileFlow: the five profiles to the frameworks
+//   /controls/crosswalk  profileFlow: every profile to the frameworks
 //                        (one unit = one clause-and-control pair, a "mapping"
-//                        on the page), the eight largest frameworks drawn and
-//                        the rest grouped as "Other (N)"
+//                        on the page), the largest FLOW_FRAMEWORKS frameworks
+//                        drawn and the rest grouped as "Other (N)"
 //                        crosswalkIndex: framework x profile mapping counts
 //                        for the heat index (HTML, see ControlsCrosswalkIndex)
 //                        topClauses: the clauses with the most controls
@@ -88,8 +88,8 @@ export function evidenceFlow(rows: readonly Control[] = controls): Omit<SankeyIn
 
 // ---- /controls/crosswalk ----------------------------------------------------
 
-/** Frameworks drawn by name in the profile flow; the rest become "Other (N)". */
-export const FLOW_FRAMEWORKS = 8;
+/** Frameworks drawn by name in the profile flow; the rest become "Other (N)". Three: the narrow list (one row per profile and framework) is the binding layout, 11.2 KB at three and 12.4 KB at four of the 12288-byte budget; the wide SVG alone would hold six (12.1 KB; seven is 12.5 KB). Both layouts must draw the same table, so no per-layout cap. */
+export const FLOW_FRAMEWORKS = 3;
 /** Clauses in the most-covered lollipop. */
 export const TOP_CLAUSES = 15;
 
@@ -143,13 +143,13 @@ export function profileFlow(): Omit<SankeyInput, 'id' | 'title' | 'desc' | 'asOf
   const shown = ranked.slice(0, FLOW_FRAMEWORKS);
   const rest = ranked.slice(FLOW_FRAMEWORKS);
   const labels = new Set<string>();
-  const nodes: SankeyInput['nodes'] = profiles.map((p) => ({
-    id: `p-${p.slug}`,
-    column: 'profile',
-    label: p.shortTitle,
-    href: `#by-profile-${p.slug}`,
-  }));
+  const nodes: SankeyInput['nodes'] = profiles.map((p) => ({ id: `p-${p.slug}`, column: 'profile', label: p.shortTitle, href: `#by-profile-${p.slug}` }));
   const links: Link[] = [];
+  const addLinks = (to: string, value: (c: number) => number) => {
+    profiles.forEach((p, c) => {
+      if (value(c) > 0) links.push({ from: `p-${p.slug}`, to, value: value(c) });
+    });
+  };
   for (const r of shown) {
     const label = frameworkShort(r.fw);
     if (labels.has(label)) throw new Error(`controls-flows: two frameworks draw as "${label}"; add a short name`);
@@ -158,16 +158,11 @@ export function profileFlow(): Omit<SankeyInput, 'id' | 'title' | 'desc' | 'asOf
     // instrument and a threat catalogue): the register's carries its group.
     const name = r.obligation ? `${r.fw.name} (obligation register)` : r.fw.name;
     nodes.push({ id: `f-${r.fw.id}`, column: 'framework', label, name, href: `#${r.fw.id}` });
-    profiles.forEach((p, c) => {
-      if (r.values[c] > 0) links.push({ from: `p-${p.slug}`, to: `f-${r.fw.id}`, value: r.values[c] });
-    });
+    addLinks(`f-${r.fw.id}`, (c) => r.values[c]);
   }
   if (rest.length > 0) {
     nodes.push({ id: 'f-other', column: 'framework', label: `Other (${rest.length})`, name: `Other frameworks (${rest.length})`, href: '#frameworks' });
-    profiles.forEach((p, c) => {
-      const value = rest.reduce((n, r) => n + r.values[c], 0);
-      if (value > 0) links.push({ from: `p-${p.slug}`, to: 'f-other', value });
-    });
+    addLinks('f-other', (c) => rest.reduce((n, r) => n + r.values[c], 0));
   }
   return {
     columns: [
@@ -178,6 +173,12 @@ export function profileFlow(): Omit<SankeyInput, 'id' | 'title' | 'desc' | 'asOf
     links,
     unit: 'mappings',
     unitOne: 'mapping',
+    // One node per profile, past the default nine of a column; the SVG stays
+    // in the 12 KB budget with printed names in the ribbon titles and ribbons
+    // in whole pixels.
+    maxNodes: profiles.length,
+    rowNames: 'short',
+    roundRibbons: true,
     fromHeader: 'Profile',
     toHeader: 'Framework',
     valueHeader: 'Mappings',
