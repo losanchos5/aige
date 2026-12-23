@@ -15,9 +15,8 @@ seoTitle: "Why AI governance needs engineering now: the evidence"
 > at points in time, it arrives as a gate at the end, it mistakes framework mapping for a working
 > control, and it has no runtime data path. The evidence is concrete. An analysis of 1,997 US
 > AI-governance postings found observability platforms the most demanded skill, in 41% of postings
-> [8]. EN 18286, the quality-management-system standard, has been cited in the Official Journal
-> since 14 October 2026 and the Commission presents it as the Article 17 standard; no standard is
-> cited for Articles 8 to 15, so no Article 40 presumption is available for them from any standard
+> [8]. As of 2026-12-23 one harmonised standard is cited in the Official Journal, EN 18286 for
+> quality management, and none for Articles 8 to 15, so no Article 40 presumption covers those
 > [4][24]. The Digital Omnibus moved Annex III high-risk
 > obligations to 2 December 2027 [14][19], while GPAI enforcement went live on 2 August 2026 [15].
 

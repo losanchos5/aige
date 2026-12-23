@@ -4837,7 +4837,7 @@ export const obligations: readonly Obligation[] = [
     clause: 'EN 18286:2026',
     obligation: 'EN 18286:2026 quality management system for EU AI Act purposes',
     requirement:
-      'Quality-management-system requirements; cited in the Official Journal by Implementing Decision (EU) 2026/2274, which names no articles; the Commission presents it as the Art. 17 standard; no standard is cited for Arts. 8 to 15',
+      'Quality-management-system requirements; cited in the Official Journal by Implementing Decision (EU) 2026/2274, which does not name articles; the Commission presents it as the Art. 17 standard',
     artefact:
       'QMS processes run as pipeline stages; design and change-control evidence',
     layerN: [1, 5],

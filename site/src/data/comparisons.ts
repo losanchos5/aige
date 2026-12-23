@@ -289,7 +289,7 @@ export const comparisons: readonly ComparisonDef[] = [
     answer:
       'The EU AI Act is binding law, directly applicable in every Member State; it reaches providers, deployers, importers and distributors whose AI systems are placed on the EU market or whose output is used there. ISO/IEC 42001 is a voluntary, certifiable AI management-system standard for any organisation; its certificate confers no presumption of conformity with the Act.',
     canUse:
-      "Not on its own. A 42001 certificate evidences a management system; it is not a harmonised standard and confers no presumption of conformity with the Act. As of 2026-12-23 the only harmonised standard cited in the Official Journal is EN 18286, which the Commission presents as the Article 17 standard. The AIMS still helps: its risk, impact-assessment and documentation processes produce evidence the Act's duties ask for.",
+      "Not on its own. A 42001 certificate evidences a management system; it is not a harmonised standard and confers no presumption of conformity with the Act. As of 2026-12-23 the only one cited in the Official Journal is EN 18286. The AIMS still helps: its risk, impact-assessment and documentation processes produce evidence the Act's duties ask for.",
     startWith:
       'If your AI systems reach the EU market or their output is used there, start with the Act: its duties apply in stages, prohibitions and AI literacy since 2 February 2025 and Annex III high-risk duties from 2 December 2027. Add ISO/IEC 42001 for a certifiable management system around that work; it shares its clause structure with ISO/IEC 27001.',
     inShort:

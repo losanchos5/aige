@@ -1013,8 +1013,7 @@ generative](/bok/ai-defined#predictive-versus-generative). (ch. 11, 17)
 **Harmonised standard.** A European standard adopted on a Commission standardisation request. Under
 the AI Act, conformity with one whose reference is published in the Official Journal gives a
 presumption of conformity with the requirements it covers; publication by CEN-CENELEC alone does not
-[2]. As of 2026-12-23, the only one cited is EN 18286, which the Commission presents as the Article 17
-standard; none is cited for Articles 8 to 15 [10][147]. Contrast with [Common
+[2]. As of 2026-12-23 the only one cited is EN 18286; none is cited for Articles 8 to 15 [10][147]. Contrast with [Common
 specifications](/glossary/common-specifications) and [Harmonized Structure
 (ISO)](/glossary/harmonized-structure-iso). See [ch. 22, How presumption of conformity
 works](/bok/principles-and-standards#how-presumption-of-conformity-works). (ch. 08, 22)
@@ -1546,8 +1545,7 @@ Advisory Group that recommends while OpenAI Leadership decides. Version 2 is dat
 **Presumption of conformity.** The legal effect under AI Act Article 40: a high-risk system or GPAI
 model that conforms with OJ-cited harmonised standards is presumed to meet the requirements those
 standards cover, and no others [2]. As of 2026-12-23 no standard is cited for Articles 8 to 15, so no
-presumption is available for them from any standard; the only one cited is EN 18286, which the
-Commission presents as the Article 17 standard [10][147]. See [ch. 22, How presumption of conformity
+standard gives a presumption for them; the only one cited is EN 18286 [10][147]. See [ch. 22, How presumption of conformity
 works](/bok/principles-and-standards#how-presumption-of-conformity-works). (ch. 08, 22)
 
 **Privacy by design and by default.** The GDPR Article 25 duty to build data protection principles
