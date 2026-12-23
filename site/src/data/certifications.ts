@@ -139,7 +139,9 @@ const DAY_MS = 86_400_000;
 
 /** True for a YYYY-MM-DD string that is a real calendar day (2026-02-30 is not). */
 function isRealDate(v: unknown): v is string {
-  return typeof v === 'string' && ISO_DATE.test(v) && new Date(`${v}T00:00:00Z`).toISOString().slice(0, 10) === v;
+  if (typeof v !== 'string' || !ISO_DATE.test(v)) return false;
+  const d = new Date(`${v}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v;
 }
 
 /** Every problem with the list, as readable lines naming the entry. An empty list means it is sound. */
@@ -308,9 +310,9 @@ export const certifications: readonly Certification[] = [
     status: 'beta',
     statusNote: 'Beta applications closed 2026-10-22; beta runs 2026-11-10 to 2027-01-09; full launch stated as Q1 2027',
     lane: 'governance',
-    band: 'credential',
+    band: 'experience',
     requirementText: 'Active CGEIT, or six years of enterprise governance experience including at least one in AI',
-    requires: ['CGEIT'],
+    requires: [],
     issuerLevel: 'Advanced',
     price: 'USD 399 (beta exam bundle)',
     governanceDomain: null,

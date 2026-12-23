@@ -1,6 +1,7 @@
 ---
 /**
- * /for/certifications: a neutral overview of the personal certifications that
+ * /for/certifications: a map of the personal credentials around AI governance
+ * (data/certifications.ts), then a neutral overview of five that
  * bear on AI governance work (AIGP, ISO/IEC 42001 Lead Implementer and Lead
  * Auditor, ISACA AAISM and AAIA): who owns each scheme, what the owner says it
  * assesses, and how this body of knowledge relates to each. Only facts read on
@@ -210,7 +211,7 @@ const competencyCount = aigpDomains.reduce((n, d) => n + d.competencies.length, 
 
 const title = 'Certifications, neutrally';
 const summary =
-  'Who owns each AI governance certification, what the owner says it assesses, and how this open body of knowledge relates to it: facts checked on 24 Sep 2026, no ranking.';
+  'Who owns each AI governance certification, what the owner says it assesses, and how this open body of knowledge relates to it: every fact with its source and date, no ranking.';
 // The search title answers the comparison query (SXO-05, 2026-09-25 audit);
 // the H1 keeps the page's own title.
 const seoTitle = 'AI governance certifications compared: AIGP, ISO 42001';
@@ -233,11 +234,12 @@ const updated = gitDate('src/pages/for/certifications.astro');
 >
   <h2 id="how-to-read-this-page">How to read this page</h2>
   <p>
-    Five personal certifications bear on AI governance work. This page says who owns each scheme,
-    what the owner says it assesses, and how this body of knowledge relates to it. Every fact comes
-    from the scheme owner's own material, a standards body or EUR-Lex, read on 24 Sep 2026, and
-    carries a numbered source. The page does not rank the schemes, recommend one, or offer study
-    material. Schemes change (the AIGP blueprint, for one, is reviewed every year<sup
+    The map shows the personal credentials that bear on AI governance work, with a facts table that
+    gives the issuer's page and the date each one was read. Five of them are then described one by
+    one: who owns the scheme, what the owner says it assesses, and how this body of knowledge
+    relates to it. Those descriptions come from the scheme owner's own material, a standards body or
+    EUR-Lex, read on 24 Sep 2026, each fact with a numbered source. The page does not rank the
+    schemes, recommend one, or offer study material. Schemes change (the AIGP blueprint, for one, is reviewed every year<sup
       ><a class="cite" href={cite(1)}>1</a></sup
     >), so check the owner's page before you rely on a detail. For the field these schemes assess,
     see <a href="/ai-governance">AI governance, defined</a>.
@@ -327,8 +329,8 @@ const updated = gitDate('src/pages/for/certifications.astro');
   <div class="res-tablewrap">
     <table class="res-table ag-cert-table">
       <caption class="visually-hidden">
-        Five personal certifications: owner, what the owner says each assesses, and the closest part
-        of this body of knowledge
+        The five certifications described on this page: owner, what the owner says each assesses,
+        and the closest part of this body of knowledge
       </caption>
       <thead>
         <tr>
@@ -510,7 +512,10 @@ const updated = gitDate('src/pages/for/certifications.astro');
     ISACA's Advanced in AI Audit is open to candidates who hold an active CISA or a qualified
     designation from a published list, which includes CIA and several national CPA credentials.
     ISACA lists three domains: AI governance and risk, AI operations, and AI auditing tools and
-    techniques<sup><a class="cite" href={cite(10)}>10</a></sup>.
+    techniques<sup><a class="cite" href={cite(10)}>10</a></sup>. ISACA has two more AI credentials,
+    <a href="#cert-isaca-aair">Advanced in AI Risk (AAIR)</a> and <a href="#cert-isaca-aaig"
+      >Advanced in AI Governance (AAIG)</a
+    >: their status, requirements and price are in the facts table.
   </p>
   <p>
     <strong>How this body of knowledge relates.</strong> An auditor reads what Layer 05 of <a
