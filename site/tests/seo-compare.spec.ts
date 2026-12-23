@@ -351,13 +351,13 @@ test.describe('comparison pages: accuracy (round 3)', () => {
     }
   });
 
-  test('the EN 18286 answer cites a source for "not yet in the Official Journal"', () => {
+  test('the EN 18286 answer cites the Implementing Decision for its Official Journal citation', () => {
     const iso = comparisons.find((c) => c.slug === 'iso-42001-vs-eu-ai-act')!;
     const item = iso.faq.find((f) => f.a.includes('EN 18286'));
-    expect(item?.a).toContain('not yet published in the Official Journal');
-    expect(item?.sources?.map((s) => s.url)).toContain(
-      'https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation',
-    );
+    expect(item?.a).toContain('published in the Official Journal on 14 October 2026');
+    const urls = item?.sources?.map((s) => s.url);
+    expect(urls).toContain('https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation');
+    expect(urls).toContain('https://eur-lex.europa.eu/eli/dec_impl/2026/2274/oj/eng');
   });
 
   test('no "only" claim rests on a clause filed in passing, and the NIST gap names what is not mapped', () => {

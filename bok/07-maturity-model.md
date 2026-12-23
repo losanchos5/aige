@@ -165,7 +165,7 @@ schemes; the relationship is one of support and overlap, not equivalence.
 is operated, a Level 1-2 proof of *process*: that governance is documented, owned and reviewed. It
 says little about whether an **eval gate** blocks a build or whether evidence is machine-readable, the
 Level 4-5 properties. And it is not a harmonised standard: the certificate confers no presumption of
-conformity with the EU AI Act, because none is yet cited in the Official Journal [3]. Reaching Level 5
+conformity with the EU AI Act, because it is not cited in the Official Journal; the only cited standard is EN 18286, for the quality management system [3][6]. Reaching Level 5
 supports a 42001 audit by producing evidence continuously; it does not replace the certificate, and the
 certificate does not prove you are past Level 2. Whatever the scheme, run
 [an audit programme](/bok/governing-deployment#an-audit-programme-not-an-audit), not a single audit
@@ -215,6 +215,7 @@ Mappings are illustrative, not a claim of conformity.
 
 [1] "Best AI Governance Platforms in 2026: 14 Enterprise Vendors Compared" (vendor-published comparison of the 13 Magic Quadrant vendors plus its own product; most of the category "manages the program … without any runtime data path"). Kosmoy. 2026-07-10. https://www.kosmoy.com/resources/blog/best-ai-governance-platforms-2026/ (verified: secondary)
 [2] Top 10 for Agentic Applications 2026 (ASI03 Identity and Privilege Abuse; ASI10 Rogue Agents). OWASP GenAI Security Project. 2025-12-09. https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/ (verified: primary)
-[3] ISO/IEC 42001 certification is not yet a presumption of conformity with the EU AI Act (no harmonised standard cited in the OJ). Law & Technology. 2026. https://lawandtechnology.eu/en/iso-iec-42001-and-the-ai-act-why-certification-is-not-yet-a-presumption-of-conformity/ (verified: secondary)
+[3] ISO/IEC 42001 certification is not yet a presumption of conformity with the EU AI Act (ISO/IEC 42001 is not a harmonised standard). Law & Technology. 2026. https://lawandtechnology.eu/en/iso-iec-42001-and-the-ai-act-why-certification-is-not-yet-a-presumption-of-conformity/ (verified: secondary)
 [4] OWASP AI Maturity Assessment (AIMA), reported at v1.0 (Aug 2025); Secure Governance initiative. OWASP GenAI Security Project. 2025. https://genai.owasp.org/initiatives/ (verified: reported)
 [5] STAR for AI (three certification levels; Level 2 = third-party ISO/IEC 42001 + Valid-AI-ted; built on the AI Controls Matrix). Cloud Security Alliance. 2026. https://cloudsecurityalliance.org/star/ai (verified: primary)
+[6] Commission Implementing Decision (EU) 2026/2274 of 12 October 2026 on the harmonised standards for high-risk AI systems drafted in support of Regulation (EU) 2024/1689 (OJ L 2026/2274, 14.10.2026; in force on publication; annex cites EN 18286:2026 only). European Commission. 2026-10-12. https://eur-lex.europa.eu/eli/dec_impl/2026/2274/oj/eng (verified: primary)

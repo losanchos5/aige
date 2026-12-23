@@ -407,7 +407,7 @@ export const frameworks: readonly Framework[] = [
     issuer: 'NIST',
     url: 'https://www.nist.gov/itl/ai-risk-management-framework',
     summary:
-      'The AI Risk Management Framework 1.0 (January 2023; there is no 2.0). Voluntary and US-origin, it organises risk work into four functions (Govern, Map, Measure, Manage) that map cleanly onto the five-layer stack.',
+      'The AI Risk Management Framework 1.0 (January 2023; a 2.0 exists only as an initial public draft of December 2026). Voluntary and US-origin, it organises risk work into four functions (Govern, Map, Measure, Manage) that map cleanly onto the five-layer stack.',
   },
   {
     id: 'nist-ai-agent-standards',
@@ -991,7 +991,7 @@ export const frameworks: readonly Framework[] = [
     issuer: 'CEN-CENELEC',
     url: 'https://www.cencenelec.eu/news-events/news/2026/en-in-the-spotlight/2026-07-30-ai-quality-management/',
     summary:
-      'The Article 17 QMS standard, published July 2026 (the first JTC 21 AI Act standard to reach publication) but not yet cited in the Official Journal, so it carries no presumption of conformity.',
+      'The Article 17 QMS standard, published July 2026 (the first JTC 21 AI Act standard to reach publication) and cited in the Official Journal since 14 October 2026, so it gives a presumption of conformity for the Art. 17 requirements it covers and nothing else.',
   },
   {
     id: 'pren-18228',
@@ -4835,14 +4835,14 @@ export const obligations: readonly Obligation[] = [
     clause: 'EN 18286:2026',
     obligation: 'EN 18286:2026 quality management system for EU AI Act purposes',
     requirement:
-      'Quality-management-system requirements supporting Art. 17; published but not cited in the Official Journal, so it carries no presumption of conformity',
+      'Quality-management-system requirements supporting Art. 17; cited in the Official Journal by Implementing Decision (EU) 2026/2274, so applying it gives a presumption of conformity for the Art. 17 requirements it covers',
     artefact:
       'QMS processes run as pipeline stages; design and change-control evidence',
     layerN: [1, 5],
     anchor: CEN_ANCHOR,
     appliesStatus: 'voluntary',
-    appliesNote: 'Published July 2026; not cited in the Official Journal as of 2026-09-24',
-    reviewed: REVIEWED_V050,
+    appliesNote: 'Published July 2026; cited in the Official Journal on 2026-10-14; applying it is voluntary',
+    reviewed: '2026-12-23',
   },
   {
     id: 'AIGE-OBL-CEN-PREN18228',

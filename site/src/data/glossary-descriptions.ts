@@ -67,7 +67,7 @@ export const glossaryDescriptions: Readonly<Record<string, string>> = {
   dpia:
     'DPIA: the GDPR Article 35 Data Protection Impact Assessment of processing likely to result in high risk to individuals, kept as a versioned artefact.',
   'en-18286':
-    'EN 18286: the AI Act Article 17 QMS standard, published July 2026 but not cited in the Official Journal as of 2026-09-24, so no presumption of conformity.',
+    'EN 18286: the AI Act Article 17 QMS standard, published July 2026 and cited in the Official Journal on 14 Oct 2026; a presumption for Art. 17 only.',
   'equalised-odds':
     'Equalised odds: a group fairness criterion that holds when true-positive and false-positive rates are both equal across groups.',
   'evidence-record':

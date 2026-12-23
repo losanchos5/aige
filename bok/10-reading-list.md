@@ -55,8 +55,8 @@ tags, is on the site's resources page. No commercial study guide for any certifi
   safety and security chapter whose signatories commit to model evaluations. `https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai`
   (verified: primary) (audience: legal, engineering; jurisdiction: EU)
 - **Standardisation of the AI Act (European Commission)**: the Commission's own status page for the
-  harmonised standards that would grant a presumption of conformity; as of 2026-09-24, none is
-  OJ-cited. `https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation` (verified:
+  harmonised standards that grant a presumption of conformity; as of 2026-12-23, only EN 18286
+  (Art. 17) is OJ-cited. `https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation` (verified:
   primary) (audience: governance, legal; jurisdiction: EU)
 - **"ISO/IEC 42001 and the AI Act: why certification is not yet a presumption of conformity"**: the
   key relationship between the AIMS standard (and 42005/42006) and the Act. `https://lawandtechnology.eu/en/iso-iec-42001-and-the-ai-act-why-certification-is-not-yet-a-presumption-of-conformity/`

@@ -407,8 +407,9 @@ and an accountability framework (`Art. 17(1)`) [1]. It is proportionate to the p
 the Omnibus now spells out for SMEs and SMCs without lowering the required rigour, and SMEs without
 partner or linked enterprises may meet certain elements in a simplified way (`Arts. 17(2)`, `63`)
 [2]. Read as an engineer, the QMS is the pipeline plus its records: versioned policies, change
-control and the gates that run on every release. The Article 17 standard is published but not cited
-in the Official Journal, and ISO/IEC 42001 is not the Article 17 QMS (see
+control and the gates that run on every release. The Article 17 standard, EN 18286, has been cited
+in the Official Journal since 14 October 2026 [15], so applying it gives a presumption for the
+requirements it covers; ISO/IEC 42001 is not the Article 17 QMS (see
 [chapter 08](/bok/regulatory-map#what-is-not-harmonised-yet), and chapter 22 on
 [harmonised standards and the presumption of conformity](/bok/principles-and-standards#how-presumption-of-conformity-works)).
 Where the Act and the voluntary instruments overlap, and where they do not, is laid out topic by
@@ -771,3 +772,4 @@ Mappings are illustrative, not a claim of conformity.
 [12] Framework Act on the Development of Artificial Intelligence and the Establishment of a Foundation for Trust (인공지능 발전과 신뢰 기반 조성 등에 관한 기본법), Act No. 21311 as amended 20 Jan 2026, version in force 21 Jul 2026 (Art. 2(7) to (9) roles; Art. 4 reach; Arts. 31 to 36 duties and domestic representative). Korea Ministry of Government Legislation (law.go.kr). 2026-07-21. https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=282791 (verified: primary)
 [13] ISO/IEC 22989:2022, Artificial intelligence concepts and terminology (edition 1; AI stakeholder roles). ISO/IEC JTC 1/SC 42. 2022-07. https://www.iso.org/standard/74296.html (verified: primary)
 [14] Guidelines on transparency obligations for providers and deployers of AI systems (Art. 50; final text after the draft of 8 May 2026; obligations apply from 2 Aug 2026). European Commission. 2026-07-20. https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems (verified: primary)
+[15] Commission Implementing Decision (EU) 2026/2274 of 12 October 2026 on the harmonised standards for high-risk AI systems drafted in support of Regulation (EU) 2024/1689 (OJ L 2026/2274, 14.10.2026; in force on publication; annex cites EN 18286:2026 only). European Commission. 2026-10-12. https://eur-lex.europa.eu/eli/dec_impl/2026/2274/oj/eng (verified: primary)

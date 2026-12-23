@@ -133,9 +133,11 @@ export interface ComparisonDef {
 // #art_<n>), NIST AI 100-1, AI 600-1, the framework page and the crosswalks
 // page in bok/22-principles-and-standards.md [9][23][24][30], ISO/IEC 42006 in
 // the same chapter [42], ISO/IEC 42001 and 23894 and the EN 18286 notice in
-// crosswalk.ts, and the Commission's AI Act standardisation page, the source
-// of "no harmonised standard is cited in the Official Journal" in
-// bok/08-regulatory-map.md [20] and bok/09-glossary.md [10].
+// crosswalk.ts, and the Commission's AI Act standardisation page and the
+// Implementing Decision (EU) 2026/2274 it links, the sources of "EN 18286 is
+// the only harmonised standard cited in the Official Journal" in
+// bok/08-regulatory-map.md [20][121] and bok/09-glossary.md [10][146]. The NIST
+// SI RMF 2.0 draft is bok/22-principles-and-standards.md [62].
 const AI_ACT = 'https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng';
 const AI_ACT_TEXT: SourceRef = { label: 'Regulation (EU) 2024/1689, consolidated text', url: AI_ACT };
 const art = (n: string): SourceRef => ({
@@ -155,6 +157,10 @@ const EC_STANDARDISATION: SourceRef = {
   label: 'European Commission: Standardisation of the AI Act',
   url: 'https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation',
 };
+const EC_DECISION_2274: SourceRef = {
+  label: 'Implementing Decision (EU) 2026/2274 (harmonised standards, EN 18286:2026)',
+  url: 'https://eur-lex.europa.eu/eli/dec_impl/2026/2274/oj/eng',
+};
 const ISO_42001: SourceRef = { label: 'ISO/IEC 42001:2023', url: 'https://www.iso.org/standard/42001' };
 const ISO_42006: SourceRef = { label: 'ISO/IEC 42006:2025', url: 'https://www.iso.org/standard/44546.html' };
 const ISO_23894: SourceRef = { label: 'ISO/IEC 23894:2023', url: 'https://www.iso.org/standard/77304.html' };
@@ -163,6 +169,10 @@ const NIST_600_1: SourceRef = { label: 'NIST AI 600-1', url: 'https://doi.org/10
 const NIST_PAGE: SourceRef = {
   label: 'NIST: AI Risk Management Framework',
   url: 'https://www.nist.gov/itl/ai-risk-management-framework',
+};
+const NIST_SI_RMF_DRAFT: SourceRef = {
+  label: 'NIST SP 2400-101 ipd: Super Intelligence Risk Management Framework (SI RMF 2.0), initial public draft',
+  url: 'https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf',
 };
 const NIST_CROSSWALKS: SourceRef = {
   label: 'NIST AIRC: crosswalks',
@@ -246,7 +256,7 @@ export const glance: Readonly<Record<string, GlanceFacts>> = {
     artefacts:
       'Four functions (Govern, Map, Measure, Manage) in 19 categories and their subcategories, used as control metadata; a current and a target profile, with the gap between them as the action plan.',
     dates:
-      '1.0 published 2023-01-26; there is no 2.0. A formal review was foreseen by 2028, and as of 2026-09-24 NIST states that 1.0 is being revised, with no revised version published.',
+      '1.0 published 2023-01-26; a 2.0 exists only as an initial public draft of 2026-12-09, titled Super Intelligence Risk Management Framework (SI RMF 2.0), open to comments before 2027-02-08. A formal review was foreseen by 2028.',
     read: [
       {
         label: '22. NIST AI RMF 1.0 in depth',
@@ -264,7 +274,7 @@ export const glance: Readonly<Record<string, GlanceFacts>> = {
       scope: [NIST_100_1],
       certifiable: [NIST_100_1],
       artefacts: [NIST_100_1],
-      dates: [NIST_100_1, NIST_PAGE],
+      dates: [NIST_100_1, NIST_PAGE, NIST_SI_RMF_DRAFT],
     },
   },
 };
@@ -279,7 +289,7 @@ export const comparisons: readonly ComparisonDef[] = [
     answer:
       'The EU AI Act is binding law, directly applicable in every Member State; it reaches providers, deployers, importers and distributors whose AI systems are placed on the EU market or whose output is used there. ISO/IEC 42001 is a voluntary, certifiable AI management-system standard for any organisation; its certificate confers no presumption of conformity with the Act.',
     canUse:
-      "Not on its own. A 42001 certificate evidences a management system; it is not a harmonised standard and confers no presumption of conformity with the Act. As of 2026-09-24 no harmonised standard is cited in the Official Journal. The AIMS still helps: its risk, impact-assessment and documentation processes produce evidence the Act's duties ask for.",
+      "Not on its own. A 42001 certificate evidences a management system; it is not a harmonised standard and confers no presumption of conformity with the Act. As of 2026-12-23 the only harmonised standard cited in the Official Journal is EN 18286, for Article 17. The AIMS still helps: its risk, impact-assessment and documentation processes produce evidence the Act's duties ask for.",
     startWith:
       'If your AI systems reach the EU market or their output is used there, start with the Act: its duties apply in stages, prohibitions and AI literacy since 2 February 2025 and Annex III high-risk duties from 2 December 2027. Add ISO/IEC 42001 for a certifiable management system around that work; it shares its clause structure with ISO/IEC 27001.',
     inShort:
@@ -304,13 +314,13 @@ export const comparisons: readonly ComparisonDef[] = [
     faq: [
       {
         q: 'Does ISO 42001 certification give a presumption of conformity with the EU AI Act?',
-        a: 'No. Only harmonised European standards whose references are published in the Official Journal (Article 40) and common specifications the Commission adopts by implementing act (Article 41) give a presumption of conformity, to the extent they cover the requirements. ISO/IEC 42001 is neither. As of 2026-09-24 no harmonised standard had been cited at all.',
-        sources: [art('40'), art('41'), EC_STANDARDISATION],
+        a: 'No. Only harmonised European standards whose references are published in the Official Journal (Article 40) and common specifications the Commission adopts by implementing act (Article 41) give a presumption of conformity, to the extent they cover the requirements. ISO/IEC 42001 is neither. As of 2026-12-23 the only harmonised standard cited is EN 18286, for Article 17, so the presumption exists for the quality management system only.',
+        sources: [art('40'), art('41'), EC_STANDARDISATION, EC_DECISION_2274],
       },
       {
         q: 'Is ISO 42001 the quality management system of Article 17?',
-        a: 'No. ISO/IEC 42001 is an AI management-system standard, not the Article 17 quality management system the Act asks of high-risk providers. The standard written for Article 17 is EN 18286:2026, published by CEN-CENELEC in July 2026. Its reference is not yet published in the Official Journal (checked 2026-09-24), so it gives no presumption of conformity yet.',
-        sources: [art('17'), EN_18286, EC_STANDARDISATION],
+        a: 'No. ISO/IEC 42001 is an AI management-system standard, not the Article 17 quality management system the Act asks of high-risk providers. The standard written for Article 17 is EN 18286:2026, published by CEN-CENELEC in July 2026. Its reference was published in the Official Journal on 14 October 2026 (Implementing Decision (EU) 2026/2274), so a provider that applies it is presumed to conform with the Article 17 requirements it covers, and with nothing else; applying it is voluntary.',
+        sources: [art('17'), EN_18286, EC_STANDARDISATION, EC_DECISION_2274],
       },
       {
         q: 'When do the EU AI Act high-risk duties apply?',
@@ -332,7 +342,7 @@ export const comparisons: readonly ComparisonDef[] = [
     startWith:
       'Start with the NIST AI RMF to organise risk work: it is voluntary, non-sector-specific, and its four functions and 19 categories give you identifiers to tag controls with. Move to ISO/IEC 42001 when you need a certificate as proof of a working management system; the same identifiers then feed its Statement of Applicability.',
     inShort:
-      'The NIST AI RMF and ISO/IEC 42001 are both voluntary, and only ISO/IEC 42001 is certifiable. The NIST AI RMF 1.0 (NIST AI 100-1, 26 January 2023) is a US-origin risk framework, non-sector-specific and use-case agnostic, organised in four functions (Govern, Map, Measure and Manage) and 19 categories. There is no 2.0; NIST states that 1.0 is being revised. ISO/IEC 42001 is the international AI management-system standard: certification bodies audit organisations against clauses 4 to 10 and a Statement of Applicability over the Annex A controls, under ISO/IEC 42006. NIST hosts a crosswalk from the RMF to ISO/IEC 42001, and in this crosswalk both file clauses under {both} of {topics} topics, {strong} of them strongly. A common route is to organise risk work with the RMF, tag controls with its category and subcategory identifiers, and move to ISO/IEC 42001 when a certificate is needed as proof of a working management system.',
+      'The NIST AI RMF and ISO/IEC 42001 are both voluntary, and only ISO/IEC 42001 is certifiable. The NIST AI RMF 1.0 (NIST AI 100-1, 26 January 2023) is a US-origin risk framework, non-sector-specific and use-case agnostic, organised in four functions (Govern, Map, Measure and Manage) and 19 categories. There is no final 2.0; NIST published an initial public draft on 2026-12-09, titled Super Intelligence Risk Management Framework (SI RMF 2.0). ISO/IEC 42001 is the international AI management-system standard: certification bodies audit organisations against clauses 4 to 10 and a Statement of Applicability over the Annex A controls, under ISO/IEC 42006. NIST hosts a crosswalk from the RMF to ISO/IEC 42001, and in this crosswalk both file clauses under {both} of {topics} topics, {strong} of them strongly. A common route is to organise risk work with the RMF, tag controls with its category and subcategory identifiers, and move to ISO/IEC 42001 when a certificate is needed as proof of a working management system.',
     nextSteps: [
       {
         tool: 'maturity-self-check',
@@ -358,8 +368,8 @@ export const comparisons: readonly ComparisonDef[] = [
       },
       {
         q: 'Is there a NIST AI RMF 2.0?',
-        a: "No. AI RMF 1.0 (NIST AI 100-1, 26 January 2023) remains the citable text. As of 2026-09-24 NIST's framework page states that 1.0 is being revised as part of the White House AI Action Plan, but no revised version is published. Pin the version in control metadata.",
-        sources: [NIST_100_1, NIST_PAGE],
+        a: "Not as a final version. On 2026-12-09 NIST published the initial public draft of a 2.0, titled 'Super Intelligence Risk Management Framework (SI RMF 2.0)' (NIST SP 2400-101 ipd); NIST takes comments before 2027-02-08. AI RMF 1.0 (NIST AI 100-1, 26 January 2023) remains the final, citable version. The draft keeps the 72 subcategory identifiers and the 19 categories and rewrites their text; NIST says the updates are meant to be backward compatible with existing mappings and profiles. Pin the version in control metadata.",
+        sources: [NIST_100_1, NIST_PAGE, NIST_SI_RMF_DRAFT],
       },
       {
         q: 'How do ISO/IEC 23894 and ISO 42001 relate to the NIST AI RMF?',
@@ -412,8 +422,8 @@ export const comparisons: readonly ComparisonDef[] = [
       },
       {
         q: 'Is there a NIST AI RMF 2.0?',
-        a: "No. AI RMF 1.0 (NIST AI 100-1, 26 January 2023) remains the citable text. As of 2026-09-24 NIST's framework page states that 1.0 is being revised as part of the White House AI Action Plan, but no revised version is published. Pin the version in control metadata.",
-        sources: [NIST_100_1, NIST_PAGE],
+        a: "Not as a final version. On 2026-12-09 NIST published the initial public draft of a 2.0, titled 'Super Intelligence Risk Management Framework (SI RMF 2.0)' (NIST SP 2400-101 ipd); NIST takes comments before 2027-02-08. AI RMF 1.0 (NIST AI 100-1, 26 January 2023) remains the final, citable version. The draft keeps the 72 subcategory identifiers and the 19 categories and rewrites their text; NIST says the updates are meant to be backward compatible with existing mappings and profiles. Pin the version in control metadata.",
+        sources: [NIST_100_1, NIST_PAGE, NIST_SI_RMF_DRAFT],
       },
     ],
     gapNote: {
