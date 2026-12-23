@@ -8,7 +8,7 @@
   "expected": "Every artefact the run loaded matches the version and hash in its manifest, and the report states the same configuration as the manifests of its runs.",
   "observed": "Run 88271: the hash of 1 tool definition loaded in the environment did not match the manifest, and the run started without an alert.",
   "status": "fail",
-  "timestamp": "2026-09-26T09:37:26Z",
+  "timestamp": "2026-12-23T09:37:26Z",
   "enforcement_point": "deploy",
   "verification_kind": "test",
   "observer": "harness-manifest-verifier",
