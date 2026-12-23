@@ -23,7 +23,7 @@ if (steps.length < 1 || steps.length > 3) {
 const items = steps.map((step) => ({ ...step, href: toolById(step.tool).href }));
 ---
 
-<div class:list={['next-step', className]} data-next-step>
+<div class:list={['next-step', className]} data-next-step data-pagefind-ignore>
   <ul class="next-step-list">
     {
       items.map((item) => (

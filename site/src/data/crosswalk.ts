@@ -2366,7 +2366,7 @@ const refsV05: readonly CrosswalkRef[] = [
   oecd('governance-accountability', '1.5', 'Accountability', 'core'),
   g7('governance-accountability', 'Action 5', 'Develop, implement and disclose AI governance and risk-management policies', 'related'),
   mk('governance-accountability', 'en-18286', 'EN 18286', 'Quality management system for EU AI Act regulatory purposes', 'related', EN18286_URL, {
-    note: 'Published July 2026; supports Art. 17. No Official Journal citation, so no presumption of conformity, as of 2026-09-24.',
+    note: 'Published July 2026; supports Art. 17. Cited in the Official Journal on 2026-10-14; the Commission presents it as the Art. 17 standard.',
   }),
 
   // ── Impact assessment ────────────────────────────────────────────────────
@@ -2796,7 +2796,7 @@ const refsV05: readonly CrosswalkRef[] = [
     note: 'Third-party testing and common testing standards.',
   }),
   mk('conformity-assessment', 'en-18286', 'EN 18286', 'Quality management system for EU AI Act regulatory purposes', 'related', EN18286_URL, {
-    note: 'A harmonised-standard candidate for Art. 17; not cited in the Official Journal as of 2026-09-24.',
+    note: 'Cited in the Official Journal on 2026-10-14; the Commission presents it as the Art. 17 standard; no standard is cited for Arts. 8 to 15.',
   }),
   mk('conformity-assessment', 'cn-genai-measures', 'Art. 17', 'Security assessment and algorithm filing', 'related', GENAI_URL, {
     obligationId: OBL_CN_GENAI,

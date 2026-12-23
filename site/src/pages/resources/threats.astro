@@ -151,7 +151,7 @@ const ticksLabel = (layers: readonly number[]) =>
     </p>
   </PageHero>
 
-  <div class="container res-page" data-pagefind-body>
+  <div class="container res-page">
     <div class="res-section">
       <Callout kind="note" title="Illustrative, not a claim of conformity">
         <p>
@@ -214,7 +214,7 @@ const ticksLabel = (layers: readonly number[]) =>
       />
 
       <div class="tb-index">
-        <fieldset class="ob-filter">
+        <fieldset data-pagefind-ignore class="ob-filter">
           <legend>Filter by catalogue</legend>
           <div class="ob-chips">
             {
@@ -230,7 +230,7 @@ const ticksLabel = (layers: readonly number[]) =>
           </div>
         </fieldset>
 
-        <fieldset class="ob-filter">
+        <fieldset data-pagefind-ignore class="ob-filter">
           <legend>Filter by stack layer</legend>
           <div class="ob-chips">
             {
@@ -463,7 +463,7 @@ const ticksLabel = (layers: readonly number[]) =>
         </p>
       </div>
       <div class="tb-fw-view">
-        <fieldset class="ob-filter">
+        <fieldset data-pagefind-ignore class="ob-filter">
           <legend>Show the grid for</legend>
           <div class="ob-chips">
             {

@@ -94,6 +94,40 @@ async function colour(img) {
   return '#' + [...data].map((v) => v.toString(16).padStart(2, '0')).join('');
 }
 
+// Menu cards (--menu): a portrait 2:3 crop of five paintings for the desktop
+// dropdown cards, cut from the largest WebP already committed (no download), so
+// it also works offline. The crop is taken INSIDE the painting: INSET of each
+// side is dropped first, so the dark or white edge of the photograph never shows.
+// pos is the card's horizontal focus (0 left, 1 right), from the approved mockup;
+// the crop keeps the whole inner height; soften blurs the grain of a noisy scan. A source narrower than 640 after the
+// crop (the Vernon scan) gets its own width as the second file, never upscaled.
+//
+//   node scripts/paintings-build.mjs --menu
+const INSET = 0.03;
+const MENU = [
+  { name: 'monet-morning-seine-giverny-1897', from: 'paintings/monet-morning-seine-giverny-1897-1280.webp', pos: 0.62 },
+  { name: 'monet-pourville-misty-morning-1882', from: 'paintings/monet-pourville-misty-morning-1882-2400.webp', pos: 0.12 },
+  { name: 'monet-antibes-morning-1888', from: 'paintings/monet-antibes-morning-1888-1280.webp', pos: 0.66, soften: 1.2 },
+  { name: 'monet-seine-giverny-1897', from: 'hero/monet-seine-giverny-1897-2400.webp', pos: 0.68, dir: '../hero' },
+  { name: 'monet-vernon-church-fog-1894', from: 'paintings/monet-vernon-church-fog-1894-1275.webp', pos: 0.3 },
+];
+if (process.argv.includes('--menu')) {
+  for (const m of MENU) {
+    const base = sharp(resolve(SITE, 'public', m.from));
+    const { width: W, height: H } = await base.metadata();
+    const [x0, y0] = [Math.round(W * INSET), Math.round(H * INSET)];
+    const [iw, ih] = [W - 2 * x0, H - 2 * y0];
+    const width = Math.min(iw, Math.round((ih * 2) / 3));
+    const region = { left: x0 + Math.round(m.pos * (iw - width)), top: y0, width, height: Math.min(ih, Math.round(width * 1.5)) };
+    const cropped = sharp(await base.clone().extract(region).toBuffer());
+    console.log(`# menu ${m.name} ${region.width}x${region.height} colour ${await colour(cropped)}`);
+    for (const w of [320, Math.min(640, region.width)]) {
+      await encode(cropped, w, `${m.dir ?? '.'}/${m.name}-crop-menu`, true, m.soften);
+    }
+  }
+  process.exit(0);
+}
+
 mkdirSync(OUT, { recursive: true });
 for (const p of PAINTINGS) {
   const file = await original(p.src);

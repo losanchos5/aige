@@ -144,8 +144,8 @@ const tableCaption = 'Every control by profile, with its home layer and failure 
     <span class="chart-title" id="cmo-title">{title}</span>
     <span class="chart-desc">{caption}</span>
   </figcaption>
-  <details class="chart-alt">
-    <summary class="chart-alt-summary" data-pagefind-ignore>Data table</summary>
+  <details class="chart-alt" data-pagefind-ignore>
+    <summary class="chart-alt-summary">Data table</summary>
     <div class="chart-table-wrap" role="region" tabindex="0" aria-label={tableCaption}>
       <table class="chart-table">
         <caption>{tableCaption}</caption>
@@ -214,6 +214,8 @@ const tableCaption = 'Every control by profile, with its home layer and failure 
   .cmo-kpis > div {
     display: flex;
     flex-direction: column-reverse;
+    /* Reversed column: flex-end packs the number at the top whether or not the label wraps. */
+    justify-content: flex-end;
     gap: var(--s-1);
     border-top: 2px solid var(--ink);
     padding-top: var(--s-2);

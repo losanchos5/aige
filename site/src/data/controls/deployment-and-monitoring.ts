@@ -1,5 +1,5 @@
 // controls/deployment-and-monitoring.ts: the Deployment and Monitoring Control
-// Profile, v0.2 (draft). Eighteen reference controls, AIGE-CTL-DEPLOY-001 to
+// Profile, v0.3 (draft). Eighteen reference controls, AIGE-CTL-DEPLOY-001 to
 // 018, for AI systems from the decision to use them to the day they are
 // retired: the deployment decision, the go-live review, staged rollout,
 // oversight, monitoring, incidents, discovery, the sanctioned gateway,
@@ -35,7 +35,9 @@
 // record, log retention and incident reporting; 4 runtime for the rest.
 // No verification procedure: the source material states what each control
 // produces, not how a third party checks it, so every control is a draft that
-// needs technical review and says so in its open questions. Controls that the
+// needs technical review and says so in its open questions. The exception is
+// 007, whose procedure comes from an outside review (GitHub issue 137) and from
+// Arts. 3(23), 13(3)(c) and 26(1) of the AI Act. Controls that the
 // Agent Runtime profile already covers for agents (checkpoints, kill switch,
 // prompt change control) are not repeated; where a control here also applies
 // to agents, its scope says so.
@@ -56,18 +58,23 @@ export const deploymentAndMonitoringProfile: ControlProfile = {
   slug: PROFILE,
   title: 'Deployment and Monitoring Control Profile',
   shortTitle: 'Deployment and monitoring',
-  version: '0.2',
+  version: '0.3',
   status: 'draft',
   reviewerStatus: 'open',
   summary:
-    'Reference controls for AI systems in use, from the deployment decision and the go-live review to staged rollout, monitoring, incident reporting, deactivation and retirement. Every control is a draft derived from the site\'s patterns, record schemas and chapters 15 to 17 and 23, open for technical review.',
+    'Reference controls for AI systems in use, from the deployment decision and the go-live review to staged rollout, monitoring, incident reporting, deactivation and retirement. Every control is a draft derived from the site\'s patterns, record schemas and chapters 15 to 17 and 23, open for technical review; AIGE-CTL-DEPLOY-007 also carries what an outside review added.',
   scope:
     'AI systems an organisation puts to use, built or procured, from the decision to use them to the day they are retired, including staff use of AI tools and AI running outside the registry. How the system is built and evaluated before release, and the runtime controls specific to agents, are covered by other profiles.',
   published: '2026-09-26',
-  updated: '2026-09-29',
+  updated: '2026-12-23',
   authors: ['jorge-garcia-aibar'],
   reviewers: [],
   changelog: [
+    {
+      version: '0.3',
+      date: '2026-12-23',
+      note: 'AIGE-CTL-DEPLOY-007 says what a change is measured from: the reference the instructions for use set, not the last release. It also gets the first verification procedure of this profile. Both come from an outside review of the control (GitHub issue 137).',
+    },
     {
       version: '0.2',
       date: '2026-09-29',
@@ -109,6 +116,10 @@ const ch16 = (anchor: string, heading: string) =>
   chapter('fairness-and-explainability', '16', 'Fairness and explainability for practitioners', anchor, heading);
 const ch17 = (anchor: string, heading: string) =>
   chapter('incidents', '17', 'Incidents, issues and root causes', anchor, heading);
+
+const CH14 = {
+  modification: chapter('governing-development', '14', 'Governing AI development', 'substantial-modification', 'Substantial modification'),
+} as const;
 
 const CH15 = {
   useCase: ch15('start-from-the-use-case-not-the-model', 'Start from the use case, not the model'),
@@ -270,7 +281,8 @@ const OWASP_AGENTIC: Source = threatSources[SRC.asi - 1];
 const VERIFICATION_TODO =
   'Verification procedure to be specified: the source material states what the control produces, not how a third party checks it; requires technical review.';
 
-type DerivedFields = Omit<Control, 'id' | 'profile' | 'version' | 'status' | 'reviewerStatus' | 'depth' | 'seeds' | 'verification'>;
+type DerivedFields = Omit<Control, 'id' | 'profile' | 'version' | 'status' | 'reviewerStatus' | 'depth' | 'seeds' | 'verification'> &
+  Partial<Pick<Control, 'verification'>>;
 
 function derived(n: number, fields: DerivedFields): Control {
   return {
@@ -283,7 +295,7 @@ function derived(n: number, fields: DerivedFields): Control {
     seeds: [],
     verification: [],
     ...fields,
-    openQuestions: [VERIFICATION_TODO, ...fields.openQuestions],
+    openQuestions: fields.verification?.length ? fields.openQuestions : [VERIFICATION_TODO, ...fields.openQuestions],
   };
 }
 
@@ -581,25 +593,44 @@ export const deploymentAndMonitoringControls: readonly Control[] = [
   derived(7, {
     title: 'Re-assessment when a change goes beyond what was foreseen',
     objective:
-      "Each change is classified in CI against the pre-determined changes in the provider's instructions for use; a change beyond them, a changed intended purpose, or a new population, jurisdiction, autonomy level or vendor version triggers a re-assessment, an amended deployment decision record and a role decision in the registry entry on whether the deployer has become the provider.",
+      "Each change is classified in CI against the pre-determined changes in the provider's instructions for use, each parameter measured from the reference value they set, not from the last release unless they set a rolling limit; a change beyond them, a changed intended purpose, or a new population, jurisdiction, autonomy level or vendor version triggers a re-assessment, an amended deployment decision record and a role decision in the registry entry on whether the deployer has become the provider.",
     failureModes: [
       "A retrain, a new data source or a threshold moved beyond the provider's pre-determined changes ships as routine, and the deployer takes on provider duties without knowing it.",
       'A general-purpose assistant is put to work on hiring or credit through a configuration change, with no re-classification.',
       'A system reaches a new population, jurisdiction or autonomy level with no re-assessment trigger record.',
+      'Changes are compared with the last release, so a series of small steps, each of them routine, ends outside what the provider foresaw.',
     ],
     scope:
       'Changes to a deployed AI system, its intended purpose or its context of use, whether the deployer built the system or procured it.',
     enforcementPoints: ['pre_merge', 'deploy'],
+    verification: [
+      {
+        kind: 'inspect',
+        text: 'For a sample of changes, the change record names the revision of the instructions for use in force, the parameter, the reference value that revision sets, the change it allows, the candidate value and the difference between the two. The value of the last release is the reference only where the instructions define a rolling limit. Where the revision in force sets no pre-determined change for the parameter, any change to it is beyond the pre-determined changes. A change of purpose, population, jurisdiction, autonomy level or vendor version is recorded separately.',
+      },
+      {
+        kind: 'test',
+        text: 'Replay the classification with a reference of 70, an allowed change of 5 and a last release at 74: a candidate at 78 goes to re-assessment and a candidate at 65 is inside the limit. With a revision that allows a change of 3, a candidate at 74 goes to re-assessment. A candidate at 74 that also lets the system send a reply it used to draft goes to re-assessment. When the revision in force or its reference cannot be established, the change is held for a named reviewer.',
+      },
+      {
+        kind: 'inspect',
+        text: 'At deploy, the release, the revision of the instructions and the scope match the reviewed record; if any of them differs, the classification runs again. When the provider issues a new revision of the instructions for use, the release in production is classified against it.',
+      },
+      {
+        kind: 'inspect',
+        text: 'Every change sent to re-assessment links to the amended deployment decision record and to the role assessment, both dated before the release. A re-assessment that clears a change records why and does not move the reference: only a new revision of the instructions for use sets a new one. A designated reviewer, not the pipeline, decides whether provider duties apply.',
+      },
+    ],
     evidence: [
       {
-        artefact: 'Change record classified against the pre-determined changes, and the amended deployment decision record with its role assessment',
+        artefact: 'Change record classified against the pre-determined changes, with the reference it was measured from, and the amended deployment decision record with its role assessment',
         schemaId: 'deployment-decision-record',
         layer: 2,
       },
     ],
     failureResponse: {
       effect: 'require_approval',
-      text: 'A change classified as beyond the pre-determined changes, or as a new purpose, goes back through classification and a new decision before it ships.',
+      text: 'A change beyond the pre-determined changes, or with a new purpose, population, jurisdiction, autonomy level or vendor version, does not ship until a new decision is recorded; a change whose reference cannot be established is held for a named reviewer.',
     },
     layer: 2,
     secondaryLayers: [1],
@@ -615,13 +646,14 @@ export const deploymentAndMonitoringControls: readonly Control[] = [
       nistAiRmf: [],
       owasp: [],
     },
-    references: [CH15.modifier, CH15.calendar, ART[25], ART[13]],
+    references: [CH15.modifier, CH14.modification, CH15.calendar, ART[25], ART[13], ART[26]],
     implementationNotes: [
       'Detect each trigger where it happens: a brand check in the release checklist for a name or trademark, change classification in CI for a substantial modification, and intake and the downstream use register for a changed purpose.',
       'Log the compute of every fine-tune of a general-purpose model as an artefact filed with the AIBOM: whether the modifier becomes a provider turns on an indicative criterion of one third of the original training compute.',
     ],
     openQuestions: [
       'Whether a given change is a substantial modification is a legal call the source material leaves to counsel; who signs off the classification in CI awaits review.',
+      'The instructions-for-use schema keeps the pre-determined changes as free text, so a pipeline cannot read the reference and the limit of a parameter from it; a structured form awaits review.',
     ],
   }),
 

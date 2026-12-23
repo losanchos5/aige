@@ -6,7 +6,7 @@ Define cómo el sitio usa cuadros de dominio público como única fuente de colo
 ## Requirements
 
 ### Requirement: Los cuadros son la única fuente de color decorativo
-El color decorativo del sitio SHALL venir solo de cuadros de dominio público. Un cuadro SHALL aparecer en uno de estos usos: marco alrededor de un panel de papel opaco, imagen superior de una tarjeta, franja ancha sobre un índice, imagen de un bloque a dos columnas, o fondo velado de la banda de cierre.
+El color decorativo del sitio SHALL venir solo de cuadros de dominio público. Un cuadro SHALL aparecer en uno de estos usos: marco alrededor de un panel de papel opaco, imagen superior de una tarjeta, franja ancha sobre un índice, imagen de un bloque a dos columnas, fondo velado de la banda de cierre, o fondo velado de la tarjeta de un desplegable del menú.
 
 #### Scenario: Panel sobre cuadro
 - **WHEN** se carga `/`
@@ -58,3 +58,17 @@ Los cuadros SHALL servirse en variantes responsivas con dimensiones declaradas; 
 #### Scenario: Carga diferida
 - **WHEN** se inspeccionan las imágenes de cuadros de `/` bajo la hero
 - **THEN** todas declaran ancho y alto y carga diferida
+
+### Requirement: Un cuadro por desplegable
+La tarjeta de cada desplegable del menú de escritorio SHALL mostrar un cuadro de dominio público a
+sangre, distinto en cada menú y sin el borde de la fotografía original. El nombre y la descripción del
+menú SHALL ir sobre un velo que crezca con el tamaño de letra del lector. La imagen MUST NOT descargarse hasta que se abre el desplegable.
+
+#### Scenario: Contraste sobre el cuadro
+- **WHEN** se mide el contraste del nombre y de la descripción en las cinco tarjetas, en claro y en
+  oscuro
+- **THEN** el más bajo es de al menos 4.5:1
+
+#### Scenario: Peso de la primera carga
+- **WHEN** se carga una página sin abrir ningún desplegable
+- **THEN** no se descarga ninguna imagen de tarjeta de menú

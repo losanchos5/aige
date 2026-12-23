@@ -3,8 +3,8 @@
  * GlossaryIndex: the canonical glossary with an A–Z jump bar (only the letters
  * that exist), terms grouped by letter under `id` anchors, and `<dl>` semantics.
  * Each term name links to its own page (/glossary/<slug>) and each "ch. NN"
- * cross-reference to the chapter that develops the term. The term block carries
- * `data-pagefind-body` so entries are searchable.
+ * cross-reference to the chapter that develops the term. The layout marks <main>
+ * for search, so entries are searchable.
  * public/glossary-index.js marks the letter being read with aria-current="true"
  * as the page scrolls; with JS off the jump bar is plain in-page links.
  */
@@ -37,7 +37,7 @@ const chapterHref = (ref: string): string => {
   }
 </nav>
 
-<div class="gl-body" data-pagefind-body>
+<div class="gl-body">
   {
     letters.map((letter) => (
       <section class="gl-letter" id={`gl-${letter}`} aria-labelledby={`gl-${letter}-h`}>

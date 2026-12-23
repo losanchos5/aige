@@ -108,7 +108,7 @@ test.describe('open-reference links: built site', () => {
       for (const link of links) expect(page, `${slug} -> ${link.href}`).toContain(`href="${link.href}"`);
 
       // After the prose: the last heading of the reading column before the sign-up.
-      const start = page.indexOf('<article class="prose"');
+      const start = page.indexOf('<article class="prose ');
       const stop = page.indexOf('chapter-newsletter', start);
       const column = page.slice(start, stop === -1 ? undefined : stop);
       const ids = [...column.matchAll(/<h2\b[^>]*\bid="([^"]+)"/g)].map((m) => m[1]);

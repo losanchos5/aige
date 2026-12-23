@@ -233,7 +233,7 @@ const DISPLAY_FONT = '/fonts/newsreader-latin-display-normal.woff2';
 
     <Header overlay={overlayHeader} lang={lang} alternates={alternates} />
 
-    <main id="main">
+    <main id="main" data-pagefind-body={noindex || canonical ? undefined : ''}>
       <slot />
     </main>
 

@@ -15,8 +15,9 @@ seoTitle: "Why AI governance needs engineering now: the evidence"
 > at points in time, it arrives as a gate at the end, it mistakes framework mapping for a working
 > control, and it has no runtime data path. The evidence is concrete. An analysis of 1,997 US
 > AI-governance postings found observability platforms the most demanded skill, in 41% of postings
-> [8]. As of 2026-09-24 no harmonised standard is cited in the Official Journal, so no Article 40
-> presumption of conformity is available [4]. The Digital Omnibus moved Annex III high-risk
+> [8]. As of 2026-12-23 one harmonised standard is cited in the Official Journal, EN 18286 for
+> quality management, and none for Articles 8 to 15, so no Article 40 presumption covers those
+> [4][24]. The Digital Omnibus moved Annex III high-risk
 > obligations to 2 December 2027 [14][19], while GPAI enforcement went live on 2 August 2026 [15].
 
 Disciplines do not appear on a schedule. They appear when an old way of working visibly stops holding
@@ -64,9 +65,10 @@ difference between a control that describes risk and one that prevents it. Chapt
 ### 4. Framework theatre
 
 Mapping to NIST AI RMF or ISO/IEC 42001 becomes the end state instead of the starting point, and a
-green mapping matrix is mistaken for a working control. Yet as of 2026-09-24 no harmonised standard is
-cited in the EU's Official Journal, so there is no Article 40 presumption of conformity for the AI
-Act [4]. Even EN ISO/IEC 42001, the AI management-system standard, is not the Article 17 quality
+green mapping matrix is mistaken for a working control. Yet as of 2026-12-23 no harmonised
+standard is cited in the EU's Official Journal for Articles 8 to 15 (only EN 18286, the
+quality-management-system standard, is cited), so no Article 40 presumption of conformity is
+available for them from any standard [4][24]. Even EN ISO/IEC 42001, the AI management-system standard, is not the Article 17 quality
 management system the Act requires and confers no presumption of conformity on its own [5]. Coverage
 is not assurance. A crosswalk proves you have read the framework; it does not prove the control it
 points to actually fires.
@@ -121,17 +123,22 @@ and that answer is the space the discipline occupies.
 
 ### The standards gap
 
-The framework-theatre problem has a hard deadline attached to it. As of 2026-09-24, zero harmonised
-standards are cited in the Official Journal, so Article 40's presumption of conformity is not yet
-available to anyone [4]. EN 18286, the quality-management standard aimed at Article 17, was published
-in July 2026, the first JTC 21 standard written for the AI Act to reach publication, but it is not yet
-cited in the Official Journal, so it carries no presumption of conformity [4][12]. The Article 9
+The framework-theatre problem has a hard deadline attached to it. As of 2026-12-23, one harmonised
+standard is cited in the Official Journal. EN 18286:2026, the quality-management-system standard,
+was published in July 2026, the first JTC 21 standard written for the AI Act to reach publication
+[12]. It has been cited in the Official Journal since 14 October 2026 (Commission Implementing
+Decision (EU) 2026/2274). The Decision does not name the articles it covers; the Commission presents
+it as the standard for the Article 17 requirements. Article 40(1) attaches the presumption to the
+Section 2 requirements (Articles 8 to 15) and the GPAI obligations, so how far it reaches for
+Article 17 is an open legal question: confirm it with counsel. No harmonised standard is cited for
+Articles 8 to 15 [4][24]. The Article 9
 risk-management, Article 12 logging and Article 15 cybersecurity standards were reported to be still
 at the Enquiry stage in mid-2026, targeting the end of 2026 [13]. EN ISO/IEC 42001:2026, the European
 adoption of the AI management-system standard, is not the Article 17 QMS and does not by itself
 evidence conformity [5]. The practical consequence for a governance function: for the period covered
-by this edition, there is no standard you can certify against to buy a legal presumption. You have to
-build the controls and the evidence yourself and be ready to defend them on their merits.
+by this edition, no harmonised standard gives a presumption for the technical requirements of
+Articles 8 to 15: you have to build the controls and the evidence yourself and be ready to defend
+them on their merits.
 
 ### The regulatory wave: the Omnibus and GPAI enforcement
 
@@ -150,7 +157,7 @@ and the monitoring of models once they are on the market [16]. What the enforcea
 for (model evaluations, adversarial testing, incident reporting, weight security) is an engineering
 programme, not a policy binder.
 
-The next flips are dated in the Omnibus itself [19]. On 2 December 2026 the new Article 5 bans on
+The flips are dated in the Omnibus itself [19]. Since 2 December 2026 the new Article 5 bans on
 AI-generated non-consensual intimate imagery and child sexual abuse material apply, and providers of
 generative systems placed on the market before 2 August 2026 must meet the Article 50(2) marking duty.
 Annex III high-risk obligations follow on 2 December 2027 and Annex I on 2 August 2028; high-risk
@@ -202,10 +209,11 @@ the spine rather than an afterthought, so the three questions become answerable 
 from live systems.
 
 None of this is a claim that engineered governance guarantees compliance; no artefact does, and no
-standard yet confers a presumption. The claim is narrower and more useful: measured against realised
-risk reduction and audit-ready evidence, a governance function that runs beats one that is written,
-and the market, the regulator and the threat model have all, between April 2025 and August 2026,
-started asking for the version that runs. That is why now.
+harmonised standard yet gives a presumption for the technical requirements. The claim is narrower
+and more useful: measured against realised risk reduction and audit-ready evidence, a governance
+function that runs beats one that is written, and the market, the regulator and the threat model
+have all, between April 2025 and August 2026, started asking for the version that runs. That is why
+now.
 
 > **In practice**
 > Inside a large telco, the shift from "documented" to "engineered" was visible in a single quarter's
@@ -226,7 +234,7 @@ five-layer stack, all layers. Mappings are illustrative, not a claim of conformi
 [1] AI Governance Profession Report 2025 (with Credo AI; 671 respondents; only 1.5% will not need more staff; 77% working on AI governance; 5% of the function in Security; still the current edition on 2026-09-24). IAPP. 2025-04-16. https://iapp.org/resources/article/ai-governance-profession-report/ (verified: primary)
 [2] "Gartner Predicts Over 40% of Agentic AI Projects Will Be Canceled by End of 2027". Gartner. 2025-06-25. https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027 (verified: primary)
 [3] "Gartner Forecasts the Market for Securing AI Will Reach Almost $5 Billion in 2027" (by 2029, >50% of successful attacks on AI agents exploit access control and prompt injection). Gartner. 2026-08-26. https://www.gartner.com/en/newsroom/press-releases/2026-08-26-gartner-forecasts-the-market-for-securing-ai-will-reach-almost-5-billion-in-2027 (verified: primary)
-[4] Standardisation of the AI Act (no harmonised standard yet referenced in the Official Journal, so no Art. 40 presumption; page last updated 2026-08-03; no Commission implementing decision citing one found in the Publications Office index on 2026-09-24). European Commission. 2026-08-03. https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation (verified: primary)
+[4] Standardisation of the AI Act (links Implementing Decision (EU) 2026/2274, by which EN 18286 was published in the Official Journal; presents EN 18286 as designed to help providers of high-risk AI systems comply with the Article 17 requirements; page last updated 2026-11-25, read 2026-12-23). European Commission. 2026-11-25. https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation (verified: primary)
 [5] "ISO/IEC 42001 and the AI Act: why certification is not yet a presumption of conformity" (ISO 42001 AIMS ≠ Art. 17 QMS). Law & Technology. 2026. https://lawandtechnology.eu/en/iso-iec-42001-and-the-ai-act-why-certification-is-not-yet-a-presumption-of-conformity/ (verified: secondary)
 [6] "Best AI Governance Platforms in 2026: 14 Enterprise Vendors Compared" (vendor-published comparison of the 13 Magic Quadrant vendors plus its own product; most of the category "manages the program … without any runtime data path"). Kosmoy. 2026-07-10. https://www.kosmoy.com/resources/blog/best-ai-governance-platforms-2026/ (verified: secondary)
 [7] 2026 AI Threat Landscape Report (vendor survey; key finding stated on the report page: one in eight breaches were agentic). HiddenLayer. 2026. https://www.hiddenlayer.com/report-and-guide/threatreport2026 (verified: primary)
@@ -246,3 +254,4 @@ five-layer stack, all layers. Mappings are illustrative, not a claim of conformi
 [21] Top 10 for Agentic Applications 2026 (ASI01 Agent Goal Hijack, ASI02 Tool Misuse and Exploitation, ASI03 Identity and Privilege Abuse, … ASI10 Rogue Agents). OWASP GenAI Security Project. 2025-12-09. https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/ (verified: primary)
 [22] SR 26-2, Revised Guidance on Model Risk Management (Federal Reserve, OCC and FDIC; supersedes SR 11-7 of 2011-04-04 and SR 21-8). Board of Governors of the Federal Reserve System. 2026-04-17. https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm (verified: primary)
 [23] Revised Guidance on Model Risk Management, attachment to SR 26-2 (footnote 3: generative AI and agentic AI models "are not within the scope of this guidance"). Federal Reserve, OCC and FDIC. 2026-04-17. https://www.federalreserve.gov/supervisionreg/srletters/SR2602a1.pdf (verified: primary)
+[24] Commission Implementing Decision (EU) 2026/2274 of 12 October 2026 on the harmonised standards for high-risk AI systems drafted in support of Regulation (EU) 2024/1689 (OJ L 2026/2274, 14.10.2026; in force on publication; annex cites EN 18286:2026 only, so no standard for Arts. 8 to 15). European Commission. 2026-10-12. https://eur-lex.europa.eu/eli/dec_impl/2026/2274/oj/eng (verified: primary)

@@ -150,8 +150,8 @@ const cap = (width: number) => `max-width: ${Math.ceil(width)}px`;
     <span class="chart-title">{title}</span>
     {caption && <span class="chart-desc">{caption}</span>}
   </figcaption>
-  <details class="chart-alt">
-    <summary class="chart-alt-summary" data-pagefind-ignore>{tableLabel}</summary>
+  <details class="chart-alt" data-pagefind-ignore>
+    <summary class="chart-alt-summary">{tableLabel}</summary>
     <div class="chart-table-wrap" role="region" tabindex="0" aria-label={table.caption}>
       <table class="chart-table">
         <caption>{table.caption}</caption>
