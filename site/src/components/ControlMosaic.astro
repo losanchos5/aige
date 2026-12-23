@@ -84,7 +84,7 @@ const tableCaption = 'Every control by profile, with its home layer and failure 
       <div><dt>At {layerWord(top.n)}</dt><dd class="cmo-kpi">{top.count}</dd></div>
       <div><dt>Response to be specified</dt><dd class="cmo-kpi">{counts.tbs}</dd></div>
     </dl>
-    <ol class="cmo-cols" role="list" style={`--cols: ${groups.length}`}>
+    <ol class="cmo-cols" role="list">
       {
         groups.map(({ profile, items }) => (
           <li class="cmo-col">
@@ -339,8 +339,9 @@ const tableCaption = 'Every control by profile, with its home layer and failure 
     color: var(--ink-2);
   }
 
-  /* Wide: a skyline. Each profile a column of five squares a row, stacked
-     from the baseline, its count on top and its name under the rule. */
+  /* Wide: a skyline, five profiles a row whatever their number. Each profile a
+     column of five squares a row, stacked from the baseline, its count on top
+     and its name under the rule. */
   @container (min-width: 760px) {
     .cmo {
       --cell: 20px;
@@ -349,8 +350,7 @@ const tableCaption = 'Every control by profile, with its home layer and failure 
 
     .cmo-cols {
       display: grid;
-      grid-template-columns: repeat(var(--cols, 5), max-content);
-      grid-template-rows: auto auto;
+      grid-template-columns: repeat(5, max-content);
       justify-content: space-between;
       column-gap: var(--s-4);
       row-gap: 0;
@@ -371,6 +371,11 @@ const tableCaption = 'Every control by profile, with its home layer and failure 
       gap: var(--s-2);
       padding-bottom: var(--s-3);
       border-bottom: 2px solid var(--ink);
+    }
+
+    /* The second skyline and any after it. */
+    .cmo-col:nth-child(n + 6) .cmo-stack {
+      padding-top: var(--s-6);
     }
 
     .cmo-n {
