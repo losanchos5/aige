@@ -413,6 +413,7 @@ test.describe('overflowing frames at 1440', () => {
         minW: parseFloat(el.querySelector('svg')!.style.getPropertyValue('--min-w')),
       }));
       if (id === 'aige-in-the-org') expect(scrolls, `${id} is cut at the frame`).toBe(false);
+      // minW > 662 catches drift between DESKTOP_FRAME and the build.
       // Marked by the build from its min width (a wider page, /role or the
       // resources, can still show it whole), and never left unmarked when it scrolls.
       if (scrolls || minW > 662) {

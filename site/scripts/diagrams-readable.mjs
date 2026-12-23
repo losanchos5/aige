@@ -31,7 +31,8 @@ const HEAD_H = 30; // row header band: text, hairline, gap
 const GPAD = 6; // group frame padding around its nodes
 const SAFETY = 1.05; // measured advances ignore kerning and hinting
 // The tight variant of a grid: longer edge labels leave the column gaps, narrower
-// gaps and nodes that start narrower (a column still grows until its text fits).
+// gaps and nodes that start narrower (a column still grows until its text fits);
+// the values are the smallest that bring the five-column grids under TARGET_W.
 const TIGHT = { direct: 96, gap: 20, minNw: 104 };
 const TIGHT_COST = 10; // the tight variant only wins when it buys real width (a layout that already fits keeps its look)
 const NO_FIT = 90; // score cost of a canvas wider than TARGET_W
@@ -481,7 +482,7 @@ function renderGrid(m0) {
   // orientation wins a near tie (TRANSPOSE_COST): a few units of width must not
   // swap lanes and phases (vendor-due-diligence-gate did, by 2).
   const base = m0.fixed ? [m0] : [m0, { ...transpose(m0), transposed: true }];
-  const candidates = base.flatMap((m) => [m, { ...m, tight: true }]).map(uncollide);
+  const candidates = base.flatMap((m) => (m0.wide ? [m] : [m, { ...m, tight: true }])).map(uncollide);
   const score = (m, L) => {
     const r = Object.fromEntries(m.nodes.map((n) => [n.id, n.r]));
     const back = m.edges.filter((e) => r[e.to] < r[e.from]).length;
@@ -519,13 +520,13 @@ function renderGrid(m0) {
   }
   // A tight layout that still does not fit only reads worse (more wrapped nodes) for
   // no gain in the frame, so it is kept only when it fits.
-  if (all.some((c) => !c.m.tight)) all.splice(0, all.length, ...all.filter((c) => !c.m.tight || c.L.W <= TARGET_W));
-  // TOO_TALL: a layout much taller than the shortest one reads worse than it
-  // fits (the reader scrolls the page instead of the frame): it must be clearly
-  // better elsewhere.
-  const minH = Math.min(...all.map((c) => c.L.H));
-  for (const c of all) if (c.L.H > TOO_TALL * minH) c.sc += NO_FIT;
-  const best = all.reduce((a, c) => (!a || c.sc < a.sc ? c : a), null);
+  const kept = all.filter((c) => !c.m.tight || c.L.W <= TARGET_W);
+  const pool = kept.length ? kept : all;
+  // TOO_TALL: a layout that fits but is much taller than the ones that do not
+  // makes the reader scroll the page instead of the frame: it must be clearly better elsewhere.
+  const wideH = Math.min(...pool.filter((c) => c.L.W > TARGET_W).map((c) => c.L.H));
+  for (const c of pool) if (c.L.W <= TARGET_W && c.L.H > TOO_TALL * wideH) c.sc += NO_FIT;
+  const best = pool.reduce((a, c) => (!a || c.sc < a.sc ? c : a), null);
   if (!best) throw new Error(`diagrams-readable: "${m0.title}": ${errors.join('; ')}`);
   const { m, L, placed } = best;
   const edges = m.edges.map((e, i) => edgePath(e, pathD(L.paths[i]))).join('');
@@ -712,10 +713,11 @@ function withEdgeIds(ir, key) {
   return { ...ir, [key]: edges };
 }
 
-export function renderReadable(ir0, type, emphasis) {
+export function renderReadable(ir0, type, emphasis, wide = false) {
   const ir = withEdgeIds(ir0, EDGE_KEY[type]);
   if (type === 'sequence') return renderSequence(ir, emphasis);
   const from = { dataflow: fromDataflow, workflow: fromWorkflow, lifecycle: fromLifecycle, architecture: fromArchitecture }[type];
   if (!from) throw new Error(`diagrams-readable: unknown diagram type "${type}"`);
-  return renderGrid(from(ir, emphasis));
+  // wide: keep the tight variant out of the candidates (its drawing reads worse than the scrolling one).
+  return renderGrid({ ...from(ir, emphasis), wide });
 }

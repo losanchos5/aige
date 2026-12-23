@@ -20,7 +20,7 @@ import { getDiagram } from '../data/diagrams';
 const GENERATED_DIR = resolve(process.cwd(), 'src/generated/diagrams');
 const DIAGRAMS_SRC = resolve(process.cwd(), 'diagrams');
 const MANIFEST_PATH = resolve(GENERATED_DIR, 'manifest.json');
-const DESKTOP_FRAME = 662; // content width of the frame in a 704px reading column
+const DESKTOP_FRAME = 662; // content width of the frame in a 704px reading column; keep in step with TARGET_W in scripts/diagrams-readable.mjs
 
 interface ManifestNode {
   id: string;
