@@ -79,8 +79,8 @@ Annex III use triggers the deployer duties of Article 26 [1] and, for public bod
 entities providing public services, and credit-scoring and life- and health-insurance pricing uses,
 the Article 27 fundamental-rights impact assessment (FRIA) before first use [4]. A chatbot or a
 generator of synthetic content triggers the Article 50 transparency duties, which apply from 2 August
-2026 [5]; a generative system already on the market before that date has until 2 December 2026 to
-meet the Article 50(2) marking duty (Article 111(4)) [8]. The prohibited practices of Article 5 bind
+2026 [5]; a generative system already on the market before that date had until 2 December 2026 to
+meet the Article 50(2) marking duty (Article 111(4)), and must now meet it [8]. The prohibited practices of Article 5 bind
 deployers as well as providers, including the ban on systems that exploit vulnerabilities due to age,
 disability or a specific social or economic situation [6].
 
@@ -293,7 +293,7 @@ question will be asked.
 | Trigger | How it happens in practice | Detection | Artefact |
 |---|---|---|---|
 | Name or trademark (`Art. 25(1)(a)`) | White-labelling a vendor's high-risk system | Brand check in the release checklist | Role decision in the registry entry |
-| Substantial modification (`Art. 25(1)(b)`) | Retraining, new data sources, thresholds moved beyond the provider's pre-determined changes | Change classification in CI against the pre-determined changes in the instructions for use [18] | Change record |
+| Substantial modification (`Art. 25(1)(b)`) | Retraining, new data sources, thresholds moved beyond the provider's pre-determined changes | Change classification in CI against the pre-determined changes in the instructions for use, measured from the reference value they set (the last release only where they set a rolling limit) [18] | Change record |
 | Changed intended purpose (`Art. 25(1)(c)`) | A general assistant put to work on hiring or credit | Intake; the downstream use register | Re-classification; amended DDR |
 | GPAI modification | Fine-tuning a GPAI model with more than a third of its original training compute | Compute log | Compute estimate filed with the AIBOM |
 
@@ -339,8 +339,8 @@ risk**: a model only two people can retrain is a continuity risk with names atta
 ### Liability, insurance and risk transfer
 
 The new Product Liability Directive brings software, including AI systems, within the definition of
-a product; Member States must transpose it by 9 December 2026, and it applies to products placed on
-the market after that date [25]. For builders that place systems on the market, defect liability
+a product; Member States had to transpose it by 9 December 2026, and it applies to products placed on
+the market after that date; what binds a company is the national law that transposes it [25]. For builders that place systems on the market, defect liability
 becomes a design input; for deployers, the contract decides what recourse they have against the
 supplier. A market for AI-specific insurance exists, including cover for losses from model errors
 offered to AI vendors and to the organisations that deploy their systems [26]. Check existing

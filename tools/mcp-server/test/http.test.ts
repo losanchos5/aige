@@ -93,7 +93,7 @@ describe('health and discovery', () => {
     assert.equal(response.status, 200);
     const body = (await response.json()) as Record<string, any>;
     assert.equal(body.status, 'ok');
-    assert.equal(body.version, '0.6.1');
+    assert.equal(body.version, '0.6.2');
     assert.equal(typeof body.upstream.entries, 'number');
     assert.equal(fixtures.hits.size, before);
   });
@@ -307,6 +307,9 @@ describe('requests in progress', () => {
       assert.equal(busy.status, 503);
       assert.equal(busy.headers.get('retry-after'), '1');
       assert.equal(((await busy.json()) as Record<string, any>).error.code, -32000);
+      const health = await fetch(`${capped.url}/healthz`);
+      assert.equal(health.status, 503, '/healthz reports a server that turns requests away');
+      assert.equal(((await health.json()) as Record<string, any>).status, 'busy');
       const first = await slow;
       assert.equal(first.status, 200);
       assert.ok(Array.isArray((await rpc(first)).result.structuredContent.patterns));
@@ -316,6 +319,18 @@ describe('requests in progress', () => {
       await after.text();
     } finally {
       fixtures.stall('/api/v1/patterns.json', null);
+      await capped.close();
+    }
+  });
+
+  it('frees the slot of a HEAD request, whose body nobody reads', async () => {
+    const capped = await startApp(fixtures, { env: { MAX_CONCURRENT_REQUESTS: '1' } });
+    try {
+      await fetch(`${capped.url}/mcp`, { method: 'HEAD' });
+      const after = await post(`${capped.url}/mcp`, LEGACY_INIT);
+      assert.equal(after.status, 200);
+      await after.text();
+    } finally {
       await capped.close();
     }
   });

@@ -187,8 +187,8 @@ const filters = [
         caption={`How each mechanism leads to the levels harm lands on, and which layer's controls catch those harms. A harm can have two mechanisms, so the left-hand links count ${mechanismPairs} harm-mechanism pairs for ${harms.length} harms, and a level's block counts the larger of its two sides${overCounted.length ? `: ${overCounted.join(', ')}` : ''}. The target above counts each harm once.`}
       />
 
-      <div class="hm-list" data-pagefind-body>
-        <fieldset class="ob-filter">
+      <div class="hm-list">
+        <fieldset data-pagefind-ignore class="ob-filter">
           <legend>Filter by level</legend>
           <div class="ob-chips">
             {

@@ -16,7 +16,7 @@ seoTitle: "AI and existing law: IP, discrimination, liability"
 > anyone mine lawfully accessible works unless the rightholder has expressly reserved that use, and
 > AI Act Article 53(1)(c) requires GPAI providers to keep a copyright policy that honours those
 > reservations [3][4]. The revised Product Liability Directive, (EU) 2024/2853, treats software as a
-> product and must be transposed by 9 Dec 2026 [2]. Each duty maps to evidence and a stack layer.
+> product and had to be transposed by 9 Dec 2026 [2]. Each duty maps to evidence and a stack layer.
 
 The AI Act is the newest layer of law over AI systems, not the only one. Four older bodies of law
 reached AI first and are enforced against it today: intellectual property, non-discrimination,
@@ -305,7 +305,7 @@ reported as effective from 1 Jan 2026 (verify).
 indirect discrimination in access to employment, working conditions and dismissal [39] [40]. The AI
 Act lists recruitment, selection, promotion, termination, task allocation and performance monitoring
 as high-risk (Annex III, point 4) [47], with the high-risk duties for Annex III systems deferred by
-the Omnibus to 2 Dec 2027 [48]. The Platform Work Directive (EU) 2024/2831, to be transposed by 2
+the Omnibus to 2 Dec 2027 [48]. The Platform Work Directive (EU) 2024/2831, which had to be transposed by 2
 Dec 2026, goes further for digital labour platforms: no automated processing of a worker's emotional
 state or private conversations, and no inferring of protected characteristics (Art. 7); written
 information on automated systems and their main parameters (Art. 9); an impact evaluation, including
@@ -480,8 +480,9 @@ defect is in something that learns and updates.
 ### The EU Product Liability Directive
 
 The revised Product Liability Directive, (EU) 2024/2853, was adopted on 23 Oct 2024 and published on
-18 Nov 2024. Member States must transpose it by 9 Dec 2026, and it applies to products placed on the
-market or put into service after that date [2]. Its main moves for AI:
+18 Nov 2024. Member States had to transpose it by 9 Dec 2026, and it applies to products placed on the
+market or put into service after that date; what binds a company is the national law that
+transposes it [2]. Its main moves for AI:
 
 - **Software is a product** (Art. 4(1)); the recitals name AI among the reasons for the revision,
   and free and open-source software supplied outside a commercial activity is excluded (Art. 2(2))
@@ -577,9 +578,9 @@ floor.
 - **European Union.** Providers of generative systems must mark outputs in a machine-readable,
   detectable way (AI Act Art. 50(2)), and deployers must disclose deepfakes, with lighter rules for
   evidently artistic, satirical or fictional work (Art. 50(4)) [72]. Article 50 has applied since 2
-  Aug 2026 [79], with a marking grace period until 2 Dec 2026 for generative systems placed on the
+  Aug 2026 [79], with a marking grace period that ended on 2 Dec 2026 for generative systems placed on the
   market before 2 Aug 2026 (Art. 111(4)) [43]. The Digital Omnibus also added a prohibition aimed
-  at AI generation of non-consensual intimate imagery and child sexual abuse material, applying from
+  at AI generation of non-consensual intimate imagery and child sexual abuse material, applying since
   2 Dec 2026 [43]. Very large platforms must mark generated or manipulated media prominently as part
   of their DSA risk mitigation [70].
 - **United States.** The TAKE IT DOWN Act (Public Law 119-12, 19 May 2025) makes it a federal crime

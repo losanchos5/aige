@@ -30,6 +30,13 @@ const CH_BOT = 22; // channel: last track to the next row (or its header)
 const HEAD_H = 30; // row header band: text, hairline, gap
 const GPAD = 6; // group frame padding around its nodes
 const SAFETY = 1.05; // measured advances ignore kerning and hinting
+// The tight variant of a grid: longer edge labels leave the column gaps, narrower
+// gaps and nodes that start narrower (a column still grows until its text fits);
+// the values are the smallest that bring the five-column grids under TARGET_W.
+const TIGHT = { direct: 96, gap: 20, minNw: 104 };
+const TIGHT_COST = 10; // the tight variant only wins when it buys real width (a layout that already fits keeps its look)
+const NO_FIT = 90; // score cost of a canvas wider than TARGET_W
+const TOO_TALL = 1.6; // a layout this many times taller than the shortest candidate pays NO_FIT too
 const TRANSPOSE_COST = 20; // a third of an upward edge; no other diagram is within it
 
 // Advance widths (1/1000 em) measured once in Chromium from
@@ -51,6 +58,9 @@ export function textWidth(s, font) {
   }
   return em * FS[font] * SAFETY + 1;
 }
+
+// The exact width of a mono line: a title's backing must not reach an edge beside it.
+const monoWidth = (s) => textWidth(s, 'mono') / SAFETY;
 
 // Greedy word wrap; null when a single word is wider than `width`.
 function wrap(text, font, width) {
@@ -118,7 +128,7 @@ function headSvg(h, x, baseline) {
   const sw = h.layer ? swatch(x, baseline - 10, h.layer) : '';
   const tx = x + (h.layer ? SW : 0);
   const body = h.n ? `<tspan class="hn">${esc(h.n)}</tspan> / ${esc(h.text)}` : esc(h.text);
-  const w = textWidth(h.n ? `${h.n} / ${h.text}` : h.text, 'mono') + (h.layer ? SW : 0);
+  const w = monoWidth(h.n ? `${h.n} / ${h.text}` : h.text) + (h.layer ? SW : 0);
   const box = { x: x - 3, y: baseline - 13, w: w + 6, h: 18 };
   return { svg: `<rect class="bk" x="${r1(box.x)}" y="${r1(box.y)}" width="${r1(box.w)}" height="${box.h}"/>${sw}<text class="h" x="${r1(tx)}" y="${r1(baseline)}">${body}</text>`, box };
 }
@@ -164,15 +174,15 @@ const groupWidth = (g, cw, gaps) => sum(cw.slice(g.c0, g.c1 + 1)) + sum(gaps.sli
 const directW = (e) => textWidth(e.label, 'mono') + 8;
 // An edge between neighbours in one row runs straight across the gap when its
 // label fits there; the gap widens to hold it.
-const isDirect = (e, s, t) => s.r === t.r && Math.abs(s.c - t.c) === 1 && (!e.label || directW(e) <= MAX_DIRECT);
+const isDirect = (e, s, t, tight) => s.r === t.r && Math.abs(s.c - t.c) === 1 && (!e.label || directW(e) <= (tight ? TIGHT.direct : MAX_DIRECT));
 
 function gapWidths(m) {
-  const gaps = Array.from({ length: Math.max(0, m.cols.length - 1) }, () => GAP_X);
+  const gaps = Array.from({ length: Math.max(0, m.cols.length - 1) }, () => (m.tight ? TIGHT.gap : GAP_X));
   const byId = Object.fromEntries(m.nodes.map((nd) => [nd.id, nd]));
   for (const e of m.edges) {
     const s = byId[e.from];
     const t = byId[e.to];
-    if (s && t && e.label && isDirect(e, s, t)) gaps[Math.min(s.c, t.c)] = Math.max(gaps[Math.min(s.c, t.c)], directW(e) + 20);
+    if (s && t && e.label && isDirect(e, s, t, m.tight)) gaps[Math.min(s.c, t.c)] = Math.max(gaps[Math.min(s.c, t.c)], directW(e) + 20);
   }
   return gaps;
 }
@@ -183,7 +193,7 @@ const twoLines = (lines) => lines !== null && lines.length <= 2;
 function columnWidths(m, gaps) {
   const n = m.cols.length;
   const cw = m.cols.map((col, c) => {
-    let w = MIN_NW;
+    let w = m.tight ? TIGHT.minNw : MIN_NW;
     const fits = (x) =>
       m.nodes.every((nd) => nd.c !== c || nodeText(nd, x)) &&
       (!col.head || twoLines(wrap(col.head.text, 'mono', x - (col.head.layer ? SW : 0))));
@@ -224,7 +234,7 @@ function routeGrid(m) {
     const t = byId[e.to];
     if (!s || !t) throw new Error(`diagrams-readable: edge "${e.id}" references a missing node`);
     const dir = Math.sign(t.c - s.c);
-    if (isDirect(e, s, t)) {
+    if (isDirect(e, s, t, m.tight)) {
       const y = { k: 'mid', r: s.r, ids: [s.id, t.id] };
       return [{ x: side(s.c, dir > 0 ? 'cr' : 'cl'), y }, { x: side(t.c, dir > 0 ? 'cl' : 'cr'), y }];
     }
@@ -298,7 +308,7 @@ function routeGrid(m) {
   for (const [k, keys] of Object.entries(chKeys)) { const a = assign(keys, 0.2); chTrack[k] = a.out; chCount[k] = a.count; }
   const gutTrack = {};
   for (const [g, keys] of Object.entries(gutKeys)) gutTrack[g] = assign(keys, 0).out;
-  return { routes, chTrack, chCount, gutTrack };
+  return { routes, chTrack, chCount, gutTrack, gutKeys };
 }
 
 function layoutGrid(m, extra) {
@@ -309,7 +319,7 @@ function layoutGrid(m, extra) {
   for (const nd of m.nodes) { nd.w = cw[nd.c]; nd.text = nodeText(nd, nd.w); }
   const colX = (c) => sum(cw.slice(0, c)) + sum(gaps.slice(0, c));
   const W = colX(nC - 1) + cw[nC - 1];
-  const { routes, chTrack, chCount, gutTrack } = routeGrid(m);
+  const { routes, chTrack, chCount, gutTrack, gutKeys } = routeGrid(m);
   const groups = m.groups.map((g) => ({ ...g, lines: wrap(g.label, 'mono', groupWidth(g, cw, gaps) - (headLayer(g.label) ? SW : 0)) }));
   const band = Array.from({ length: nR }, (_, r) => Math.max(0, ...groups.filter((g) => g.r0 === r).map((g) => g.lines.length * LH.mono + 8)));
   const chH = (k) => CH_TOP + Math.max(0, (chCount[k] ?? 1) - 1) * CH_STEP + CH_BOT + (extra[k] ?? 0);
@@ -318,6 +328,7 @@ function layoutGrid(m, extra) {
   const frames = [];
   const obstacles = [];
   const heads = [];
+  const rowHeads = []; // drawn once the edges are routed
   let y = 0;
   const colHeadLines = m.cols.map((c, j) => (c.head ? wrap(c.head.text, 'mono', cw[j] - (c.head.layer ? SW : 0)) : []));
   const colHeadH = Math.max(0, ...colHeadLines.map((l) => l.length)) * LH.mono;
@@ -340,9 +351,7 @@ function layoutGrid(m, extra) {
     if (r > 0) y += chH(r - 1);
     const head = m.rows[r]?.head;
     if (head) {
-      const hd = headSvg(head, 0, y + 13);
-      heads.push(hd.svg);
-      obstacles.push(hd.box);
+      rowHeads.push({ r, head, y: y + 13, w: headSvg(head, 0, 0).box.w });
       parts.push(`<line class="hr" x1="0" y1="${r1(y + 21)}" x2="${W}" y2="${r1(y + 21)}"/>`);
       y += HEAD_H;
     }
@@ -359,31 +368,20 @@ function layoutGrid(m, extra) {
   const frameBottom = Math.max(0, ...groups.map((g) => rowBot[g.r1] + GPAD + 3));
   const H = Math.ceil(Math.max(y + (chCount[nR - 1] ? chH(nR - 1) : 0) + 2, frameBottom));
 
-  // Group frames: a dashed frame around the cells, its label in its own band.
-  for (const g of groups) {
-    const x = colX(g.c0) - GPAD;
-    const gy = bandTop[g.r0] - 4;
-    const w = colX(g.c1) + cw[g.c1] - colX(g.c0) + 2 * GPAD;
-    const h = rowBot[g.r1] + GPAD + 2 - gy;
-    frames.push(`<rect class="gf" x="${r1(x)}" y="${r1(gy)}" width="${r1(w)}" height="${r1(h)}" rx="8"/>`);
-    const layer = headLayer(g.label);
-    g.lines.forEach((l, k) => {
-      const bx = x + 8 + (layer ? SW : 0);
-      const by = gy + 16 + k * LH.mono;
-      const tw = textWidth(l, 'mono');
-      const sw = layer && k === 0 ? swatch(bx - SW, by - 10, layer) : '';
-      heads.push(`<rect class="bk" x="${r1(bx - 3 - (layer ? SW : 0))}" y="${r1(by - 13)}" width="${r1(tw + 6 + (layer ? SW : 0))}" height="18"/>${sw}<text class="gl" x="${r1(bx)}" y="${r1(by)}">${esc(l)}</text>`);
-      obstacles.push({ x: bx - 3 - (layer ? SW : 0), y: by - 13, w: tw + 6 + (layer ? SW : 0), h: 18 });
-    });
-  }
-
   const gutOff = (t) => (t === 0 ? 0 : (t % 2 ? 1 : -1) * Math.ceil(t / 2) * 5);
   const X = (p) => {
     if (p.k === 'cx') return colX(p.c) + cw[p.c] / 2 + p.dx * cw[p.c];
     if (p.k === 'cl') return colX(p.c);
     if (p.k === 'cr') return colX(p.c) + cw[p.c];
-    // Gutter 0 has no gap to its left (a one-column grid): the left margin.
-    return (p.g === 0 ? 0 : colX(p.g) - gaps[p.g - 1] / 2) + gutOff(gutTrack[p.g][p.key]);
+    // Gutter 0 has no gap to its left (a one-column grid): the left margin. A gutter that
+    // would run through a row title takes the right end of the gap when that is clear.
+    if (p.g === 0) return gutOff(gutTrack[p.g][p.key]);
+    const [a, b] = gutKeys[p.g][p.key];
+    const off = gutOff(gutTrack[p.g][p.key]);
+    const clearOf = (x) => rowHeads.every((h) => h.r <= a || h.r > b || x > h.w);
+    const mid = colX(p.g) - gaps[p.g - 1] / 2 + off;
+    const end = colX(p.g) - 12 + off;
+    return !clearOf(mid) && clearOf(end) ? end : mid;
   };
   const Y = (p) => {
     if (p.k === 'top') return byId[p.id].y;
@@ -392,61 +390,129 @@ function layoutGrid(m, extra) {
     return rowBot[p.ch] + CH_TOP + (extra[p.ch] ?? 0) / 2 + chTrack[p.ch][p.key] * CH_STEP;
   };
   const paths = routes.map((rt) => rt.map((p) => [r1(X(p.x)), r1(Y(p.y))]));
-  return { W, H, parts: [...frames, ...parts], heads, obstacles, paths };
+  // The leftmost place in [lo, hi] where a title of this width covers no edge: at lo, just
+  // after an edge that is in the way, or at the right end; lo when there is none.
+  const segs = paths.flatMap((p) => p.slice(1).map((q, k) => [p[k], q]));
+  const covers = (x, w, y0, h) => segs.some(([p, q]) => Math.max(p[0], q[0]) > x && Math.min(p[0], q[0]) < x + w && Math.max(p[1], q[1]) > y0 && Math.min(p[1], q[1]) < y0 + h);
+  const freeX = (w, y0, h, lo, hi) =>
+    [lo, ...segs.filter(([p, q]) => p[0] === q[0]).map(([p]) => p[0] + 6).sort((a, b) => a - b), hi - w].find((x) => x >= lo && x + w <= hi && !covers(x, w, y0, h)) ?? lo;
+  const struck = []; // row titles that still cover an edge
+  for (const { head, y: by, w } of rowHeads) {
+    const hd = headSvg(head, freeX(w, by - 13, 18, -3, W) + 3, by);
+    if (covers(hd.box.x, w, hd.box.y, 18)) struck.push(head.text);
+    heads.push(hd.svg);
+    obstacles.push(hd.box);
+  }
+
+  // Group frames: a dashed frame around the cells, its label in its own band.
+  for (const g of groups) {
+    const x = colX(g.c0) - GPAD;
+    const gy = bandTop[g.r0] - 4;
+    const w = colX(g.c1) + cw[g.c1] - colX(g.c0) + 2 * GPAD;
+    const h = rowBot[g.r1] + GPAD + 2 - gy;
+    frames.push(`<rect class="gf" x="${r1(x)}" y="${r1(gy)}" width="${r1(w)}" height="${r1(h)}" rx="8"/>`);
+    const layer = headLayer(g.label);
+    const gw = Math.max(...g.lines.map(monoWidth)) + 6 + (layer ? SW : 0);
+    const gx0 = freeX(gw, gy + 3, g.lines.length * LH.mono + 1, x + 5, x + w - 5);
+    g.lines.forEach((l, k) => {
+      const bx = gx0 + 3 + (layer ? SW : 0);
+      const by = gy + 16 + k * LH.mono;
+      const tw = monoWidth(l);
+      const sw = layer && k === 0 ? swatch(bx - SW, by - 10, layer) : '';
+      heads.push(`<rect class="bk" x="${r1(bx - 3 - (layer ? SW : 0))}" y="${r1(by - 13)}" width="${r1(tw + 6 + (layer ? SW : 0))}" height="18"/>${sw}<text class="gl" x="${r1(bx)}" y="${r1(by)}">${esc(l)}</text>`);
+      obstacles.push({ x: bx - 3 - (layer ? SW : 0), y: by - 13, w: tw + 6 + (layer ? SW : 0), h: 18 });
+    });
+  }
+
+  // Channel k lies between row k and the next one: where an edge's horizontals can be told apart.
+  const chSpan = rowBot.map((b, k) => [b, k + 1 < nR ? rowTop[k + 1] : H]);
+  return { W, H, parts: [...frames, ...parts], heads, obstacles, paths, chSpan, struck };
 }
 
 // Edge labels go on a free stretch of their own edge: never over a node, a
 // header, a group label, an arrowhead or another label, and inside the canvas.
 // Fewer crossings of other edges and an unshared segment score better.
-function placeLabels(edges, paths, nodes, obstacles, W, H) {
-  const hard = [...nodes.map((n) => ({ x: n.x - 2, y: n.y - 2, w: n.w + 4, h: n.h + 4 })), ...obstacles];
+// strict: a box that hides part of an edge (see coverage) is no place at all, so the
+// caller opens the channel and tries again; the last attempt takes the best one anyway.
+function placeLabels(edges, paths, nodes, obstacles, W, H, strict) {
+  const hard = [...nodes.map((n) => ({ x: n.x - 2, y: n.y - 2, w: n.w + 4, h: n.h + 4 })), ...obstacles.map((o) => ({ x: o.x - 6, y: o.y - 8, w: o.w + 12, h: o.h + 16 }))]; // a title is not a second line of a label
   for (const p of paths) { const [x, y] = p[p.length - 1]; hard.push({ x: x - 6, y: y - 6, w: 12, h: 12 }); }
   const segs = paths.flatMap((p, i) => p.slice(1).map((q, k) => ({ i, a: p[k], b: q })));
   const segBox = (s) => ({ x: Math.min(s.a[0], s.b[0]), y: Math.min(s.a[1], s.b[1]), w: Math.abs(s.a[0] - s.b[0]), h: Math.abs(s.a[1] - s.b[1]) });
   const crosses = (box, i) => segs.filter((s) => s.i !== i && overlap(box, segBox(s), -0.5)).length;
+  // A box covering a foreign edge, or its own edge at a corner or across a vertical.
+  const covers = (box, i) => {
+    const hit = segs.filter((s) => overlap(box, segBox(s), -0.5));
+    const own = hit.filter((s) => s.i === i);
+    return hit.length - own.length + (own.length > 1 || own.some((s) => s.a[0] === s.b[0]) || (own.length && box.h > LH.mono + 1) ? 1 : 0);
+  };
   const shared = (a, b, i) => segs.some((s) => s.i !== i && overlap(segBox({ a, b }), segBox(s), 0.01) &&
     ((a[0] === b[0] && s.a[0] === s.b[0] && s.a[0] === a[0]) || (a[1] === b[1] && s.a[1] === s.b[1] && s.a[1] === a[1])));
   const placed = [];
   const failed = [];
   edges.forEach((e, i) => {
     if (!e.label) return placed.push(null);
-    const lines = wrap(e.label, 'mono', 220) ?? [e.label];
-    const w = Math.max(...lines.map((l) => textWidth(l, 'mono'))) + 8;
-    const h = lines.length * LH.mono + 1;
     let best = null;
     const p = paths[i];
-    p.slice(1).forEach((b, k) => {
-      const a = p[k];
-      const vertical = a[0] === b[0];
-      const len = Math.abs(vertical ? b[1] - a[1] : b[0] - a[0]);
-      const pen0 = (shared(a, b, i) ? 8 : 0) + (k === 0 || k === p.length - 2 ? 0 : 2);
-      for (const f of [0.5, 0.35, 0.65, 0.2, 0.8]) {
-        const mx = a[0] + (b[0] - a[0]) * f;
-        const my = a[1] + (b[1] - a[1]) * f;
-        const boxes = vertical
-          ? [{ x: mx + 5, y: my - h / 2, pen: 0 }, { x: mx - 5 - w, y: my - h / 2, pen: 0.5 }]
-          : [
-              { x: mx - w / 2, y: my - h - 3, pen: 0 },
-              { x: mx - w / 2, y: my + 3, pen: 0.5 },
-              { x: mx - w / 2, y: my - h / 2, pen: 1 },
-              { x: Math.min(a[0], b[0]), y: my + 3, pen: 1 },
-              { x: Math.max(a[0], b[0]) - w, y: my + 3, pen: 1 },
-              { x: Math.min(a[0], b[0]), y: my - h - 3, pen: 1 },
-              { x: Math.max(a[0], b[0]) - w, y: my - h - 3, pen: 1 },
-            ];
-        for (const bx of boxes) {
-          const box = { x: bx.x, y: bx.y, w, h };
-          if (box.x < 0 || box.y < 0 || box.x + w > W || box.y + h > H) continue;
-          if (hard.some((o) => overlap(box, o)) || placed.some((o) => o && overlap(box, o, 3))) continue;
-          const score = crosses(box, i) * 10 + pen0 + bx.pen + Math.abs(f - 0.5) * 4 - Math.min(len, 200) / 100;
-          if (!best || score < best.score) best = { ...box, score, lines };
+    // The one-line label first; a narrower two-line one when no clean place is left for it.
+    const variants = [220, 110].map((mw) => wrap(e.label, 'mono', mw) ?? [e.label]).filter((l, k, all) => k === 0 || l.length > all[0].length);
+    variants.forEach((lines, vi) => {
+      const w = Math.max(...lines.map((l) => textWidth(l, 'mono'))) + 8;
+      const h = lines.length * LH.mono + 1;
+      p.slice(1).forEach((b, k) => {
+        const a = p[k];
+        const vertical = a[0] === b[0];
+        const len = Math.abs(vertical ? b[1] - a[1] : b[0] - a[0]);
+        const pen0 = (shared(a, b, i) ? 8 : 0) + (k === 0 || k === p.length - 2 ? 0 : 2);
+        // On a shared trunk the label goes on the side its own source joins from.
+        const left = shared(a, b, i) && p[0][0] < a[0];
+        for (const f of [0.5, 0.35, 0.65, 0.2, 0.8, 0.1, 0.9]) {
+          const mx = a[0] + (b[0] - a[0]) * f;
+          const my = a[1] + (b[1] - a[1]) * f;
+          const boxes = vertical
+            ? [{ x: mx + 5, y: my - h / 2, pen: left ? 0.5 : 0 }, { x: mx - 5 - w, y: my - h / 2, pen: left ? 0 : 0.5 }]
+            : [
+                { x: mx - w / 2, y: my - h - 3, pen: 0 },
+                { x: mx - w / 2, y: my + 3, pen: 0.5 },
+                ...(lines.length === 1 ? [{ x: mx - w / 2, y: my - h / 2, pen: 1 }] : []), // a longer label would hide too much of the line
+                { x: Math.min(a[0], b[0]), y: my + 3, pen: 1 },
+                { x: Math.max(a[0], b[0]) - w, y: my + 3, pen: 1 },
+                { x: Math.min(a[0], b[0]), y: my - h - 3, pen: 1 },
+                { x: Math.max(a[0], b[0]) - w, y: my - h - 3, pen: 1 },
+              ];
+          for (const bx of boxes) {
+            const box = { x: bx.x, y: bx.y, w, h };
+            if (box.x < 0 || box.y < 0 || box.x + w > W || box.y + h > H) continue;
+            if (hard.some((o) => overlap(box, o)) || placed.some((o) => o && overlap(box, o, 3))) continue;
+            const cov = covers(box, i);
+            if (strict && cov) continue;
+            const score = (crosses(box, i) + cov) * 10 + pen0 + bx.pen + vi * 2 + Math.abs(f - 0.5) * 4 - Math.min(len, 200) / 100;
+            if (!best || score < best.score) best = { ...box, score, lines };
+          }
         }
-      }
+      });
     });
     if (!best) failed.push(i);
     placed.push(best);
   });
   return { placed, failed };
+}
+
+// Labels whose opaque box hides part of another edge, or of their own edge
+// anywhere but the middle of one straight horizontal a one-line label sits on.
+function coverage(paths, placed) {
+  const name = (i) => placed[i]?.lines.join(' ') ?? `edge ${i}`;
+  const segs = paths.flatMap((p, i) => p.slice(1).map((q, k) => ({ i, a: p[k], b: q })));
+  const segBox = (s) => ({ x: Math.min(s.a[0], s.b[0]), y: Math.min(s.a[1], s.b[1]), w: Math.abs(s.a[0] - s.b[0]), h: Math.abs(s.a[1] - s.b[1]) });
+  const out = [];
+  placed.forEach((b, i) => {
+    if (!b) return;
+    const hit = segs.filter((s) => overlap(b, segBox(s), -0.5));
+    for (const s of hit) if (s.i !== i) out.push({ i, kind: 'foreign', label: name(i), other: name(s.i) });
+    const own = hit.filter((s) => s.i === i);
+    if (own.length > 1 || own.some((s) => s.a[0] === s.b[0]) || (own.length && b.h > LH.mono + 1)) out.push({ i, kind: 'own', label: name(i), other: '' });
+  });
+  return out;
 }
 
 function labelSvg(e, b) {
@@ -469,32 +535,40 @@ const edgePath = (e, d) =>
   `<path class="${edgeClass(e.variant)}" data-edge-id="${esc(e.id)}" data-edge-from="${esc(e.from)}" data-edge-to="${esc(e.to)}" d="${d}" marker-end="${marker(e.variant)}"/>`;
 
 function renderGrid(m0) {
-  // Lay the grid out both ways (unless fixed) and keep the one with fewer
-  // upward edges, then the one that needs less scrolling in the column. The
-  // authored orientation wins a near tie (TRANSPOSE_COST): a few units of width
-  // must not swap lanes and phases (vendor-due-diligence-gate did, by 2).
-  const candidates = (m0.fixed ? [m0] : [m0, { ...transpose(m0), transposed: true }]).map(uncollide);
+  // Lay the grid out both ways (unless fixed), once with edge labels allowed in
+  // the column gaps and once with them kept out of it (narrower gaps), and keep
+  // the best by score: upward edges first, then fitting the column. The authored
+  // orientation wins a near tie (TRANSPOSE_COST): a few units of width must not
+  // swap lanes and phases (vendor-due-diligence-gate did, by 2).
+  const base = m0.fixed ? [m0] : [m0, { ...transpose(m0), transposed: true }];
+  const candidates = base.flatMap((m) => (m0.wide ? [m] : [m, { ...m, tight: true }])).map(uncollide);
   const score = (m, L) => {
     const r = Object.fromEntries(m.nodes.map((n) => [n.id, n.r]));
     const back = m.edges.filter((e) => r[e.to] < r[e.from]).length;
-    return back * 60 + Math.max(0, L.W - TARGET_W) / 4 + L.W / 50 + (m.transposed ? TRANSPOSE_COST : 0);
+    // NO_FIT: not fitting costs about one and a half upward edges, so a layout
+    // that fits wins unless it needs two more of them; the excess width still
+    // counts, so of two that do not fit the narrower one wins.
+    return back * 60 + (L.W > TARGET_W ? NO_FIT : 0) + Math.max(0, L.W - TARGET_W) / 4 + L.W / 50 + (m.transposed ? TRANSPOSE_COST : 0) + (m.tight ? TIGHT_COST : 0);
   };
-  let best = null;
+  const all = [];
   const errors = [];
   for (const m of candidates) {
     const extra = {};
     for (let attempt = 0; ; attempt++) {
       const mm = { ...m, nodes: m.nodes.map((n) => ({ ...n })) };
       const L = layoutGrid(mm, extra);
-      const { placed, failed } = placeLabels(mm.edges, L.paths, mm.nodes, L.obstacles, L.W, L.H);
+      const { placed, failed } = placeLabels(mm.edges, L.paths, mm.nodes, L.obstacles, L.W, L.H, attempt < 4);
       if (failed.length && attempt < 8) {
-        // Open the channels next to the unlabelled edges' rows, then retry.
+        // Open the channels the unplaced labels' edges run through (all of their
+        // rows' channels when the edge has no horizontal), then retry.
         for (const i of failed) {
+          const ys = L.paths[i].slice(1).flatMap((q, k) => (q[1] === L.paths[i][k][1] ? [q[1]] : []));
+          const chs = L.chSpan.flatMap(([t, b], k) => (ys.some((y) => y >= t && y <= b) ? [k] : []));
           for (const id of [mm.edges[i].from, mm.edges[i].to]) {
             const r = mm.nodes.find((n) => n.id === id).r;
-            extra[r] = (extra[r] ?? 0) + 18;
-            if (r > 0) extra[r - 1] = (extra[r - 1] ?? 0) + 18;
+            for (const k of chs.length ? [] : [r, r - 1]) if (k >= 0) extra[k] = (extra[k] ?? 0) + 18;
           }
+          for (const k of chs) extra[k] = (extra[k] ?? 0) + 18;
         }
         continue;
       }
@@ -502,11 +576,20 @@ function renderGrid(m0) {
         errors.push(`no free place for edge label(s) ${failed.map((i) => mm.edges[i].id).join(', ')}`);
         break;
       }
-      const sc = score(mm, L);
-      if (!best || sc < best.sc) best = { m: mm, L, placed, sc };
+      all.push({ m: mm, L, placed, sc: score(mm, L) });
       break;
     }
   }
+  // A tight layout that still does not fit only reads worse (more wrapped nodes) for
+  // no gain in the frame, so it is kept only when it fits.
+  const kept = all.filter((c) => !c.m.tight || c.L.W <= TARGET_W);
+  const clean = (kept.length ? kept : all).filter((c) => !coverage(c.L.paths, c.placed).length); // a layout that hides an edge loses to one that does not
+  const pool = clean.length ? clean : kept.length ? kept : all;
+  // TOO_TALL: a layout that fits but is much taller than the ones that do not
+  // makes the reader scroll the page instead of the frame: it must be clearly better elsewhere.
+  const wideH = Math.min(...pool.filter((c) => c.L.W > TARGET_W).map((c) => c.L.H));
+  for (const c of pool) if (c.L.W <= TARGET_W && c.L.H > TOO_TALL * wideH) c.sc += NO_FIT;
+  const best = pool.reduce((a, c) => (!a || c.sc < a.sc ? c : a), null);
   if (!best) throw new Error(`diagrams-readable: "${m0.title}": ${errors.join('; ')}`);
   const { m, L, placed } = best;
   const edges = m.edges.map((e, i) => edgePath(e, pathD(L.paths[i]))).join('');
@@ -536,12 +619,15 @@ function checkLayout(title, svg, nodes, placed, L) {
   for (const [x, y] of (L.paths ?? []).flat()) {
     if (!Number.isFinite(x) || !Number.isFinite(y) || x < 0 || y < 0 || x > L.W + 0.01 || y > L.H + 0.01) errs.push(`an edge point (${x}, ${y}) is off the canvas`);
   }
+  for (const s of L.struck ?? []) errs.push(`row title "${s}" covers an edge`);
   const boxes = placed.filter(Boolean);
   boxes.forEach((b, i) => {
     if (b.x < 0 || b.y < 0 || b.x + b.w > L.W + 0.01 || b.y + b.h > L.H + 0.01) errs.push(`edge label "${b.lines.join(' ')}" leaves the canvas`);
     if (nodes.some((n) => overlap(b, n))) errs.push(`edge label "${b.lines.join(' ')}" overlaps a node`);
     if (boxes.some((o, j) => j !== i && overlap(b, o))) errs.push(`edge label "${b.lines.join(' ')}" overlaps another label`);
   });
+  // No label hides part of an edge: the placement retries with a taller channel until none does.
+  for (const c of L.paths ? coverage(L.paths, placed) : []) errs.push(`edge label "${c.label}" hides ${c.kind === 'own' ? 'a corner or vertical of its own edge' : `part of the edge "${c.other}"`}`);
   const minW = Number(/--min-w:(\d+)px/.exec(svg)[1]);
   if ((MIN_FONT * minW) / L.W < 12 - 1e-9) errs.push('smallest text under 12px at the declared min width');
   if (errs.length) throw new Error(`diagrams-readable: "${title}":\n  - ${[...new Set(errs)].join('\n  - ')}`);
@@ -693,10 +779,11 @@ function withEdgeIds(ir, key) {
   return { ...ir, [key]: edges };
 }
 
-export function renderReadable(ir0, type, emphasis) {
+export function renderReadable(ir0, type, emphasis, wide = false) {
   const ir = withEdgeIds(ir0, EDGE_KEY[type]);
   if (type === 'sequence') return renderSequence(ir, emphasis);
   const from = { dataflow: fromDataflow, workflow: fromWorkflow, lifecycle: fromLifecycle, architecture: fromArchitecture }[type];
   if (!from) throw new Error(`diagrams-readable: unknown diagram type "${type}"`);
-  return renderGrid(from(ir, emphasis));
+  // wide: keep the tight variant out of the candidates (its drawing reads worse than the scrolling one).
+  return renderGrid({ ...from(ir, emphasis), wide });
 }

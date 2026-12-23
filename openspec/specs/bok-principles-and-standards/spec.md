@@ -48,7 +48,7 @@ instrumento MUST ir acompañado de lo que cambia en el stack (artefacto y capa 1
 ### Requirement: Estados fechados y verificados
 Toda afirmación sensible a la fecha (estado del Convenio del Consejo de Europa, etapas de los
 entregables de JTC 21, cita en el Diario Oficial, estado de revisión del AI RMF, COSAiS) SHALL llevar
-«as of 2026-09-24» o «last reviewed 2026-09-24», y toda afirmación factual MUST tener una referencia
+«as of 2026-09-24» o «last reviewed 2026-09-24» (o la fecha de su última relectura), y toda afirmación factual MUST tener una referencia
 numerada en «## Sources» con el formato `[n] Title (gloss). Publisher. Date. URL (verified: tag)`. Lo
 que no se haya podido confirmar MUST quedar matizado en la prosa y marcado «(verify)».
 

@@ -21,6 +21,7 @@ import RegisterMark from './RegisterMark.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import LangSwitcher from './LangSwitcher.astro';
 import MobileNav from './MobileNav.astro';
+import Painting from './Painting.astro';
 import { site } from '../data/site';
 import { nav, resolveCurrent, type NavGroup, type NavItem } from '../data/nav';
 import { bookParts } from '../data/parts';
@@ -62,8 +63,10 @@ const isCurrentLink = (href: string, groupId: string) =>
 const leadLabel = (group: NavGroup) =>
   group.id === 'reference' ? t('header.allResources') : groupLabel(group);
 const panelItems = (group: NavGroup) => group.items.filter((i) => i.placement !== 'footer');
-const rowItems = (group: NavGroup) => panelItems(group).filter((i) => !i.num);
 const chapterOf = (group: NavGroup) => panelItems(group).filter((i) => i.num);
+// Named groups of plain links (Reference) replace the row list, with no descriptions.
+const isGrouped = (group: NavGroup) => group.sections !== undefined && chapterOf(group).length === 0;
+const rowItems = (group: NavGroup) => (isGrouped(group) ? [] : panelItems(group).filter((i) => !i.num));
 const isDirect = (group: NavGroup) => panelItems(group).length === 0;
 ---
 
@@ -124,6 +127,9 @@ const isDirect = (group: NavGroup) => panelItems(group).length === 0;
                   <div class="nav-menu" id={`nav-menu-${group.id}`} hidden data-nav-menu>
                     <div class="container nav-menu-in">
                       <div class="nav-card" data-lead={group.href ? '' : undefined}>
+                        {group.painting && (
+                          <Painting id={group.painting} crop="menu" sizes="288px" class="nav-card-img" />
+                        )}
                         {group.href ? (
                           <a
                             class="nav-lead"
@@ -164,12 +170,12 @@ const isDirect = (group: NavGroup) => panelItems(group).length === 0;
                       )}
 
                       {group.sections ? (
-                        <div class="nav-parts">
+                        <div class="nav-parts" data-grouped={isGrouped(group) ? '' : undefined}>
                           {group.sections.map((section) => (
                             <div class="nav-part">
                               <p class="nav-part-title" id={`nav-part-${section.id}`}>
                                 {partLabel(section.id, section.label)}{' '}
-                                <span class="nav-part-range">{section.range}</span>
+                                {section.range && <span class="nav-part-range">{section.range}</span>}
                               </p>
                               <ol
                                 class="nav-menu-chapters"
@@ -183,9 +189,11 @@ const isDirect = (group: NavGroup) => panelItems(group).length === 0;
                                         isCurrentLink(item.href, group.id) ? 'page' : undefined
                                       }
                                     >
-                                      <span class="num" aria-hidden="true">
-                                        {item.num}
-                                      </span>
+                                      {item.num && (
+                                        <span class="num" aria-hidden="true">
+                                          {item.num}
+                                        </span>
+                                      )}
                                       <span class="ch-label">{item.label}</span>
                                     </a>
                                   </li>
@@ -527,7 +535,7 @@ const isDirect = (group: NavGroup) => panelItems(group).length === 0;
     }
   }
 
-  /* The panel: a flat --panel card on the left carries the group's name and
+  /* The panel: a Monet card on the left carries the group's name and
      one-line description; the group's links fill the column on the right.
      The card is the lead link when the group has a landing page (its whole
      face is clickable). */
@@ -538,18 +546,52 @@ const isDirect = (group: NavGroup) => panelItems(group).length === 0;
     align-items: stretch;
   }
 
+  /* The card is a full-bleed Monet (crop `menu`, loaded only when the panel
+     opens) with the text at the bottom over a navy veil that holds 4.5:1 in
+     both themes; the second layer of ::after is the dark theme's painting veil
+     (effects.css). The two text colours and the veil are the only added colours. */
   .nav-card {
+    --card-title: #fdfbf5;
+    --card-desc: #edeae0;
+    --card-veil: 14, 22, 38;
     position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     gap: 2px;
     min-height: 168px;
-    padding: var(--s-5);
-    border: 1px solid var(--line);
+    padding: 22px;
     border-radius: var(--r-lg);
     background: var(--panel);
     overflow: hidden;
+  }
+
+  /* The <img> is Painting.astro's, outside this component's scope. */
+  .nav-card :global(.nav-card-img) {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+  }
+
+  .nav-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(
+        to top,
+        rgba(var(--card-veil), 0.86) 0,
+        rgba(var(--card-veil), 0.78) 6rem,
+        rgba(var(--card-veil), 0.32) 12rem,
+        rgba(var(--card-veil), 0) 17rem
+      ),
+      color-mix(in srgb, var(--band) calc(var(--veil) * 100%), transparent);
   }
 
   .nav-card[data-lead] .nav-lead::after {
@@ -558,8 +600,26 @@ const isDirect = (group: NavGroup) => panelItems(group).length === 0;
     inset: 0;
   }
 
-  .nav-card[data-lead]:hover {
-    border-color: var(--accent-line);
+  /* The ring sits inside the card, over the picture: cream on a navy keyline. */
+  .nav-card .nav-lead:focus-visible {
+    outline: none;
+  }
+
+  .nav-card .nav-lead:focus-visible::after {
+    border-radius: var(--r-lg);
+    outline: 2px solid var(--card-title);
+    outline-offset: -4px;
+    box-shadow: inset 0 0 0 2px rgb(var(--card-veil));
+  }
+
+  @media (forced-colors: active) {
+    .nav-card {
+      border: 1px solid CanvasText;
+    }
+    .nav-card :global(.nav-card-img),
+    .nav-card::after {
+      display: none;
+    }
   }
 
   .nav-menu-body {
@@ -573,7 +633,7 @@ const isDirect = (group: NavGroup) => panelItems(group).length === 0;
     font-family: var(--font-display);
     font-weight: 400;
     font-size: 1.375rem;
-    color: var(--accent);
+    color: var(--card-title);
     text-decoration: none;
   }
 
@@ -585,7 +645,7 @@ const isDirect = (group: NavGroup) => panelItems(group).length === 0;
   .nav-lead-d {
     margin: 0;
     max-width: 64ch;
-    color: var(--ink-2);
+    color: var(--card-desc);
     font-size: 0.9375rem;
     line-height: 1.45;
   }
@@ -728,6 +788,28 @@ const isDirect = (group: NavGroup) => panelItems(group).length === 0;
   .nav-part-range {
     font-weight: 400;
     color: var(--ink-2);
+  }
+
+  /* Reference: four named groups of links, two by two, each under a mono
+     caption with a hairline. */
+  .nav-parts[data-grouped] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--s-6);
+  }
+
+  .nav-parts[data-grouped] .nav-part-title {
+    margin-bottom: var(--s-2);
+    padding-bottom: var(--s-2);
+    border-bottom: 1px solid var(--line);
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .nav-parts[data-grouped] .nav-menu-chapters a {
+    font-size: 1rem;
+    font-weight: 600;
   }
 
   /* ---------- Icon buttons + burger ---------- */

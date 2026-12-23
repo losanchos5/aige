@@ -329,10 +329,10 @@ the extensions.
 The same evidence can gate a release, not only describe it. Audit-as-code, a 2026 proof of concept
 in Frontiers in Artificial Intelligence, evaluates a versioned policy file (risk tiers, minimum
 scores, non-overridable blockers) against a schema-checked evidence bundle in CI/CD and returns
-PASS, WARN or BLOCK with remediation guidance [18]. Two composite indices carry the scoring, one for
+PASS, WARN or BLOCK with remediation guidance [19]. Two composite indices carry the scoring, one for
 traceability (data and model versioning, pipeline logging, audit trail, reproducibility) and one for
 explainability, and three blockers stop a release whatever the scores: a fairness gap above 0.10,
-PII leakage, and red-team residual risk above 0.25 [18]. Borrow the pattern, not the numbers: the
+PII leakage, and red-team residual risk above 0.25 [19]. Borrow the pattern, not the numbers: the
 thresholds are the authors' policy choices, the evaluation runs on 1,000 synthetic scenarios and five
 models, and its safety ground truth is the same set of blockers the gate checks, so the reported
 results illustrate the design rather than validate it. Its regulatory mapping stops at documentation
@@ -341,9 +341,10 @@ presets and risk overlays, with no article-level or control-level crosswalk and 
 **Reference tools and standards (illustrative).** Evidence is emitted as OSCAL component and assessment
 artefacts; GRC and AI-governance suites (for example Vanta, Drata, OneTrust; watsonx.governance,
 Holistic AI, Saidot) aggregate and present it. Incident reporting maps to EU AI Act Art. 73 (serious
-incidents) and Art. 72 (post-market monitoring). As of 2026-09-24 no harmonised standard is cited in
-the EU's Official Journal [13], so an ISO/IEC 42001 certificate supports the Art. 17 quality management
-system but does not by itself satisfy it, and confers no presumption of conformity under Art. 40 [17].
+incidents) and Art. 72 (post-market monitoring). As of 2026-12-23 the only harmonised standard
+cited in the EU's Official Journal is EN 18286, which the Commission presents as the Art. 17
+standard; none is cited for Articles 8 to 15 [13][18]. ISO/IEC 42001 is not a harmonised standard,
+so a certificate supports the Art. 17 quality management system but does not by itself satisfy it, and confers no presumption of conformity under Art. 40 [17].
 
 **Definition of done.**
 
@@ -562,9 +563,10 @@ The five excerpts are one data path from policy to proof, keyed on the same regi
 [10] "Accelerating the Adoption of Software and AI Agent Identity and Authorization" (concept paper; "known, trusted, and properly governed"). NIST NCCoE. 2026-02-05. https://www.nccoe.nist.gov/news-insights/new-concept-paper-identity-and-authority-software-agents (verified: primary)
 [11] "Gartner Forecasts the Market for Securing AI Will Reach Almost $5 Billion in 2027" (>50% of agent attacks exploit access-control and prompt injection by 2029). Gartner. 2026-08-26. https://www.gartner.com/en/newsroom/press-releases/2026-08-26-gartner-forecasts-the-market-for-securing-ai-will-reach-almost-5-billion-in-2027 (verified: primary)
 [12] "Making AI Compliance Evidence Machine-Readable" (OSCAL + 16 property extensions; three-layer compliance-as-code) (arXiv 2604.13767). UC3M. 2026-04-15. https://arxiv.org/abs/2604.13767 (verified: primary)
-[13] Standardisation of the AI Act (no harmonised standard yet referenced in the Official Journal; page last updated 2026-08-03; no Commission implementing decision citing one found in the Publications Office index on 2026-09-24). European Commission. 2026-08-03. https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation (verified: primary)
+[13] Standardisation of the AI Act (links Implementing Decision (EU) 2026/2274, by which EN 18286 was published in the Official Journal; presents EN 18286 as designed to help providers of high-risk AI systems comply with the Article 17 requirements; page last updated 2026-11-25, read 2026-12-23). European Commission. 2026-11-25. https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation (verified: primary)
 [14] State of GRC 2026 (≈51% of GRC teams ≤4 people; ≈18.5% solo). GRC Engineer. 2026. https://grcengineer.com/report/ (verified: primary)
 [15] OSCAL native model (control layer: catalog, profile; implementation: component-definition, system-security-plan; assessment: assessment-plan, assessment-results, POA&M). NIST. 2026. https://pages.nist.gov/OSCAL/learn/concepts/layer/ (verified: primary)
 [16] "Gartner Predicts that Guardian Agents will Capture 10-15% of the Agentic AI Market by 2030" (guardian agents: AI-based technologies that review, monitor and redirect or block agent actions). Gartner. 2025-06-11. https://www.gartner.com/en/newsroom/press-releases/2025-06-11-gartner-predicts-that-guardian-agents-will-capture-10-15-percent-of-the-agentic-ai-market-by-2030 (verified: primary)
 [17] CSA research note on the EU AI Act, prEN 18286 and ISO/IEC 42001 (ISO/IEC 42001 alone does not satisfy the AI Act and is not a harmonised standard; EN 18286 targets the Art. 17 QMS). Cloud Security Alliance. 2026-04-28. https://labs.cloudsecurityalliance.org/research/csa-research-note-eu-ai-act-pren-18286-iso-42001-20260428-cs/ (verified: secondary)
-[18] "Audit-as-code: a policy-as-code framework for continuous AI assurance" (Muhammad, Yow and Alsenan; Front. Artif. Intell. 9:1759211; proof of concept, synthetic evaluation). Frontiers. 2026-02-26. https://doi.org/10.3389/frai.2026.1759211 (verified: primary)
+[18] Commission Implementing Decision (EU) 2026/2274 of 12 October 2026 on the harmonised standards for high-risk AI systems drafted in support of Regulation (EU) 2024/1689 (OJ L 2026/2274, 14.10.2026; in force on publication; annex cites EN 18286:2026 only, so no standard for Arts. 8 to 15). European Commission. 2026-10-12. https://eur-lex.europa.eu/eli/dec_impl/2026/2274/oj/eng (verified: primary)
+[19] "Audit-as-code: a policy-as-code framework for continuous AI assurance" (Muhammad, Yow and Alsenan; Front. Artif. Intell. 9:1759211; proof of concept, synthetic evaluation). Frontiers. 2026-02-26. https://doi.org/10.3389/frai.2026.1759211 (verified: primary)

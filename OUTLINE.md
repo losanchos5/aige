@@ -214,5 +214,6 @@ one control traced across many instruments.
   recur; keep the wording identical.
 - Every factual claim is cited `[n]` and added to `sources/SOURCES.md` under the chapter's section.
 - Respect the BRIEF blocklist (see `STYLEGUIDE.md` §7). The IAPP Profession Report is the **2025**
-  edition. Spain's Organic Law on AI is **not** adopted. No harmonised standard is OJ-cited.
+  edition. Spain's Organic Law on AI is **not** adopted (the bill lapsed in
+  October 2026). One harmonised standard is OJ-cited, EN 18286 (14 Oct 2026); none for Arts. 8 to 15.
 - Never imply Jorge is job hunting; never name his employer; keep practice examples generic.

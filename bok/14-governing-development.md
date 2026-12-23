@@ -530,13 +530,15 @@ high-risk duties apply to Annex III systems from 2 Dec 2027 and to Annex I produ
 notified body [39]. Under Annex VI the provider verifies that its quality management system
 complies with Art. 17, examines the technical documentation against the requirements, and verifies
 that the design and development process and the post-market monitoring are consistent with that
-documentation [39]. Annex III point 1 (biometrics) may use Annex VI or Annex VII only where the
-provider has applied harmonised standards or common specifications; otherwise it must follow Annex
+documentation [39]. Annex III point 1 (biometrics) may use Annex VI or Annex VII only where, in
+demonstrating compliance with the Section 2 requirements, the provider has applied harmonised
+standards or common specifications; otherwise it must follow Annex
 VII, in which a notified body assesses the quality management system and the technical
 documentation, with full access to the training, validation and testing datasets, issues a
-certificate and must be told of changes [39]. No harmonised standard had been cited in the
-Official Journal at the last check this book records (2026-09-19; see
-[what is not harmonised yet](/bok/regulatory-map#what-is-not-harmonised-yet)) [40]; while that
+certificate and must be told of changes [39]. The only harmonised standard cited in the
+Official Journal as of 2026-12-23 is EN 18286, which the Commission presents as the Article 17
+standard; none is cited for Articles 8 to 15, so EN 18286 does not open Annex VI (see
+[what is not harmonised yet](/bok/regulatory-map#what-is-not-harmonised-yet)) [40][56]; while that
 holds, a biometric provider planning today should plan for a notified body. Annex I products go through
 their sectoral conformity procedure, and the Omnibus lets bodies notified under that legislation
 assess the AI requirements if they apply for designation by 28 Jan 2028 [17].
@@ -604,7 +606,7 @@ supply. The table splits it.
 | 4 | Why the performance metrics are appropriate | Test plan | The argument |
 | 5 | The risk management system | Risk register | Residual-risk judgement |
 | 6 | Relevant changes over the lifecycle | Version control; registry history | None beyond review |
-| 7 | Harmonised standards applied, or the other solutions used | Crosswalk file | The solutions description (no OJ-cited standard at the last check) |
+| 7 | Harmonised standards applied, or the other solutions used | Crosswalk file | The solutions description (only EN 18286, presented by the Commission as the Article 17 standard, is OJ-cited as of 2026-12-23) |
 | 8 | A copy of the EU declaration of conformity | Generated from the evidence | Signature |
 | 9 | The post-market monitoring system, with its plan | Monitoring configuration | The plan's triggers and responses |
 
@@ -851,7 +853,7 @@ illustrative, not a claim of conformity.
 [37] Regulation (EU) 2024/1689 (AI Act), consolidated text of 2026-07-27, Art. 2 (2(8) research, testing and development before placing on the market excluded, except testing in real-world conditions; 2(12) systems under free and open-source licences excluded unless high-risk, Art. 5 or Art. 50). Publications Office of the EU (EUR-Lex). 2026-07-27. https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng#art_2 (verified: primary)
 [38] "AI Omnibus enters into force" (Reg. (EU) 2026/1744, in force 2026-07-27; Annex III high-risk from 2 Dec 2027; Annex I from 2 Aug 2028). European Commission. 2026-07-27. https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force (verified: primary)
 [39] Regulation (EU) 2024/1689 (AI Act), consolidated text of 2026-07-27, Art. 43 and Annexes VI and VII (internal control for Annex III points 2 to 8; Annex VI or VII for point 1 where harmonised standards or common specifications are applied, Annex VII otherwise; Annex I products under sectoral procedures; 43(4) new assessment on substantial modification, pre-determined changes excepted; Annex VII notified-body access to training, validation and testing data and control of changes). Publications Office of the EU (EUR-Lex). 2026-07-27. https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng#art_43 (verified: primary)
-[40] CEN-CENELEC JTC 21 standards tracker (no AI Act harmonised standard cited in the Official Journal, so no Art. 40 presumption of conformity; tracker updated 29 Jun 2026; the book's regulatory map rechecked on 2026-09-19). CEN-CENELEC JTC 21 (via kla.digital). 2026-06-29. https://kla.digital/blog/jtc-21-standards-tracker (verified: secondary)
+[40] CEN-CENELEC JTC 21 standards tracker (stage of the JTC 21 deliverables; tracker updated 29 Jun 2026, before Implementing Decision (EU) 2026/2274 cited EN 18286 on 14 Oct 2026; the book's regulatory map rechecked on 2026-12-23). CEN-CENELEC JTC 21 (via kla.digital). 2026-06-29. https://kla.digital/blog/jtc-21-standards-tracker (verified: secondary)
 [41] Regulation (EU) 2024/1689 (AI Act), consolidated text of 2026-07-27, Arts. 47 and 48 (EU declaration of conformity per Annex V, kept for 10 years; CE marking affixed visibly, legibly and indelibly, digital marking for digitally provided systems, notified-body number where applicable). Publications Office of the EU (EUR-Lex). 2026-07-27. https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng#art_47 (verified: primary)
 [42] Regulation (EU) 2024/1689 (AI Act), consolidated text of 2026-07-27, Art. 49 (registration in the EU database before placing on the market; Annex III point 2 at national level; Art. 6(3) systems; public-authority deployers; non-public section for law enforcement, migration, asylum and border control). Publications Office of the EU (EUR-Lex). 2026-07-27. https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng#art_49 (verified: primary)
 [43] Regulation (EU) 2024/1689 (AI Act), consolidated text of 2026-07-27, Art. 72 (post-market monitoring system; 72(3) the monitoring plan is part of the Annex IV technical documentation; as amended by Reg. (EU) 2026/1744, Commission guidance including a template by 2 Sep 2027). Publications Office of the EU (EUR-Lex). 2026-07-27. https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng#art_72 (verified: primary)
@@ -867,3 +869,4 @@ illustrative, not a claim of conformity.
 [53] Directive on Automated Decision-Making (6.1 algorithmic impact assessment completed, approved and published on the Open Government Portal before production, updated on a schedule and when functionality or scope changes; 6.3.7 expert review; Appendix B impact levels defined by reversibility and duration). Treasury Board of Canada Secretariat. 2025-06-24. https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592 (verified: primary)
 [54] ISO/IEC 42005:2025, AI system impact assessment (guidance for assessing impacts on individuals, groups and society throughout the life cycle, updated as needed; complements ISO/IEC 42001 and ISO/IEC 23894). ISO/IEC. 2025-05. https://www.iso.org/standard/44545.html (verified: primary)
 [55] Regulation (EU) 2024/1689 (AI Act), consolidated text of 2026-07-27, Art. 27 (FRIA by deployers that are bodies governed by public law or private entities providing public services, and deployers of Annex III points 5(b) and (c), except point 2 systems; elements (a) to (f); results notified to the market surveillance authority; 27(4) relationship with the DPIA). Publications Office of the EU (EUR-Lex). 2026-07-27. https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng#art_27 (verified: primary)
+[56] Commission Implementing Decision (EU) 2026/2274 of 12 October 2026 on the harmonised standards for high-risk AI systems drafted in support of Regulation (EU) 2024/1689 (OJ L 2026/2274, 14.10.2026; in force on publication; annex cites EN 18286:2026 only, so no standard for Arts. 8 to 15). European Commission. 2026-10-12. https://eur-lex.europa.eu/eli/dec_impl/2026/2274/oj/eng (verified: primary)

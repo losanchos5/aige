@@ -70,7 +70,11 @@ released version, in the form:_
 
 ## Contributors
 
-_None yet. This section lists people who have made substantive corrections or additions._
+- Rami Zwebti, the reference a change is measured from and the verification procedure of control
+  [AIGE-CTL-DEPLOY-007](https://github.com/losanchos5/aige/issues/137), Deployment and monitoring
+  profile v0.3
+- hs150, https://github.com/hs150, the glossary entry Attestation and its ISO/IEC 17000 source
+  ([#83](https://github.com/losanchos5/aige/pull/83))
 
 ## Signatories
 

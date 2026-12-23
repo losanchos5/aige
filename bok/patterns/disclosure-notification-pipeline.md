@@ -51,7 +51,7 @@ design systems that interact with people so that they know it is an AI system, a
 outputs; deployers must inform people exposed to emotion recognition or biometric categorisation and
 disclose deep fakes; and the information must reach people at the latest at first interaction or
 exposure (`Art. 50(1)`–`(5)`) [1]. Article 50 has applied since 2 Aug 2026, and generative systems
-already on the market before that date have until 2 Dec 2026 to mark outputs [2]. High-risk deployers
+already on the market before that date had until 2 Dec 2026 to mark outputs and must now do so [2]. High-risk deployers
 must also inform workers before workplace use, inform people subject to Annex III decisions, and
 inform the provider and authorities when a system presents a risk (`Art. 26(5)`, `(7)`, `(11)`) [1].
 The GDPR adds breach notification to the authority within 72 hours where feasible and to affected

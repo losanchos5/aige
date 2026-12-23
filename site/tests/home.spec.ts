@@ -317,3 +317,19 @@ test.describe('home paintings', () => {
     expect(entries).toHaveLength(Object.keys(paintings).length);
   });
 });
+
+test('the verdict counts the controls the way the open-data API does', async ({ page, request }) => {
+  type Row = { status: string; failureResponse: { effect: string; text: string }; verification: unknown[] };
+  const { controls } = (await (await request.get('/api/v1/controls.json')).json()) as { controls: Row[] };
+  const stop = controls.filter(
+    (c) =>
+      (c.failureResponse.effect === 'deny' || c.failureResponse.effect === 'require_approval') &&
+      !/^To be specified\b/.test(c.failureResponse.text.trim()),
+  );
+  const checked = controls.filter((c) => c.verification.length > 0);
+  await page.goto('/');
+  const text = await page.locator('.feature-copy .feature-text').first().innerText();
+  expect(text.replace(/\s+/g, ' ')).toBe(
+    `Of the ${controls.length} ${controls.every((c) => c.status === 'draft') ? 'draft ' : ''}controls here, ${stop.length} stop or hold an action when they fail, and ${checked.length} say how a third party can check them.`,
+  );
+});
