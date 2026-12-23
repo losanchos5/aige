@@ -13,12 +13,18 @@ import { site } from '../data/site';
 import {
   bands,
   certifications,
+  isStale,
   latestAsOf,
   mapLanes,
   retiredDate,
   statusWords,
 } from '../data/certifications';
 
+interface Props {
+  /** The build date, to mark entries read more than twelve months ago. */
+  today: Date;
+}
+const { today } = Astro.props;
 const core = certifications.filter((c) => c.scope === 'core');
 const cell = (lane: string, band: string) => core.filter((c) => c.lane === lane && c.band === band);
 const paint = paintings['morning-seine-giverny'];
@@ -71,7 +77,9 @@ const dataUrl = `${site.github}/edit/main/site/src/data/certifications.ts`;
               {bands.map((band) => {
                 const items = cell(lane.id, band.id);
                 return items.length === 0 ? (
-                  <div class={`cm-grp cm-grp--empty cm-b-${band.id}`} aria-hidden="true" />
+                  <div class={`cm-grp cm-grp--empty cm-b-${band.id}`} aria-hidden={i > 0 ? 'true' : undefined}>
+                    {i === 0 && <h4 class="cm-band-h">{band.label}</h4>}
+                  </div>
                 ) : (
                   <div class={`cm-grp cm-b-${band.id}`}>
                     <h4 class:list={['cm-band-h', { 'cm-band-h--quiet': i > 0 }]}>{band.label}</h4>
@@ -85,15 +93,19 @@ const dataUrl = `${site.github}/edit/main/site/src/data/certifications.ts`;
                               <span class="cm-name">{c.short}</span>
                             )}
                             <span class="cm-iss">{c.issuer}</span>
-                            {c.status === 'retired' ? (
-                              <span class="cm-tag cm-tag--retired">RETIRED {retiredDate(c)}</span>
-                            ) : (
-                              c.status !== 'live' && (
-                                <span class="cm-tag">{statusWords[c.status].toUpperCase()}</span>
-                              )
-                            )}
+                            {!c.unverified.includes('status') &&
+                              (c.status === 'retired' ? (
+                                <span class="cm-tag cm-tag--retired">RETIRED {retiredDate(c)}</span>
+                              ) : (
+                                c.status !== 'live' && (
+                                  <span class="cm-tag">{statusWords[c.status].toUpperCase()}</span>
+                                )
+                              ))}
                             {(c.unverified.includes('status') || c.unverified.includes('name')) && (
                               <span class="cm-tag cm-tag--unv">UNVERIFIED</span>
+                            )}
+                            {isStale(c, today) && (
+                              <span class="cm-tag cm-tag--unv">NOT RECENTLY REVIEWED</span>
                             )}
                             {c.band === 'credential' && c.requires.length > 0 && (
                               <span class="cm-req">

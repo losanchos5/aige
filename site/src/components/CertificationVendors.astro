@@ -6,8 +6,13 @@
  * name without the vendor prefix, then exam code or acronym and the vendor's
  * tier word. Styles: cert-map.css.
  */
-import { certifications, retiredDate, statusWords } from '../data/certifications';
+import { certifications, isStale, retiredDate, statusWords } from '../data/certifications';
 
+interface Props {
+  /** The build date, to mark entries read more than twelve months ago. */
+  today: Date;
+}
+const { today } = Astro.props;
 const vendorCerts = certifications.filter((c) => c.lane === 'engineering');
 const vendors = [...new Set(vendorCerts.map((c) => c.issuer))].sort((a, b) =>
   a.localeCompare(b, 'en', { sensitivity: 'base' }),
@@ -36,15 +41,19 @@ const vid = (v: string) => 'v-' + v.replace(/\W+/g, '-');
                     <a class={`cm-node cm-node--${c.type}`} href={`#cert-${c.id}`}>
                       <span class="cm-name">{c.short}</span>
                       {second && <span class="cm-lvl">{second}</span>}
-                      {c.status === 'retired' ? (
-                        <span class="cm-tag cm-tag--retired">RETIRED {retiredDate(c)}</span>
-                      ) : (
-                        c.status !== 'live' && (
-                          <span class="cm-tag">{statusWords[c.status].toUpperCase()}</span>
-                        )
-                      )}
+                      {!c.unverified.includes('status') &&
+                        (c.status === 'retired' ? (
+                          <span class="cm-tag cm-tag--retired">RETIRED {retiredDate(c)}</span>
+                        ) : (
+                          c.status !== 'live' && (
+                            <span class="cm-tag">{statusWords[c.status].toUpperCase()}</span>
+                          )
+                        ))}
                       {(c.unverified.includes('status') || c.unverified.includes('name')) && (
                         <span class="cm-tag cm-tag--unv">UNVERIFIED</span>
+                      )}
+                      {isStale(c, today) && (
+                        <span class="cm-tag cm-tag--unv">NOT RECENTLY REVIEWED</span>
                       )}
                       {c.governanceDomain && <span class="cm-tag cm-tag--gov">governance domain</span>}
                       <span class="visually-hidden">, {c.type}</span>

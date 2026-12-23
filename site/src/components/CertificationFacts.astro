@@ -65,13 +65,16 @@ const widths = ['19%', '9%', '13%', '24%', '12%', '14%', '9%'];
                     </td>
                     <td role="cell">
                       <span class="cm-k">Status</span>
-                      {statusWords[c.status]}
-                      {c.statusNote && <><br />{c.statusNote}</>}
+                      {c.unverified.includes('status') ? 'Not confirmed' : statusWords[c.status]}
+                      {!c.unverified.includes('status') && c.statusNote && <><br />{c.statusNote}</>}
                     </td>
                     <td role="cell">
                       <span class="cm-k">Requirement</span>
                       {c.requirementText}
-                      {vendor && c.issuerLevel && (
+                      {c.requires.length > 0 && (
+                        <p><span class="cm-k2">Requires</span> {c.requires.join(', ')}</p>
+                      )}
+                      {c.issuerLevel && (
                         <p><span class="cm-k2">Issuer level</span> {c.issuerLevel}</p>
                       )}
                       {vendor && c.governanceDomain && (
@@ -85,7 +88,7 @@ const widths = ['19%', '9%', '13%', '24%', '12%', '14%', '9%'];
                     </td>
                     <td role="cell">
                       <span class="cm-k">Price</span>
-                      {c.price ?? 'Not published by the issuer'}
+                      {c.price ?? "The price is not on the issuer's page"}
                     </td>
                     <td role="cell" class="cm-src">
                       <span class="cm-k">Source</span>
@@ -95,7 +98,7 @@ const widths = ['19%', '9%', '13%', '24%', '12%', '14%', '9%'];
                       <span class="cm-k">As of</span>
                       {c.asOf}
                       {isStale(c, today) && (
-                        <span class="cm-tag cm-tag--unv cm-stale">NOT RECENTLY REVIEWED</span>
+                        <span class="cm-tag cm-tag--unv cm-stale">NOT REVIEWED SINCE {c.asOf}</span>
                       )}
                     </td>
                   </tr>
