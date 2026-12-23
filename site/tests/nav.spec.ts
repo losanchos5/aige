@@ -3,7 +3,10 @@
 // is grouped by part, the footer sitemap covers every public route (a
 // collection's detail pages through their index), and axe finds nothing
 // serious/critical with a desktop panel open (1440) or the drawer open (390),
-// in light and dark.
+// in light and dark. Also the menu cards: Reference in four named groups that
+// fit 1280x720, no card image before a panel opens, and the card text's
+// contrast over its painting, measured from pixels.
+import { createRequire } from 'node:module';
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -14,6 +17,9 @@ import { bookParts } from '../src/data/parts';
 import { TRANSLATED_LOCALES } from '../src/i18n/locales';
 import { NOT_IN_SITEMAP } from '../src/lib/sitemap-policy';
 import { profiles as controlProfiles, profilePath } from '../src/data/controls';
+
+// sharp through a plain require (see hero-art.spec.ts: ESM import throws under Playwright).
+const sharp = createRequire(import.meta.url)('sharp') as typeof import('sharp');
 
 const DIST = 'dist';
 
@@ -283,5 +289,138 @@ for (const scheme of schemes) {
       .map((v) => `${v.id} [${v.impact}] ${v.help}: ${v.nodes.length} node(s)`)
       .join('\n');
     expect(serious, `drawer open ${scheme}:\n${detail}`).toEqual([]);
+  });
+}
+
+const referenceGroup = () => nav.find((g) => g.id === 'reference')!;
+
+test('every Reference panel link is in exactly one named group', () => {
+  const reference = referenceGroup();
+  const sections = reference.sections ?? [];
+  expect(sections.map((s) => s.label)).toEqual([
+    'Law and deadlines',
+    'Frontier labs',
+    'Risk and incidents',
+    'Data and reading',
+  ]);
+  const placed = sections.flatMap((s) => s.items.map((i) => i.href));
+  for (const item of reference.items.filter((i) => i.placement !== 'footer')) {
+    const times = placed.filter((href) => href === item.href).length;
+    expect(times, `${item.label} (${item.href}) must be in exactly one Reference group`).toBe(1);
+  }
+  // Nothing in a group that the panel does not list (a footer-only link stays out).
+  const panel = reference.items.filter((i) => i.placement !== 'footer').map((i) => i.href);
+  expect([...placed].sort()).toEqual([...panel].sort());
+});
+
+test('the desktop Reference panel fits 1280x720 with every group and link, no inner scroll', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto('/');
+  await page.locator('header.site-header').getByRole('button', { name: 'Reference' }).click();
+  const menu = page.locator('#nav-menu-reference');
+  await expect(menu).toBeVisible();
+  const reference = referenceGroup();
+  for (const section of reference.sections!) {
+    await expect(menu.getByRole('list', { name: section.label, exact: true }), section.label).toBeVisible();
+    await expect(menu.locator('.nav-part-title', { hasText: section.label })).toBeVisible();
+  }
+  await expect(menu.locator('.nav-menu-chapters a')).toHaveCount(
+    reference.items.filter((i) => i.placement !== 'footer').length,
+  );
+  // No descriptions in the desktop panel.
+  await expect(menu.locator('.nav-menu-list')).toHaveCount(0);
+  const fit = await menu.evaluate((el) => ({
+    scroll: el.scrollHeight,
+    client: el.clientHeight,
+    bottom: el.getBoundingClientRect().bottom,
+  }));
+  expect(fit.scroll, 'the panel scrolls inside itself').toBeLessThanOrEqual(fit.client);
+  expect(fit.bottom).toBeLessThanOrEqual(720);
+});
+
+const MENU_IMAGE = /-crop-menu-\d+\.webp$/;
+const MENU_GROUPS = ['bok', 'practice', 'for-you', 'reference', 'about'] as const;
+
+test('no menu card image is requested until its panel opens', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const requested: string[] = [];
+  page.on('request', (req) => {
+    if (MENU_IMAGE.test(new URL(req.url()).pathname)) requested.push(req.url());
+  });
+  await page.goto('/', { waitUntil: 'load' });
+  await page.waitForTimeout(500);
+  expect(requested, 'a hidden panel must not load its picture').toEqual([]);
+  await page.locator('header.site-header').getByRole('button', { name: 'Reference' }).click();
+  await expect.poll(() => requested.length).toBeGreaterThan(0);
+  // Only the open card's painting, not the other four.
+  expect(new Set(requested.map((u) => new URL(u).pathname.replace(/-\d+\.webp$/, ''))).size).toBe(1);
+});
+
+// Contrast of the card text over its painting, in both themes: the glyphs are
+// made transparent, the viewport is captured once the picture is decoded and
+// every pixel under the title and the description is checked against the ink
+// the text is drawn in (hero-art.spec.ts uses the same method).
+const channel = (v: number) => {
+  const s = v / 255;
+  return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+};
+const luminance = (r: number, g: number, b: number) =>
+  0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+
+for (const scheme of schemes) {
+  test(`the text of the five menu cards holds 4.5:1 over its painting (${scheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    for (const id of MENU_GROUPS) {
+      const trigger = page.locator(`[data-nav-group="${id}"] [data-nav-trigger]`);
+      await trigger.click();
+      const card = page.locator(`#nav-menu-${id} .nav-card`);
+      await expect(card).toBeVisible();
+      const img = card.locator('img.nav-card-img');
+      await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+      await img.evaluate((el: HTMLImageElement) => el.decode());
+      // Full bleed: the picture fills the card, no paper showing round it.
+      const [cardBox, imgBox] = [await card.boundingBox(), await img.boundingBox()];
+      expect(imgBox!.width, `${id} picture fills the card`).toBeGreaterThanOrEqual(cardBox!.width - 1);
+      expect(imgBox!.height, `${id} picture fills the card`).toBeGreaterThanOrEqual(cardBox!.height - 1);
+      const targets = await card.evaluate((el) => {
+        const cx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+        return ['.nav-lead', '.nav-lead-d'].map((sel) => {
+          const text = el.querySelector(sel)!;
+          cx.clearRect(0, 0, 1, 1);
+          cx.fillStyle = getComputedStyle(text).color;
+          cx.fillRect(0, 0, 1, 1);
+          const [r, g, b] = cx.getImageData(0, 0, 1, 1).data;
+          const range = document.createRange();
+          range.selectNodeContents(text);
+          return { sel, ink: [r, g, b], boxes: [...range.getClientRects()].map((q) => ({ x: q.left, y: q.top, w: q.width, h: q.height })) };
+        });
+      });
+      await card.evaluate((el) => {
+        for (const text of el.querySelectorAll<HTMLElement>('.nav-lead, .nav-lead-d')) {
+          text.style.setProperty('color', 'transparent', 'important');
+          text.style.setProperty('transition', 'none', 'important');
+        }
+      });
+      const { data, info } = await sharp(await page.screenshot()).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+      for (const t of targets) {
+        expect(t.boxes.length, `${id} ${t.sel} on screen`).toBeGreaterThan(0);
+        const li = luminance(t.ink[0], t.ink[1], t.ink[2]);
+        let worst = Infinity;
+        for (const b of t.boxes) {
+          for (let y = Math.max(0, Math.floor(b.y)); y < Math.min(info.height, Math.ceil(b.y + b.h)); y++) {
+            for (let x = Math.max(0, Math.floor(b.x)); x < Math.min(info.width, Math.ceil(b.x + b.w)); x++) {
+              const i = (y * info.width + x) * info.channels;
+              const lb = luminance(data[i], data[i + 1], data[i + 2]);
+              worst = Math.min(worst, (Math.max(lb, li) + 0.05) / (Math.min(lb, li) + 0.05));
+            }
+          }
+        }
+        expect(worst, `${id} ${t.sel} (${scheme}) worst pixel`).toBeGreaterThanOrEqual(4.5);
+      }
+      // Restore the text for the next card (a reload is cheaper than tracking styles).
+      await page.reload();
+    }
   });
 }

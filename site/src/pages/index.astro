@@ -44,6 +44,7 @@ import { chaptersOrdered } from '../data/chapters';
 import { bookParts, countWord } from '../data/parts';
 import { layers } from '../data/stack';
 import { frameworks } from '../data/frameworks';
+import { controlClaims } from '../data/controls';
 import { patterns } from '../data/patterns';
 import { paintings, type PaintingId } from '../data/paintings';
 
@@ -585,8 +586,12 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
       </figure>
       <div class="feature-copy">
         <h2 class="feature-title">
-          Every control on this site can fail a build, block a release, or sign an <em>attestation</em>.
+          A control earns its name when it can fail a build, block a release, or sign an <em>attestation</em>.
         </h2>
+        <p class="feature-text">
+          Of the {controlClaims.total} {controlClaims.allDraft ? 'draft ' : ''}controls here, {controlClaims.stop} stop or hold
+          an action when they fail, and {controlClaims.verifiable} say how a third party can check them.
+        </p>
         <p class="feature-text">
           The role is a capability first, a job title second: seven workflows that turn a legal
           requirement into a check that runs, and the check into a record an auditor can query.
