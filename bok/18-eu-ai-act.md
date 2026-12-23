@@ -13,7 +13,7 @@ seoTitle: "EU AI Act explained for engineers: risk, duties, dates"
 > system, a general-purpose AI model, or neither), a risk ladder, a set of operator roles and a
 > timeline. The Digital Omnibus on AI, Regulation (EU) 2026/1744, entered into force on 27 July 2026
 > [2]. It moved the high-risk duties to 2 December 2027 for Annex III systems and to 2 August 2028
-> for Annex I, and added two prohibitions that apply from 2 December 2026. The Act's reach is
+> for Annex I, and added two prohibitions that have applied since 2 December 2026. The Act's reach is
 > extraterritorial by placement and by output, so the scope question is where a system's output is
 > used, not where it is hosted [1]. Every duty names the artefact that evidences it and the stack
 > layer that produces it, and counsel confirms that the obligation was read correctly.
@@ -268,7 +268,7 @@ cases, whatever else the system is [1]:
 
 The information must reach people at the latest at first interaction or exposure (`Art. 50(5)`)
 [1]. The article has applied since 2 Aug 2026; generative systems already on the market before that
-date have until 2 Dec 2026 to mark outputs (`Art. 111(4)`) [2]. The final Code of Practice on
+date had until 2 Dec 2026 to mark outputs and must now do so (`Art. 111(4)`) [2]. The final Code of Practice on
 Transparency of AI-generated Content (10 June 2026) has a provider section on marking and a deployer
 section on labelling, and the Commission and the AI Board confirmed it as an adequate voluntary tool;
 the Commission published its guidelines on the `Art. 50` transparency obligations on 20 July 2026,
@@ -742,7 +742,8 @@ calendar file to subscribe to.
    The [AI Act triage](/toolkit/ai-act-triage) drafts one against the
    [schema](/schemas/classification-decision-record.v1.json).
 3. **Gate the 2 Dec 2026 prohibitions.** Put `Art. 5(1)(ba)` and `(bb)` in the intake denylist and add
-   an adversarial suite for any image, video or voice generator to the eval gate before that date.
+   an adversarial suite for any image, video or voice generator to the eval gate. The bans have
+   applied since that date.
 4. **Read your vendor terms for `Art. 25`.** Find the clause that excludes high-risk use and the
    written agreement under `Art. 25(4)`; open a due-diligence ticket wherever a high-risk component
    has neither.

@@ -418,7 +418,7 @@ export const chapters: readonly Chapter[] = [
       'The EU AI Act as amended by the Digital Omnibus, read end to end: scope, risk ladder, roles, duties and the date each duty applies.',
     glance: [
       'The Digital Omnibus (Regulation (EU) 2026/1744, in force 27 Jul 2026) moved Annex III high-risk duties to 2 Dec 2027 and Annex I duties to 2 Aug 2028.',
-      'Article 5 now lists ten prohibited practices; the two Omnibus bans on non-consensual intimate imagery and child sexual abuse material apply from 2 Dec 2026.',
+      'Article 5 now lists ten prohibited practices; the two Omnibus bans on non-consensual intimate imagery and child sexual abuse material have applied since 2 Dec 2026.',
       'Roles name tasks, not organisations: one organisation can be provider and deployer at once, and Article 25 turns rebranding, substantial modification or a new high-risk purpose into provider duties.',
       'Every duty maps to an artefact: a classification decision record for Article 6(3), registry fields for Article 26, FRIA-as-code for Article 27 and an explanation record for Article 86.',
     ],
@@ -461,7 +461,7 @@ export const chapters: readonly Chapter[] = [
       'There is no AI exemption: copyright, equality, consumer-protection and product-liability law already apply to AI systems and are enforced today.',
       'Training-data rights depend on where copying happens: EU opt-outs must be machine-readable, US fair use turns on each record, and the UK has no commercial exception.',
       'Anti-discrimination law reads fairness through tests such as the four-fifths rule, adverse-action reasons and objective justification, so evals must report in those terms.',
-      'The EU Product Liability Directive treats software as a product from 9 Dec 2026 and lets courts order disclosure, so every AI release needs a complete defence file.',
+      'The EU Product Liability Directive treats software as a product for anything placed on the market after 9 Dec 2026 and lets courts order disclosure, so every AI release needs a complete defence file.',
     ],
     keyTerms: [
       'product-liability-directive-pld', 'design-defect', 'disparate-impact',

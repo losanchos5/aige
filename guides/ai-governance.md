@@ -358,8 +358,8 @@ Most organisations deploy generative AI rather than train it. For them the work 
 - **Red teaming.** An adversarial suite whose findings become regression tests
   ([Adversarial Red-Team Suite](/patterns/adversarial-red-team-suite)).
 - **Content provenance.** Since 2 Aug 2026, providers of generative systems must mark synthetic
-  outputs in a machine-readable, detectable way; systems already on the market have until 2 Dec 2026
-  [32][11]. Deployers must disclose deep fakes ([Art. 50](/obligations/aige-obl-euaia-art50)) [32].
+  outputs in a machine-readable, detectable way; systems already on the market had until 2 Dec 2026
+  and must now do so too [32][11]. Deployers must disclose deep fakes ([Art. 50](/obligations/aige-obl-euaia-art50)) [32].
   China requires explicit and implicit labels [46], and the G7 Hiroshima Code asks for provenance
   mechanisms where feasible [20].
 - **Third-party models.** A due-diligence gate before a vendor's model is integrated, because the

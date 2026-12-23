@@ -2800,10 +2800,10 @@ export const obligations: readonly Obligation[] = [
     scope: 'Manufacturers and other economic operators',
     authority: 'National courts',
     appliesFrom: '2026-12-09',
-    appliesStatus: 'applies-later',
+    appliesStatus: 'in-force',
     appliesNote:
-      'Products placed on the market or put into service after 2026-12-09 (Art. 2(1)); transposition by 2026-12-09',
-    reviewed: REVIEWED_V050,
+      'Products placed on the market or put into service after 2026-12-09 (Art. 2(1)), through national law',
+    reviewed: '2026-12-23',
   },
   {
     id: 'AIGE-OBL-PLD-ART9-10',
@@ -2821,9 +2821,10 @@ export const obligations: readonly Obligation[] = [
     scope: 'Manufacturers, incl. providers of AI systems and substantial modifiers',
     authority: 'National courts',
     appliesFrom: '2026-12-09',
-    appliesStatus: 'applies-later',
-    appliesNote: 'Products placed on the market or put into service after 2026-12-09',
-    reviewed: REVIEWED_V050,
+    appliesStatus: 'in-force',
+    appliesNote:
+      'Products placed on the market or put into service after 2026-12-09, through national law',
+    reviewed: '2026-12-23',
   },
   {
     id: 'AIGE-OBL-PLD-ART11-2',
@@ -2841,9 +2842,10 @@ export const obligations: readonly Obligation[] = [
     scope: 'Manufacturers',
     authority: 'National courts',
     appliesFrom: '2026-12-09',
-    appliesStatus: 'applies-later',
-    appliesNote: 'Products placed on the market or put into service after 2026-12-09',
-    reviewed: REVIEWED_V050,
+    appliesStatus: 'in-force',
+    appliesNote:
+      'Products placed on the market or put into service after 2026-12-09, through national law',
+    reviewed: '2026-12-23',
   },
   {
     id: 'AIGE-OBL-DSM-ART4-3',
@@ -2939,9 +2941,9 @@ export const obligations: readonly Obligation[] = [
     scope: 'Digital labour platforms',
     authority: 'National labour and data protection authorities',
     appliesFrom: '2026-12-02',
-    appliesStatus: 'applies-later',
-    appliesNote: 'Transposition by 2026-12-02 (Art. 29)',
-    reviewed: REVIEWED_V050,
+    appliesStatus: 'in-force',
+    appliesNote: 'Transposition by 2026-12-02 (Art. 29); applies through national law',
+    reviewed: '2026-12-23',
   },
   {
     id: 'AIGE-OBL-CCD2-ART18-8',
@@ -2959,9 +2961,9 @@ export const obligations: readonly Obligation[] = [
     scope: 'Creditors',
     authority: 'National competent authorities',
     appliesFrom: '2026-11-20',
-    appliesStatus: 'applies-later',
+    appliesStatus: 'in-force',
     appliesNote: 'Member States apply their measures from 2026-11-20 (Art. 48)',
-    reviewed: REVIEWED_V050,
+    reviewed: '2026-11-28',
   },
 
   // ISO/IEC 42001 Annex A

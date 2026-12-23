@@ -70,6 +70,12 @@ technical review and none reviewed yet.
   observations, after a source-by-source review.
 - Profile dates in the sitemap and JSON-LD come from each profile's `updated` date; counts in
   `/controls`, `/frontier`, `llms.txt` and the tests are read from the registry.
+- Dates that have passed, re-checked on 2026-12-23: the new Article 5 bans and the Article 50(2)
+  marking duty for earlier generative systems now apply (2 Dec 2026), and the Spanish AI bill
+  lapsed with the dissolution of the Cortes (Royal Decree 806/2026), so Spain moves to Voluntary
+  in chapter 21, the jurisdiction data and the tile map; the deadlines page marks the bill as
+  lapsed and the sandbox decree as no longer in force. Chapters 02, 15, 18, 20 and 21, the
+  glossary and the disclosure pipeline pattern read in the present tense.
 
 ### First iteration (open-reference-project)
 

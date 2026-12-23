@@ -7,7 +7,7 @@
 // (bok/18-eu-ai-act.md), which is the canonical table; every date the
 // obligation register (src/data/frameworks.ts) uses for an EU AI Act row is one
 // of them (tests/ai-act-deadlines.spec.ts checks it). The Spanish entries
-// follow chapter 21 § Spain: the national AI bill is a bill, never law.
+// follow chapter 21 § Spain: the national AI bill is a bill (now lapsed), never law.
 //
 // Updated by milestone: when a milestone's date passes, set its `status` to
 // 'applied', move its `reviewed` to the day it was checked, move
@@ -60,7 +60,7 @@ export interface TimelineMilestone {
   obligationIds?: readonly string[];
 }
 
-export type SpainStatus = 'bill' | 'in-force' | 'call' | 'guidance';
+export type SpainStatus = 'bill' | 'lapsed' | 'expired' | 'in-force' | 'call' | 'guidance';
 
 export interface SpainEntry {
   id: string;
@@ -78,7 +78,7 @@ export interface TimelineUpdate {
 }
 
 /** The day the whole page was last checked. */
-export const AI_ACT_TIMELINE_AS_OF = '2026-09-30';
+export const AI_ACT_TIMELINE_AS_OF = '2026-12-23';
 
 export const timelineSources: readonly Source[] = [
   // [1]
@@ -167,9 +167,9 @@ export const timelineSources: readonly Source[] = [
   // [10]
   {
     title: 'Guías',
-    gloss: '16 non-binding guides from the sandbox pilot; the page still says they will be updated once the Omnibus is approved',
+    gloss: '16 non-binding guides from the sandbox pilot; the page says they will be updated in line with the Omnibus',
     publisher: 'AESIA',
-    date: '2026-09-30',
+    date: '2026-12-23',
     url: 'https://aesia.digital.gob.es/es/guias',
     verified: 'primary',
   },
@@ -203,10 +203,38 @@ export const timelineSources: readonly Source[] = [
   // [14]
   {
     title: 'Iniciativa 121/000096',
-    gloss: 'parliamentary stage: amendments in the Comisión de Economía, Comercio y Transformación Digital, deadline extended to 2026-10-07',
+    gloss: 'the Congreso file: result of the procedure "Caducado" (lapsed), read 2026-12-23; on 2026-09-30 it was at the amendments stage in committee, deadline extended to 2026-10-07',
     publisher: 'Congreso de los Diputados',
-    date: '2026-09-30',
+    date: '2026-12-23',
     url: 'https://www.congreso.es/es/busqueda-de-iniciativas?p_p_id=iniciativas&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_iniciativas_mode=mostrarDetalle&_iniciativas_legislatura=XV&_iniciativas_id=121%2F000096',
+    verified: 'primary',
+  },
+  // [15]
+  {
+    title: "EU ban on AI 'nudification' apps starts to apply",
+    gloss: 'Commission press release: the new prohibitions in Art. 5 apply from 2026-12-02',
+    publisher: 'European Commission',
+    date: '2026-12-02',
+    url: 'https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply',
+    verified: 'primary',
+  },
+  // [16]
+  {
+    title:
+      'Consultation on the draft guidelines on prohibited practices for AI systems generating non-consensual intimate material and child sexual abuse material',
+    gloss: 'draft addendum to the prohibited-practices guidelines; consultation open from 2026-12-02 to 2027-01-08',
+    publisher: 'European Commission',
+    date: '2026-12-02',
+    url: 'https://digital-strategy.ec.europa.eu/en/consultations/consultation-draft-guidelines-prohibited-practices-ai-systems-generating-non-consensual-intimate',
+    verified: 'primary',
+  },
+  // [17]
+  {
+    title: 'Real Decreto 806/2026, de 5 de octubre, de disolución del Congreso de los Diputados y del Senado y de convocatoria de elecciones',
+    gloss: 'dissolves both Chambers and calls elections for 2026-11-29; the new Chambers meet on 2026-12-23',
+    publisher: 'Boletín Oficial del Estado',
+    date: '2026-10-06',
+    url: 'https://www.boe.es/eli/es/rd/2026/10/05/806',
     verified: 'primary',
   },
 ];
@@ -326,8 +354,8 @@ export const aiActMilestones: readonly TimelineMilestone[] = [
       es: 'Nuevas prohibiciones y fin de la gracia del marcado',
     },
     applies: {
-      en: 'The new prohibited practices in Art. 5(1)(ba) and (bb) (AI-generated non-consensual intimate imagery and child sexual abuse material) apply, and generative systems placed on the market before 2 Aug 2026 must mark their outputs under Art. 50(2).',
-      es: 'Se aplican las nuevas prácticas prohibidas del art. 5, apartado 1, letras b bis) y b ter) (imágenes íntimas no consentidas y material de abuso sexual infantil generados por IA), y los sistemas generativos introducidos en el mercado antes del 2 de agosto de 2026 deben marcar sus resultados conforme al art. 50, apartado 2.',
+      en: 'The new prohibited practices in Art. 5(1)(ba) and (bb) (AI-generated non-consensual intimate imagery and child sexual abuse material) now apply, and generative systems placed on the market before 2 Aug 2026 must now mark their outputs under Art. 50(2).',
+      es: 'Ya se aplican las nuevas prohibiciones del art. 5, apartado 1, párrafo primero, letras b bis) y b ter) (imágenes íntimas no consentidas y material de abuso sexual infantil generados por IA), y los sistemas generativos introducidos en el mercado antes del 2 de agosto de 2026 ya deben marcar sus resultados conforme al art. 50, apartado 2.',
     },
     who: {
       en: 'Providers of generative AI systems; anyone using the new banned practices.',
@@ -336,9 +364,9 @@ export const aiActMilestones: readonly TimelineMilestone[] = [
     articles: ['Art. 113(a)', 'Art. 5(1)(ba)', 'Art. 5(1)(bb)', 'Art. 5(1a)', 'Art. 5(1b)', 'Art. 111(4)', 'Art. 50(2)'],
     systemClasses: ['prohibited', 'transparency-art50'],
     basis: 'omnibus',
-    status: 'upcoming',
-    reviewed: '2026-09-30',
-    sources: [2, 3, 4],
+    status: 'applied',
+    reviewed: '2026-12-23',
+    sources: [2, 3, 4, 15, 16],
     obligationIds: ['AIGE-OBL-EUAIA-ART5', 'AIGE-OBL-EUAIA-ART50'],
   },
   {
@@ -530,36 +558,36 @@ export const spain: readonly SpainEntry[] = [
     date: '2023-09-02',
     title: { en: 'AESIA, the Spanish AI supervisor', es: 'AESIA, la autoridad española de supervisión de la IA' },
     body: {
-      en: "The Spanish Agency for the Supervision of Artificial Intelligence, seated in A Coruña, has its statute in Royal Decree 729/2023. The Commission lists it as Spain's single point of contact under the AI Act, with the designation pending final adoption: the bill would make it the single point of contact and main market surveillance authority. Its 16 sandbox guides are not binding and predate the Omnibus.",
-      es: 'La Agencia Española de Supervisión de la Inteligencia Artificial, con sede en A Coruña, tiene su estatuto en el Real Decreto 729/2023. La Comisión la recoge como punto de contacto único de España con arreglo al Reglamento de IA, con la designación pendiente de adopción definitiva: el proyecto de ley la convertiría en punto de contacto único y principal autoridad de vigilancia del mercado. Sus 16 guías del espacio controlado de pruebas no son vinculantes y son anteriores al Omnibus.',
+      en: "The Spanish Agency for the Supervision of Artificial Intelligence, seated in A Coruña, has its statute in Royal Decree 729/2023. The Commission lists it as Spain's single point of contact under the AI Act, with the designation pending final adoption: the lapsed bill would have made it the single point of contact and main market surveillance authority. Its 16 sandbox guides are not binding and predate the Omnibus.",
+      es: 'La Agencia Española de Supervisión de la Inteligencia Artificial, con sede en A Coruña, tiene su estatuto en el Real Decreto 729/2023. La Comisión la recoge como punto de contacto único de España con arreglo al Reglamento de IA, con la designación pendiente de adopción definitiva: el proyecto de ley caducado la habría convertido en punto de contacto único y principal autoridad de vigilancia del mercado. Sus 16 guías del espacio controlado de pruebas no son vinculantes y son anteriores al Omnibus.',
     },
     status: 'in-force',
     sources: [6, 5, 13, 10],
   },
   {
     id: 'sandbox',
-    date: '2023-11-09',
+    date: '2026-11-10',
     title: { en: 'The sandbox, Royal Decree 817/2023', es: 'El espacio controlado de pruebas, Real Decreto 817/2023' },
     body: {
-      en: 'Royal Decree 817/2023 set up a controlled testing environment for AI Act compliance. Its first call, published on 20 Dec 2024, sought up to 12 high-risk systems for about 12 months; 44 applied and 12 were selected. No second call had been published by 30 Sep 2026. The bill would have AESIA run the sandbox every Member State must have operational by 2 Aug 2027, and would repeal the decree.',
-      es: 'El Real Decreto 817/2023 creó un espacio controlado de pruebas para el cumplimiento del Reglamento de IA. Su primera convocatoria, publicada el 20 de diciembre de 2024, buscaba hasta 12 sistemas de alto riesgo durante unos 12 meses; se presentaron 44 y se seleccionaron 12. A 30 de septiembre de 2026 no se había publicado una segunda convocatoria. El proyecto de ley encargaría a la AESIA el espacio controlado de pruebas que cada Estado miembro debe tener operativo antes del 2 de agosto de 2027, y derogaría el real decreto.',
+      en: 'Royal Decree 817/2023 set up a controlled testing environment for AI Act compliance. Its first call, published on 20 Dec 2024, sought up to 12 high-risk systems for about 12 months; 44 applied and 12 were selected. By its final provision the decree applied for at most 36 months from 10 Nov 2023, or until the AI Act applied in Spain. No second call had been published by 30 Sep 2026. The lapsed bill would have had AESIA run the sandbox every Member State must have operational by 2 Aug 2027, and would have repealed the decree.',
+      es: 'El Real Decreto 817/2023 creó un espacio controlado de pruebas para el cumplimiento del Reglamento de IA. Su primera convocatoria, publicada el 20 de diciembre de 2024, buscaba hasta 12 sistemas de alto riesgo durante unos 12 meses; se presentaron 44 y se seleccionaron 12. Por su disposición final, el real decreto se aplicaba como máximo durante 36 meses desde el 10 de noviembre de 2023, o hasta que el Reglamento de IA fuera aplicable en España. A 30 de septiembre de 2026 no se había publicado una segunda convocatoria. El proyecto de ley caducado habría encargado a la AESIA el espacio controlado de pruebas que cada Estado miembro debe tener operativo antes del 2 de agosto de 2027, y habría derogado el real decreto.',
     },
-    status: 'in-force',
+    status: 'expired',
     sources: [7, 8, 9, 13, 2],
   },
   {
     id: 'bill',
-    date: '2026-09-30',
+    date: '2026-10-06',
     title: {
-      en: 'The Spanish AI bill, in parliament',
-      es: 'El proyecto de ley orgánica de IA, en tramitación',
+      en: 'The Spanish AI bill, lapsed',
+      es: 'El proyecto de ley orgánica de IA, caducado',
     },
     body: {
-      en: 'The Council of Ministers approved a first draft on 11 Mar 2025 and, on 26 May 2026, the bill for an organic law on the good use and governance of AI, published by the Congreso on 12 Jun 2026 (BOCG-15-A-97-1, file 121/000096). On 30 Sep 2026 it was at the amendments stage in committee, with the deadline extended to 7 Oct 2026. As proposed, it names the market surveillance authorities (AESIA, the data-protection agency AEPD, the judiciary council CGPJ, Banco de España, CNMV and the insurance directorate DGSFP), sets fines of up to EUR 35 million or 7% of turnover, and makes failing to disclose a deepfake a serious infringement. It is a bill, not law.',
-      es: 'El Consejo de Ministros aprobó un anteproyecto el 11 de marzo de 2025 y, el 26 de mayo de 2026, el proyecto de Ley Orgánica para el buen uso y la gobernanza de la inteligencia artificial, publicado por el Congreso el 12 de junio de 2026 (BOCG-15-A-97-1, expediente 121/000096). A 30 de septiembre de 2026 estaba en fase de enmiendas en comisión, con el plazo ampliado hasta el 7 de octubre de 2026. Tal como está propuesto, designa las autoridades de vigilancia del mercado (AESIA, AEPD, CGPJ, Banco de España, CNMV y la DGSFP), fija multas de hasta 35 millones de euros o el 7 % del volumen de negocios y califica como infracción grave no advertir de una ultrasuplantación. Es un proyecto de ley, no una ley aprobada.',
+      en: 'The Council of Ministers approved a first draft on 11 Mar 2025 and, on 26 May 2026, the bill for an organic law on the good use and governance of AI, published by the Congreso on 12 Jun 2026 (BOCG-15-A-97-1, file 121/000096). Royal Decree 806/2026 of 5 Oct 2026 dissolved the Congreso and the Senado and called elections for 29 Nov 2026, and the Congreso file now reads "Caducado" (lapsed). The bill would have named the market surveillance authorities, among them AESIA (also the default authority), the data-protection agency AEPD, the judiciary council CGPJ, Banco de España, CNMV and the insurance directorate DGSFP; set fines of up to EUR 35 million or 7% of turnover; and made failing to disclose a deepfake a serious infringement. A new Government would have to approve and send a bill again. Until a law is adopted, the split of market surveillance between AESIA and the sector authorities and the national fines the bill set out are not law; AESIA\'s statute (Royal Decree 729/2023) already gives it supervisory and sanctioning functions in general terms. The AI Act applies regardless.',
+      es: 'El Consejo de Ministros aprobó un anteproyecto el 11 de marzo de 2025 y, el 26 de mayo de 2026, el proyecto de Ley Orgánica para el buen uso y la gobernanza de la inteligencia artificial, publicado por el Congreso el 12 de junio de 2026 (BOCG-15-A-97-1, expediente 121/000096). El Real Decreto 806/2026, de 5 de octubre de 2026, disolvió el Congreso y el Senado y convocó elecciones para el 29 de noviembre de 2026, y el expediente del Congreso figura ahora como "Caducado". El proyecto habría designado las autoridades de vigilancia del mercado, entre ellas la AESIA (también autoridad por defecto), la AEPD, el CGPJ, el Banco de España, la CNMV y la DGSFP; habría fijado multas de hasta 35 millones de euros o el 7 % del volumen de negocios; y habría calificado como infracción grave no advertir de una ultrasuplantación. Un nuevo Gobierno tendría que aprobar y enviar un proyecto otra vez. Mientras no se apruebe una ley, el reparto de la vigilancia del mercado entre la AESIA y las autoridades sectoriales y las multas nacionales que preveía el proyecto no son derecho vigente; el estatuto de la AESIA (Real Decreto 729/2023) ya le atribuye funciones de supervisión y sanción en términos generales. El Reglamento de IA se aplica igualmente.',
     },
-    status: 'bill',
-    sources: [11, 12, 13, 14],
+    status: 'lapsed',
+    sources: [11, 12, 13, 14, 17, 6],
   },
 ];
 
@@ -569,6 +597,13 @@ export const updates: readonly TimelineUpdate[] = [
     note: {
       en: 'First version: 13 milestones from chapter 18, checked against Regulations (EU) 2024/1689 and 2026/1744 and the consolidated text; the Spanish supervisor, sandbox and bill checked against the BOE, the Council of Ministers, the Congreso and AESIA.',
       es: 'Primera versión: 13 hitos del capítulo 18, contrastados con los Reglamentos (UE) 2024/1689 y 2026/1744 y el texto consolidado; la autoridad, el espacio controlado de pruebas y el proyecto de ley españoles, contrastados con el BOE, el Consejo de Ministros, el Congreso y la AESIA.',
+    },
+  },
+  {
+    date: '2026-12-23',
+    note: {
+      en: 'The 2 Dec 2026 milestone now applies (new prohibitions in Art. 5 and the Art. 50(2) marking duty for earlier generative systems), checked against the consolidated text and the Commission notice. The Spanish AI bill lapsed with the dissolution of the Cortes by Royal Decree 806/2026 of 5 Oct 2026. The Spanish sandbox decree (Royal Decree 817/2023) ran out under its own final provision.',
+      es: 'El hito del 2 de diciembre de 2026 ya se aplica (nuevas prohibiciones del art. 5 y deber de marcado del art. 50, apartado 2, para los sistemas generativos anteriores), contrastado con el texto consolidado y el comunicado de la Comisión. El proyecto de ley español de IA caducó con la disolución de las Cortes por el Real Decreto 806/2026, de 5 de octubre de 2026. El real decreto del espacio controlado de pruebas (Real Decreto 817/2023) perdió vigencia por su propia disposición final.',
     },
   },
 ];
