@@ -73,8 +73,8 @@ divulgación pública por audiencia.
 #### Scenario: Ruta de conformidad para biometría
 - **WHEN** el lector consulta qué procedimiento sigue un sistema del punto 1 del Anexo III
 - **THEN** el capítulo explica que sin normas armonizadas aplicadas corresponde el Anexo VII con
-  organismo notificado, y que a 2026-09-24 no hay ninguna norma armonizada citada en el Diario
-  Oficial, enlazando al capítulo 08
+  organismo notificado, y que a 2026-12-23 la única norma armonizada citada en el Diario
+  Oficial es la EN 18286, del sistema de gestión de la calidad, enlazando al capítulo 08
 
 ### Requirement: Evaluaciones de impacto comparadas
 El capítulo SHALL comparar en una tabla la evaluación de impacto de sistemas de IA (ISO/IEC 42005),

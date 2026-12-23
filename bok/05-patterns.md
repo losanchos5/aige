@@ -33,9 +33,10 @@ its own proof · start from a named failure mode or harm · make the governed pa
 Each **Maps to** line draws its threat IDs from the OWASP Top 10 for Agentic Applications 2026 [2] and
 its function labels from the NIST AI RMF [3]; the development-side patterns also name OWASP Top 10
 for LLM Applications 2026 and MITRE ATLAS ids, each sourced on its own page. Each pattern carries a
-short example labelled `(illustrative)`: a plausible, de-identified sketch, not a claim about any named system. Mappings to
-the EU AI Act are illustrative, not a claim of conformity, and as of 2026-09-24 no harmonised standard
-under the Act is referenced in the Official Journal [4].
+short example labelled `(illustrative)`: a plausible, de-identified sketch, not a claim about any
+named system. Mappings to the EU AI Act are illustrative, not a claim of conformity, and as of
+2026-12-23 the only harmonised standard under the Act cited in the Official Journal is EN 18286,
+which the Commission presents as the Article 17 standard [4].
 
 On the website each pattern has its own page, listed by layer at [/patterns](/patterns), with the
 full text, its diagram and its own numbered sources; this chapter keeps the template, the pattern map
@@ -394,5 +395,5 @@ Layer 04 Runtime Controls & Observability / Layer 02 Inventory & Transparency ·
 [1] Responsible AI Pattern Catalogue (template: summary, objectives, target users, impacted stakeholders, relevant principles, context, problem, solution, consequences; governance/process/product patterns). CSIRO. 2023–2024. https://research.csiro.au/ss/science/projects/responsible-ai-pattern-catalogue/ (verified: primary)
 [2] Top 10 for Agentic Applications 2026 (ASI IDs). OWASP GenAI Security Project. 2025-12-09. https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/ (verified: primary)
 [3] AI Risk Management Framework (AI RMF 1.0; Govern, Map, Measure, Manage). NIST. 2023-01-26. https://www.nist.gov/itl/ai-risk-management-framework (verified: primary)
-[4] Standardisation of the AI Act (no harmonised standard yet referenced in the Official Journal; prEN 18286 entered public enquiry on 30 Oct 2025; page last updated 2026-08-03). European Commission. 2026-08-03. https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation (verified: primary)
+[4] Standardisation of the AI Act (prEN 18286 entered public enquiry on 30 Oct 2025; links Implementing Decision (EU) 2026/2274, by which EN 18286 was published in the Official Journal; presents EN 18286 as designed to help providers of high-risk AI systems comply with the Article 17 requirements; page last updated 2026-11-25, read 2026-12-23). European Commission. 2026-11-25. https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation (verified: primary)
 [5] Regulation (EU) 2024/1689 (AI Act), Art. 72 (post-market monitoring) and Art. 73 (reporting of serious incidents). Publications Office of the EU (EUR-Lex). 2024-07-12. https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng (verified: primary)

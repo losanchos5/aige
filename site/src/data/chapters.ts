@@ -232,7 +232,7 @@ export const chapters: readonly Chapter[] = [
       'The reverse index of every Maps to line: obligation → artefact → stack layer.',
       'Mappings are illustrative, not a claim of conformity; every EU AI Act date is the post-Omnibus date.',
       'The authority differs by regime: the AI Office for general-purpose AI, national market-surveillance authorities for high-risk systems.',
-      "No harmonised standard is yet cited in the Official Journal, so Article 40's presumption of conformity is available to no one.",
+      "One harmonised standard is cited in the Official Journal, EN 18286, which the Commission presents as the Article 17 standard; no standard is cited for Articles 8 to 15.",
     ],
     keyTerms: [
       'ai-act-eu', 'digital-omnibus', 'gpai', 'harmonised-standard', 'presumption-of-conformity',
@@ -418,7 +418,7 @@ export const chapters: readonly Chapter[] = [
       'The EU AI Act as amended by the Digital Omnibus, read end to end: scope, risk ladder, roles, duties and the date each duty applies.',
     glance: [
       'The Digital Omnibus (Regulation (EU) 2026/1744, in force 27 Jul 2026) moved Annex III high-risk duties to 2 Dec 2027 and Annex I duties to 2 Aug 2028.',
-      'Article 5 now lists ten prohibited practices; the two Omnibus bans on non-consensual intimate imagery and child sexual abuse material apply from 2 Dec 2026.',
+      'Article 5 now lists ten prohibited practices; the two Omnibus bans on non-consensual intimate imagery and child sexual abuse material have applied since 2 Dec 2026.',
       'Roles name tasks, not organisations: one organisation can be provider and deployer at once, and Article 25 turns rebranding, substantial modification or a new high-risk purpose into provider duties.',
       'Every duty maps to an artefact: a classification decision record for Article 6(3), registry fields for Article 26, FRIA-as-code for Article 27 and an explanation record for Article 86.',
     ],
@@ -461,7 +461,7 @@ export const chapters: readonly Chapter[] = [
       'There is no AI exemption: copyright, equality, consumer-protection and product-liability law already apply to AI systems and are enforced today.',
       'Training-data rights depend on where copying happens: EU opt-outs must be machine-readable, US fair use turns on each record, and the UK has no commercial exception.',
       'Anti-discrimination law reads fairness through tests such as the four-fifths rule, adverse-action reasons and objective justification, so evals must report in those terms.',
-      'The EU Product Liability Directive treats software as a product from 9 Dec 2026 and lets courts order disclosure, so every AI release needs a complete defence file.',
+      'The EU Product Liability Directive treats software as a product for anything placed on the market after 9 Dec 2026 and lets courts order disclosure, so every AI release needs a complete defence file.',
     ],
     keyTerms: [
       'product-liability-directive-pld', 'design-defect', 'disparate-impact',
@@ -503,7 +503,7 @@ export const chapters: readonly Chapter[] = [
       'A principle counts only once a control in the stack evidences it; standards support conformity, they do not confer it.',
       'The OECD AI-system definition, lifecycle and five classification dimensions reappear in the AI Act and the Council of Europe Convention, so they make good registry fields.',
       'NIST AI RMF category and subcategory ids and ISO/IEC clause ids work best as control metadata from which profiles and crosswalks are generated.',
-      'As of 2026-09-24 we found no AI Act harmonised standard cited in the Official Journal: EN 18286 is published and the other JTC 21 drafts are at or before Enquiry.',
+      'As of 2026-12-23 one AI Act harmonised standard is cited in the Official Journal, EN 18286, presented by the Commission as the Article 17 standard; none is cited for Articles 8 to 15, and the other JTC 21 drafts are at or before Enquiry.',
     ],
     keyTerms: [
       'oecd-ai-principles', 'nist-ai-rmf', 'ai-rmf-functions', 'iso-iec-42001', 'aims',

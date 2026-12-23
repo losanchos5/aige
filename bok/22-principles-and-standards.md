@@ -58,7 +58,7 @@ intended.
 | Ethics Guidelines and ALTAI (2019, 2020) | EU AI HLEG | Non-binding; recalled in AI Act recital 27 | Seven requirements as a checklist to convert into controls | 1 · 2 |
 | NIST AI RMF 1.0 and profiles | NIST | Voluntary | Function, category and subcategory ids as control metadata | 1–5 |
 | ISO/IEC 22989, 42001 and family | ISO/IEC JTC 1/SC 42 | Voluntary; 42001 certifiable | Management-system evidence; vocabulary; lifecycle processes | 1 · 2 · 5 |
-| JTC 21 harmonised standards | CEN-CENELEC | Presumption of conformity once OJ-cited; none cited as far as we can find | Provider risk file, logging schema, QMS evidence | 1–5 |
+| JTC 21 harmonised standards | CEN-CENELEC | Presumption of conformity once OJ-cited; only EN 18286 (presented by the Commission as the Art. 17 standard) cited, since 2026-10-14; none for Arts. 8 to 15 | Provider risk file, logging schema, QMS evidence | 1–5 |
 | IEEE 7000 series | IEEE | Voluntary | Ethics-by-design and bias processes in the SDLC | 1 · 2 · 3 |
 
 Sources for each row are in the section that treats it. The adherent and Member State counts come
@@ -481,10 +481,13 @@ Cyber AI Profile and the draft AI 800-1) are not repeated here.
 ### Revision status
 
 The RMF itself foresaw a formal review with community input no later than 2028, with versions
-numbered 1.n for minor and 2.0 for major revisions [9]. As of 2026-09-24 NIST's framework page
-states that AI RMF 1.0 "is being revised as part of the White House AI Action Plan" [24]; we found
-no published revised version, so 1.0 remains the citable text (verify before relying on category
-wording). Two engineering consequences follow. Pin the version in control metadata
+numbered 1.n for minor and 2.0 for major revisions [9]. On 2026-12-09 NIST published the initial
+public draft of a 2.0 under the title "Super Intelligence Risk Management Framework (SI RMF 2.0)"
+(NIST SP 2400-101 ipd; comments by 8 February 2027) [24][62]. It is a draft, so 1.0 remains the
+final, citable text (verify before relying on category wording). By our count the draft has the same
+19 categories and 72 subcategory identifiers as 1.0, with rewritten text; NIST says the updates are
+meant to be backwards compatible with mappings and profiles [62]. Two engineering
+consequences follow. Pin the version in control metadata
 (`nist_ai_rmf@1.0`), so a revision is a diff you review rather than a silent change of meaning. And
 prefer the category and subcategory identifiers over their prose, because identifiers tend to
 survive revisions better than wording.
@@ -583,7 +586,8 @@ with 27001 [45], and ISO 9001 for quality, whose 2026 edition replaced the 2015 
 
 ## Harmonised standards under the AI Act
 
-*Last reviewed 2026-09-24. Stages change monthly; re-check before relying on any row.*
+*Last reviewed 2026-09-24; the Official Journal status re-read 2026-12-23. Stages change monthly;
+re-check before relying on any row.*
 
 ### How presumption of conformity works
 
@@ -592,9 +596,16 @@ with the corresponding requirements when they conform with harmonised standards 
 have been published in the Official Journal, to the extent the standards cover those requirements
 [2]. Two conditions gate the presumption: a European standard adopted on a Commission request, and
 its reference cited in the OJ after the Commission assesses it. Publication by CEN-CENELEC alone is
-not enough. Where standards do not arrive, are not accepted or insufficiently address fundamental
-rights, Article 41 lets the Commission adopt **common specifications** by implementing act instead
-[2].
+not enough. Where standards do not arrive, are not accepted or insufficiently address
+fundamental rights, Article 41 lets the Commission adopt **common specifications** by implementing
+act instead [2].
+
+EN 18286:2026, the quality-management-system standard, has been cited in the Official Journal since
+14 October 2026 (Commission Implementing Decision (EU) 2026/2274) [61]. The Decision does not name
+the articles it covers; the Commission presents it as the standard for the Article 17 requirements.
+Article 40(1) attaches the presumption to the Section 2 requirements (Articles 8 to 15) and the GPAI
+obligations, so how far it reaches for Article 17 is an open legal question: confirm it with
+counsel. No harmonised standard is cited for Articles 8 to 15.
 
 The Commission first asked CEN and CENELEC for AI standards on 22 May 2023 (`C(2023)3215`,
 registered as request `M/593`) [47][48]. After CEN-CENELEC reported significant delays, the
@@ -620,7 +631,7 @@ mapping is as reported by those sources.
 
 | Deliverable | Subject | AI Act | Stage as of 2026-09-24 (reported) | What it changes in the stack | Layer |
 |---|---|---|---|---|---|
-| `EN 18286:2026` | Quality management system for AI Act purposes | `Art. 17` | Published July 2026 [54]; no OJ citation found | QMS processes run as pipeline stages; design and change control leave evidence | 1 · 5 |
+| `EN 18286:2026` | Quality management system for AI Act purposes | `Art. 17` | Published July 2026 [54]; OJ-cited 2026-10-14, articles not named (read 2026-12-23) [61] | QMS processes run as pipeline stages; design and change control leave evidence | 1 · 5 |
 | `prEN 18228` | AI risk management | `Art. 9` | Enquiry vote closed 30 Jul 2026 | Provider risk file: hazard, estimate, evaluate, control, monitor; acceptability criteria as code | 1 · 3 · 5 |
 | `prEN 18229-1` | Trustworthiness framework, Part 1: logging | `Art. 12` | Enquiry vote closed 20 Aug 2026 | Event-log schema and retention for high-risk systems | 4 · 5 |
 | `prEN 18229-2` | Part 2: transparency | `Art. 13` | Drafting (comment period closed Jan 2026) | Instructions-for-use and model-card fields | 2 |
@@ -635,9 +646,11 @@ mapping is as reported by those sources.
 Some ISO/IEC standards have also been adopted as European standards (for example `EN ISO/IEC
 23894:2024` [52]). Adoption as an EN does not make a standard harmonised under the AI Act: only a
 standard delivered on the Commission's request and cited in the OJ carries the presumption. As of
-2026-09-24 we found no Commission implementing decision citing any AI Act harmonised standard,
-consistent with the June 2026 tracker [53] and with [chapter
-08](/bok/regulatory-map#what-is-not-harmonised-yet) (verify on EUR-Lex before relying on it).
+2026-12-23 the only Commission implementing decision citing an AI Act harmonised standard is (EU)
+2026/2274 of 12 October 2026, which cites EN 18286:2026 and names no articles [61]; the June 2026
+tracker [53] predates it.
+[Chapter 08](/bok/regulatory-map#what-is-not-harmonised-yet) tracks the position (verify on EUR-Lex
+before relying on it).
 
 ### What each deliverable changes in the stack
 
@@ -676,8 +689,9 @@ rules keep the work reusable:
 2. **Keep a standards watch as data.** One file with each deliverable, its stage, the date you last
    checked and the controls that depend on it. A stage change is then a diff that names the controls
    to re-review, not a surprise.
-3. **Do not claim the presumption early.** Until the OJ citation exists, conformity with a draft or
-   a published EN is evidence on its own merits, not a presumption. Say so in the technical
+3. **Do not claim the presumption early.** Unless the standard is OJ-cited (today only EN 18286,
+   presented by the Commission as the Article 17 standard), conformity with a draft or a published EN is evidence on its own merits, not a
+   presumption. Say so in the technical
    documentation.
 
 > **In practice (illustrative)**
@@ -781,7 +795,7 @@ all five layers of the stack. Mappings are illustrative, not a claim of conformi
 [21] Assessment List for Trustworthy Artificial Intelligence (ALTAI) for self-assessment (final list 17 July 2020 after a pilot with over 350 stakeholders; document and web tool). High-Level Expert Group on AI / European Commission. 2020-07-17. https://digital-strategy.ec.europa.eu/en/library/assessment-list-trustworthy-artificial-intelligence-altai-self-assessment (verified: primary)
 [22] NIST AI RMF Playbook, GOVERN entries (per subcategory: About; Suggested Actions; Transparency and Documentation; AI Transparency Resources; References). NIST Trustworthy and Responsible AI Resource Center. 2026. https://airc.nist.gov/airmf-resources/playbook/govern/ (verified: primary)
 [23] NIST AI 600-1, Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (12 risks; suggested actions coded GV/MP/MS/MG, 212 identifiers by our count). NIST. 2024-07-26. https://doi.org/10.6028/NIST.AI.600-1 (verified: primary)
-[24] AI Risk Management Framework ("The AI RMF 1.0 is being revised as part of the White House AI Action Plan"; concept note for a critical-infrastructure profile, 7 April 2026). NIST. 2026-09-24. https://www.nist.gov/itl/ai-risk-management-framework (verified: primary)
+[24] AI Risk Management Framework (announces the draft SI RMF 2.0 of 2026-12-09, comments by 2027-02-08; resources to be revised once a final version is released; page read 2026-12-23; concept note for a critical-infrastructure profile, 7 April 2026, read 2026-09-24). NIST. 2026-12-23. https://www.nist.gov/itl/ai-risk-management-framework (verified: primary)
 [25] NIST AI 100-2 E2025, Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations. NIST. 2025-03. https://csrc.nist.gov/pubs/ai/100/2/e2025/final (verified: primary)
 [26] NIST SP 800-218A, Secure Software Development Practices for Generative AI and Dual-Use Foundation Models: An SSDF Community Profile (augments SSDF 1.1). NIST. 2024-07-26. https://csrc.nist.gov/pubs/sp/800/218/a/final (verified: primary)
 [27] The NIST Cybersecurity Framework (CSF) 2.0, NIST CSWP 29 (Functions: Govern, Identify, Protect, Detect, Respond, Recover). NIST. 2024-02-26. https://doi.org/10.6028/NIST.CSWP.29 (verified: primary)
@@ -810,7 +824,7 @@ all five layers of the stack. Mappings are illustrative, not a claim of conformi
 [50] "AI Omnibus enters into force" (Reg. (EU) 2026/1744; Annex III high-risk from 2 Dec 2027; Annex I from 2 Aug 2028). European Commission. 2026-07-27. https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force (verified: primary)
 [51] Working groups and projects of CEN-CENELEC JTC 21 (WG 2 operational aspects, WG 3 engineering aspects, WG 4 foundational and societal aspects, WG 5 cybersecurity; prEN 18229 in five parts). JTC 21 website. 2026. https://jtc21.eu/working-groups/ (verified: secondary)
 [52] Project stages for JTC 21 deliverables read on 2026-09-24: EN 18286:2026 (60.60, 2026-07-22); prEN 18228 (40.60, vote closed 2026-07-30; published scope); prEN 18229-1 (40.60, 2026-08-20); prEN 18229-2 (20.60, 2026-01-06); prEN 18229-3 (40.20, 2026-07-30); prEN 18229-4 and -5 (10.99, 2026-06-24); prEN 18281 (40.60, 2026-06-11); prEN 18282 (40.60, 2026-07-30); prEN 18283 (30.99, 2026-09-24); prEN 18284 (10.99); prEN 18285 (10.99); prEN ISO/IEC 23282 (40.20, 2026-09-03); EN ISO/IEC 23894:2024 (60.60). Genorma (pan-European standards information point with national standards bodies). 2026-09-24. https://genorma.com/en/standards/pren-18228 (verified: secondary)
-[53] JTC 21 standards tracker (AI Act article per deliverable; no JTC 21 deliverable cited in the OJ as of June 2026). kla.digital. 2026-06-29. https://kla.digital/blog/jtc-21-standards-tracker (verified: secondary)
+[53] JTC 21 standards tracker (AI Act article per deliverable; no JTC 21 deliverable cited in the OJ as of June 2026, before EN 18286 was cited on 14 Oct 2026). kla.digital. 2026-06-29. https://kla.digital/blog/jtc-21-standards-tracker (verified: secondary)
 [54] "EN 18286 in the spotlight: supporting compliance with the AI Act" (EN 18286:2026, Artificial intelligence: Quality management system for EU AI Act regulatory purposes; supports Art. 17). CEN-CENELEC. 2026-07-31. https://www.cencenelec.eu/news-events/news/2026/en-in-the-spotlight/2026-07-30-ai-quality-management/ (verified: primary)
 [55] IEEE 7000-2021, Standard Model Process for Addressing Ethical Concerns during System Design. IEEE SA. 2021. https://standards.ieee.org/standard/7000-2021.html (verified: primary)
 [56] IEEE 7001-2021, Standard for Transparency of Autonomous Systems. IEEE SA. 2021. https://standards.ieee.org/standard/7001-2021.html (verified: primary)
@@ -818,3 +832,5 @@ all five layers of the stack. Mappings are illustrative, not a claim of conformi
 [58] IEEE 7003-2024, Standard for Algorithmic Bias Considerations (validation-data selection; application boundaries). IEEE SA. 2024. https://standards.ieee.org/standard/7003-2024.html (verified: primary)
 [59] IEEE 7005-2021, Standard for Transparent Employer Data Governance. IEEE SA. 2021. https://standards.ieee.org/standard/7005-2021.html (verified: primary)
 [60] IEEE 7010-2020, Recommended Practice for Assessing the Impact of Autonomous and Intelligent Systems on Human Well-Being. IEEE SA. 2020. https://standards.ieee.org/standard/7010-2020.html (verified: primary)
+[61] Commission Implementing Decision (EU) 2026/2274 of 12 October 2026 on the harmonised standards for high-risk AI systems drafted in support of Regulation (EU) 2024/1689 (OJ L 2026/2274, 14.10.2026; in force on publication; annex cites EN 18286:2026 only, so no standard for Arts. 8 to 15). European Commission. 2026-10-12. https://eur-lex.europa.eu/eli/dec_impl/2026/2274/oj/eng (verified: primary)
+[62] "Super Intelligence Risk Management Framework (SI RMF 2.0)", NIST SP 2400-101, initial public draft (updates AI RMF 1.0; 19 categories and 72 subcategory identifiers, the same as 1.0 by our count, with rewritten text; updates intended to be backwards compatible with mappings and profiles; comments by 2027-02-08). NIST. 2026-12-09. https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf (verified: primary)

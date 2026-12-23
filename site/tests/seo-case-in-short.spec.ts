@@ -60,7 +60,7 @@ test.describe('case "In short": rendered', () => {
       expect(plain(paras[1][2])).toBe(entry.inShort);
       // Inside the prose wrapper that styles it, and before the first section.
       const at = html.indexOf(whole);
-      expect(html.lastIndexOf('class="prose', at)).toBeGreaterThan(html.lastIndexOf('data-pagefind-body', at));
+      expect(html.lastIndexOf('class="prose', at)).toBeGreaterThan(html.lastIndexOf('class="cs-body', at));
       expect(at).toBeLessThan(html.indexOf('<h2'));
     });
   }

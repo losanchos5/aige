@@ -13,7 +13,7 @@ seoTitle: "EU AI Act explained for engineers: risk, duties, dates"
 > system, a general-purpose AI model, or neither), a risk ladder, a set of operator roles and a
 > timeline. The Digital Omnibus on AI, Regulation (EU) 2026/1744, entered into force on 27 July 2026
 > [2]. It moved the high-risk duties to 2 December 2027 for Annex III systems and to 2 August 2028
-> for Annex I, and added two prohibitions that apply from 2 December 2026. The Act's reach is
+> for Annex I, and added two prohibitions that have applied since 2 December 2026. The Act's reach is
 > extraterritorial by placement and by output, so the scope question is where a system's output is
 > used, not where it is hosted [1]. Every duty names the artefact that evidences it and the stack
 > layer that produces it, and counsel confirms that the obligation was read correctly.
@@ -268,7 +268,7 @@ cases, whatever else the system is [1]:
 
 The information must reach people at the latest at first interaction or exposure (`Art. 50(5)`)
 [1]. The article has applied since 2 Aug 2026; generative systems already on the market before that
-date have until 2 Dec 2026 to mark outputs (`Art. 111(4)`) [2]. The final Code of Practice on
+date had until 2 Dec 2026 to mark outputs and must now do so (`Art. 111(4)`) [2]. The final Code of Practice on
 Transparency of AI-generated Content (10 June 2026) has a provider section on marking and a deployer
 section on labelling, and the Commission and the AI Board confirmed it as an adequate voluntary tool;
 the Commission published its guidelines on the `Art. 50` transparency obligations on 20 July 2026,
@@ -407,8 +407,8 @@ and an accountability framework (`Art. 17(1)`) [1]. It is proportionate to the p
 the Omnibus now spells out for SMEs and SMCs without lowering the required rigour, and SMEs without
 partner or linked enterprises may meet certain elements in a simplified way (`Arts. 17(2)`, `63`)
 [2]. Read as an engineer, the QMS is the pipeline plus its records: versioned policies, change
-control and the gates that run on every release. The Article 17 standard is published but not cited
-in the Official Journal, and ISO/IEC 42001 is not the Article 17 QMS (see
+control and the gates that run on every release. The Commission presents EN 18286 as the Article 17
+standard, and it has been cited in the Official Journal since 14 October 2026 [15]; ISO/IEC 42001 is not the Article 17 QMS (see
 [chapter 08](/bok/regulatory-map#what-is-not-harmonised-yet), and chapter 22 on
 [harmonised standards and the presumption of conformity](/bok/principles-and-standards#how-presumption-of-conformity-works)).
 Where the Act and the voluntary instruments overlap, and where they do not, is laid out topic by
@@ -418,8 +418,8 @@ topic in [ISO 42001 vs EU AI Act](/resources/crosswalk/iso-42001-vs-eu-ai-act) a
 ### Conformity assessment, declaration, marking and registration
 
 Annex III points 2 to 8 use internal control (Annex VI) with no notified body; biometrics (point 1)
-may use internal control only where harmonised standards or common specifications were applied in
-full, and otherwise need a notified body (Annex VII) (`Art. 43(1)`, `43(2)`) [1]. Annex I, Section A
+may use internal control only where, in demonstrating compliance with the Section 2 requirements,
+harmonised standards or common specifications were applied in full, and otherwise need a notified body (Annex VII) (`Art. 43(1)`, `43(2)`) [1]. Annex I, Section A
 products follow the sectoral procedure, which now expressly includes the Section 2 requirements and
 a QMS assessment; their notified bodies must apply for designation under the Act by 28 Jan 2028
 (`Art. 43(3)`) [2]. A substantial modification triggers a new assessment (`Art. 43(4)`) [1].
@@ -742,7 +742,8 @@ calendar file to subscribe to.
    The [AI Act triage](/toolkit/ai-act-triage) drafts one against the
    [schema](/schemas/classification-decision-record.v1.json).
 3. **Gate the 2 Dec 2026 prohibitions.** Put `Art. 5(1)(ba)` and `(bb)` in the intake denylist and add
-   an adversarial suite for any image, video or voice generator to the eval gate before that date.
+   an adversarial suite for any image, video or voice generator to the eval gate. The bans have
+   applied since that date.
 4. **Read your vendor terms for `Art. 25`.** Find the clause that excludes high-risk use and the
    written agreement under `Art. 25(4)`; open a due-diligence ticket wherever a high-risk component
    has neither.
@@ -771,3 +772,4 @@ Mappings are illustrative, not a claim of conformity.
 [12] Framework Act on the Development of Artificial Intelligence and the Establishment of a Foundation for Trust (인공지능 발전과 신뢰 기반 조성 등에 관한 기본법), Act No. 21311 as amended 20 Jan 2026, version in force 21 Jul 2026 (Art. 2(7) to (9) roles; Art. 4 reach; Arts. 31 to 36 duties and domestic representative). Korea Ministry of Government Legislation (law.go.kr). 2026-07-21. https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=282791 (verified: primary)
 [13] ISO/IEC 22989:2022, Artificial intelligence concepts and terminology (edition 1; AI stakeholder roles). ISO/IEC JTC 1/SC 42. 2022-07. https://www.iso.org/standard/74296.html (verified: primary)
 [14] Guidelines on transparency obligations for providers and deployers of AI systems (Art. 50; final text after the draft of 8 May 2026; obligations apply from 2 Aug 2026). European Commission. 2026-07-20. https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems (verified: primary)
+[15] Commission Implementing Decision (EU) 2026/2274 of 12 October 2026 on the harmonised standards for high-risk AI systems drafted in support of Regulation (EU) 2024/1689 (OJ L 2026/2274, 14.10.2026; in force on publication; annex cites EN 18286:2026 only, so no standard for Arts. 8 to 15). European Commission. 2026-10-12. https://eur-lex.europa.eu/eli/dec_impl/2026/2274/oj/eng (verified: primary)

@@ -80,13 +80,13 @@ const relatedControls = controlsForPattern(def.slug);
 const hood = patternNeighbourhood(def, entry.body ?? '');
 const related = [
   ...(evidenced.length > 0
-    ? [{ depth: 2, slug: 'obligations-evidenced', text: 'Obligations this pattern evidences' }]
+    ? [{ depth: 2, slug: 'obligations-evidenced', text: 'Obligations this pattern evidences', numbered: false }]
     : []),
   ...(calledFor.length > 0
-    ? [{ depth: 2, slug: 'cases-calling-for-it', text: 'Cases where it applies' }]
+    ? [{ depth: 2, slug: 'cases-calling-for-it', text: 'Cases where it applies', numbered: false }]
     : []),
   ...(relatedControls.length > 0
-    ? [{ depth: 2, slug: 'related-controls', text: 'Related controls' }]
+    ? [{ depth: 2, slug: 'related-controls', text: 'Related controls', numbered: false }]
     : []),
 ];
 
@@ -193,7 +193,7 @@ const jsonLd = [
     <div class="prose pp-close-inner">
       {
         evidenced.length > 0 && (
-          <section class="pp-related" aria-labelledby="obligations-evidenced">
+          <section class="pp-related" data-pagefind-ignore aria-labelledby="obligations-evidenced">
             <h2 id="obligations-evidenced">Obligations this pattern evidences</h2>
             <p>
               Register rows that list this pattern among the patterns that build their evidence.
@@ -219,7 +219,7 @@ const jsonLd = [
       }
       {
         calledFor.length > 0 && (
-          <section class="pp-related" aria-labelledby="cases-calling-for-it">
+          <section class="pp-related" data-pagefind-ignore aria-labelledby="cases-calling-for-it">
             <h2 id="cases-calling-for-it">Cases where it applies</h2>
             <p>Incident post-mortems that name this pattern as a control that would have caught the failure.</p>
             <ul>
@@ -234,7 +234,7 @@ const jsonLd = [
       }
       {
         relatedControls.length > 0 && (
-          <section class="pp-related" aria-labelledby="related-controls">
+          <section class="pp-related" data-pagefind-ignore aria-labelledby="related-controls">
             <h2 id="related-controls">Related controls</h2>
             <p>
               Draft controls in the <a href="/controls">open control profiles</a> that build on this
