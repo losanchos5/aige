@@ -721,7 +721,7 @@ export const highRiskProviderControls: readonly Control[] = [
   hrp(19, {
     title: 'New conformity assessment on substantial modification, with changes pre-determined',
     objective:
-      'The provider classifies each change to a high-risk AI system already assessed as a substantial modification or not, measured from the system its conformity assessment covered and not from the last release, and repeats the conformity assessment for any substantial modification. For a system that continues to learn after being placed on the market, changes the provider pre-determined at the initial conformity assessment and documented in the technical documentation are not substantial; for any other system the test is the definition of substantial modification.',
+      'The provider classifies each change to an assessed high-risk AI system as a substantial modification or not, measured from the system its conformity assessment covered and not from the last release, and repeats the assessment for a substantial one. For a system that continues to learn, changes pre-determined at the initial conformity assessment and documented in the technical documentation are not substantial; for any other system the test is the definition of substantial modification.',
     failureModes: [
       'Engineering ships a change as minor and nobody compares it with the pre-determined changes.',
       'A continuously learning system drifts outside the documented pre-determined changes without a new assessment.',
