@@ -329,6 +329,22 @@ export const controls: readonly Control[] = [
 ].map(withImdaAgentic);
 
 /**
+ * What the registry can honestly say about its controls, for the home page and
+ * /controls: how many there are, how many stop or hold an action when they
+ * fail (a deny or require_approval response that is already specified) and how
+ * many say how a third party can check them. `allDraft` lets a sentence keep
+ * the word "draft" only while it is true.
+ */
+export const controlClaims = {
+  total: controls.length,
+  stop: controls.filter(
+    (c) => (c.failureResponse.effect === 'deny' || c.failureResponse.effect === 'require_approval') && !isResponseToSpecify(c.failureResponse),
+  ).length,
+  verifiable: controls.filter((c) => c.verification.length > 0).length,
+  allDraft: controls.every((c) => c.status === 'draft'),
+};
+
+/**
  * Example observations of every profile (public/controls/examples/), one pass
  * and one fail per specified control; each profile module exports its own list.
  * Illustrative records, not results of any real evaluation.

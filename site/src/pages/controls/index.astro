@@ -39,6 +39,7 @@ import {
   profilePath,
   depthLabels,
   CONTROLS_AS_OF,
+  controlClaims,
 } from '../../data/controls';
 import { layers } from '../../data/stack';
 import { site } from '../../data/site';
@@ -163,7 +164,7 @@ const jsonLd = collectionPage({
     variant="page"
     related={{ label: 'Chapter 23 · Governing AI agents', href: '/bok/governing-agents' }}
     title="Open control profiles: reference controls for AI systems."
-    lede="Draft control specifications for AI systems, open for technical review: what each control requires, where it is enforced, how a third party would verify it and the evidence it leaves, with a JSON version and an observation schema. Illustrative, not a claim of conformity."
+    lede={`Draft control specifications for AI systems, open for technical review: what each requires, where it is enforced and the evidence it leaves; ${controlClaims.verifiable} of ${controlClaims.total} say how a third party would verify them. JSON version and observation schema. Illustrative, not a claim of conformity.`}
   />
 
   <Section tone="plain" id="intro" title="What a control profile is.">
