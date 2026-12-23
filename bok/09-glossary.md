@@ -775,10 +775,10 @@ guidance, now SR 26-2 [67], and is borrowed for independent validation of AI sys
 Independent validation and model risk
 management](/bok/governing-development#independent-validation-and-model-risk-management). (ch. 14)
 
-**EN 18286.** The European standard for the AI Act's Article 17 quality management system, published
-by CEN-CENELEC in July 2026 (the first JTC 21 AI Act standard to reach publication) and cited in the
-Official Journal on 14 October 2026, so applying it gives a presumption of conformity for the Article
-17 requirements it covers and nothing else [10][146]. See
+**EN 18286.** The European quality-management-system standard for the AI Act, published by
+CEN-CENELEC in July 2026 (the first JTC 21 AI Act standard to reach publication) and cited in the
+Official Journal since 14 October 2026; the Commission presents it as the Article 17 standard, and
+no standard is cited for Articles 8 to 15 [10][146]. See
 [ch. 22, The JTC 21 programme](/bok/principles-and-standards#the-jtc-21-programme). (ch. 08, 22)
 
 **Equalised odds.** A group fairness criterion that holds when true-positive and false-positive
@@ -1012,7 +1012,8 @@ generative](/bok/ai-defined#predictive-versus-generative). (ch. 11, 17)
 **Harmonised standard.** A European standard adopted on a Commission standardisation request. Under
 the AI Act, conformity with one whose reference is published in the Official Journal gives a
 presumption of conformity with the requirements it covers; publication by CEN-CENELEC alone does not
-[2]. As of 2026-12-23, the only one cited is EN 18286, for Article 17 [10][146]. Contrast with [Common
+[2]. As of 2026-12-23, the only one cited is EN 18286, which the Commission presents as the Article 17
+standard; none is cited for Articles 8 to 15 [10][146]. Contrast with [Common
 specifications](/glossary/common-specifications) and [Harmonized Structure
 (ISO)](/glossary/harmonized-structure-iso). See [ch. 22, How presumption of conformity
 works](/bok/principles-and-standards#how-presumption-of-conformity-works). (ch. 08, 22)
@@ -1543,8 +1544,9 @@ Advisory Group that recommends while OpenAI Leadership decides. Version 2 is dat
 
 **Presumption of conformity.** The legal effect under AI Act Article 40: a high-risk system or GPAI
 model that conforms with OJ-cited harmonised standards is presumed to meet the requirements those
-standards cover, and no others [2]. Available only for the requirements a cited standard covers; as of
-2026-12-23 the only one is EN 18286, for Article 17 [10][146]. See [ch. 22, How presumption of conformity
+standards cover, and no others [2]. As of 2026-12-23 no standard is cited for Articles 8 to 15, so no
+presumption is available for them from any standard; the only one cited is EN 18286, which the
+Commission presents as the Article 17 standard [10][146]. See [ch. 22, How presumption of conformity
 works](/bok/principles-and-standards#how-presumption-of-conformity-works). (ch. 08, 22)
 
 **Privacy by design and by default.** The GDPR Article 25 duty to build data protection principles
@@ -2187,7 +2189,7 @@ Runtime Controls & Observability](/bok/the-stack#layer-04-runtime-controls--obse
 [7] MITRE ATLAS (adversarial threat knowledge base for AI). MITRE. 2026. https://atlas.mitre.org/ (verified: primary)
 [8] Model Context Protocol specification 2026-07-28 (OAuth 2.1 resource servers; Client ID Metadata Documents; issuer-bound credentials). Anthropic / MCP. 2026-07-28. https://blog.modelcontextprotocol.io/posts/2026-07-28/ (verified: primary)
 [9] "Gartner Predicts that Guardian Agents will Capture 10-15% of the Agentic AI Market by 2030" (at least 10 to 15% of agentic AI markets by 2030). Gartner. 2025-06-11. https://www.gartner.com/en/newsroom/press-releases/2025-06-11-gartner-predicts-that-guardian-agents-will-capture-10-15-percent-of-the-agentic-ai-market-by-2030 (verified: primary)
-[10] Standardisation of the AI Act (links Implementing Decision (EU) 2026/2274, which cites EN 18286:2026 for the quality management system; no standard cited for Arts. 9 to 15; ISO/IEC 42001 is not a harmonised standard; page read 2026-12-23). European Commission. 2026-12-23. https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation (verified: primary)
+[10] Standardisation of the AI Act (links Implementing Decision (EU) 2026/2274, by which EN 18286 was published in the Official Journal; presents EN 18286 as designed to help providers of high-risk AI systems comply with the Article 17 requirements; page last updated 2026-11-25, read 2026-12-23). European Commission. 2026-11-25. https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation (verified: primary)
 [11] Policy Cards: machine-readable runtime governance artefacts for agents. arXiv 2510.24383. 2025-10. https://arxiv.org/abs/2510.24383 (verified: primary)
 [12] "Governor Hochul Signs Nation-Leading Legislation to Require AI Frameworks for AI Frontier Models" (RAISE Act, S6953B/A6453B, signed 19 Dec 2025; oversight office within the Department of Financial Services). Governor Kathy Hochul (New York State). 2025-12-19. https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-require-ai-frameworks-ai-frontier-models (verified: primary)
 [13] "Best AI Governance Platforms in 2026: 14 Enterprise Vendors Compared" (vendor-published comparison of the 13 Magic Quadrant vendors plus its own product; most of the category "manages the program … without any runtime data path"). Kosmoy. 2026-07-10. https://www.kosmoy.com/resources/blog/best-ai-governance-platforms-2026/ (verified: secondary)
@@ -2323,4 +2325,4 @@ Runtime Controls & Observability](/bok/the-stack#layer-04-runtime-controls--obse
 [143] Responsible Scaling Policy, Version 3.4 (effective 2026-07-08; capability-threshold table, Risk Reports, Appendix B on AI Safety Levels). Anthropic. 2026-07-08. https://www-cdn.anthropic.com/files/4zrzovbb/website/0bacdc8440ea96e62a8766d99ebe1d4eea6d5f3a.pdf (verified: primary)
 [144] Preparedness Framework, Version 2 (last updated 2025-04-15; Tracked Categories, High and Critical thresholds, Safeguards Reports, Safety Advisory Group). OpenAI. 2025-04-15. https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf (verified: primary)
 [145] Frontier Safety Framework, Version 3.1 (Critical and Tracked Capability Levels, security and deployment mitigations, annual review). Google DeepMind. 2026-04-17. https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/strengthening-our-frontier-safety-framework/frontier-safety-framework_3-1.pdf (verified: primary)
-[146] Commission Implementing Decision (EU) 2026/2274 of 12 October 2026 on the harmonised standards for high-risk AI systems drafted in support of Regulation (EU) 2024/1689 (OJ L 2026/2274, 14.10.2026; in force on publication; annex cites EN 18286:2026 only). European Commission. 2026-10-12. https://eur-lex.europa.eu/eli/dec_impl/2026/2274/oj/eng (verified: primary)
+[146] Commission Implementing Decision (EU) 2026/2274 of 12 October 2026 on the harmonised standards for high-risk AI systems drafted in support of Regulation (EU) 2024/1689 (OJ L 2026/2274, 14.10.2026; in force on publication; annex cites EN 18286:2026 only, so no standard for Arts. 8 to 15). European Commission. 2026-10-12. https://eur-lex.europa.eu/eli/dec_impl/2026/2274/oj/eng (verified: primary)

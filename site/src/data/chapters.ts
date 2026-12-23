@@ -232,7 +232,7 @@ export const chapters: readonly Chapter[] = [
       'The reverse index of every Maps to line: obligation → artefact → stack layer.',
       'Mappings are illustrative, not a claim of conformity; every EU AI Act date is the post-Omnibus date.',
       'The authority differs by regime: the AI Office for general-purpose AI, national market-surveillance authorities for high-risk systems.',
-      "One harmonised standard is cited in the Official Journal, EN 18286 for Article 17, so Article 40's presumption of conformity is available for the quality management system only.",
+      "One harmonised standard is cited in the Official Journal, EN 18286, which the Commission presents as the Article 17 standard; no standard is cited for Articles 8 to 15.",
     ],
     keyTerms: [
       'ai-act-eu', 'digital-omnibus', 'gpai', 'harmonised-standard', 'presumption-of-conformity',
@@ -503,7 +503,7 @@ export const chapters: readonly Chapter[] = [
       'A principle counts only once a control in the stack evidences it; standards support conformity, they do not confer it.',
       'The OECD AI-system definition, lifecycle and five classification dimensions reappear in the AI Act and the Council of Europe Convention, so they make good registry fields.',
       'NIST AI RMF category and subcategory ids and ISO/IEC clause ids work best as control metadata from which profiles and crosswalks are generated.',
-      'As of 2026-12-23 one AI Act harmonised standard is cited in the Official Journal, EN 18286 for Article 17; the other JTC 21 drafts are at or before Enquiry.',
+      'As of 2026-12-23 one AI Act harmonised standard is cited in the Official Journal, EN 18286, presented by the Commission as the Article 17 standard; none is cited for Articles 8 to 15, and the other JTC 21 drafts are at or before Enquiry.',
     ],
     keyTerms: [
       'oecd-ai-principles', 'nist-ai-rmf', 'ai-rmf-functions', 'iso-iec-42001', 'aims',

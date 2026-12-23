@@ -47,11 +47,12 @@ only recommend cannot stop a bad release. An eval that can fail the build can. G
 the end can only describe risk; governance built into the pipeline can prevent it.
 
 **4. Framework theatre.** Mapping to NIST AI RMF or ISO/IEC 42001 becomes the end state instead of
-the starting point. A green mapping matrix is mistaken for a working control. Yet as of 2026-12-23 the only
-harmonised standard cited in the EU's Official Journal is EN 18286, for the quality management system, so even an ISO 42001 certificate confers
-no presumption of conformity with the AI Act [6]. Coverage is not assurance. A crosswalk proves you
-have read the framework, not that the control it points to actually fires; a green matrix over a
-broken control is "theatre with extra steps" [2].
+the starting point. A green mapping matrix is mistaken for a working control. Yet as of 2026-12-23
+the only harmonised standard cited in the EU's Official Journal is EN 18286, for the quality
+management system; ISO/IEC 42001 is not one, so even an ISO 42001 certificate confers no presumption
+of conformity with the AI Act [6]. Coverage is not assurance. A crosswalk proves you have read the
+framework, not that the control it points to actually fires; a green matrix over a broken control is
+"theatre with extra steps" [2].
 
 **5. No runtime data path.** The registry does not know what is running. Gartner asks AI governance
 platforms for "automated policy enforcement at runtime" [11], yet one vendor's comparison of the
@@ -225,7 +226,7 @@ credit, link to the licence and indicate changes. Attribution: Jorge García Aib
 [3] AI Governance Profession Report 2025. IAPP (with Credo AI). 2025-04-16. https://iapp.org/resources/article/ai-governance-profession-report/ (verified: primary)
 [4] "Gartner Predicts Over 40% of Agentic AI Projects Will Be Canceled by End of 2027". Gartner. 2025-06-25. https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027 (verified: primary)
 [5] "Gartner Forecasts the Market for Securing AI Will Reach Almost $5 Billion in 2027". Gartner. 2026-08-26. https://www.gartner.com/en/newsroom/press-releases/2026-08-26-gartner-forecasts-the-market-for-securing-ai-will-reach-almost-5-billion-in-2027 (verified: primary)
-[6] Standardisation of the AI Act (links Implementing Decision (EU) 2026/2274, which cites EN 18286:2026 for the quality management system; no standard cited for Arts. 9 to 15; ISO/IEC 42001 is not a harmonised standard; page read 2026-12-23). European Commission. 2026-12-23. https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation (verified: primary)
+[6] Standardisation of the AI Act (links Implementing Decision (EU) 2026/2274, by which EN 18286 was published in the Official Journal; presents EN 18286 as designed to help providers of high-risk AI systems comply with the Article 17 requirements; page last updated 2026-11-25, read 2026-12-23). European Commission. 2026-11-25. https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation (verified: primary)
 [7] "Best AI Governance Platforms in 2026: 14 Enterprise Vendors Compared" (vendor-published comparison of the 13 Magic Quadrant vendors plus its own product; runtime data path critique). Kosmoy. 2026-07-10. https://www.kosmoy.com/resources/blog/best-ai-governance-platforms-2026/ (verified: secondary)
 [8] 2026 AI Threat Landscape Report (vendor survey; key finding stated on the report page: one in eight breaches were agentic). HiddenLayer. 2026. https://www.hiddenlayer.com/report-and-guide/threatreport2026 (verified: primary)
 [9] "AI Governance Engineering" (governing AI used inside engineering workflows). Visure Solutions. 2026. https://visuresolutions.com/ai-engineering/ai-governance-engineering/ (verified: primary)

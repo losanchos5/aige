@@ -530,13 +530,14 @@ high-risk duties apply to Annex III systems from 2 Dec 2027 and to Annex I produ
 notified body [39]. Under Annex VI the provider verifies that its quality management system
 complies with Art. 17, examines the technical documentation against the requirements, and verifies
 that the design and development process and the post-market monitoring are consistent with that
-documentation [39]. Annex III point 1 (biometrics) may use Annex VI or Annex VII only where the
-provider has applied harmonised standards or common specifications; otherwise it must follow Annex
+documentation [39]. Annex III point 1 (biometrics) may use Annex VI or Annex VII only where, in
+demonstrating compliance with the Section 2 requirements, the provider has applied harmonised
+standards or common specifications; otherwise it must follow Annex
 VII, in which a notified body assesses the quality management system and the technical
 documentation, with full access to the training, validation and testing datasets, issues a
 certificate and must be told of changes [39]. The only harmonised standard cited in the
-Official Journal as of 2026-12-23 is EN 18286, for the Article 17 quality management system; none
-covers the technical requirements of Articles 9 to 15 (see
+Official Journal as of 2026-12-23 is EN 18286, which the Commission presents as the Article 17
+standard; none is cited for Articles 8 to 15, so EN 18286 does not open Annex VI (see
 [what is not harmonised yet](/bok/regulatory-map#what-is-not-harmonised-yet)) [40][56]; while that
 holds, a biometric provider planning today should plan for a notified body. Annex I products go through
 their sectoral conformity procedure, and the Omnibus lets bodies notified under that legislation
@@ -605,7 +606,7 @@ supply. The table splits it.
 | 4 | Why the performance metrics are appropriate | Test plan | The argument |
 | 5 | The risk management system | Risk register | Residual-risk judgement |
 | 6 | Relevant changes over the lifecycle | Version control; registry history | None beyond review |
-| 7 | Harmonised standards applied, or the other solutions used | Crosswalk file | The solutions description (only EN 18286, for the QMS, is OJ-cited as of 2026-12-23) |
+| 7 | Harmonised standards applied, or the other solutions used | Crosswalk file | The solutions description (only EN 18286, presented by the Commission as the Article 17 standard, is OJ-cited as of 2026-12-23) |
 | 8 | A copy of the EU declaration of conformity | Generated from the evidence | Signature |
 | 9 | The post-market monitoring system, with its plan | Monitoring configuration | The plan's triggers and responses |
 
@@ -868,4 +869,4 @@ illustrative, not a claim of conformity.
 [53] Directive on Automated Decision-Making (6.1 algorithmic impact assessment completed, approved and published on the Open Government Portal before production, updated on a schedule and when functionality or scope changes; 6.3.7 expert review; Appendix B impact levels defined by reversibility and duration). Treasury Board of Canada Secretariat. 2025-06-24. https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592 (verified: primary)
 [54] ISO/IEC 42005:2025, AI system impact assessment (guidance for assessing impacts on individuals, groups and society throughout the life cycle, updated as needed; complements ISO/IEC 42001 and ISO/IEC 23894). ISO/IEC. 2025-05. https://www.iso.org/standard/44545.html (verified: primary)
 [55] Regulation (EU) 2024/1689 (AI Act), consolidated text of 2026-07-27, Art. 27 (FRIA by deployers that are bodies governed by public law or private entities providing public services, and deployers of Annex III points 5(b) and (c), except point 2 systems; elements (a) to (f); results notified to the market surveillance authority; 27(4) relationship with the DPIA). Publications Office of the EU (EUR-Lex). 2026-07-27. https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng#art_27 (verified: primary)
-[56] Commission Implementing Decision (EU) 2026/2274 of 12 October 2026 on the harmonised standards for high-risk AI systems drafted in support of Regulation (EU) 2024/1689 (OJ L 2026/2274, 14.10.2026; in force on publication; annex cites EN 18286:2026 only). European Commission. 2026-10-12. https://eur-lex.europa.eu/eli/dec_impl/2026/2274/oj/eng (verified: primary)
+[56] Commission Implementing Decision (EU) 2026/2274 of 12 October 2026 on the harmonised standards for high-risk AI systems drafted in support of Regulation (EU) 2024/1689 (OJ L 2026/2274, 14.10.2026; in force on publication; annex cites EN 18286:2026 only, so no standard for Arts. 8 to 15). European Commission. 2026-10-12. https://eur-lex.europa.eu/eli/dec_impl/2026/2274/oj/eng (verified: primary)

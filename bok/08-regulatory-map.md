@@ -37,8 +37,8 @@ Read each row as a sentence: *this obligation is answered by this artefact, whic
 Three cautions apply throughout.
 
 - **Mappings are illustrative, not a claim of conformity.** No artefact in this book guarantees
-  compliance, and the one cited standard, EN 18286, confers a presumption of conformity for the
-  Article 17 quality management system only (see "What is NOT harmonised yet"). An artefact
+  compliance, and the one cited standard, EN 18286, is presented by the Commission as the Article 17 standard; no
+  standard is cited for Articles 8 to 15 (see "What is NOT harmonised yet"). An artefact
   *supports* and *evidences* an obligation; the legal judgement of
   conformity stays with lawyers, notified bodies and authorities.
 - **Dates are the post-Omnibus dates.** Every EU AI Act date below reflects Regulation (EU) 2026/1744,
@@ -416,10 +416,11 @@ not a claim of conformity.
 The NIST AI Risk Management Framework 1.0 (January 2023; there is no final 2.0) organises risk work into
 four functions. It is voluntary and US-origin, and it maps cleanly onto the five-layer stack [14].
 On 2026-12-09 NIST published the initial public draft of a 2.0 under the title "Super Intelligence
-Risk Management Framework (SI RMF 2.0)" (NIST SP 2400-101 ipd; comments before 2027-02-08) [122]. It
-is a draft, so 1.0 remains the final version to cite and to pin in control metadata [59]. The draft
-keeps the 72 subcategory identifiers and the 19 categories and rewrites their text; NIST says the
-updates are meant to be backward compatible with existing mappings and profiles [122]. Chapter 22 covers
+Risk Management Framework (SI RMF 2.0)" (NIST SP 2400-101 ipd; comments by 8 February 2027) [122]. It
+is a draft, so 1.0 remains the final version to cite and to pin in control metadata [59]. By our
+count the draft has the same 19 categories and 72 subcategory identifiers as 1.0, with rewritten
+text; NIST says the updates are meant to be backwards compatible with existing mappings and
+profiles [122]. Chapter 22 covers
 [the NIST AI RMF in depth](/bok/principles-and-standards#nist-ai-rmf-10-in-depth): the seven
 trustworthy characteristics, the 19 categories of the Core, the Playbook and the profiles.
 
@@ -738,15 +739,17 @@ Mappings are illustrative, not a claim of conformity.
 
 The map has a hole, and it is important to state it plainly rather than paper over it.
 
-- **Only one harmonised standard is cited in the Official Journal.** As of 2026-12-23, Commission
-  Implementing Decision (EU) 2026/2274 of 12 October 2026 (OJ of 14 October 2026) cites EN 18286:2026
-  and no other standard, so Article 40's presumption of conformity is available for the Article 17
-  quality management system only [20][121].
-- **EN 18286 covers the QMS, not Articles 9 to 15.** The Article 17 QMS standard EN 18286:2026 was
-  published in July 2026 (the first JTC 21 AI Act standard to reach publication). A provider that
-  applies it is presumed to conform with the Article 17 requirements it covers, and with nothing else;
-  it is a presumption, not certification, and applying the standard stays voluntary. No harmonised
-  standard is cited for Articles 9 to 15 [20][21][121].
+- **Only one harmonised standard is cited in the Official Journal.** As of 2026-12-23, EN
+  18286:2026, the quality-management-system standard, has been cited since 14 October 2026
+  (Commission Implementing Decision (EU) 2026/2274 of 12 October 2026). The Decision does not name
+  the articles it covers; the Commission presents it as the standard for the Article 17
+  requirements. Article 40(1) attaches the presumption to the Section 2 requirements (Articles 8 to
+  15) and the GPAI obligations, so how far it reaches for Article 17 is an open legal question:
+  confirm it with counsel. No harmonised standard is cited for Articles 8 to 15 [20][121].
+- **EN 18286 is the QMS standard, not a standard for Articles 8 to 15.** It was published in July
+  2026 (the first JTC 21 AI Act standard to reach publication), and applying it stays voluntary. No
+  standard is cited for the technical requirements, so no Article 40 presumption is available for
+  them from any standard [20][21][121].
 - **The other JTC 21 drafts are at or before Enquiry.** As of 2026-09-24, as reported by a
   pan-European standards information point, the Enquiry votes on prEN 18228 (`Art. 9`, risk
   management) and prEN 18282 (`Art. 15`, cybersecurity) closed on 30 Jul 2026 and on prEN 18229-1
@@ -774,14 +777,13 @@ The register carries the three JTC 21 deliverables the book relies on, with thei
 
 | Deliverable | What it is | Status (as of 2026-09-24) | Engineering artefact | Layer |
 |---|---|---|---|---|
-| EN 18286:2026 | Quality-management-system requirements supporting Art. 17; cited in the Official Journal by Implementing Decision (EU) 2026/2274, so it gives a presumption of conformity for the Art. 17 requirements it covers | Published July 2026; OJ-cited 2026-10-14 [21][20][121] | QMS processes run as pipeline stages; design and change-control evidence | 1 · 5 |
+| EN 18286:2026 | Quality-management-system requirements; cited in the Official Journal by Implementing Decision (EU) 2026/2274, which does not name articles; the Commission presents it as the Art. 17 standard | Published July 2026; OJ-cited 2026-10-14 [21][20][121] | QMS processes run as pipeline stages; design and change-control evidence | 1 · 5 |
 | prEN 18228 | Draft harmonised standard for the risk management system of Art. 9 | Draft; Enquiry vote closed 2026-07-30, as reported [60] | Provider risk file per system; acceptability criteria as code; control monitoring | 1 · 3 · 5 |
 | prEN 18229-1 | Draft harmonised standard for the record-keeping of Art. 12 | Draft; Enquiry vote closed 2026-08-20, as reported [60] | Logging specification per system; structured, signed event logs mapped to the draft | 4 |
 
-The practical reading: for the period this edition covers, applying a standard gives a presumption of
-conformity for the quality management system only. For the technical requirements of Articles 9 to 15
-there is none. The obligation-to-artefact rows above are how a governance function evidences those
-obligations on their merits while the harmonised standards are still being written.
+The practical reading: for the period this edition covers, no harmonised standard gives a presumption
+of conformity for the technical requirements of Articles 8 to 15. The obligation-to-artefact rows
+above are how a governance function evidences those obligations on their merits while the harmonised standards are still being written.
 
 > **In practice (illustrative)**
 > A governance team maintained this map not as a slide but as a machine-readable crosswalk: a
@@ -833,7 +835,7 @@ instruments named above map onto the five-layer stack (chapter 04) and the patte
 [17] 2026 Top 10 for LLM Applications (released 3 Aug 2026; Excessive Agency is LLM03:2026) and the Agent Control Standard (ACS), donated to the project. OWASP GenAI Security Project. 2026-09-01. https://genai.owasp.org/2026/09/01/owasp-genai-security-project-unveils-2026-top-10-for-llm-applications-new-agent-control-standard-and-sponsors-as-community-tops-30000-members/ (verified: primary)
 [18] "California's SB 53: the first frontier AI law explained" (frontier developers: trained a foundation model with more than 10^26 operations; large frontier developers: also more than USD 500M in annual gross revenue; up to USD 1M per violation; AG enforcement). Future of Privacy Forum (Justine Gluck). 2025-10-03. https://fpf.org/blog/californias-sb-53-the-first-frontier-ai-law-explained/ (verified: secondary)
 [19] "Governor Hochul Signs Nation-Leading Legislation to Require AI Frameworks for AI Frontier Models" (RAISE Act, S6953B/A6453B, signed 19 Dec 2025; agreed chapter amendment; creates an oversight office within the Department of Financial Services; 72-hour incident reporting). Governor Kathy Hochul (New York State). 2025-12-19. https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-require-ai-frameworks-ai-frontier-models (verified: primary)
-[20] Standardisation of the AI Act (links Implementing Decision (EU) 2026/2274, which cites EN 18286:2026 for the quality management system; no standard cited for Arts. 9 to 15; page read 2026-12-23). European Commission. 2026-12-23. https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation (verified: primary)
+[20] Standardisation of the AI Act (links Implementing Decision (EU) 2026/2274, by which EN 18286 was published in the Official Journal; presents EN 18286 as designed to help providers of high-risk AI systems comply with the Article 17 requirements; page last updated 2026-11-25, read 2026-12-23). European Commission. 2026-11-25. https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation (verified: primary)
 [21] "EN 18286 in the Spotlight: Supporting Compliance with the AI Act" (EN 18286:2026, Art. 17 QMS, published; the first standard in support of the AI Act). CEN-CENELEC. 2026-07-31. https://www.cencenelec.eu/news-events/news/2026/en-in-the-spotlight/2026-07-30-ai-quality-management/ (verified: primary)
 [22] Regulation (EU) 2026/1744 (Digital Omnibus on AI), of 8 July 2026, amending Reg. (EU) 2024/1689 et al.; OJ L, 24 July 2026; in force 27 Jul 2026; amends Art. 3(14), 6(1a)–(1c), 25(2) and (4), 75(1), new 75(1a) (serious incidents of systems under the AI Office's competence reported to the AI Office), 99(4)(da), Annex I (machinery to Section B) and Annex VIII Section B (points 7 and 9 deleted); Art. 73 not amended; Art. 113(a) Chapters I and II apply from 2 Feb 2025; Art. 113(c) as replaced: Chapter III, Sections 1, 2 and 3, except Art. 6(5), apply from 2 Dec 2027 (Annex III) and 2 Aug 2028 (Annex I). Publications Office of the EU (EUR-Lex). 2026-07-24. https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng (verified: primary)
 [23] Regulation (EU) 2024/1689 (AI Act), Art. 25 (responsibilities along the AI value chain; conditions under which a value-chain actor becomes a provider; information flow to downstream actors). Publications Office of the EU (EUR-Lex). 2024-07-12. https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng (verified: primary)
@@ -872,7 +874,7 @@ instruments named above map onto the five-layer stack (chapter 04) and the patte
 [56] SB 53, Artificial intelligence models: large developers (Transparency in Frontier Artificial Intelligence Act; approved by the Governor 29 Sep 2025; frontier AI framework; critical safety incidents to the Office of Emergency Services within 15 days; civil penalty up to USD 1M per violation, Attorney General only). California Legislature. 2025-09-29. https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53 (verified: primary)
 [57] Regulation (EU) 2024/1689 (AI Act): Art. 26(5) (a deployer that identifies a serious incident informs the provider first, then the importer or distributor and the market-surveillance authority; Art. 73 applies mutatis mutandis if it cannot reach the provider) and Art. 73(1)–(4) (report immediately on a causal link or its reasonable likelihood, and no later than 15, 2 or 10 days after the provider or, where applicable, the deployer becomes aware). Publications Office of the EU (EUR-Lex). 2024-06-13. https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng (verified: primary)
 [58] "AI Basic Act Update: Enforcement and Key Implications" (MSIT guidance period of at least one year for fact-finding and fines; exceptions for loss of life or human-rights violations). Shin & Kim. 2026-02-11. https://www.shinkim.com/eng/media/newsletter/3117 (verified: secondary)
-[59] AI Risk Management Framework (AI RMF 1.0 remains the final version; the page announces the initial public draft of a 2.0 published 2026-12-09; page read 2026-12-23). NIST. 2026-12-23. https://www.nist.gov/itl/ai-risk-management-framework (verified: primary)
+[59] AI Risk Management Framework (announces the draft SI RMF 2.0 of 2026-12-09, comments by 2027-02-08; resources to be revised once a final version is released; page read 2026-12-23). NIST. 2026-12-23. https://www.nist.gov/itl/ai-risk-management-framework (verified: primary)
 [60] Project stages for JTC 21 deliverables read on 2026-09-24 (prEN 18228 and prEN 18282 Enquiry votes closed 2026-07-30; prEN 18229-1 closed 2026-08-20; prEN 18229-3 at Enquiry from 2026-07-30; prEN 18229-4 and -5 new projects 2026-06-24). Genorma (pan-European standards information point with national standards bodies). 2026-09-24. https://genorma.com/en/standards/pren-18228 (verified: secondary)
 [61] "Update on CEN and CENELEC's decision to accelerate the development of standards for artificial intelligence" (direct publication after a positive Enquiry vote; Q4 2026 target). CEN-CENELEC. 2025-10-23. https://www.cencenelec.eu/news-events/news/2025/brief-news/2025-10-23-ai-standardization/ (verified: primary)
 [62] Enforcement Decree of the AI Basic Act (Presidential Decree No. 36053, promulgated 2026-01-21, in force 2026-01-22). Korean Law Information Center (MOLEG). 2026-01-21. https://www.law.go.kr/LSW/lsInfoP.do?efYd=20260122&lsiSeq=282879 (verified: primary)
@@ -933,5 +935,5 @@ instruments named above map onto the five-layer stack (chapter 04) and the patte
 [118] Public Act 103-0804, HB 3773 (amends the Illinois Human Rights Act, 775 ILCS 5/2-102(L): no AI with a discriminatory effect on protected classes, no ZIP codes as a proxy, notice of AI use; IDHR to adopt rules; approved 9 Aug 2024, effective 1 Jan 2026; text and bill status read from Web Archive captures of 2025-03-29 and 2025-06-17, as ilga.gov refused connections on 2026-09-25). Illinois General Assembly. 2024-08-09. https://www.ilga.gov/legislation/publicacts/fulltext.asp?Name=103-0804 (verified: primary)
 [119] 740 ILCS 14, Biometric Information Privacy Act (Source: P.A. 95-994, eff. 10-3-08; s. 15 retention schedule, written release, secure storage; s. 20 right of action, USD 1,000 negligent or USD 5,000 intentional or reckless per violation; text read from the Web Archive capture of 2025-06-18, as ilga.gov refused connections on 2026-09-25). Illinois General Assembly. 2008-10-03. https://www.ilga.gov/legislation/ilcs/ilcs3.asp?ActID=3004&ChapterID=57 (verified: primary)
 [120] Artificial Intelligence: An Accountability Framework for Federal Agencies and Other Entities, GAO-21-519SP (four principles: governance, data, performance, monitoring; 31 key practices, each with questions for entities and procedures for auditors and third-party assessors). U.S. Government Accountability Office. 2021-06-30. https://www.gao.gov/products/gao-21-519sp (verified: primary)
-[121] Commission Implementing Decision (EU) 2026/2274 of 12 October 2026 on the harmonised standards for high-risk AI systems drafted in support of Regulation (EU) 2024/1689 (OJ L 2026/2274, 14.10.2026; in force on publication; annex cites EN 18286:2026 only). European Commission. 2026-10-12. https://eur-lex.europa.eu/eli/dec_impl/2026/2274/oj/eng (verified: primary)
-[122] "Super Intelligence Risk Management Framework (SI RMF 2.0)", NIST SP 2400-101, initial public draft (comments before 2027-02-08; keeps the 72 subcategory identifiers and 19 categories; AI RMF 1.0, NIST AI 100-1, remains the final version). NIST. 2026-12-09. https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf (verified: primary)
+[121] Commission Implementing Decision (EU) 2026/2274 of 12 October 2026 on the harmonised standards for high-risk AI systems drafted in support of Regulation (EU) 2024/1689 (OJ L 2026/2274, 14.10.2026; in force on publication; annex cites EN 18286:2026 only, so no standard for Arts. 8 to 15). European Commission. 2026-10-12. https://eur-lex.europa.eu/eli/dec_impl/2026/2274/oj/eng (verified: primary)
+[122] "Super Intelligence Risk Management Framework (SI RMF 2.0)", NIST SP 2400-101, initial public draft (updates AI RMF 1.0; 19 categories and 72 subcategory identifiers, the same as 1.0 by our count, with rewritten text; updates intended to be backwards compatible with mappings and profiles; comments by 2027-02-08). NIST. 2026-12-09. https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf (verified: primary)

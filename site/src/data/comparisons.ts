@@ -256,7 +256,7 @@ export const glance: Readonly<Record<string, GlanceFacts>> = {
     artefacts:
       'Four functions (Govern, Map, Measure, Manage) in 19 categories and their subcategories, used as control metadata; a current and a target profile, with the gap between them as the action plan.',
     dates:
-      '1.0 published 2023-01-26; a 2.0 exists only as an initial public draft of 2026-12-09, titled Super Intelligence Risk Management Framework (SI RMF 2.0), open to comments before 2027-02-08. A formal review was foreseen by 2028.',
+      '1.0 published 2023-01-26; a 2.0 exists only as an initial public draft of 2026-12-09, titled Super Intelligence Risk Management Framework (SI RMF 2.0), with comments by 2027-02-08. A formal review was foreseen by 2028.',
     read: [
       {
         label: '22. NIST AI RMF 1.0 in depth',
@@ -289,7 +289,7 @@ export const comparisons: readonly ComparisonDef[] = [
     answer:
       'The EU AI Act is binding law, directly applicable in every Member State; it reaches providers, deployers, importers and distributors whose AI systems are placed on the EU market or whose output is used there. ISO/IEC 42001 is a voluntary, certifiable AI management-system standard for any organisation; its certificate confers no presumption of conformity with the Act.',
     canUse:
-      "Not on its own. A 42001 certificate evidences a management system; it is not a harmonised standard and confers no presumption of conformity with the Act. As of 2026-12-23 the only harmonised standard cited in the Official Journal is EN 18286, for Article 17. The AIMS still helps: its risk, impact-assessment and documentation processes produce evidence the Act's duties ask for.",
+      "Not on its own. A 42001 certificate evidences a management system; it is not a harmonised standard and confers no presumption of conformity with the Act. As of 2026-12-23 the only harmonised standard cited in the Official Journal is EN 18286, which the Commission presents as the Article 17 standard. The AIMS still helps: its risk, impact-assessment and documentation processes produce evidence the Act's duties ask for.",
     startWith:
       'If your AI systems reach the EU market or their output is used there, start with the Act: its duties apply in stages, prohibitions and AI literacy since 2 February 2025 and Annex III high-risk duties from 2 December 2027. Add ISO/IEC 42001 for a certifiable management system around that work; it shares its clause structure with ISO/IEC 27001.',
     inShort:
@@ -314,12 +314,12 @@ export const comparisons: readonly ComparisonDef[] = [
     faq: [
       {
         q: 'Does ISO 42001 certification give a presumption of conformity with the EU AI Act?',
-        a: 'No. Only harmonised European standards whose references are published in the Official Journal (Article 40) and common specifications the Commission adopts by implementing act (Article 41) give a presumption of conformity, to the extent they cover the requirements. ISO/IEC 42001 is neither. As of 2026-12-23 the only harmonised standard cited is EN 18286, for Article 17, so the presumption exists for the quality management system only.',
-        sources: [art('40'), art('41'), EC_STANDARDISATION, EC_DECISION_2274],
+        a: 'No. Only harmonised European standards whose references are published in the Official Journal (Article 40) and common specifications the Commission adopts by implementing act (Article 41) give a presumption of conformity, to the extent they cover the requirements. ISO/IEC 42001 is neither. As of 2026-12-23 the only harmonised standard cited is EN 18286, which the Commission presents as the Article 17 standard; no standard is cited for Articles 8 to 15, so no Article 40 presumption is available for them from any standard.',
+        sources: [art('40'), art('41'), EN_18286, EC_STANDARDISATION, EC_DECISION_2274],
       },
       {
         q: 'Is ISO 42001 the quality management system of Article 17?',
-        a: 'No. ISO/IEC 42001 is an AI management-system standard, not the Article 17 quality management system the Act asks of high-risk providers. The standard written for Article 17 is EN 18286:2026, published by CEN-CENELEC in July 2026. Its reference was published in the Official Journal on 14 October 2026 (Implementing Decision (EU) 2026/2274), so a provider that applies it is presumed to conform with the Article 17 requirements it covers, and with nothing else; applying it is voluntary.',
+        a: 'No. ISO/IEC 42001 is an AI management-system standard, not the Article 17 quality management system the Act asks of high-risk providers. The standard written for Article 17 is EN 18286:2026, published by CEN-CENELEC in July 2026. Its reference was published in the Official Journal on 14 October 2026 (Implementing Decision (EU) 2026/2274), and the Commission presents it as the Article 17 standard. The Decision does not name the articles it covers, and no harmonised standard is cited for Articles 8 to 15. Applying EN 18286 is voluntary.',
         sources: [art('17'), EN_18286, EC_STANDARDISATION, EC_DECISION_2274],
       },
       {
@@ -368,7 +368,7 @@ export const comparisons: readonly ComparisonDef[] = [
       },
       {
         q: 'Is there a NIST AI RMF 2.0?',
-        a: "Not as a final version. On 2026-12-09 NIST published the initial public draft of a 2.0, titled 'Super Intelligence Risk Management Framework (SI RMF 2.0)' (NIST SP 2400-101 ipd); NIST takes comments before 2027-02-08. AI RMF 1.0 (NIST AI 100-1, 26 January 2023) remains the final, citable version. The draft keeps the 72 subcategory identifiers and the 19 categories and rewrites their text; NIST says the updates are meant to be backward compatible with existing mappings and profiles. Pin the version in control metadata.",
+        a: "Not as a final version. On 2026-12-09 NIST published the initial public draft of a 2.0, titled 'Super Intelligence Risk Management Framework (SI RMF 2.0)' (NIST SP 2400-101 ipd); NIST takes comments by 8 February 2027. AI RMF 1.0 (NIST AI 100-1, 26 January 2023) remains the final, citable version. By our count the draft has the same 19 categories and 72 subcategory identifiers as 1.0, with rewritten text; NIST says the updates are meant to be backwards compatible with existing mappings and profiles. Pin the version in control metadata.",
         sources: [NIST_100_1, NIST_PAGE, NIST_SI_RMF_DRAFT],
       },
       {
@@ -422,7 +422,7 @@ export const comparisons: readonly ComparisonDef[] = [
       },
       {
         q: 'Is there a NIST AI RMF 2.0?',
-        a: "Not as a final version. On 2026-12-09 NIST published the initial public draft of a 2.0, titled 'Super Intelligence Risk Management Framework (SI RMF 2.0)' (NIST SP 2400-101 ipd); NIST takes comments before 2027-02-08. AI RMF 1.0 (NIST AI 100-1, 26 January 2023) remains the final, citable version. The draft keeps the 72 subcategory identifiers and the 19 categories and rewrites their text; NIST says the updates are meant to be backward compatible with existing mappings and profiles. Pin the version in control metadata.",
+        a: "Not as a final version. On 2026-12-09 NIST published the initial public draft of a 2.0, titled 'Super Intelligence Risk Management Framework (SI RMF 2.0)' (NIST SP 2400-101 ipd); NIST takes comments by 8 February 2027. AI RMF 1.0 (NIST AI 100-1, 26 January 2023) remains the final, citable version. By our count the draft has the same 19 categories and 72 subcategory identifiers as 1.0, with rewritten text; NIST says the updates are meant to be backwards compatible with existing mappings and profiles. Pin the version in control metadata.",
         sources: [NIST_100_1, NIST_PAGE, NIST_SI_RMF_DRAFT],
       },
     ],

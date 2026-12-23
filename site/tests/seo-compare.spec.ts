@@ -353,7 +353,7 @@ test.describe('comparison pages: accuracy (round 3)', () => {
 
   test('the EN 18286 answer cites the Implementing Decision for its Official Journal citation', () => {
     const iso = comparisons.find((c) => c.slug === 'iso-42001-vs-eu-ai-act')!;
-    const item = iso.faq.find((f) => f.a.includes('EN 18286'));
+    const item = iso.faq.find((f) => f.q === 'Is ISO 42001 the quality management system of Article 17?');
     expect(item?.a).toContain('published in the Official Journal on 14 October 2026');
     const urls = item?.sources?.map((s) => s.url);
     expect(urls).toContain('https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation');
