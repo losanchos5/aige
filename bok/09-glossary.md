@@ -313,6 +313,15 @@ base of adversary tactics and techniques against AI, including agent-specific te
 system](/bok/governing-deployment#threat-modelling-the-deployed-system); [ch. 23, Threats mapped to
 controls](/bok/governing-agents#threats-mapped-to-controls). (ch. 05, 10, 15, 23)
 
+**Attestation.** A formal statement by an accountable person or body that specified requirements
+have been fulfilled [148]. While conformity assessment is the broader process of evaluating
+conformity, an attestation is the formal statement expressing its result. It is distinct from device
+attestation, a technical security mechanism that cryptographically verifies hardware or platform
+integrity. Contrast with [Conformity assessment](/glossary/conformity-assessment). See [ch. 03,
+Evidence comes from runtime, not from a point-in-time
+attestation](/bok/values-and-principles#3-evidence-comes-from-runtime-not-from-a-point-in-time-attestation).
+(ch. 03, 04, 05, 06, 08, 12, 15, 22)
+
 **Audit-ready evidence.** Evidence emitted as a by-product of the build in a form an auditor can
 read directly (machine-readable, signed, timestamped), so the audit is a query, not a collection
 project. See [ch. 01, Three clarifiers](/bok/definition#three-clarifiers). (ch. 01, 04)
@@ -2326,3 +2335,4 @@ Runtime Controls & Observability](/bok/the-stack#layer-04-runtime-controls--obse
 [145] Frontier Safety Framework, Version 3.1 (Critical and Tracked Capability Levels, security and deployment mitigations, annual review). Google DeepMind. 2026-04-17. https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/strengthening-our-frontier-safety-framework/frontier-safety-framework_3-1.pdf (verified: primary)
 [146] Iniciativa 121/000096, Proyecto de Ley Orgánica para el buen uso y la gobernanza de la inteligencia artificial (result of the procedure "Caducado", read 2026-12-23; dissolution of the Cortes by Real Decreto 806/2026 of 5 October 2026). Congreso de los Diputados. 2026-12-23. https://www.congreso.es/es/busqueda-de-iniciativas?p_p_id=iniciativas&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_iniciativas_mode=mostrarDetalle&_iniciativas_legislatura=XV&_iniciativas_id=121%2F000096 (verified: primary)
 [147] Commission Implementing Decision (EU) 2026/2274 of 12 October 2026 on the harmonised standards for high-risk AI systems drafted in support of Regulation (EU) 2024/1689 (OJ L 2026/2274, 14.10.2026; in force on publication; annex cites EN 18286:2026 only, so no standard for Arts. 8 to 15). European Commission. 2026-10-12. https://eur-lex.europa.eu/eli/dec_impl/2026/2274/oj/eng (verified: primary)
+[148] ISO/IEC 17000:2020, Conformity assessment: Vocabulary and general principles (clause 7.3: issue of a statement, based on a decision, that fulfilment of specified requirements has been demonstrated). ISO/IEC. 2020-05. https://www.iso.org/standard/73963.html (verified: primary)
