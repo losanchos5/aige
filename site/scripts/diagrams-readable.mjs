@@ -435,7 +435,7 @@ function layoutGrid(m, extra) {
 // strict: a box that hides part of an edge (see coverage) is no place at all, so the
 // caller opens the channel and tries again; the last attempt takes the best one anyway.
 function placeLabels(edges, paths, nodes, obstacles, W, H, strict) {
-  const hard = [...nodes.map((n) => ({ x: n.x - 2, y: n.y - 2, w: n.w + 4, h: n.h + 4 })), ...obstacles];
+  const hard = [...nodes.map((n) => ({ x: n.x - 2, y: n.y - 2, w: n.w + 4, h: n.h + 4 })), ...obstacles.map((o) => ({ x: o.x - 6, y: o.y - 8, w: o.w + 12, h: o.h + 16 }))]; // a title is not a second line of a label
   for (const p of paths) { const [x, y] = p[p.length - 1]; hard.push({ x: x - 6, y: y - 6, w: 12, h: 12 }); }
   const segs = paths.flatMap((p, i) => p.slice(1).map((q, k) => ({ i, a: p[k], b: q })));
   const segBox = (s) => ({ x: Math.min(s.a[0], s.b[0]), y: Math.min(s.a[1], s.b[1]), w: Math.abs(s.a[0] - s.b[0]), h: Math.abs(s.a[1] - s.b[1]) });
