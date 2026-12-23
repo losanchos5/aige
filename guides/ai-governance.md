@@ -180,8 +180,8 @@ Side by side: [ISO/IEC 42001 vs EU AI Act](/resources/crosswalk/iso-42001-vs-eu-
 Three practical points follow. **Force decides priority.** Where the AI Act applies, it sets the
 floor and the dates. The standards and frameworks are ways to organise the work and show it. **A
 certificate is not compliance.** An ISO/IEC 42001 certificate evidences a management system. It
-gives no presumption of conformity with the AI Act, because no harmonised standard is cited in the
-Official Journal yet [15]. **One control can serve many instruments.** Tag each control with the
+gives no presumption of conformity with the AI Act, because it is not a harmonised standard: the only
+one cited in the Official Journal is EN 18286, for the quality management system [15][51]. **One control can serve many instruments.** Tag each control with the
 clauses it serves and generate the mapping from those tags, as the
 [Framework Crosswalk](/patterns/framework-crosswalk) pattern does. Inside the EU, the Council
 Decision concluding the Convention states that it is implemented through the AI Act and other Union
@@ -407,7 +407,7 @@ specialist staff are scarce.
 | Challenge | Why it is hard | Control that answers it |
 |---|---|---|
 | Inventory gaps and shadow AI | A register fed only by declarations lags production; staff paste data into public tools | Discovery across identity, cloud, network and code, reconciled with the register ([Shadow-AI Discovery](/patterns/shadow-ai-discovery)); a [sanctioned AI gateway](/patterns/sanctioned-ai-gateway) |
-| Evidence that goes stale | An annual review describes the system as it was; a green mapping matrix is mistaken for a working control, and no standard yet buys a presumption of conformity [15] | Evidence written by gates and guardrails as systems run ([Machine-Readable Evidence](/patterns/machine-readable-evidence-oscal)) |
+| Evidence that goes stale | An annual review describes the system as it was; a green mapping matrix is mistaken for a working control, and no harmonised standard yet gives a presumption for the technical requirements of Articles 8 to 15 [15][51] | Evidence written by gates and guardrails as systems run ([Machine-Readable Evidence](/patterns/machine-readable-evidence-oscal)) |
 | Third-party models | The weights, training data and guardrails belong to the vendor | A due-diligence gate, reopened on renewal and change notices ([Vendor / Model Due-Diligence Gate](/patterns/vendor-model-due-diligence-gate)) |
 | Agents | Delegated authority, tools, memory and autonomy break the assumptions of model governance; Gartner expects over 40% of agentic AI projects to be cancelled by the end of 2027, naming inadequate risk controls among the causes [37] | A registry, scoped credentials, checkpoints and a kill switch per agent ([Agent Registry](/patterns/agent-registry)) |
 | Pace of regulation | Dates move, as the Omnibus showed [11]; Colorado replaced its 2024 AI Act with SB 26-189, effective 2027-01-01 [40] | Versioned policy modules keyed to each jurisdiction, and controls tagged with the clauses they serve ([Framework Crosswalk](/patterns/framework-crosswalk)) |
@@ -588,10 +588,11 @@ sets out the order.
 
 ### Does ISO/IEC 42001 certification make you compliant with the EU AI Act?
 
-No. ISO/IEC 42001 certifies that an AI management system exists and is operated [3]. As of
-2026-09-24 no harmonised standard is cited in the Official Journal. So no standard, 42001 included,
-gives a presumption of conformity with the AI Act [15]. It supports compliance work; it does not
-replace it.
+No. ISO/IEC 42001 certifies that an AI management system exists and is operated [3]. It is
+not a harmonised standard, so it gives no presumption of conformity with the AI Act. As of 2026-12-23
+the only harmonised standard cited in the Official Journal is EN 18286, which the Commission presents
+as the Article 17 standard; none is cited for Articles 8 to 15 [15][51]. ISO/IEC 42001 supports
+compliance work; it does not replace it.
 
 ### Which certifications cover AI governance?
 
@@ -622,7 +623,7 @@ code) to the governance of AI systems, measured by realised risk reduction and a
 [12] SB 53, Transparency in Frontier Artificial Intelligence Act (in force 1 Jan 2026; frontier AI framework; critical safety incidents reported within 15 days). California Legislature. 2025-09-29. https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53 (verified: primary)
 [13] Basic Act on the Development of Artificial Intelligence and the Establishment of a Foundation for Trust (Act No. 20676, in force 2026-01-22; scope incl. conduct abroad; high-impact AI duties; domestic representative). Korean Law Information Center (MOLEG). 2026-07-21. https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=282791&efYd=20260721 (verified: primary)
 [14] "European Union ratifies the Council of Europe Framework Convention on Artificial Intelligence" (15 May 2026, 135th Session of the Committee of Ministers, Chișinău). Council of Europe. 2026-05-15. https://www.coe.int/en/web/artificial-intelligence/-/european-union-ratifies-the-council-of-europe-framework-convention-on-artificial-intelligence (verified: primary)
-[15] Standardisation of the AI Act (no harmonised standard referenced in the Official Journal; none found on 2026-09-24). European Commission. 2026-08-03. https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation (verified: primary)
+[15] Standardisation of the AI Act (links Implementing Decision (EU) 2026/2274, by which EN 18286 was published in the Official Journal; presents EN 18286 as designed to help providers of high-risk AI systems comply with the Article 17 requirements; page last updated 2026-11-25, read 2026-12-23). European Commission. 2026-11-25. https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation (verified: primary)
 [16] AI Governance Profession Report 2025 (with Credo AI; 671 respondents; 77% working on AI governance; only 1.5% will not need more staff; function lodged with privacy 22%, legal and compliance 22%, IT 17%, security 5%; still the current edition on 2026-09-24). IAPP. 2025-04-16. https://iapp.org/resources/article/ai-governance-profession-report/ (verified: primary)
 [17] "Global AI Regulations Fuel Billion-Dollar Market for AI Governance Platforms" (AI governance spending USD 492M in 2026, over USD 1B by 2030). Gartner. 2026-02-17. https://www.gartner.com/en/newsroom/press-releases/2026-02-17-gartner-global-ai-regulations-fuel-billion-dollar-market-for-ai-governance-platforms (verified: primary)
 [18] OECD AI Principles overview (47 adherents: 38 OECD members, the EU and eight non-members; read on 2026-09-24). OECD.AI. 2026-09-24. https://oecd.ai/en/ai-principles (verified: primary)
@@ -658,3 +659,4 @@ code) to the governance of AI systems, measured by realised risk reduction and a
 [48] Model AI Governance Framework for Agentic AI, version 1.5 (published 2026-05-20; four dimensions). IMDA. 2026-06-05. https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf (verified: primary)
 [49] PL 2338/2023 in the Chamber of Deputies (received 2025-03-17; awaiting the report as of the 2026-09-02 entry). Câmara dos Deputados. 2026-09-02. https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2487262 (verified: primary)
 [50] PL 2338/2023, Marco Legal da Inteligência Artificial (approved by the Senate plenary 2024-12-10). Federal Senate of Brazil. 2025-03-17. https://www25.senado.leg.br/web/atividade/materias/-/materia/157233 (verified: primary)
+[51] Commission Implementing Decision (EU) 2026/2274 of 12 October 2026 on the harmonised standards for high-risk AI systems drafted in support of Regulation (EU) 2024/1689 (OJ L 2026/2274, 14.10.2026; in force on publication; annex cites EN 18286:2026 only, so no standard for Arts. 8 to 15). European Commission. 2026-10-12. https://eur-lex.europa.eu/eli/dec_impl/2026/2274/oj/eng (verified: primary)

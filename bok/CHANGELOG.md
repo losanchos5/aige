@@ -76,6 +76,14 @@ technical review and none reviewed yet.
   in chapter 21, the jurisdiction data and the tile map; the deadlines page marks the bill as
   lapsed and the sandbox decree as no longer in force. Chapters 02, 15, 18, 20 and 21, the
   glossary and the disclosure pipeline pattern read in the present tense.
+- EN 18286:2026 is cited in the Official Journal (Commission Implementing Decision (EU) 2026/2274,
+  14 October 2026); the Commission presents it as the Article 17 standard. No harmonised standard
+  is cited for Articles 8 to 15, so no Article 40 presumption is available for them. Chapters 02, 04, 05,
+  07, 08, 09, 10, 13, 14, 18 and 22, the Thesis in both languages and the site data now say so.
+- NIST published the initial public draft of AI RMF 2.0 on 2026-12-09 under the title "Super
+  Intelligence Risk Management Framework (SI RMF 2.0)" (NIST SP 2400-101 ipd; comments by
+  2027-02-08). AI RMF 1.0 stays the final, citable version; chapters 08 and 22 and the comparison
+  FAQ say so.
 
 ### First iteration (open-reference-project)
 
