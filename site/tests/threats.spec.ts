@@ -40,7 +40,7 @@ test.describe('threat bridge data', () => {
       const re = {
         'owasp-llm': /^LLM(0[1-9]|10):2026$/,
         'owasp-asi': /^ASI(0[1-9]|10)$/,
-        'mitre-atlas': /^AML\.T\d{4}$/,
+        'mitre-atlas': /^AML\.T\d{4}(\.\d{3})?$/,
         'nist-aml': /^NISTAML\.\d{2,3}$/,
       }[row.taxonomy];
       expect(row.externalId, row.id).toMatch(re);

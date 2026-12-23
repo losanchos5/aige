@@ -8,8 +8,8 @@ a completed, reviewed core (1.0).
 
 Open reference project, second iteration (OpenSpec change `open-reference-project-2`), and the
 IMDA agentic controls (OpenSpec change `imda-agentic-controls`). Nothing below is released yet.
-The control catalogue grows to five draft profiles and 93 reference controls, every one open for
-technical review and none reviewed yet.
+The control catalogue grows to ten draft profiles and 192 reference controls, every one open for
+technical review.
 
 ### Added
 - Three derived profiles, v0.1: `/controls/data-admission-and-privacy` (12 controls),
@@ -70,6 +70,24 @@ technical review and none reviewed yet.
   observations, after a source-by-source review.
 - Profile dates in the sitemap and JSON-LD come from each profile's `updated` date; counts in
   `/controls`, `/frontier`, `llms.txt` and the tests are read from the registry.
+- Five derived profiles, v0.1, take the catalogue from 93 to 192 draft controls (OpenSpec change
+  `controls-taxonomy-expansion`): `/controls/gpai-and-frontier-models` (24 controls),
+  `/controls/high-risk-provider` (24), `/controls/transparency-rights-and-fairness` (15),
+  `/controls/governance-programme` (22) and `/controls/ai-security` (14). Each control names the
+  article or the voluntary standard it comes from and carries verification steps; none is reviewed
+  from outside yet. `/controls/families` groups the 192 in 18 families.
+- Evaluation Environment profile v0.3: the failure response of AIGE-CTL-EVAL-006 (Stop Conditions)
+  is `deny`, as its text already said; the machine-readable field said `alert`.
+- Open data API, 2026-11-28: in `/api/v1/controls.json` and `/api/v1/controls/<id>.json` every
+  control gains `family`, `secondaryFamilies`, `appliesTo` and `mappingsReviewed`, and
+  `controls.json` gains `families`. The ISO/IEC 42001 rows of its `crosswalk` now carry a source
+  `url` and a note where both were null. The `derivedFrom` kinds also gain `source`. Control
+  objects are closed (`additionalProperties: false`), so these new fields make a pinned copy of
+  the control schema reject the new data: clients that validate against one must refresh it.
+- Open data API, 2026-11-29: `/api/v1/threats.json` corrects published values under
+  `schemaVersion` 1, following CSA AICM v1.1: the AICM domain id `IVS` becomes `I&S`
+  (Infrastructure Security) and the title of `MDS` becomes "Model Security". Clients that keyed on
+  the old id or title must update.
 - Dates that have passed, re-checked on 2026-12-23: the new Article 5 bans and the Article 50(2)
   marking duty for earlier generative systems now apply (2 Dec 2026), and the Spanish AI bill
   lapsed with the dissolution of the Cortes (Royal Decree 806/2026), so Spain moves to Voluntary

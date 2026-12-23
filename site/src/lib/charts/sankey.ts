@@ -15,8 +15,9 @@
 // colour (.sk-thin), so a one-row link never vanishes.
 // Each node is one <g>: a source node's group holds its outgoing ribbons, so
 // CSS (:hover, :focus-within, no script) lights one node's flows and dims the
-// rest. More than nine nodes in a column throws, naming the column: the caller
-// groups the tail as "Other (N)".
+// rest. More than nine nodes in a column (a chart's own `maxNodes`) throws,
+// naming the column: the caller groups the tail as "Other (N)". Nine is a
+// diagram budget, not a geometric limit: the plot height grows with the nodes.
 //
 // Narrow ('narrow', 280 wide by default, and whenever the width is under
 // 480): no ribbons, since a Sankey does not read at 280. One list per stage,
@@ -77,7 +78,7 @@ export interface SankeyLink {
 export interface SankeyInput extends ChartBase {
   /** Two or three columns, left to right. */
   columns: SankeyColumn[];
-  /** At most nine per column (FLOW_MAX_NODES). */
+  /** At most `maxNodes` per column (default FLOW_MAX_NODES, nine). */
   nodes: SankeyNode[];
   links: SankeyLink[];
   /** Plural noun of a value ("pairs") and its singular ("pair"). */
@@ -89,12 +90,18 @@ export interface SankeyInput extends ChartBase {
   order?: 'barycentre' | 'input';
   /** Wide only: height of the node area (default max(200, 44 per node of the tallest column)). */
   plotHeight?: number;
-  /** Narrow only: how a linked destination row is named. 'full' (default):
-   *  as its wide ribbon, "Source name to Destination name: 3 units". 'short':
-   *  as printed under its source as printed, "Source label to Destination
-   *  label: 3" (a label cut with an ellipsis gives way to the full name), for
-   *  a chart whose full names do not fit the 12 KB budget. */
+  /** How a linked destination row (narrow) and a ribbon (wide) is named.
+   *  'full' (default): "Source name to Destination name: 3 units". 'short':
+   *  as printed, "Source label to Destination label: 3" (a label cut with an
+   *  ellipsis gives way to the full name), for a chart whose full names do
+   *  not fit the 12 KB budget. */
   rowNames?: 'full' | 'short';
+  /** A column may hold more nodes than FLOW_MAX_NODES, up to this many, for one
+   *  chart that needs it (default FLOW_MAX_NODES; the plot grows with the nodes). */
+  maxNodes?: number;
+  /** Wide only: ribbon coordinates to whole pixels, each stacked edge rounded
+   *  on its own so neighbouring bands still touch (about 40 bytes a ribbon). */
+  roundRibbons?: boolean;
   /** Table headings (default From, To and the unit). */
   fromHeader?: string;
   toHeader?: string;
@@ -143,10 +150,11 @@ export function flow(input: SankeyInput): ChartOutput {
     inputIdx.set(n.id, i);
   });
   const byCol: SankeyNode[][] = columns.map((c) => nodes.filter((n) => n.column === c.key));
+  const maxNodes = input.maxNodes ?? FLOW_MAX_NODES;
   byCol.forEach((list, c) => {
-    if (list.length > FLOW_MAX_NODES) {
+    if (list.length > maxNodes) {
       throw new Error(
-        `charts(${where}): column "${columns[c].label}" has ${list.length} nodes, at most ${FLOW_MAX_NODES} fit; group the rest as "Other (N)"`,
+        `charts(${where}): column "${columns[c].label}" has ${list.length} nodes, at most ${maxNodes} fit; group the rest as "Other (N)"`,
       );
     }
   });
@@ -285,17 +293,21 @@ export function flow(input: SankeyInput): ChartOutput {
       const yb = inAt.get(l.to)!;
       outAt.set(l.from, ya + t);
       inAt.set(l.to, yb + t);
-      const x0 = r1(a.x + bw[a.col]);
-      const x1 = r1(b.x);
-      const xm = r1((x0 + x1) / 2);
-      const d =
-        `M${x0} ${r1(ya)}C${xm} ${r1(ya)} ${xm} ${r1(yb)} ${x1} ${r1(yb)}V${r1(yb + t)}` +
-        `C${xm} ${r1(yb + t)} ${xm} ${r1(ya + t)} ${x0} ${r1(ya + t)}Z`;
+      const q = input.roundRibbons ? Math.round : r1;
+      const x0 = q(a.x + bw[a.col]);
+      const x1 = q(b.x);
+      const xm = q((x0 + x1) / 2);
+      const [ya0, ya1, yb0, yb1] = [q(ya), q(ya + t), q(yb), q(yb + t)];
+      const d = `M${x0} ${ya0}C${xm} ${ya0} ${xm} ${yb0} ${x1} ${yb0}V${yb1}C${xm} ${yb1} ${xm} ${ya1} ${x0} ${ya1}Z`;
       const list = ribbons.get(l.from) ?? [];
       // Under 2 units a ribbon keeps its exact thickness (the sums hold) and
       // .sk-thin strokes it 2 wide in its colour, so it shows at 2 or more.
       const thin = t < MIN_RIBBON ? ' class="sk-thin"' : '';
-      list.push(`<path d="${d}"${thin}>${tip(`${nameOf(a.node)} ${w.to} ${nameOf(b.node)}: ${fmt(l.value)} ${unitOf(l.value)}`)}</path>`);
+      const title =
+        input.rowNames === 'short'
+          ? `${shortOf(a.node)} ${w.to} ${shortOf(b.node)}: ${fmt(l.value)}`
+          : `${nameOf(a.node)} ${w.to} ${nameOf(b.node)}: ${fmt(l.value)} ${unitOf(l.value)}`;
+      list.push(`<path d="${d}"${thin}>${tip(title)}</path>`);
       ribbons.set(l.from, list);
     }
     byCol.forEach((list) => {

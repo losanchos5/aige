@@ -142,17 +142,20 @@
 //
 //   flow({ columns: [{ key, label }] (2 or 3), nodes: [{ id, column, label, name?, tone?, href? }],
 //          links: [{ from, to, value }], unit, unitOne?, layout?: 'wide' | 'narrow', rowNames?,
-//          order?: 'barycentre' | 'input', plotHeight? })
+//          order?: 'barycentre' | 'input', plotHeight?, maxNodes?, roundRibbons? })
 //     Sankey / alluvial laid out at build: node blocks sized by max(in, out),
 //     24 high at least, 8 apart, label and count inside; cubic ribbons
 //     between consecutive columns (fill-opacity, no text on them; one under
 //     2 units stroked up to 2 so it stays visible), a <g> per
 //     node with its outgoing ribbons for the CSS hover. At most 9 nodes a
-//     column (FLOW_MAX_NODES; group the tail as "Other (N)"). 'narrow' (280,
+//     column (FLOW_MAX_NODES; group the tail as "Other (N)"; `maxNodes` lets
+//     one chart go over, the plot grows with the nodes). 'narrow' (280,
 //     default under 480 wide) lists each source with bars of its
 //     destinations; a linked destination row is named as its wide ribbon,
 //     "Source to Destination: n units" (rowNames 'short': by the printed
-//     labels, "Source to Destination: n", where full names pass the budget).
+//     labels, "Source to Destination: n", where full names pass the budget; a
+//     wide ribbon is named the same way; `roundRibbons` draws wide ribbon
+//     coordinates in whole pixels).
 //     Table: From | To | value, one row per link.
 //
 //   concentricRings({ rings: [{ key, label, href? }] (inside out), sectors?: [{ key, label }],
