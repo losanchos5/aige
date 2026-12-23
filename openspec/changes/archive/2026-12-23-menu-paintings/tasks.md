@@ -10,5 +10,5 @@
 
 ## 3. Verificación
 - [x] 3.1 Capturas a 1440, 1280 y 390, claro y oscuro
-- [ ] 3.2 Revisión de código y CI en verde
-- [ ] 3.3 Comprobación en producción
+- [x] 3.2 Revisión de código y CI en verde
+- [x] 3.3 Comprobación en producción
