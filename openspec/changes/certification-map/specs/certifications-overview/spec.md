@@ -58,8 +58,10 @@ credencial sin ningún hecho comprobado en una fuente de su emisor MUST NOT publ
 #### Scenario: Dato sin comprobar
 
 - **WHEN** un dato de una credencial no pudo leerse en la página del emisor
-- **THEN** su fila dice qué dato no está comprobado y la credencial lleva una marca visible en el
-  mapa
+- **THEN** su fila dice qué dato no está comprobado; si el dato es el estado o el nombre, la fila
+  muestra "Not confirmed" como estado y la caja del mapa lleva la marca UNVERIFIED sin etiqueta de
+  estado; un dato sin comprobar de otro tipo (precio, acrónimo, dominio) solo se nombra en la fila,
+  y una franja sin comprobar queda en "nada declarado"
 
 ### Requirement: Tabla de hechos por credencial
 
@@ -70,7 +72,7 @@ emisor lo publica, enlace a la fuente primaria y fecha de comprobación.
 #### Scenario: Precio no publicado
 
 - **WHEN** el emisor no publica el precio en su página
-- **THEN** la fila dice que el emisor no lo publica y no muestra una cifra
+- **THEN** la fila dice que el precio no está en la página del emisor y no muestra una cifra
 
 ### Requirement: Certificaciones técnicas de proveedores
 

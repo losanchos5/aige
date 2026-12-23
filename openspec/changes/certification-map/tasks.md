@@ -32,7 +32,7 @@
       nombre del host, fecha, línea de datos sin comprobar, texto para precio no publicado, marca de
       entrada antigua, fila `:target` resaltada y enlace de vuelta; verificar que los 84 ids existen
       una sola vez.
-- [ ] 2.4 Vista estrecha: temas apilados con sus franjas y filas de hechos como tarjetas; verificar
+- [x] 2.4 Vista estrecha: temas apilados con sus franjas y filas de hechos como tarjetas; verificar
       que no hay desplazamiento lateral a 390 px.
 - [x] 2.5 Integrar en `site/src/pages/for/certifications.astro`: llamada a
       `certificationProblems()` al compilar, orden de secciones de la decisión 8, entradas del

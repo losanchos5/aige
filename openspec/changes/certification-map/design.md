@@ -63,7 +63,9 @@ Ver `proposal.md` (Why). Estado de partida en origin/main `6f58743`:
    algo: ids únicos, `url` con https, `asOf` con fecha ISO no futura, valores dentro de las listas
    cerradas, `requires` no vacío cuando la franja es "credencial previa", `requirementText` de 140
    caracteres como máximo, ninguna raya (U+2014) y ninguna entrada con `status` y `name` sin
-   comprobar a la vez.
+   comprobar a la vez; ids con `^[a-z0-9-]+$`, fechas que existen en el calendario (se rechaza
+   2026-02-30), un día de margen para "fecha futura", fecha de retirada en la nota de una entrada
+   retirada y `band` sin comprobar solo con valor `none`.
 3. **Segunda lectura antes de entrar al repo.** Un revisor independiente abre la URL de cada entrada
    y contrasta cada campo relleno. Lo que no coincide se corrige; lo que no se puede abrir (páginas
    que bloquean clientes automáticos, como pmi.org o eccouncil.org) queda en `unverified` o lo abre
