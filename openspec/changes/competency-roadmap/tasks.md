@@ -24,7 +24,7 @@
       separadas, borde de acento en `:target`, enlace "Back to the roadmap") conservando
       `SkillsTable`; verificar que cada `article` mantiene su `id` y sus cuatro `section` con los ids
       actuales.
-- [ ] 2.4 Vista estrecha: cada flujo como recorrido vertical con el peldaño nombrado en cada
+- [x] 2.4 Vista estrecha: cada flujo como recorrido vertical con el peldaño nombrado en cada
       estación; verificar que la aserción de desplazamiento lateral a 390 px sigue pasando.
 
 ## 3. Pruebas
@@ -37,14 +37,14 @@
 
 ## 4. Verificación y revisión
 
-- [ ] 4.1 Subir la rama `feat/competencies-visual` y leer CI: compilación, pruebas, accesibilidad y
+- [x] 4.1 Subir la rama `feat/competencies-visual` y leer CI: compilación, pruebas, accesibilidad y
       Lighthouse en verde (sin compilar en local).
-- [ ] 4.2 Capturas de la página real a 1440 y 390 px, en claro y en oscuro, comparadas con
+- [x] 4.2 Capturas de la página real a 1440 y 390 px, en claro y en oscuro, comparadas con
       `shots/b-roadmap-*.png` y `shots/b-detail-1440-light.png` del mockup; las toma la sesión
       principal con un solo `astro dev`. Verificar que no hay etiquetas cortadas ni conectores
       sueltos.
-- [ ] 4.3 Revisión con `code-reviewer`; resolver lo CRITICAL y lo HIGH.
-- [ ] 4.4 Abrir el PR con la lista de texto nuevo para Jordi (29 etiquetas, encabezado y entradilla
+- [x] 4.3 Revisión con `code-reviewer`; resolver lo CRITICAL y lo HIGH.
+- [x] 4.4 Abrir el PR con la lista de texto nuevo para Jordi (29 etiquetas, encabezado y entradilla
       de la sección) y las capturas; verificar que Jordi confirma el texto antes del merge.
 
 ## 5. Tras el merge

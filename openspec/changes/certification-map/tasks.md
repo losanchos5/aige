@@ -39,10 +39,10 @@
       índice, fecha del mapa, enlaces de corrección y nota de no afiliación ampliada; verificar que
       `#certificate-lanes`, `.cert-standard`, `ol.sources` y el título siguen como los fijan las
       pruebas actuales.
-- [ ] 2.6 Añadir en "Method and limits" de `site/src/pages/role/competencies.astro` un enlace al
+- [x] 2.6 Añadir en "Method and limits" de `site/src/pages/role/competencies.astro` un enlace al
       mapa; verificar que el enlace resuelve y que la frase sigue diciendo que un certificado no es
       evidencia.
-- [ ] 2.7 Repasar el texto actual de la página contra los datos nuevos y listar para Jordi cualquier
+- [x] 2.7 Repasar el texto actual de la página contra los datos nuevos y listar para Jordi cualquier
       frase que quede desfasada, sin reescribirla; verificar que la lista va en el cuerpo del PR.
 
 ## 3. Documentación
@@ -63,14 +63,14 @@
 
 ## 5. Verificación y revisión
 
-- [ ] 5.1 Subir la rama `feat/certification-map` y leer CI: compilación, pruebas, accesibilidad y
+- [x] 5.1 Subir la rama `feat/certification-map` y leer CI: compilación, pruebas, accesibilidad y
       Lighthouse en verde (sin compilar en local).
-- [ ] 5.2 Capturas de la página real a 1440 y 390 px, en claro y en oscuro, comparadas con
+- [x] 5.2 Capturas de la página real a 1440 y 390 px, en claro y en oscuro, comparadas con
       `shots/columns-map-*.png`, `shots/rows-vendors-*.png` y `shots/facts-*.png` del mockup; las toma
       la sesión principal con un solo `astro dev`. Verificar que no hay cajas cortadas ni texto sobre
       la pintura.
-- [ ] 5.3 Revisión con `code-reviewer`; resolver lo CRITICAL y lo HIGH.
-- [ ] 5.4 Abrir el PR con el texto nuevo (`copy.md`), la tabla de las 84 entradas, los dos informes
+- [x] 5.3 Revisión con `code-reviewer`; resolver lo CRITICAL y lo HIGH.
+- [x] 5.4 Abrir el PR con el texto nuevo (`copy.md`), la tabla de las 84 entradas, los dos informes
       de segunda lectura y la lista de 2.7; verificar que Jordi confirma el contenido y el texto
       antes del merge.
 
