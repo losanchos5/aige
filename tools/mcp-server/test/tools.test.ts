@@ -463,6 +463,25 @@ describe('list_controls', () => {
     assert.equal(none.data.total, 0);
   });
 
+  it('keeps the text of the whole catalogue short, and gives the objectives once filtered', async () => {
+    const whole = await call('list_controls', {});
+    for (const c of whole.data.controls as Structured[]) assert.ok(whole.text.includes(`- ${c.id}: `), c.id);
+    // Claude Code cuts a tool answer at 25,000 tokens; the full rows of the catalogue pass that.
+    assert.ok(whole.text.length < 50_000, `${whole.text.length} characters`);
+    const some = await call('list_controls', { profile: 'evaluation-environment' });
+    for (const c of some.data.controls as Structured[]) assert.ok(some.text.includes(c.objective), c.id);
+  });
+
+  it('dates the answer by the controls it lists', async () => {
+    const doc = JSON.parse(readFixture('api/v1/controls.json')) as { controls: { profile: string; mappingsReviewed: string }[] };
+    const dates = [...new Set(doc.controls.map((c) => c.mappingsReviewed))].sort();
+    assert.ok(dates.length > 1, 'the fixture has profiles reviewed on different days');
+    const whole = await call('list_controls', {});
+    assert.ok(whole.text.includes(`between ${dates[0]} and ${dates[dates.length - 1]}`));
+    const newest = doc.controls.find((c) => c.mappingsReviewed === dates[dates.length - 1])!.profile;
+    assert.ok((await call('list_controls', { profile: newest })).text.includes(`reviewed on ${dates[dates.length - 1]}`));
+  });
+
   it('rejects an unknown profile with the valid slugs', async () => {
     const { text, isError } = await call('list_controls', { profile: 'no-such-profile' });
     assert.equal(isError, true);
@@ -583,6 +602,21 @@ describe('get_control', () => {
     assert.equal(data.observation, null);
     assert.deepEqual(data.examples, []);
     assert.ok(data.openQuestions.length > 0);
+  });
+
+  it('does not present a response that is still to be specified as an alert', async () => {
+    const { controls } = JSON.parse(readFixture('api/v1/controls.json')) as {
+      controls: { id: string; failureResponse: { effect: string; text: string } }[];
+    };
+    const open = controls.find((c) => c.failureResponse.text.startsWith('To be specified'))!;
+    const placeholder = await call('get_control', { id: open.id });
+    assert.match(placeholder.text, /Failure response: To be specified/);
+    assert.equal(placeholder.data.failureResponse.toBeSpecified, true);
+
+    const alert = controls.find((c) => c.failureResponse.effect === 'alert' && !c.failureResponse.text.startsWith('To be specified'))!;
+    const real = await call('get_control', { id: alert.id });
+    assert.match(real.text, /Failure response \(alert\): /);
+    assert.equal(real.data.failureResponse.toBeSpecified, false);
   });
 
   it('suggests ids for an unknown control', async () => {

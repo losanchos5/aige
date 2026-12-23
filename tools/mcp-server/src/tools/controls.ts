@@ -30,6 +30,19 @@ const STATUSES = ['draft', 'in-review', 'stable', 'retired'] as const;
 const DEPTHS = ['specified', 'derived', 'stub'] as const;
 /** The actors of the control schema; fixed, so a filter is valid even when no control in the data carries it. */
 const ACTORS: readonly string[] = ['provider', 'deployer', 'gpai-provider'];
+/** Above this many controls the text answer is one line each: the whole catalogue in full passes 100 KB. */
+const LONG_LIST = 60;
+
+/** A profile files a placeholder `alert` when its source states no failure response; the text then opens with these words. */
+const isToSpecify = (text: string): boolean => /^To be specified\b/.test(text.trim());
+
+/** When the mappings of these controls were last reviewed, or the date of the whole document for an older API. */
+function reviewedOn(rows: ControlRecord[], asOf: string): string {
+  const dates = rows.map((row) => row.mappingsReviewed ?? asOf).sort();
+  const first = dates[0] ?? asOf;
+  const last = dates[dates.length - 1] ?? asOf;
+  return first === last ? `on ${first}` : `between ${first} and ${last}`;
+}
 
 /** Find a control by id (any case, with or without the AIGE- prefix), page or JSON URL, or title. */
 export function findControl(rows: ControlRecord[], wanted: string): ControlRecord | undefined {
@@ -70,7 +83,7 @@ const listItem = z.object({
   id: z.string(),
   title: z.string(),
   profile: z.string(),
-  depth: z.string().describe('specified: written in full; derived: restates a chapter 23 seed; stub: outline with open questions.'),
+  depth: z.string().describe('specified: written in full; derived: restates a chapter, a pattern or a cited source; stub: outline with open questions.'),
   status: z.string().describe('Publication status (draft, in-review, stable, retired).'),
   reviewerStatus: z.string().describe('Technical review status; open means no one has reviewed it yet.'),
   layer: z.number().int(),
@@ -153,7 +166,11 @@ const recordShape = {
   evidence: z.array(
     z.object({ artefact: z.string(), schemaId: z.string().nullable(), schema: z.string().nullable(), layer: z.number().int() }),
   ),
-  failureResponse: z.object({ effect: z.string(), text: z.string() }),
+  failureResponse: z.object({
+    effect: z.string(),
+    text: z.string(),
+    toBeSpecified: z.boolean().describe('True when the source states no failure response: `effect` is then a placeholder, not a decision.'),
+  }),
   patterns: z.array(z.object({ slug: z.string(), title: z.string(), url: z.string() })),
   seeds: z.array(z.object({ id: z.string(), title: z.string(), url: z.string() })),
   mappings: z
@@ -195,7 +212,11 @@ function record(row: ControlRecord) {
     enforcementPoints: row.enforcementPoints,
     verification: row.verification.map((v) => ({ kind: v.kind, text: v.text })),
     evidence: row.evidence.map((e) => ({ artefact: e.artefact, schemaId: e.schemaId, schema: e.schema, layer: e.layer })),
-    failureResponse: { effect: row.failureResponse.effect, text: row.failureResponse.text },
+    failureResponse: {
+      effect: row.failureResponse.effect,
+      text: row.failureResponse.text,
+      toBeSpecified: isToSpecify(row.failureResponse.text),
+    },
     patterns: row.patterns.map((p) => ({ slug: p.slug, title: p.title, url: p.url })),
     seeds: row.seeds.map((s) => ({ id: s.id, title: s.title, url: s.url })),
     mappings: {
@@ -236,7 +257,7 @@ export const registerControls: Register = (server, deps) => {
     {
       title: 'List controls',
       description:
-        'List the reference controls of the open control profiles (draft control specifications with stable ids such as AIGE-CTL-EVAL-002, open for technical review). All filters are optional and combine with AND: profile (a profile slug such as "evaluation-environment", or its title), family (a control family id such as "third-party"; matches the primary or a secondary family), actor (provider, deployer or gpai-provider), layer (stack layer 1-5, primary or secondary), status (draft, in-review, stable, retired), depth (specified: written in full; derived: restates a chapter 23 seed; stub: outline with open questions) and query (words that must all appear in the id, title or objective). Returns ids for get_control, each control\'s profile, family, actors, depth, status, layer, objective and URLs, and the list of families with their definition and number of controls. An unknown family or actor is an error that lists the valid values.',
+        'List the reference controls of the open control profiles (draft control specifications with stable ids such as AIGE-CTL-EVAL-002, open for technical review). All filters are optional and combine with AND: profile (a profile slug such as "evaluation-environment", or its title), family (a control family id such as "third-party"; matches the primary or a secondary family), actor (provider, deployer or gpai-provider), layer (stack layer 1-5, primary or secondary), status (draft, in-review, stable, retired), depth (specified: written in full; derived: restates a chapter, a pattern or a cited source; stub: outline with open questions) and query (words that must all appear in the id, title or objective). Returns ids for get_control, each control\'s profile, family, actors, depth, status, layer, objective and URLs, and the list of families with their definition and number of controls. An unknown family or actor is an error that lists the valid values. A long list prints one line per control; filter it to read the objectives.',
       inputSchema: z.object({
         profile: z.string().min(2).max(200).optional().describe('Profile slug or title.'),
         family: z.string().min(2).max(100).optional().describe('Control family id; matches the primary or a secondary family.'),
@@ -248,7 +269,7 @@ export const registerControls: Register = (server, deps) => {
       }),
       outputSchema: z.object({
         filters: z.record(z.string(), z.union([z.string(), z.number()])),
-        asOf: z.string().describe('Date the profiles were last checked against their sources.'),
+        asOf: z.string().describe('Oldest review of the mappings in the catalogue; get_control gives the date of each control.'),
         total: z.number().int(),
         profiles: z.array(profileItem).describe('The profiles the listed controls belong to.'),
         families: z.array(familyItem).describe('Every control family, with its definition and number of controls.'),
@@ -303,14 +324,17 @@ export const registerControls: Register = (server, deps) => {
         const described = Object.entries(filters)
           .map(([k, v]) => `${k} ${v}`)
           .join(', ');
+        const long = controls.length > LONG_LIST;
         const text = [
-          `${controls.length} control(s)${described ? ` (${described})` : ''}. Draft control specifications, checked against their sources on ${doc.asOf}; nothing here is reviewed or certified.`,
+          `${controls.length} control(s)${described ? ` (${described})` : ''}. Draft control specifications, open for technical review and not certified; mappings last reviewed ${reviewedOn(rows, doc.asOf)}.`,
           ...profiles.map((pr) => `Profile: ${pr.title} v${pr.version} (${reviewLine(pr.status, pr.reviewerStatus)}) ${pr.url}`),
           ...(chosenFamily ? [`Family ${chosenFamily.id}: ${chosenFamily.definition}`] : []),
           '',
-          ...controls.map(
-            (c) =>
-              `- ${c.id}: ${c.title} (${reviewLine(c.status, c.reviewerStatus, c.depth)}; ${layerLabel(c.layer)}; family ${c.family}; ${c.appliesTo.join(', ')})\n  ${c.objective}\n  ${c.url}`,
+          ...(long ? ['One line per control. Filter by profile, family, actor, layer or words to read the objectives, or call get_control with an id.'] : []),
+          ...controls.map((c) =>
+            long
+              ? `- ${c.id}: ${c.title} (family ${c.family})`
+              : `- ${c.id}: ${c.title} (${reviewLine(c.status, c.reviewerStatus, c.depth)}; ${layerLabel(c.layer)}; family ${c.family}; ${c.appliesTo.join(', ')})\n  ${c.objective}\n  ${c.url}`,
           ),
           controls.length === 0 ? 'No control matches. Drop a filter, or call list_controls without filters.' : '',
           footer(p),
@@ -365,7 +389,7 @@ export const registerControls: Register = (server, deps) => {
             'Evidence',
             full.evidence.map((e) => `${e.artefact}${e.schema ? ` (${e.schema})` : ''}`),
           ),
-          `Failure response (${full.failureResponse.effect}): ${full.failureResponse.text}`,
+          `Failure response${full.failureResponse.toBeSpecified ? '' : ` (${full.failureResponse.effect})`}: ${full.failureResponse.text}`,
           '',
           full.patterns.length > 0 ? `Patterns: ${full.patterns.map((pt) => `${pt.title} ${pt.url}`).join('; ')}` : '',
           full.seeds.length > 0 ? `Builds on (chapter 23): ${full.seeds.map((s) => `${s.title} ${s.url}`).join('; ')}` : '',
