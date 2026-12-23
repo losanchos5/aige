@@ -258,6 +258,8 @@ export function createApp(deps: AppDeps): App {
     // Freed on the response's own close event, which fires however the request
     // ends: answered, HEAD (Hono never reads its body) or a client that leaves.
     // A client that stops reading is cut off.
+    // shortcut: a pipelined request still queued when its client leaves keeps its
+    // slot; Caddy never pipelines, so free on the socket close too if served without it.
     const { outgoing } = c.env;
     if (!longLived && !outgoing.destroyed) {
       inFlight += 1;
