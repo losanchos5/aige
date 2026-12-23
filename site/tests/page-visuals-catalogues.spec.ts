@@ -53,6 +53,15 @@ test.describe('/controls mosaic', () => {
     }
   });
 
+  test('the mosaic never makes the page scroll sideways, however many profiles there are', async ({ page }) => {
+    for (const width of [820, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/controls');
+      const extra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(extra, `${width}px`).toBeLessThanOrEqual(0);
+    }
+  });
+
   test('the headline and the legend count each failure-response state of the data', async ({ page }) => {
     await page.goto('/controls');
     const count = (state: string) => controls.filter((c) => stateOf(c) === state).length;

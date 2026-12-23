@@ -33,7 +33,7 @@ const rows = families.map((family) => ({
 }));
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
-const headings = rows.map(({ family }) => ({ depth: 2, slug: family.id, text: `${family.order}. ${family.title}` }));
+const headings = rows.map(({ family }) => ({ depth: 2, slug: family.id, text: family.title }));
 const crumbs = [{ label: 'Open control profiles', href: '/controls' }, { label: 'Families' }];
 
 const jsonLd = collectionPage({
@@ -79,7 +79,7 @@ const jsonLd = collectionPage({
   {
     rows.map(({ family, primary, secondary }) => (
       <section class="fam" data-family={family.id}>
-        <h2 id={family.id}>{family.order}. {family.title}</h2>
+        <h2 id={family.id}>{family.title}</h2>
         <p>{family.definition}</p>
         <p class="fam-meta">Not in this family: {family.excludes}</p>
         <p class="fam-meta">Anchored in:</p>

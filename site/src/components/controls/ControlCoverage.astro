@@ -25,7 +25,7 @@
 import '../../styles/chart.css';
 import '../../styles/control-visuals.css';
 import ChartTipScript from '../ChartTipScript.astro';
-import { controlsIn, CONTROLS_AS_OF, type ControlProfile } from '../../data/controls';
+import { controlsIn, mappingsAsOf, type ControlProfile } from '../../data/controls';
 import { COVERAGE_COLUMNS, coverageCount, imdaFit, tileHref } from '../../lib/page-visuals/control-visuals';
 
 interface Props {
@@ -148,7 +148,7 @@ const caption = `The number of ids each control maps to in each framework, and i
         )
       }
     </ul>
-    <p class="ccv-stamp">Source: {profile.title} v{profile.version} mappings (data/controls) · As of {CONTROLS_AS_OF}</p>
+    <p class="ccv-stamp">Source: {profile.title} v{profile.version} mappings (data/controls) · As of {mappingsAsOf(rows)}</p>
   </div>
   <figcaption class="chart-caption">
     <span class="chart-title" id="ccv-title">{title}</span>

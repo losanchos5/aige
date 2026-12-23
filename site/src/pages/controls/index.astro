@@ -38,7 +38,7 @@ import {
   controlsUpdated,
   profilePath,
   depthLabels,
-  CONTROLS_AS_OF,
+  mappingsAsOf,
   controlClaims,
 } from '../../data/controls';
 import { families } from '../../data/controls/families';
@@ -132,7 +132,7 @@ const evidenceChart = {
   ...evidence,
   title: evidenceTitle,
   desc: "A flow from each control's home layer of the stack to the layer that keeps each evidence artefact it leaves.",
-  asOf: CONTROLS_AS_OF,
+  asOf: mappingsAsOf(),
 };
 const evidenceWide = flow({ ...evidenceChart, id: 'cp-evidence-w', width: 720, layout: 'wide' });
 const evidenceNarrow = flow({ ...evidenceChart, id: 'cp-evidence-n', width: NARROW_WIDTH, layout: 'narrow' });
