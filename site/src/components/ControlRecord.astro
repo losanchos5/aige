@@ -180,7 +180,7 @@ const pagePath = standalone ? null : controlPagePath(c);
     <dd>
       {
         isResponseToSpecify(c.failureResponse) ? (
-          TBD
+          c.failureResponse.text
         ) : (
           <>
             <strong>{effectLabels[c.failureResponse.effect]}.</strong> {c.failureResponse.text}

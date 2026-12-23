@@ -231,7 +231,7 @@ if (statsChapter) {
           )
         }
 
-        <article class="prose prose-numbered">
+        <article class:list={['prose', withToc && 'prose-numbered']}>
           <ChapterHeader
             title={title}
             summary={summary}

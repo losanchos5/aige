@@ -80,13 +80,13 @@ const relatedControls = controlsForPattern(def.slug);
 const hood = patternNeighbourhood(def, entry.body ?? '');
 const related = [
   ...(evidenced.length > 0
-    ? [{ depth: 2, slug: 'obligations-evidenced', text: 'Obligations this pattern evidences' }]
+    ? [{ depth: 2, slug: 'obligations-evidenced', text: 'Obligations this pattern evidences', numbered: false }]
     : []),
   ...(calledFor.length > 0
-    ? [{ depth: 2, slug: 'cases-calling-for-it', text: 'Cases where it applies' }]
+    ? [{ depth: 2, slug: 'cases-calling-for-it', text: 'Cases where it applies', numbered: false }]
     : []),
   ...(relatedControls.length > 0
-    ? [{ depth: 2, slug: 'related-controls', text: 'Related controls' }]
+    ? [{ depth: 2, slug: 'related-controls', text: 'Related controls', numbered: false }]
     : []),
 ];
 

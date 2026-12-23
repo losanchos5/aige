@@ -331,7 +331,7 @@ function controlBullets(c: Control, sources: readonly Source[]): string {
     ),
   );
   bullets.push(
-    `- Failure response: ${isResponseToSpecify(c.failureResponse) ? TBD : `${effectLabels[c.failureResponse.effect]}. ${c.failureResponse.text}`}`,
+    `- Failure response: ${isResponseToSpecify(c.failureResponse) ? c.failureResponse.text : `${effectLabels[c.failureResponse.effect]}. ${c.failureResponse.text}`}`,
   );
   const layerLinks = [c.layer, ...(c.secondaryLayers ?? [])].map((n) => {
     const layer = layers.find((l) => l.n === n);
