@@ -67,14 +67,14 @@ export const aiSecurityProfile: ControlProfile = {
     'Reference controls for the security of an AI system itself: a threat model, integrity of training data and acquired models, protection of weights, the inference interface, privacy-attack testing, red teaming, vulnerability disclosure, attack detection and recovery. Every control is a draft derived from a published standard or guidance, open for technical review.',
   scope:
     'The security of the AI system itself (the model, its weights, the training and inference pipeline) against attack classes specific to AI. Every origin is a voluntary standard or guidance (ETSI EN 304 223, NIST AI 100-2, NIST SP 800-218A, MITRE ATLAS), not a law, so no control here is a legal duty. The agent runtime, the evaluation environment, artefact signing and the general information security programme are the other profiles\' and are not restated.',
-  published: '2026-11-29',
-  updated: '2026-11-29',
+  published: '2026-12-23',
+  updated: '2026-12-23',
   authors: ['jorge-garcia-aibar'],
   reviewers: [],
   changelog: [
     {
       version: '0.1',
-      date: '2026-11-29',
+      date: '2026-12-23',
       note: 'First draft: 14 controls derived from ETSI EN 304 223, NIST AI 100-2 E2025, NIST SP 800-218A and MITRE ATLAS release 2026.11, each read in the primary text; open for technical review.',
     },
   ],

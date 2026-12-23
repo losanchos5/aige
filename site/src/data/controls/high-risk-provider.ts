@@ -60,14 +60,14 @@ export const highRiskProviderProfile: ControlProfile = {
     'Reference controls for the provider of a high-risk AI system under the AI Act: risk management, the technical requirements, the quality management system, conformity and registration, post-market monitoring and serious incident reporting. Every control is a draft derived from an AI Act article, open for technical review.',
   scope:
     'The duties of the provider of a high-risk AI system under Regulation (EU) 2024/1689. The deployer is covered by the deployment and monitoring profile, and providers of general-purpose AI models by the GPAI and frontier models profile; data governance is the data admission and privacy profile\'s.',
-  published: '2026-11-28',
-  updated: '2026-11-28',
+  published: '2026-12-23',
+  updated: '2026-12-23',
   authors: ['jorge-garcia-aibar'],
   reviewers: [],
   changelog: [
     {
       version: '0.1',
-      date: '2026-11-28',
+      date: '2026-12-23',
       note: 'First draft: 24 controls derived from AI Act Arts. 9 to 17, 20 to 22, 43, 47 to 49, 72 and 73 and Annexes IV, V and VIII, each read in the official consolidated text as at 27 July 2026; open for technical review.',
     },
   ],
@@ -598,7 +598,7 @@ export const highRiskProviderControls: readonly Control[] = [
     implementationNotes: [aesia('04, "Guía del sistema de gestión de la calidad"')],
     openQuestions: [
       'Art. 17(3) lets the aspects be part of a quality management system required by sectoral Union law, and Art. 17(4) deems the duty fulfilled for certain financial institutions by following their internal governance rules, except Art. 17(1) points (g), (h) and (i); how equivalence is shown is open.',
-      'Harmonised standards for quality management systems were not read.',
+      'EN 18286:2026, which the Commission presents as the standard for Art. 17, was not read.',
     ],
   }),
 
@@ -721,20 +721,22 @@ export const highRiskProviderControls: readonly Control[] = [
   hrp(19, {
     title: 'New conformity assessment on substantial modification, with changes pre-determined',
     objective:
-      'The provider classifies each change to a high-risk AI system already assessed as a substantial modification or not, and repeats the conformity assessment for any substantial modification. For a system that continues to learn after being placed on the market, changes the provider pre-determined at the initial conformity assessment and documented in the technical documentation are not substantial; for any other system the test is the definition of substantial modification.',
+      'The provider classifies each change to a high-risk AI system already assessed as a substantial modification or not, measured from the system its conformity assessment covered and not from the last release, and repeats the conformity assessment for any substantial modification. For a system that continues to learn after being placed on the market, changes the provider pre-determined at the initial conformity assessment and documented in the technical documentation are not substantial; for any other system the test is the definition of substantial modification.',
     failureModes: [
       'Engineering ships a change as minor and nobody compares it with the pre-determined changes.',
       'A continuously learning system drifts outside the documented pre-determined changes without a new assessment.',
+      'Changes are compared with the last release, so a series of small steps, each of them routine, ends outside what the conformity assessment foresaw.',
       'The pre-determined changes exist only in the heads of the team and not in the technical documentation or the instructions for use.',
     ],
     scope:
       'Providers of high-risk AI systems. This is the provider side of the classification; the deployer side is AIGE-CTL-DEPLOY-007, which reads the same changes from the instructions for use.',
     enforcementPoints: ['pre_merge', 'deploy'],
     verification: [
-      v('inspect', 'An auditor samples changes from the release log and checks each classification.'),
-      v('test', 'Introduce a change outside the pre-determined changes and check that a new assessment is raised.'),
+      v('inspect', 'An auditor samples changes from the release log. Each classification names the conformity assessment and the version of the technical documentation that cover the system, the assessed value or state the change is measured from, and the pre-determined change it is compared with, if there is one. The last release is the reference only where a pre-determined change is written as a rolling limit.'),
+      v('test', 'Introduce a change outside the pre-determined changes and check that a new assessment is raised. Then ship two changes that are each inside the limit when compared with the release before and together outside it when measured from the assessed value: the second one raises a new assessment too.'),
+      v('inspect', 'A change classified as not substantial leaves the reference where it was. Only a new conformity assessment, with its technical documentation, sets a new one.'),
     ],
-    evidence: [{ artefact: 'Change classification record per change (substantial or not, against which pre-determined change), the description of pre-determined changes in the technical documentation, and the new assessment record when one is triggered', layer: 5 }],
+    evidence: [{ artefact: 'Change classification record per change (substantial or not, measured from which assessed reference, against which pre-determined change), the description of pre-determined changes in the technical documentation, and the new assessment record when one is triggered', layer: 5 }],
     family: 'lifecycle-and-change',
     secondaryFamilies: ['risk-and-impact'],
     derivedFrom: origin(ART_43),
@@ -742,6 +744,7 @@ export const highRiskProviderControls: readonly Control[] = [
     references: [ART_43, ART_3, ANNEX_IV, ART_13],
     openQuestions: [
       'The limb of the Art. 3(23) definition on effect on compliance or a change of intended purpose has no test in the text.',
+      'Arts. 3(23) and 43(4) measure from the initial conformity assessment. The text does not say that a later assessment sets a new reference; this control reads it that way.',
       'The case where a deployer becomes the provider (Art. 25) was not read.',
     ],
   }),

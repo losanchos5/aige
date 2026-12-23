@@ -179,7 +179,7 @@ if (chapterLinkIssues.length > 0) {
 const openLinks = chapterLinksFor(chapter.slug);
 const tocHeadings =
   openLinks.length > 0
-    ? [...headings, { depth: 2, slug: 'related-open-reference', text: 'Related in the open reference' }]
+    ? [...headings, { depth: 2, slug: 'related-open-reference', text: 'Related in the open reference', numbered: false }]
     : headings;
 
 const jsonLd = {

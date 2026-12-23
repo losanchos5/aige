@@ -28,7 +28,7 @@ interface Props {
 const { items, swatch = 'var(--ink)', rule = false, class: className, lang = 'en' } = Astro.props;
 ---
 
-<nav class:list={['crumbs', className]} aria-label={t('breadcrumb.label', lang)}>
+<nav class:list={['crumbs', className]} data-pagefind-ignore aria-label={t('breadcrumb.label', lang)}>
   <span class="square" style={`background:${swatch}`} aria-hidden="true"></span>
   <ol>
     {

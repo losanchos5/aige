@@ -243,12 +243,11 @@ for (const { path, lang } of [
         const texts = await svg.locator('text').allTextContents();
         expect(texts, variant).toContain(`${lang === 'es' ? 'A fecha de' : 'As of'} ${AI_ACT_TIMELINE_AS_OF}`);
         const next = nextMilestones(AI_ACT_TIMELINE_AS_OF, 1)[0];
-        const bold = await svg.locator('text[font-weight="700"]').allTextContents();
-        expect(bold.length, variant).toBe(next ? 1 : 0);
-        if (next) {
-          const boldHref = await svg.locator('a:has(text[font-weight="700"])').getAttribute('href');
-          expect(boldHref, variant).toBe(`#m-${next.id}`);
-        }
+        // A long label wraps, so what counts is whose text is bold, not how many lines.
+        const bold = await svg
+          .locator('text[font-weight="700"]')
+          .evaluateAll((ts) => [...new Set(ts.map((el) => el.closest('a')?.getAttribute('href')))]);
+        expect(bold, variant).toEqual(next ? [`#m-${next.id}`] : []);
       }
       if (lang === 'es') await expect(page.locator(`${FIG} .chart-w svg`)).toHaveAttribute('lang', 'es');
     });

@@ -152,7 +152,7 @@ export const GET: APIRoute = async (context) => {
       page(
         'EU AI Act deadlines',
         '/resources/ai-act-deadlines',
-        `What applies when under the EU AI Act after the Digital Omnibus (Regulation (EU) 2026/1744): ${aiActMilestones.length} dated milestones with the articles they switch on, what the Omnibus moved, and the Spanish supervisor (AESIA), sandbox and national AI bill (not yet law). Updated by milestone; also in Spanish at /es/resources/ai-act-deadlines, with JSON and ICS downloads. Indicative, not legal advice.`,
+        `What applies when under the EU AI Act after the Digital Omnibus (Regulation (EU) 2026/1744): ${aiActMilestones.length} dated milestones with the articles they switch on, what the Omnibus moved, and the Spanish supervisor (AESIA), sandbox and national AI bill (lapsed in October 2026). Updated by milestone; also in Spanish at /es/resources/ai-act-deadlines, with JSON and ICS downloads. Indicative, not legal advice.`,
       ),
       page(
         'Frameworks',

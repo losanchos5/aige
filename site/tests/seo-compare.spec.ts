@@ -170,7 +170,7 @@ test.describe('comparison pages', () => {
     const crosswalk = html('/resources/crosswalk');
     for (const c of comparisons) {
       const page = html(comparisonPath(c));
-      const start = page.indexOf('data-pagefind-body');
+      const start = page.indexOf('res-page cmp');
       const main = page.slice(start, page.indexOf('</main>', start));
       const hrefs = internalHrefs(main);
       const obligationLinks = hrefs.filter((h) => h.startsWith('/obligations/'));
@@ -351,13 +351,13 @@ test.describe('comparison pages: accuracy (round 3)', () => {
     }
   });
 
-  test('the EN 18286 answer cites a source for "not yet in the Official Journal"', () => {
+  test('the EN 18286 answer cites the Implementing Decision for its Official Journal citation', () => {
     const iso = comparisons.find((c) => c.slug === 'iso-42001-vs-eu-ai-act')!;
-    const item = iso.faq.find((f) => f.a.includes('EN 18286'));
-    expect(item?.a).toContain('not yet published in the Official Journal');
-    expect(item?.sources?.map((s) => s.url)).toContain(
-      'https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation',
-    );
+    const item = iso.faq.find((f) => f.q === 'Is ISO 42001 the quality management system of Article 17?');
+    expect(item?.a).toContain('published in the Official Journal on 14 October 2026');
+    const urls = item?.sources?.map((s) => s.url);
+    expect(urls).toContain('https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation');
+    expect(urls).toContain('https://eur-lex.europa.eu/eli/dec_impl/2026/2274/oj/eng');
   });
 
   test('no "only" claim rests on a clause filed in passing, and the NIST gap names what is not mapped', () => {
@@ -449,7 +449,7 @@ test.describe('comparison pages: In short, pillar link, OG card, Markdown twin',
   test('each page links the /ai-governance pillar and has its own OG card', () => {
     for (const c of comparisons) {
       const page = html(comparisonPath(c));
-      const start = page.indexOf('data-pagefind-body');
+      const start = page.indexOf('res-page cmp');
       const main = page.slice(start, page.indexOf('</main>', start));
       expect(main, c.slug).toMatch(/data-pillar-link[\s\S]*?href="\/ai-governance"/);
 

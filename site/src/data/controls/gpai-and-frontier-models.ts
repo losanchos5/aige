@@ -60,14 +60,14 @@ export const gpaiAndFrontierModelsProfile: ControlProfile = {
     'Reference controls for providers of general-purpose AI models: model documentation, copyright, and, for models with systemic risk, the safety and security duties of the Commission\'s Code of Practice. Every control is a draft derived from a primary source (the Code or an AI Act article), open for technical review.',
   scope:
     'Providers of general-purpose AI models placed on the Union market. The Transparency and Copyright controls address every such provider; the Safety and Security controls concern providers of models with systemic risk only. Deployers and providers of AI systems are covered by the other profiles.',
-  published: '2026-11-28',
-  updated: '2026-11-28',
+  published: '2026-12-23',
+  updated: '2026-12-23',
   authors: ['jorge-garcia-aibar'],
   reviewers: [],
   changelog: [
     {
       version: '0.1',
-      date: '2026-11-28',
+      date: '2026-12-23',
       note: 'First draft: 24 controls derived from the Transparency, Copyright and Safety and Security chapters of the General-Purpose AI Code of Practice and from AI Act Arts. 53, 54 and 55, each read in the primary text; open for technical review.',
     },
   ],

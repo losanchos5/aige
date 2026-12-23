@@ -67,14 +67,14 @@ export const transparencyRightsAndFairnessProfile: ControlProfile = {
     'Reference controls for what people who interact with or are affected by an AI system are told, what they can ask for and contest, and how unequal treatment is tested and corrected. Every control names its actor and is a draft derived from a primary source, open for technical review.',
   scope:
     'The notices, rights and fairness duties of providers and deployers of AI systems, drawn from the AI Act, the GDPR and, for fairness testing, NIST. Instructions for use are the high-risk provider profile\'s, special-category data in datasets is the data admission and privacy profile\'s, and oversight by the operator\'s own staff is the deployment and monitoring profile\'s.',
-  published: '2026-11-28',
-  updated: '2026-11-28',
+  published: '2026-12-23',
+  updated: '2026-12-23',
   authors: ['jorge-garcia-aibar'],
   reviewers: [],
   changelog: [
     {
       version: '0.1',
-      date: '2026-11-28',
+      date: '2026-12-23',
       note: 'First draft: 15 controls derived from AI Act Arts. 4a, 9, 10, 13, 26(7), 26(11), 27, 50 and 86, GDPR Arts. 12, 16, 22 and 5(2), and NIST AI 600-1 and AI RMF 1.0, each read in the primary text; open for technical review.',
     },
   ],

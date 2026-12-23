@@ -141,8 +141,8 @@ Every setting comes from the environment; invalid values stop the process at sta
   request.
 - **Stateless.** No sessions, no storage, no background jobs. Any number of replicas can run side by
   side; each keeps its own cache and its own rate-limit table.
-- **Routes.** `POST /mcp` (MCP), `GET /healthz` (liveness and cache counters; never calls the site,
-  never host-checked, never rate limited), `GET /` (a discovery document).
+- **Routes.** `POST /mcp` (MCP), `GET /healthz` (liveness and cache counters; `503` while
+  `/mcp` is at `MAX_CONCURRENT_REQUESTS`; never calls the site, never host-checked, never rate limited), `GET /` (a discovery document).
 
 ## Run it locally
 
@@ -216,7 +216,7 @@ server's log at three files of 10 MB:
 services:
   aige-mcp:
     build: ./tools/mcp-server
-    image: aige-mcp:0.6.1
+    image: aige-mcp:0.6.2
     restart: unless-stopped
     init: true
     read_only: true

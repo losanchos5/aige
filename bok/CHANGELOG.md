@@ -8,8 +8,8 @@ a completed, reviewed core (1.0).
 
 Open reference project, second iteration (OpenSpec change `open-reference-project-2`), and the
 IMDA agentic controls (OpenSpec change `imda-agentic-controls`). Nothing below is released yet.
-The control catalogue grows to five draft profiles and 93 reference controls, every one open for
-technical review and none reviewed yet.
+The control catalogue grows to ten draft profiles and 192 reference controls, every one open for
+technical review.
 
 ### Added
 - Three derived profiles, v0.1: `/controls/data-admission-and-privacy` (12 controls),
@@ -70,6 +70,14 @@ technical review and none reviewed yet.
   observations, after a source-by-source review.
 - Profile dates in the sitemap and JSON-LD come from each profile's `updated` date; counts in
   `/controls`, `/frontier`, `llms.txt` and the tests are read from the registry.
+- Five derived profiles, v0.1, take the catalogue from 93 to 192 draft controls (OpenSpec change
+  `controls-taxonomy-expansion`): `/controls/gpai-and-frontier-models` (24 controls),
+  `/controls/high-risk-provider` (24), `/controls/transparency-rights-and-fairness` (15),
+  `/controls/governance-programme` (22) and `/controls/ai-security` (14). Each control names the
+  article or the voluntary standard it comes from and carries verification steps; none is reviewed
+  from outside yet. `/controls/families` groups the 192 in 18 families.
+- Evaluation Environment profile v0.3: the failure response of AIGE-CTL-EVAL-006 (Stop Conditions)
+  is `deny`, as its text already said; the machine-readable field said `alert`.
 - Open data API, 2026-11-28: in `/api/v1/controls.json` and `/api/v1/controls/<id>.json` every
   control gains `family`, `secondaryFamilies`, `appliesTo` and `mappingsReviewed`, and
   `controls.json` gains `families`. The ISO/IEC 42001 rows of its `crosswalk` now carry a source
@@ -80,6 +88,20 @@ technical review and none reviewed yet.
   `schemaVersion` 1, following CSA AICM v1.1: the AICM domain id `IVS` becomes `I&S`
   (Infrastructure Security) and the title of `MDS` becomes "Model Security". Clients that keyed on
   the old id or title must update.
+- Dates that have passed, re-checked on 2026-12-23: the new Article 5 bans and the Article 50(2)
+  marking duty for earlier generative systems now apply (2 Dec 2026), and the Spanish AI bill
+  lapsed with the dissolution of the Cortes (Royal Decree 806/2026), so Spain moves to Voluntary
+  in chapter 21, the jurisdiction data and the tile map; the deadlines page marks the bill as
+  lapsed and the sandbox decree as no longer in force. Chapters 02, 15, 18, 20 and 21, the
+  glossary and the disclosure pipeline pattern read in the present tense.
+- EN 18286:2026 is cited in the Official Journal (Commission Implementing Decision (EU) 2026/2274,
+  14 October 2026); the Commission presents it as the Article 17 standard. No harmonised standard
+  is cited for Articles 8 to 15, so no Article 40 presumption is available for them. Chapters 02, 04, 05,
+  07, 08, 09, 10, 13, 14, 18 and 22, the Thesis in both languages and the site data now say so.
+- NIST published the initial public draft of AI RMF 2.0 on 2026-12-09 under the title "Super
+  Intelligence Risk Management Framework (SI RMF 2.0)" (NIST SP 2400-101 ipd; comments by
+  2027-02-08). AI RMF 1.0 stays the final, citable version; chapters 08 and 22 and the comparison
+  FAQ say so.
 
 ### First iteration (open-reference-project)
 

@@ -117,6 +117,7 @@ const jsonLd = [
 <Base title={seoTitle} titleSuffix={fitsSiteSuffix(seoTitle)} description={description} image="/og/obligations.png" jsonLd={jsonLd}>
   <PageHero
     variant="res"
+    weight={10}
     crumbs={crumbs}
     title="AI law obligations, each with an id you can cite."
     lede="The rows of the regulatory map, one page each: the clause, who it binds, when it applies, the engineering artefact that evidences it and the stack layer that artefact lives in. The ids do not change when the wording or the dates do."
@@ -182,7 +183,7 @@ const jsonLd = [
       <div class="obx-index">
         <ObligationIsotype />
 
-        <fieldset class="ob-filter">
+        <fieldset data-pagefind-ignore class="ob-filter">
           <legend>Filter by status</legend>
           <div class="ob-chips">
             {
@@ -196,7 +197,7 @@ const jsonLd = [
           </div>
         </fieldset>
 
-        <fieldset class="ob-filter">
+        <fieldset data-pagefind-ignore class="ob-filter">
           <legend>Filter by stack layer</legend>
           <div class="ob-chips">
             {

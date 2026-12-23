@@ -73,5 +73,5 @@ estricto.
 
 #### Scenario: Leyenda del mapa de teselas
 - **WHEN** un componente llama a `jurisdictionsByStatus()`
-- **THEN** recibe los cuatro grupos en el orden horizontal, dirigido, voluntario y proyecto, y Brasil
-  y España aparecen en `bill`
+- **THEN** recibe los cuatro grupos en el orden horizontal, dirigido, voluntario y proyecto, Brasil
+  aparece en `bill` y España, con su proyecto de ley caducado, en `voluntary`

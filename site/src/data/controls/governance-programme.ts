@@ -72,14 +72,14 @@ export const governanceProgrammeProfile: ControlProfile = {
     'Reference controls for the programme an organisation that develops or uses AI runs, whatever its role: governance, inventory and classification, risk and impact assessment, third parties, AI literacy and use policy. Every control is a draft derived from a primary source, open for technical review.',
   scope:
     'The organisational programme an organisation that develops or uses AI runs whatever its role: governance, inventory and classification, risk and impact assessment, third parties, literacy and use policy. It is not specific to one AI system. The duties of the provider of a high-risk system are the high-risk provider profile\'s, and the controls around one deployment are the deployment and monitoring profile\'s.',
-  published: '2026-11-28',
-  updated: '2026-11-28',
+  published: '2026-12-23',
+  updated: '2026-12-23',
   authors: ['jorge-garcia-aibar'],
   reviewers: [],
   changelog: [
     {
       version: '0.1',
-      date: '2026-11-28',
+      date: '2026-12-23',
       note: 'First draft: 22 controls derived from NIST AI RMF 1.0, AI Act Arts. 4, 5, 6, 25, 26, 27 and 49 (consolidated text as at 27 July 2026), each read in the primary text, with OMB M-25-21 and the bank supervisory texts SR 26-2 and PRA SS1/23 as additional references; open for technical review.',
     },
   ],

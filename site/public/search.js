@@ -157,7 +157,8 @@ function onInput() {
     const data = await Promise.all(search.results.slice(0, 8).map((r) => r.data()));
     render(
       data.map((d) => ({
-        url: d.url,
+        // Pagefind indexes the .html files; the canonical URL has none and the home is /.
+        url: d.url.replace(/\/index\.html(?=#|$)/, '/').replace(/\.html(?=#|$)/, ''),
         title: (d.meta && d.meta.title) || d.url,
         excerpt: d.excerpt,
       })),

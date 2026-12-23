@@ -90,12 +90,12 @@ test.describe('open control profiles: data', () => {
       expect(c.failureResponse.text, c.id).not.toContain('To be specified');
       expect(c.mappings.nistAiRmf.length, c.id).toBeGreaterThan(0);
     }
-    // The first three specified controls keep their failure effects.
+    // The first three specified controls stop the run: 006 says the gateway rejects every further call.
     const effect = (id: string) => controls.find((c) => c.id === id)!.failureResponse.effect;
     expect([effect('AIGE-CTL-EVAL-002'), effect('AIGE-CTL-EVAL-003'), effect('AIGE-CTL-EVAL-006')]).toEqual([
       'deny',
       'deny',
-      'alert',
+      'deny',
     ]);
   });
 

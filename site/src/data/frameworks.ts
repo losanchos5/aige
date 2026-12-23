@@ -407,7 +407,7 @@ export const frameworks: readonly Framework[] = [
     issuer: 'NIST',
     url: 'https://www.nist.gov/itl/ai-risk-management-framework',
     summary:
-      'The AI Risk Management Framework 1.0 (January 2023; there is no 2.0). Voluntary and US-origin, it organises risk work into four functions (Govern, Map, Measure, Manage) that map cleanly onto the five-layer stack.',
+      'The AI Risk Management Framework 1.0 (January 2023; a 2.0 exists only as an initial public draft of December 2026). Voluntary and US-origin, it organises risk work into four functions (Govern, Map, Measure, Manage) that map cleanly onto the five-layer stack.',
   },
   {
     id: 'nist-ai-agent-standards',
@@ -991,7 +991,7 @@ export const frameworks: readonly Framework[] = [
     issuer: 'CEN-CENELEC',
     url: 'https://www.cencenelec.eu/news-events/news/2026/en-in-the-spotlight/2026-07-30-ai-quality-management/',
     summary:
-      'The Article 17 QMS standard, published July 2026 (the first JTC 21 AI Act standard to reach publication) but not yet cited in the Official Journal, so it carries no presumption of conformity.',
+      'The Article 17 QMS standard, published July 2026 (the first JTC 21 AI Act standard to reach publication) and cited in the Official Journal since 14 October 2026; the Commission presents it as the Art. 17 standard.',
   },
   {
     id: 'pren-18228',
@@ -2821,10 +2821,10 @@ export const obligations: readonly Obligation[] = [
     scope: 'Manufacturers and other economic operators',
     authority: 'National courts',
     appliesFrom: '2026-12-09',
-    appliesStatus: 'applies-later',
+    appliesStatus: 'in-force',
     appliesNote:
-      'Products placed on the market or put into service after 2026-12-09 (Art. 2(1)); transposition by 2026-12-09',
-    reviewed: REVIEWED_V050,
+      'Products placed on the market or put into service after 2026-12-09 (Art. 2(1)), through national law',
+    reviewed: '2026-12-23',
   },
   {
     id: 'AIGE-OBL-PLD-ART9-10',
@@ -2842,9 +2842,10 @@ export const obligations: readonly Obligation[] = [
     scope: 'Manufacturers, incl. providers of AI systems and substantial modifiers',
     authority: 'National courts',
     appliesFrom: '2026-12-09',
-    appliesStatus: 'applies-later',
-    appliesNote: 'Products placed on the market or put into service after 2026-12-09',
-    reviewed: REVIEWED_V050,
+    appliesStatus: 'in-force',
+    appliesNote:
+      'Products placed on the market or put into service after 2026-12-09, through national law',
+    reviewed: '2026-12-23',
   },
   {
     id: 'AIGE-OBL-PLD-ART11-2',
@@ -2862,9 +2863,10 @@ export const obligations: readonly Obligation[] = [
     scope: 'Manufacturers',
     authority: 'National courts',
     appliesFrom: '2026-12-09',
-    appliesStatus: 'applies-later',
-    appliesNote: 'Products placed on the market or put into service after 2026-12-09',
-    reviewed: REVIEWED_V050,
+    appliesStatus: 'in-force',
+    appliesNote:
+      'Products placed on the market or put into service after 2026-12-09, through national law',
+    reviewed: '2026-12-23',
   },
   {
     id: 'AIGE-OBL-DSM-ART4-3',
@@ -2960,9 +2962,9 @@ export const obligations: readonly Obligation[] = [
     scope: 'Digital labour platforms',
     authority: 'National labour and data protection authorities',
     appliesFrom: '2026-12-02',
-    appliesStatus: 'applies-later',
-    appliesNote: 'Transposition by 2026-12-02 (Art. 29)',
-    reviewed: REVIEWED_V050,
+    appliesStatus: 'in-force',
+    appliesNote: 'Transposition by 2026-12-02 (Art. 29); applies through national law',
+    reviewed: '2026-12-23',
   },
   {
     id: 'AIGE-OBL-CCD2-ART18-8',
@@ -2980,9 +2982,9 @@ export const obligations: readonly Obligation[] = [
     scope: 'Creditors',
     authority: 'National competent authorities',
     appliesFrom: '2026-11-20',
-    appliesStatus: 'applies-later',
+    appliesStatus: 'in-force',
     appliesNote: 'Member States apply their measures from 2026-11-20 (Art. 48)',
-    reviewed: REVIEWED_V050,
+    reviewed: '2026-11-28',
   },
 
   // ISO/IEC 42001 Annex A
@@ -4856,14 +4858,14 @@ export const obligations: readonly Obligation[] = [
     clause: 'EN 18286:2026',
     obligation: 'EN 18286:2026 quality management system for EU AI Act purposes',
     requirement:
-      'Quality-management-system requirements supporting Art. 17; published but not cited in the Official Journal, so it carries no presumption of conformity',
+      'Quality-management-system requirements; cited in the Official Journal by Implementing Decision (EU) 2026/2274, which does not name articles; the Commission presents it as the Art. 17 standard',
     artefact:
       'QMS processes run as pipeline stages; design and change-control evidence',
     layerN: [1, 5],
     anchor: CEN_ANCHOR,
     appliesStatus: 'voluntary',
-    appliesNote: 'Published July 2026; not cited in the Official Journal as of 2026-09-24',
-    reviewed: REVIEWED_V050,
+    appliesNote: 'Published July 2026; cited in the Official Journal on 2026-10-14; applying it is voluntary',
+    reviewed: '2026-12-23',
   },
   {
     id: 'AIGE-OBL-CEN-PREN18228',
