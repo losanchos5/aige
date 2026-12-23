@@ -23,7 +23,7 @@ export interface PaintingCrop {
   color: string;
 }
 
-export type CropName = 'byline' | 'cite';
+export type CropName = 'byline' | 'cite' | 'menu';
 
 export interface Painting {
   title: string;
@@ -64,6 +64,17 @@ export const paintings = {
     // The closing band's crop; the home hero sets its own in index.astro.
     objectPosition: '50% 58%',
     color: '#b2b19d',
+    crops: {
+      // The desktop menu card: portrait 2:3, cut inside the painting (scripts/paintings-build.mjs --menu).
+      menu: {
+        variants: [
+          { width: 320, height: 480 },
+          { width: 640, height: 960 },
+        ],
+        objectPosition: '50% 50%',
+        color: '#989783',
+      },
+    },
   },
   'morning-seine-giverny': {
     title: 'Morning on the Seine near Giverny',
@@ -97,6 +108,15 @@ export const paintings = {
         ],
         objectPosition: '50% 0%',
         color: '#757b82',
+      },
+      // The desktop menu card: portrait 2:3, cut inside the painting (scripts/paintings-build.mjs --menu).
+      menu: {
+        variants: [
+          { width: 320, height: 480 },
+          { width: 640, height: 960 },
+        ],
+        objectPosition: '50% 50%',
+        color: '#7b7b7d',
       },
     },
   },
@@ -164,6 +184,17 @@ export const paintings = {
     ],
     objectPosition: '50% 50%',
     color: '#c9ccca',
+    crops: {
+      // The desktop menu card: portrait 2:3, cut inside the painting (scripts/paintings-build.mjs --menu).
+      menu: {
+        variants: [
+          { width: 320, height: 480 },
+          { width: 640, height: 960 },
+        ],
+        objectPosition: '50% 50%',
+        color: '#c2c4c4',
+      },
+    },
   },
   'vetheuil-fog': {
     title: 'Vétheuil in the Fog',
@@ -195,6 +226,17 @@ export const paintings = {
     ],
     objectPosition: '50% 50%',
     color: '#e1d3e4',
+    crops: {
+      // The desktop menu card: portrait 2:3, cut inside the painting (scripts/paintings-build.mjs --menu).
+      menu: {
+        variants: [
+          { width: 320, height: 480 },
+          { width: 572, height: 858 },
+        ],
+        objectPosition: '50% 18%',
+        color: '#dfd0e8',
+      },
+    },
   },
   'antibes-morning': {
     title: 'Morning at Antibes',
@@ -210,6 +252,17 @@ export const paintings = {
     ],
     objectPosition: '50% 50%',
     color: '#a19f95',
+    crops: {
+      // The desktop menu card: portrait 2:3, cut inside the painting (scripts/paintings-build.mjs --menu).
+      menu: {
+        variants: [
+          { width: 320, height: 480 },
+          { width: 640, height: 960 },
+        ],
+        objectPosition: '50% 50%',
+        color: '#9b988d',
+      },
+    },
   },
 } satisfies Record<string, Painting>;
 

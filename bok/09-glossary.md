@@ -83,7 +83,8 @@ ratio](/bok/fairness-and-explainability#the-four-fifths-rule-and-the-adverse-imp
 
 **AESIA.** Spain's Agencia Española de Supervisión de Inteligencia Artificial, a state agency based
 in A Coruña whose statute was approved by Royal Decree 729/2023, created to act as Spain's national
-supervisory authority for the AI Act [1]. See [ch. 21, Spain: AESIA, the sandbox and a
+supervisory authority for the AI Act [1]. The bill that would have named it the main market
+surveillance authority lapsed in October 2026 [146]. See [ch. 21, Spain: AESIA, the sandbox and a
 bill](/bok/ai-laws-worldwide#spain-aesia-the-sandbox-and-a-bill). (ch. 08, 21)
 
 **Agent (agentic AI).** An AI system that acts (browses, executes code, calls APIs, moves data or
@@ -311,6 +312,15 @@ base of adversary tactics and techniques against AI, including agent-specific te
 [ch. 15, Threat modelling the deployed
 system](/bok/governing-deployment#threat-modelling-the-deployed-system); [ch. 23, Threats mapped to
 controls](/bok/governing-agents#threats-mapped-to-controls). (ch. 05, 10, 15, 23)
+
+**Attestation.** A formal statement by an accountable person or body that specified requirements
+have been fulfilled [148]. While conformity assessment is the broader process of evaluating
+conformity, an attestation is the formal statement expressing its result. It is distinct from device
+attestation, a technical security mechanism that cryptographically verifies hardware or platform
+integrity. Contrast with [Conformity assessment](/glossary/conformity-assessment). See [ch. 03,
+Evidence comes from runtime, not from a point-in-time
+attestation](/bok/values-and-principles#3-evidence-comes-from-runtime-not-from-a-point-in-time-attestation).
+(ch. 03, 04, 05, 06, 08, 12, 15, 22)
 
 **Audit-ready evidence.** Evidence emitted as a by-product of the build in a form an auditor can
 read directly (machine-readable, signed, timestamped), so the audit is a query, not a collection
@@ -775,9 +785,10 @@ guidance, now SR 26-2 [67], and is borrowed for independent validation of AI sys
 Independent validation and model risk
 management](/bok/governing-development#independent-validation-and-model-risk-management). (ch. 14)
 
-**EN 18286.** The European standard for the AI Act's Article 17 quality management system, published
-by CEN-CENELEC in July 2026 (the first JTC 21 AI Act standard to reach publication), but not yet
-cited in the Official Journal as of 2026-09-24, so it confers no presumption of conformity [10]. See
+**EN 18286.** The European quality-management-system standard for the AI Act, published by
+CEN-CENELEC in July 2026 (the first JTC 21 AI Act standard to reach publication) and cited in the
+Official Journal since 14 October 2026; the Commission presents it as the Article 17 standard, and
+no standard is cited for Articles 8 to 15 [10][147]. See
 [ch. 22, The JTC 21 programme](/bok/principles-and-standards#the-jtc-21-programme). (ch. 08, 22)
 
 **Equalised odds.** A group fairness criterion that holds when true-positive and false-positive
@@ -1011,7 +1022,7 @@ generative](/bok/ai-defined#predictive-versus-generative). (ch. 11, 17)
 **Harmonised standard.** A European standard adopted on a Commission standardisation request. Under
 the AI Act, conformity with one whose reference is published in the Official Journal gives a
 presumption of conformity with the requirements it covers; publication by CEN-CENELEC alone does not
-[2]. As of 2026-09-24, none is yet cited [10]. Contrast with [Common
+[2]. As of 2026-12-23 the only one cited is EN 18286; none is cited for Articles 8 to 15 [10][147]. Contrast with [Common
 specifications](/glossary/common-specifications) and [Harmonized Structure
 (ISO)](/glossary/harmonized-structure-iso). See [ch. 22, How presumption of conformity
 works](/bok/principles-and-standards#how-presumption-of-conformity-works). (ch. 08, 22)
@@ -1166,7 +1177,7 @@ reduces translation when auditing against the SC 42 family. See [ch. 22, Foundat
 vocabulary](/bok/principles-and-standards#foundations-and-vocabulary). (ch. 11, 22)
 
 **ISO/IEC 42001.** The ISO/IEC standard (2023) that specifies requirements for an AI management
-system, certifiable by accredited bodies [48]. As of 2026-09-24 it is not a harmonised standard
+system, certifiable by accredited bodies [48]. As of 2026-12-23 it is not a harmonised standard
 under the AI Act, so certification gives no presumption of conformity [10]. See [ch. 22, The
 management-system trio](/bok/principles-and-standards#the-management-system-trio); [ch. 08, ISO/IEC
 42001, 42005 and 42006](/bok/regulatory-map#isoiec-42001-42005-and-42006). (ch. 07, 08, 22)
@@ -1542,8 +1553,8 @@ Advisory Group that recommends while OpenAI Leadership decides. Version 2 is dat
 
 **Presumption of conformity.** The legal effect under AI Act Article 40: a high-risk system or GPAI
 model that conforms with OJ-cited harmonised standards is presumed to meet the requirements those
-standards cover, and no others [2]. Unavailable until a standard is cited, which as of 2026-09-24
-none is [10]. See [ch. 22, How presumption of conformity
+standards cover, and no others [2]. As of 2026-12-23 no standard is cited for Articles 8 to 15, so no
+standard gives a presumption for them; the only one cited is EN 18286 [10][147]. See [ch. 22, How presumption of conformity
 works](/bok/principles-and-standards#how-presumption-of-conformity-works). (ch. 08, 22)
 
 **Privacy by design and by default.** The GDPR Article 25 duty to build data protection principles
@@ -2186,7 +2197,7 @@ Runtime Controls & Observability](/bok/the-stack#layer-04-runtime-controls--obse
 [7] MITRE ATLAS (adversarial threat knowledge base for AI). MITRE. 2026. https://atlas.mitre.org/ (verified: primary)
 [8] Model Context Protocol specification 2026-07-28 (OAuth 2.1 resource servers; Client ID Metadata Documents; issuer-bound credentials). Anthropic / MCP. 2026-07-28. https://blog.modelcontextprotocol.io/posts/2026-07-28/ (verified: primary)
 [9] "Gartner Predicts that Guardian Agents will Capture 10-15% of the Agentic AI Market by 2030" (at least 10 to 15% of agentic AI markets by 2030). Gartner. 2025-06-11. https://www.gartner.com/en/newsroom/press-releases/2025-06-11-gartner-predicts-that-guardian-agents-will-capture-10-15-percent-of-the-agentic-ai-market-by-2030 (verified: primary)
-[10] Standardisation of the AI Act (no harmonised standard yet referenced in the Official Journal, so no presumption of conformity from any standard, ISO/IEC 42001 included; page last updated 2026-08-03; none found in the Publications Office index on 2026-09-24). European Commission. 2026-08-03. https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation (verified: primary)
+[10] Standardisation of the AI Act (links Implementing Decision (EU) 2026/2274, by which EN 18286 was published in the Official Journal; presents EN 18286 as designed to help providers of high-risk AI systems comply with the Article 17 requirements; page last updated 2026-11-25, read 2026-12-23). European Commission. 2026-11-25. https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation (verified: primary)
 [11] Policy Cards: machine-readable runtime governance artefacts for agents. arXiv 2510.24383. 2025-10. https://arxiv.org/abs/2510.24383 (verified: primary)
 [12] "Governor Hochul Signs Nation-Leading Legislation to Require AI Frameworks for AI Frontier Models" (RAISE Act, S6953B/A6453B, signed 19 Dec 2025; oversight office within the Department of Financial Services). Governor Kathy Hochul (New York State). 2025-12-19. https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-require-ai-frameworks-ai-frontier-models (verified: primary)
 [13] "Best AI Governance Platforms in 2026: 14 Enterprise Vendors Compared" (vendor-published comparison of the 13 Magic Quadrant vendors plus its own product; most of the category "manages the program … without any runtime data path"). Kosmoy. 2026-07-10. https://www.kosmoy.com/resources/blog/best-ai-governance-platforms-2026/ (verified: secondary)
@@ -2322,3 +2333,6 @@ Runtime Controls & Observability](/bok/the-stack#layer-04-runtime-controls--obse
 [143] Responsible Scaling Policy, Version 3.4 (effective 2026-07-08; capability-threshold table, Risk Reports, Appendix B on AI Safety Levels). Anthropic. 2026-07-08. https://www-cdn.anthropic.com/files/4zrzovbb/website/0bacdc8440ea96e62a8766d99ebe1d4eea6d5f3a.pdf (verified: primary)
 [144] Preparedness Framework, Version 2 (last updated 2025-04-15; Tracked Categories, High and Critical thresholds, Safeguards Reports, Safety Advisory Group). OpenAI. 2025-04-15. https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf (verified: primary)
 [145] Frontier Safety Framework, Version 3.1 (Critical and Tracked Capability Levels, security and deployment mitigations, annual review). Google DeepMind. 2026-04-17. https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/strengthening-our-frontier-safety-framework/frontier-safety-framework_3-1.pdf (verified: primary)
+[146] Iniciativa 121/000096, Proyecto de Ley Orgánica para el buen uso y la gobernanza de la inteligencia artificial (result of the procedure "Caducado", read 2026-12-23; dissolution of the Cortes by Real Decreto 806/2026 of 5 October 2026). Congreso de los Diputados. 2026-12-23. https://www.congreso.es/es/busqueda-de-iniciativas?p_p_id=iniciativas&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_iniciativas_mode=mostrarDetalle&_iniciativas_legislatura=XV&_iniciativas_id=121%2F000096 (verified: primary)
+[147] Commission Implementing Decision (EU) 2026/2274 of 12 October 2026 on the harmonised standards for high-risk AI systems drafted in support of Regulation (EU) 2024/1689 (OJ L 2026/2274, 14.10.2026; in force on publication; annex cites EN 18286:2026 only, so no standard for Arts. 8 to 15). European Commission. 2026-10-12. https://eur-lex.europa.eu/eli/dec_impl/2026/2274/oj/eng (verified: primary)
+[148] ISO/IEC 17000:2020, Conformity assessment: Vocabulary and general principles (clause 7.3: issue of a statement, based on a decision, that fulfilment of specified requirements has been demonstrated). ISO/IEC. 2020-05. https://www.iso.org/standard/73963.html (verified: primary)

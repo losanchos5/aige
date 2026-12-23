@@ -231,7 +231,7 @@ if (statsChapter) {
           )
         }
 
-        <article class="prose" data-pagefind-body>
+        <article class:list={['prose', withToc && 'prose-numbered']}>
           <ChapterHeader
             title={title}
             summary={summary}
@@ -273,7 +273,7 @@ if (statsChapter) {
 
         {
           editPath && (
-            <footer class="doc-foot">
+            <footer data-pagefind-ignore class="doc-foot">
               <EditOnGitHub path={editPath} lang={lang} />
             </footer>
           )

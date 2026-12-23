@@ -3,7 +3,7 @@
 ## Purpose
 Página de plazos del Reglamento (UE) 2024/1689 tras el Digital Omnibus (Reg. (UE) 2026/1744), en
 inglés y en español, generada desde un único dato bilingüe, mantenida por hitos y con el estado
-español (AESIA, sandbox RD 817/2023 y proyecto de ley en tramitación) como gancho.
+español (AESIA, sandbox RD 817/2023 y proyecto de ley, caducado en octubre de 2026) como gancho.
 
 ## Requirements
 
@@ -58,12 +58,12 @@ aparecer en el sitemap con su par hreflang.
 ### Requirement: Estado español prudente
 Las entradas de España SHALL cubrir AESIA, el espacio controlado de pruebas del RD 817/2023 y el
 Proyecto de Ley Orgánica para el buen uso y la gobernanza de la IA. El proyecto de ley MUST aparecer
-siempre como proyecto en tramitación parlamentaria, nunca como ley adoptada, en los dos idiomas, y
-cada entrada MUST llevar fuente. content-lint MUST seguir rechazando "Spanish AI law" sin calificar.
+siempre con su estado parlamentario real (en tramitación o caducado), nunca como ley adoptada, en los
+dos idiomas, y cada entrada MUST llevar fuente. content-lint MUST seguir rechazando "Spanish AI law" sin calificar.
 
 #### Scenario: Proyecto no adoptado
 - **WHEN** se lee la tarjeta del proyecto de ley en cualquiera de las páginas
-- **THEN** dice que es un proyecto (bill) en tramitación y da su fecha de estado
+- **THEN** dice que es un proyecto (bill) que no es ley, da su estado (hoy, caducado) y la fecha de ese estado
 
 ### Requirement: Exportaciones JSON e ICS
 El sitio SHALL publicar `/resources/ai-act-deadlines.json` con todos los hitos y las entradas de

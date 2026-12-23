@@ -95,8 +95,10 @@ documento mayor que `MAX_UPSTREAM_BYTES` MUST rechazarse.
 
 El servidor SHALL responder `GET /healthz` sin consultar el origen y `GET /` con un documento de
 descubrimiento. En `/mcp` SHALL aplicar CORS sin credenciales, un límite de cuerpo
-(`MAX_BODY_BYTES`, `413` por encima) y un límite de tasa por cliente (`429` con `Retry-After`). En
-todas las rutas salvo `/healthz` MUST rechazar con `403` un `Host` fuera de `ALLOWED_HOSTS`, y con
+(`MAX_BODY_BYTES`, `413` por encima), un límite de tasa por cliente (`429` con `Retry-After`) y un
+tope de peticiones simultáneas (`MAX_CONCURRENT_REQUESTS`, `503` con `Retry-After` por encima), cuya
+plaza MUST liberarse acabe como acabe la petición; mientras dure el tope, `/healthz` SHALL responder
+`503`. En todas las rutas salvo `/healthz` MUST rechazar con `403` un `Host` fuera de `ALLOWED_HOSTS`, y con
 una lista `ALLOWED_ORIGINS` MUST rechazar con `403` un `Origin` fuera de ella. Los registros MUST
 ser líneas JSON sin dirección IP, agente de usuario ni argumentos de herramienta. De las cabeceras
 `Mcp-Method` y `Mcp-Name` el registro SHALL guardar el valor solo cuando es un método MCP conocido o

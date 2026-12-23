@@ -93,7 +93,7 @@ test.describe('AI Act deadlines exports', () => {
     const body = await res.json();
     expect(body.asOf).toBe(AI_ACT_TIMELINE_AS_OF);
     expect(body.milestones.map((m: { date: string }) => m.date)).toEqual(aiActMilestones.map((m) => m.date));
-    expect(body.spain.map((e: { status: string }) => e.status)).toContain('bill');
+    expect(body.spain.map((e: { status: string }) => e.status)).toContain('lapsed');
   });
 
   for (const lang of ['en', 'es'] as const) {

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 456" class="figc" role="img" aria-labelledby="fig-jurisdiction-tiles-t fig-jurisdiction-tiles-d">
   <title id="fig-jurisdiction-tiles-t">AI laws by jurisdiction</title>
-  <desc id="fig-jurisdiction-tiles-d">Twenty jurisdictions as equal tiles in rough geographic layout, shaded by how binding their AI-specific regime is, as of 2026-09-24.</desc>
+  <desc id="fig-jurisdiction-tiles-d">Twenty jurisdictions as equal tiles in rough geographic layout, shaded by how binding their AI-specific regime is, as of 2026-09-24 (Spain as of 2026-12-23).</desc>
 
   <text class="mono muted" x="16" y="20" font-size="15">One tile per jurisdiction, by status</text>
 
@@ -13,7 +13,7 @@
   <text class="mono tile-h-tx" x="180" y="59" font-size="14.5" text-anchor="middle">EU</text>
   <rect class="tile-t" x="8" y="80" width="44" height="40" rx="5"/>
   <text class="mono" x="30" y="105" font-size="14.5" text-anchor="middle">USA</text>
-  <rect class="tile-b" x="108" y="80" width="44" height="40" rx="5"/>
+  <rect class="tile-v" x="108" y="80" width="44" height="40" rx="5"/>
   <text class="mono" x="130" y="105" font-size="14.5" text-anchor="middle">ESP</text>
   <rect class="tile-h" x="158" y="80" width="44" height="40" rx="5"/>
   <text class="mono tile-h-tx" x="180" y="105" font-size="14.5" text-anchor="middle">ITA</text>

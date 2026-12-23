@@ -5,6 +5,7 @@
 import { chaptersOrdered } from './chapters';
 import { bookParts, chapterNum, countWord } from './parts';
 import { site } from './site';
+import type { PaintingId } from './paintings';
 
 export interface NavItem {
   label: string;
@@ -35,9 +36,9 @@ export interface NavSection {
   id: string;
   /** Part title. */
   label: string;
-  /** Chapter-number range of the part, e.g. `14–17, 23`. */
-  range: string;
-  /** The part's chapters; every one of them is also in the group's `items`. */
+  /** Chapter-number range of the part, e.g. `14–17, 23`; absent for a named group of plain links. */
+  range?: string;
+  /** The section's items (a part's chapters); every one of them is also in the group's `items`. */
   items: NavItem[];
 }
 
@@ -51,10 +52,12 @@ export interface NavGroup {
   items: NavItem[];
   /**
    * Optional grouping of `items` into named sub-lists (the parts of the Body of
-   * Knowledge). `items` stays the flat list every consumer can iterate; the
+   * Knowledge, the four groups of Reference). `items` stays the flat list every consumer can iterate; the
    * renderers draw the sections when a group has them.
    */
   sections?: NavSection[];
+  /** Desktop menu card: the Monet behind it (its `menu` crop in paintings.ts). */
+  painting?: PaintingId;
   /**
    * Mobile menu only: one short line under the group's name in the collapsed
    * row (<= 48 chars), so every group reads at a glance before it is opened.
@@ -101,6 +104,7 @@ export const nav: NavGroup[] = [
   },
   {
     id: 'bok',
+    painting: 'morning-seine-giverny',
     label: 'Body of Knowledge',
     description: `${chaptersOrdered.length} chapters in ${countWord(bookParts.length)} parts, from the definition to the law.`,
     hint: `${chaptersOrdered.length} chapters in ${countWord(bookParts.length)} parts`,
@@ -111,6 +115,7 @@ export const nav: NavGroup[] = [
   },
   {
     id: 'practice',
+    painting: 'pourville-misty-morning',
     label: 'Practice',
     description: 'How the discipline is done: role, stack, patterns, controls, tools, path and agents.',
     hint: 'Role, stack, patterns, controls, path, agents',
@@ -169,6 +174,7 @@ export const nav: NavGroup[] = [
   },
   {
     id: 'for-you',
+    painting: 'antibes-morning',
     label: 'For you',
     description: 'Routes through the site by audience, plus frontier labs, AIGP and certifications.',
     hint: 'Routes by role, frontier labs, certifications',
@@ -224,6 +230,7 @@ export const nav: NavGroup[] = [
   },
   {
     id: 'reference',
+    painting: 'seine-giverny',
     label: 'Reference',
     description: 'Frameworks, obligations, crosswalk, harms, incidents, research, figures, data, glossary.',
     hint: 'Frameworks, obligations, incidents, research',
@@ -270,7 +277,6 @@ export const nav: NavGroup[] = [
         label: 'National DPIA lists',
         href: '/resources/dpia-lists',
         description: 'The GDPR Art. 35(4) lists by country, read for AI and mapped to Annex III.',
-        placement: 'footer',
       },
       {
         label: 'Harms atlas',
@@ -345,6 +351,7 @@ export const nav: NavGroup[] = [
   },
   {
     id: 'about',
+    painting: 'vernon-church-fog',
     label: 'About',
     description: 'Who writes this, how it is versioned and cited, how to contribute.',
     hint: 'Who writes this, changelog, contribute',
@@ -399,6 +406,29 @@ export const feeds: NavItem[] = [
   { label: 'Open data API', href: '/api/v1/index.json', event: 'download' },
   { label: 'Open controls JSON', href: '/api/v1/controls.json', event: 'download' },
 ];
+
+// Reference: the desktop panel names four groups, no descriptions. Every panel
+// item (not footer-only) is in exactly one of them; nav.spec.ts fails and names
+// an item that is in none.
+const referenceGroups: [label: string, items: string[]][] = [
+  ['Law and deadlines', ['Frameworks', 'Obligations', 'AI Act deadlines', 'National DPIA lists', 'Crosswalk']],
+  ['Frontier labs', ['Frontier safety crosswalk', 'Frontier framework changes', 'Research']],
+  ['Risk and incidents', ['Harms atlas', 'Threat bridge', 'Incidents', 'Contracts']],
+  [
+    'Data and reading',
+    ['Templates & schemas', 'Figures', 'Open data & API', 'MCP server', 'Tools', 'Glossary', 'Reading list'],
+  ],
+];
+const reference = nav.find((group) => group.id === 'reference')!;
+reference.sections = referenceGroups.map(([label, labels]) => ({
+  id: label.toLowerCase().replace(/[^a-z]+/g, '-'),
+  label,
+  items: labels.map((name) => {
+    const item = reference.items.find((i) => i.label === name);
+    if (!item) throw new Error(`nav.ts: no Reference item "${name}"`);
+    return item;
+  }),
+}));
 
 // Off-site project links.
 export const project: NavItem[] = [
