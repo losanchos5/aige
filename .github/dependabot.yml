@@ -14,6 +14,10 @@ updates:
       # Remove with the move to Astro 7.
       - dependency-name: "@astrojs/check"
         versions: [">=0.9.12"]
+      # axe 4.14 checks that a name contains the visible text (WCAG 2.5.3). The diagrams, the phone
+      # menu and the controls crosswalk do not pass yet: fix them, then remove this.
+      - dependency-name: "@axe-core/playwright"
+        versions: [">=4.14.0"]
       # 0.64.3 lays the social cards out taller than their frame, so all 278 lose part of the title.
       # No test sees it: compare the cards in dist/og before removing this.
       - dependency-name: satori
