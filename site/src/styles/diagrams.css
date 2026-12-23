@@ -51,12 +51,21 @@ body {
 .diagram-canvas {
   position: relative;
   padding: 20px;
-  background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--r-blk);
   box-shadow: none;
   overflow-x: auto;
   overscroll-behavior-x: contain;
+  /* Scroll shadows: a soft edge where content is hidden. The "local" covers
+     (--panel) scroll with the content and hide the "scroll" shadows once that
+     end is in view; a frame that fits shows neither. Paint order is the layer
+     order, so the shadows sit under the drawing. */
+  background:
+    linear-gradient(to right, var(--panel) 30%, transparent) left center / 40px 100% local no-repeat,
+    linear-gradient(to left, var(--panel) 30%, transparent) right center / 40px 100% local no-repeat,
+    radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--ink) 22%, transparent), transparent) left center / 12px 100% scroll no-repeat,
+    radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--ink) 22%, transparent), transparent) right center / 12px 100% scroll no-repeat,
+    var(--panel);
 }
 
 .diagram-canvas svg {

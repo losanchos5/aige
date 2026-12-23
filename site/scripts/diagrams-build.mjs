@@ -33,8 +33,10 @@ const FORCE = args.includes('--force');
 // --only=a,b limits the build to those ids; the manifest keeps the others' entries.
 const ONLY = args.find((a) => a.startsWith('--only='))?.slice('--only='.length).split(',') ?? null;
 const EMPHASIS_FILE = join(SRC_DIR, 'emphasis.json');
+// Ids whose grid keeps the tight variant out of the candidates (archify rejects a flag in the IR).
+const WIDE_FILE = join(SRC_DIR, 'wide.json');
 // The inline layout depends on the renderer and the emphasis map as much as on the IR.
-const RENDERER_FILES = [join(HERE, 'diagrams-readable.mjs'), join(HERE, 'diagrams-build.mjs'), EMPHASIS_FILE];
+const RENDERER_FILES = [join(HERE, 'diagrams-readable.mjs'), join(HERE, 'diagrams-build.mjs'), EMPHASIS_FILE, WIDE_FILE];
 
 const TYPES = new Set(['architecture', 'workflow', 'sequence', 'dataflow', 'lifecycle']);
 // The top-level IR array that holds a diagram's nodes, keyed by diagram type.
@@ -201,7 +203,7 @@ async function main() {
   const diagrams = [];
   for (const name of files) {
     if (name.endsWith('.notes.json')) continue; // per-node note sidecars, read by src/lib/diagrams.ts
-    if (name === 'emphasis.json') continue; // emphasis node per diagram, read below
+    if (name === 'emphasis.json' || name === 'wide.json') continue; // per-diagram maps, read below
     const parsed = parseName(name);
     if (parsed && ONLY && !ONLY.includes(parsed.id)) continue;
     if (!parsed) {
@@ -225,6 +227,7 @@ async function main() {
   }
 
   const emphasis = JSON.parse(readFileSync(EMPHASIS_FILE, 'utf8'));
+  const wide = JSON.parse(readFileSync(WIDE_FILE, 'utf8'));
   const manifest = [];
   let built = 0;
   let skipped = 0;
@@ -264,7 +267,7 @@ async function main() {
     const html = dedash(readFileSync(htmlTmp, 'utf8'));
     let svg;
     try {
-      svg = transformSvg(dedash(renderReadable(ir, type, emphasis[id])), id);
+      svg = transformSvg(dedash(renderReadable(ir, type, emphasis[id], wide.includes(id))), id);
     } catch (err) {
       unlinkSync(htmlTmp);
       console.error(err.message ?? err);
