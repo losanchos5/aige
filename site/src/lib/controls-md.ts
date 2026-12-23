@@ -28,6 +28,7 @@ import {
   statusLabels,
   reviewerStatusLabels,
   depthLabels,
+  isResponseToSpecify,
 } from '../data/controls';
 import { enforcementLabels, effectLabels } from '../data/policy-card';
 import { layers } from '../data/stack';
@@ -329,7 +330,9 @@ function controlBullets(c: Control, sources: readonly Source[]): string {
       ),
     ),
   );
-  bullets.push(`- Failure response: ${effectLabels[c.failureResponse.effect]}. ${c.failureResponse.text}`);
+  bullets.push(
+    `- Failure response: ${isResponseToSpecify(c.failureResponse) ? c.failureResponse.text : `${effectLabels[c.failureResponse.effect]}. ${c.failureResponse.text}`}`,
+  );
   const layerLinks = [c.layer, ...(c.secondaryLayers ?? [])].map((n) => {
     const layer = layers.find((l) => l.n === n);
     return layer ? link(layerText(n), `/bok/the-stack#${layer.chapterAnchor}`) : layerText(n);
