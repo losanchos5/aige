@@ -158,7 +158,7 @@ and the monitoring of models once they are on the market [16]. What the enforcea
 for (model evaluations, adversarial testing, incident reporting, weight security) is an engineering
 programme, not a policy binder.
 
-The next flips are dated in the Omnibus itself [19]. On 2 December 2026 the new Article 5 bans on
+The flips are dated in the Omnibus itself [19]. Since 2 December 2026 the new Article 5 bans on
 AI-generated non-consensual intimate imagery and child sexual abuse material apply, and providers of
 generative systems placed on the market before 2 August 2026 must meet the Article 50(2) marking duty.
 Annex III high-risk obligations follow on 2 December 2027 and Annex I on 2 August 2028; high-risk

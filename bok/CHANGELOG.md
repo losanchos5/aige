@@ -70,6 +70,11 @@ technical review and none reviewed yet.
   observations, after a source-by-source review.
 - Profile dates in the sitemap and JSON-LD come from each profile's `updated` date; counts in
   `/controls`, `/frontier`, `llms.txt` and the tests are read from the registry.
+- Dates that have passed, re-checked on 2026-12-23: the new Article 5 bans and the Article 50(2)
+  marking duty for earlier generative systems now apply (2 Dec 2026), and the Spanish AI bill
+  lapsed with the dissolution of the Cortes (Royal Decree 806/2026), so Spain moves to Voluntary
+  in chapter 21, the deadlines page and the tile map. Chapters 02, 15, 18, 20 and 21, the
+  glossary and the disclosure pipeline pattern read in the present tense.
 - EN 18286:2026 is cited in the Official Journal (Commission Implementing Decision (EU) 2026/2274,
   14 October 2026); the Commission presents it as the Article 17 standard. No harmonised standard
   is cited for Articles 8 to 15, so no Article 40 presumption is available for them. Chapters 02, 04, 05,
