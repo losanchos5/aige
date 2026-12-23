@@ -14,3 +14,15 @@ teclado y tener nombre accesible.
 - **WHEN** un diagrama es más ancho que su marco
 - **THEN** el borde derecho muestra que hay más contenido, y al llegar con el tabulador al marco las
   flechas lo desplazan
+
+### Requirement: Nada tapa una flecha en un diagrama
+Las etiquetas de las flechas y los títulos de fila de un diagrama MUST NOT cubrir una flecha. El build
+SHALL fallar y nombrar el diagrama y el texto cuando ocurra.
+
+#### Scenario: Etiqueta sin hueco
+- **WHEN** la única posición de una etiqueta taparía otra flecha
+- **THEN** el generador abre más espacio y la recoloca
+
+#### Scenario: Título en el camino de una flecha
+- **WHEN** una flecha vertical pasa por el título de una fila
+- **THEN** la flecha o el título se desplazan y los dos se ven enteros
