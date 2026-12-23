@@ -12,7 +12,7 @@ seoTitle: "AI laws around the world: Korea, US, Japan, China, UK"
 > public-sector directives and voluntary frameworks. Each regime has one of four statuses: binding
 > and horizontal (Korea, Italy, Japan's promotion act), binding and targeted (the US states, the US
 > federal agencies, China's departmental rules, Canada's directive), voluntary (Singapore, the
-> United Kingdom's AI-specific approach, India, Australia, Spain's guidance and sandbox), or a bill
+> United Kingdom's AI-specific approach, India, Australia, Spain's guidance), or a bill
 > (Brazil). As of 2026-09-24, Korea's AI Basic Act has been in force since 22 Jan 2026 [1][2][3],
 > Japan's AI Promotion Act since 1 Sep 2025 [31][32] and Italy's Law 132/2025 since 10 Oct 2025
 > [46]. Most of these regimes ask for the same small set of artefacts: an inventory, a
@@ -46,7 +46,7 @@ The status vocabulary has four values, the same four the site's jurisdiction dat
   public sector (the US states, the US federal agencies, China's departmental rules, Canada's
   directive).
 - **Voluntary.** Frameworks, guidance and principles with no penalty attached (Singapore, the
-  United Kingdom's AI-specific approach, India, Australia, Spain's guidance and sandbox).
+  United Kingdom's AI-specific approach, India, Australia, Spain's guidance).
 - **Bill.** Not law yet (Brazil). Spain's national AI bill lapsed in October 2026.
 
 The engineering reading is the one chapter 06 calls
@@ -72,7 +72,7 @@ not a claim of conformity.
 | India | India AI Governance Guidelines | Published 2025-11-05; no AI act [40] | Voluntary | MeitY (guidance only) |
 | United Kingdom | Principles applied by existing regulators; ATRS; AI Cyber Security Code of Practice | Non-statutory for AI as such [41][43][44] | Voluntary | Existing sector regulators (for example the ICO, FCA and MHRA) |
 | Italy | Law 132/2025 | In force since 2025-10-10 [46] | Binding, horizontal | AgID and ACN, plus financial supervisors |
-| Spain | 2026 bill for the good use and governance of AI (lapsed); AESIA; sandbox | Bill lapsed on 2026-10-06 with the dissolution of the Cortes; sandbox and guides live (as of 2026-12-23) [47][48][49][72][73] | Voluntary | AESIA (guidance); sector authorities |
+| Spain | 2026 bill for the good use and governance of AI (lapsed); AESIA; sandbox pilot | Bill lapsed on 2026-10-06 with the dissolution of the Cortes; sandbox decree run out under its own final provision; guides live (as of 2026-12-23) [47][48][49][72][73] | Voluntary | AESIA (guidance); sector authorities |
 | Singapore | Model AI Governance Frameworks (incl. agentic), AI Verify | Voluntary [50][51][53] | Voluntary | IMDA (guidance) |
 | Australia | National AI Plan; Guidance for AI Adoption | Existing law applies; no AI act [54] | Voluntary | Existing regulators; AI Safety Institute advises |
 
@@ -560,8 +560,8 @@ showed a last update of 26 Jun 2026 [46].
 
 ## Spain: AESIA, the sandbox and a bill
 
-Spain has an operational AI supervisor and a live sandbox. Its national AI bill lapsed when
-parliament was dissolved in October 2026.
+Spain has an operational AI supervisor, a sandbox pilot whose decree has run out and 16 sandbox
+guides. Its national AI bill lapsed when parliament was dissolved in October 2026.
 
 - **The bill.** The Council of Ministers approved a first draft on 11 Mar 2025 [47]. The Government
   then sent the bill for an organic law on the good use and governance of AI to the Congreso, where
@@ -569,13 +569,18 @@ parliament was dissolved in October 2026.
   dissolved the Congreso and the Senado and called elections for 29 Nov 2026 [72], and the Congreso
   file now reads "Caducado" (lapsed), as of 2026-12-23 [73]. The bill would have set the sanctions
   regime for the EU AI Act, treated a failure to disclose a deepfake as a serious infringement and
-  named the market surveillance authorities: AESIA, the data-protection agency (AEPD), the
-  judiciary's council (CGPJ), the Bank of Spain, CNMV and the insurance directorate (DGSFP) [74]. A
-  new Government would have to approve and send a bill again. Until then Spain has no statute that
-  designates its authorities or sets its penalties under the AI Act; the AI Act applies regardless.
+  named the market surveillance authorities, among them AESIA (also the default authority), the
+  data-protection agency (AEPD), the judiciary's council (CGPJ), the Bank of Spain, CNMV and the
+  insurance directorate (DGSFP) [74]. A new Government would have to approve and send a bill again.
+  Until a law is adopted, the split of market surveillance between AESIA and the sector authorities
+  and the national fines the bill set out are not law; AESIA's statute (Royal Decree 729/2023)
+  already gives it supervisory and sanctioning functions in general terms [75]. The AI Act applies
+  regardless.
 - **The sandbox.** Royal Decree 817/2023 set up a controlled testing environment for compliance with
   the (then proposed) AI Act [48]; the first call sought up to 12 high-risk systems for a one-year
-  test [47].
+  test [47]. By its final provision the decree applied for at most 36 months from its entry into
+  force on 10 Nov 2023, or until the AI Act applied in Spain, so it ran out on 10 Nov 2026 at the
+  latest [48]. We found no successor call or decree by 2026-12-23.
 - **The guides.** AESIA publishes 16 guides produced in the sandbox pilot: two introductory guides,
   13 technical guides (conformity assessment, quality management, risk management, human oversight,
   data governance, transparency, accuracy, robustness, cybersecurity, logging, post-market
@@ -797,3 +802,4 @@ Mappings are illustrative, not a claim of conformity.
 [72] Real Decreto 806/2026, de 5 de octubre, de disolución del Congreso de los Diputados y del Senado y de convocatoria de elecciones (BOE-A-2026-20742; elections 29 Nov 2026; the new Chambers meet on 23 Dec 2026). Boletín Oficial del Estado. 2026-10-06. https://www.boe.es/eli/es/rd/2026/10/05/806 (verified: primary)
 [73] Iniciativa 121/000096, Proyecto de Ley Orgánica para el buen uso y la gobernanza de la inteligencia artificial (presented 2026-05-28; result of the procedure "Caducado", read 2026-12-23). Congreso de los Diputados. 2026-12-23. https://www.congreso.es/es/busqueda-de-iniciativas?p_p_id=iniciativas&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_iniciativas_mode=mostrarDetalle&_iniciativas_legislatura=XV&_iniciativas_id=121%2F000096 (verified: primary)
 [74] Proyecto de Ley Orgánica para el buen uso y la gobernanza de la inteligencia artificial, BOCG-15-A-97-1 (Government text: authorities in Arts. 5 and 6, infringements and fines in Arts. 13 to 30). Congreso de los Diputados. 2026-06-12. https://www.congreso.es/public_oficiales/L15/CONG/BOCG/A/BOCG-15-A-97-1.PDF (verified: primary)
+[75] Real Decreto 729/2023, de 22 de agosto, por el que se aprueba el Estatuto de la Agencia Española de Supervisión de Inteligencia Artificial (Royal Decree approving the AESIA statute; seat in A Coruña; Art. 4 supervisory and sanctioning functions; BOE no. 210, 2 Sep 2023). Boletín Oficial del Estado. 2023-09-02. https://www.boe.es/eli/es/rd/2023/08/22/729 (verified: primary)

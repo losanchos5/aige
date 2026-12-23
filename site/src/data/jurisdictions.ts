@@ -483,19 +483,20 @@ export const jurisdictions: readonly Jurisdiction[] = [
     status: 'voluntary',
     instruments: [
       {
-        name: 'Royal Decree 817/2023, AI regulatory sandbox',
-        date: '2023-11-09',
-        status: 'in-force',
-        url: 'https://www.boe.es/eli/es/rd/2023/11/08/817',
-        verified: 'primary',
-      },
-      {
         name: 'AESIA guides from the sandbox pilot',
         date: '2026-12-23',
         status: 'voluntary',
         url: 'https://aesia.digital.gob.es/es/guias',
         verified: 'primary',
         note: 'Living page; the date is the check date, not the publication date.',
+      },
+      {
+        name: 'Royal Decree 817/2023, AI regulatory sandbox',
+        date: '2023-11-09',
+        status: 'lapsed',
+        url: 'https://www.boe.es/eli/es/rd/2023/11/08/817',
+        verified: 'primary',
+        note: 'By its final provision 2 the decree applied for at most 36 months from its entry into force on 2023-11-10, so it ran out on 2026-11-10 at the latest.',
       },
       {
         name: 'Bill for an organic law on the good use and governance of AI (file 121/000096)',
@@ -507,7 +508,7 @@ export const jurisdictions: readonly Jurisdiction[] = [
       },
     ],
     summary:
-      'The EU AI Act applies; the national bill that would have set sanctions and allocated supervisors to AESIA and sector authorities lapsed with the dissolution of the Cortes in October 2026, so Spain\'s own AI-specific regime is the sandbox and 16 non-binding AESIA guides.',
+      'The EU AI Act applies; the national bill that would have set sanctions and allocated supervisors to AESIA and sector authorities lapsed with the dissolution of the Cortes in October 2026, so Spain\'s own AI-specific rules are AESIA\'s statute, the 16 non-binding AESIA guides and a sandbox pilot whose decree has run out.',
     asOf: '2026-12-23',
     anchor: `${CH}#spain-aesia-the-sandbox-and-a-bill`,
   },
