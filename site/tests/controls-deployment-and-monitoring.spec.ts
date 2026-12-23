@@ -118,9 +118,10 @@ test.describe('deployment and monitoring profile data', () => {
 
   test('the profile is an honest draft with no reviewer', () => {
     expect(deploymentAndMonitoringProfile.title).toBe('Deployment and Monitoring Control Profile');
-    expect(deploymentAndMonitoringProfile.version).toBe('0.2');
+    expect(deploymentAndMonitoringProfile.version).toBe('0.3');
     expect(deploymentAndMonitoringProfile.reviewers).toEqual([]);
     expect(deploymentAndMonitoringProfile.changelog).toEqual([
+      expect.objectContaining({ version: '0.3', date: '2026-12-23' }),
       expect.objectContaining({ version: '0.2', date: '2026-09-29' }),
       expect.objectContaining({ version: '0.1', date: '2026-09-26' }),
     ]);
