@@ -37,7 +37,7 @@
 // produces, not how a third party checks it, so every control is a draft that
 // needs technical review and says so in its open questions. The exception is
 // 007, whose procedure comes from an outside review (GitHub issue 137) and from
-// Arts. 3(23), 13(3)(c) and 43(4) of the AI Act. Controls that the
+// Arts. 3(23), 13(3)(c) and 26(1) of the AI Act. Controls that the
 // Agent Runtime profile already covers for agents (checkpoints, kill switch,
 // prompt change control) are not repeated; where a control here also applies
 // to agents, its scope says so.
@@ -62,7 +62,7 @@ export const deploymentAndMonitoringProfile: ControlProfile = {
   status: 'draft',
   reviewerStatus: 'open',
   summary:
-    'Reference controls for AI systems in use, from the deployment decision and the go-live review to staged rollout, monitoring, incident reporting, deactivation and retirement. Every control is a draft derived from the site\'s patterns, record schemas and chapters 15 to 17 and 23, open for technical review.',
+    'Reference controls for AI systems in use, from the deployment decision and the go-live review to staged rollout, monitoring, incident reporting, deactivation and retirement. Every control is a draft derived from the site\'s patterns, record schemas and chapters 15 to 17 and 23, open for technical review; AIGE-CTL-DEPLOY-007 also carries what an outside review added.',
   scope:
     'AI systems an organisation puts to use, built or procured, from the decision to use them to the day they are retired, including staff use of AI tools and AI running outside the registry. How the system is built and evaluated before release, and the runtime controls specific to agents, are covered by other profiles.',
   published: '2026-09-26',
@@ -295,7 +295,7 @@ function derived(n: number, fields: DerivedFields): Control {
     seeds: [],
     verification: [],
     ...fields,
-    openQuestions: fields.verification ? fields.openQuestions : [VERIFICATION_TODO, ...fields.openQuestions],
+    openQuestions: fields.verification?.length ? fields.openQuestions : [VERIFICATION_TODO, ...fields.openQuestions],
   };
 }
 
@@ -593,7 +593,7 @@ export const deploymentAndMonitoringControls: readonly Control[] = [
   derived(7, {
     title: 'Re-assessment when a change goes beyond what was foreseen',
     objective:
-      "Each change is classified in CI against the pre-determined changes in the provider's instructions for use, measured from the reference those instructions set and not from the last release; a change beyond them, a changed intended purpose, or a new population, jurisdiction, autonomy level or vendor version triggers a re-assessment, an amended deployment decision record and a role decision in the registry entry on whether the deployer has become the provider.",
+      "Each change is classified in CI against the pre-determined changes in the provider's instructions for use, each parameter measured from the reference value they set, not from the last release unless they set a rolling limit; a change beyond them, a changed intended purpose, or a new population, jurisdiction, autonomy level or vendor version triggers a re-assessment, an amended deployment decision record and a role decision in the registry entry on whether the deployer has become the provider.",
     failureModes: [
       "A retrain, a new data source or a threshold moved beyond the provider's pre-determined changes ships as routine, and the deployer takes on provider duties without knowing it.",
       'A general-purpose assistant is put to work on hiring or credit through a configuration change, with no re-classification.',
@@ -606,19 +606,19 @@ export const deploymentAndMonitoringControls: readonly Control[] = [
     verification: [
       {
         kind: 'inspect',
-        text: 'For a sample of changes, the change record names the revision of the instructions for use in force, the parameter, the reference value that revision sets, the change it allows, the candidate value and the difference between the two. The value of the last release is the reference only where the instructions define a rolling limit. A change of purpose, population, jurisdiction, autonomy level or vendor version is recorded separately.',
+        text: 'For a sample of changes, the change record names the revision of the instructions for use in force, the parameter, the reference value that revision sets, the change it allows, the candidate value and the difference between the two. The value of the last release is the reference only where the instructions define a rolling limit. Where the revision in force sets no pre-determined change for the parameter, any change to it is beyond the pre-determined changes. A change of purpose, population, jurisdiction, autonomy level or vendor version is recorded separately.',
       },
       {
         kind: 'test',
-        text: 'Replay the classification with a reference of 70, an allowed change of 5 and a last release at 74. A candidate at 78 goes to re-assessment; a candidate at 65 is inside the limit. With no reference on record, the change is held for a named reviewer. Two changes in one release that are each inside their limit are also assessed together.',
+        text: 'Replay the classification with a reference of 70, an allowed change of 5 and a last release at 74: a candidate at 78 goes to re-assessment and a candidate at 65 is inside the limit. With a revision that allows a change of 3, a candidate at 74 goes to re-assessment. A candidate at 74 that also lets the system send a reply it used to draft goes to re-assessment. When the revision in force or its reference cannot be established, the change is held for a named reviewer.',
       },
       {
         kind: 'inspect',
-        text: 'At deploy, the release, the revision of the instructions and the scope match the reviewed record; if any of them differs, the classification runs again. When a new revision of the instructions is adopted, the release already in production is classified against it.',
+        text: 'At deploy, the release, the revision of the instructions and the scope match the reviewed record; if any of them differs, the classification runs again. When the provider issues a new revision of the instructions for use, the release in production is classified against it.',
       },
       {
         kind: 'inspect',
-        text: 'Every change sent to re-assessment links to the amended deployment decision record and to the role assessment, both dated before the release, and the amended record states the new reference. A designated reviewer, not the pipeline, decides whether provider duties apply.',
+        text: 'Every change sent to re-assessment links to the amended deployment decision record and to the role assessment, both dated before the release. A re-assessment that clears a change records why and does not move the reference: only a new revision of the instructions for use sets a new one. A designated reviewer, not the pipeline, decides whether provider duties apply.',
       },
     ],
     evidence: [
@@ -630,7 +630,7 @@ export const deploymentAndMonitoringControls: readonly Control[] = [
     ],
     failureResponse: {
       effect: 'require_approval',
-      text: 'A change classified as beyond the pre-determined changes, or as a new purpose, goes back through classification and a new decision before it ships.',
+      text: 'A change beyond the pre-determined changes, or with a new purpose, population, jurisdiction, autonomy level or vendor version, does not ship until a new decision is recorded; a change whose reference cannot be established is held for a named reviewer.',
     },
     layer: 2,
     secondaryLayers: [1],
@@ -646,7 +646,7 @@ export const deploymentAndMonitoringControls: readonly Control[] = [
       nistAiRmf: [],
       owasp: [],
     },
-    references: [CH15.modifier, CH14.modification, CH15.calendar, ART[25], ART[13]],
+    references: [CH15.modifier, CH14.modification, CH15.calendar, ART[25], ART[13], ART[26]],
     implementationNotes: [
       'Detect each trigger where it happens: a brand check in the release checklist for a name or trademark, change classification in CI for a substantial modification, and intake and the downstream use register for a changed purpose.',
       'Log the compute of every fine-tune of a general-purpose model as an artefact filed with the AIBOM: whether the modifier becomes a provider turns on an indicative criterion of one third of the original training compute.',

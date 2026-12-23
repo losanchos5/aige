@@ -179,7 +179,8 @@ export function depthCounts(slug: string): Record<Control['depth'], number> {
 
 // ---- Derived controls ----------------------------------------------------------
 //
-// A derived control restates site material and adds nothing it does not say:
+// A derived control restates site material and adds nothing it does not say,
+// except what an accepted outside review adds (the profile changelog cites it):
 // an agent control of chapter 23 (its `seeds`) or the patterns, record schemas
 // and chapters it names in `derivedFrom`. The pages and the twins name that
 // material, per control and per profile, rather than assume chapter 23.
@@ -453,7 +454,7 @@ export function controlsMarkdown(profile: ControlProfile): string {
       '- Evidence: the artefact it leaves and the stack layer that keeps it.',
       '- Mappings: obligations, ISO/IEC 42001 Annex A, NIST AI RMF, OWASP and other references, each id checked against the site registers.',
       '',
-      `Depth: ${depthLabels.specified} controls carry a verification procedure, evidence, notes and an observation example, and have a page of their own; "${depthLabels.derived}" controls restate existing site material (an agent control of chapter 23, a pattern, a record schema or a chapter, named on each control) and add nothing it does not say; "${depthLabels.stub}" controls are skeletons with open questions. This profile: ${depthLine(profile.slug)}.`,
+      `Depth: ${depthLabels.specified} controls carry a verification procedure, evidence, notes and an observation example, and have a page of their own; "${depthLabels.derived}" controls restate existing site material (an agent control of chapter 23, a pattern, a record schema or a chapter, named on each control) and add nothing it does not say, except what an accepted outside review adds, which the changelog cites; "${depthLabels.stub}" controls are skeletons with open questions. This profile: ${depthLine(profile.slug)}.`,
       '',
       `An observation is what a check of a control would emit: control_id, subject, expected, observed, status (${observationStatusText()}), timestamp and evidence[].`,
     ].join('\n'),
