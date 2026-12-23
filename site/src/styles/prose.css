@@ -23,7 +23,11 @@
   /* Long unbreakable tokens (bare URLs in citations, identifiers) break rather
      than push the reading well past its column and under the TOC. */
   overflow-wrap: break-word;
-  /* Every H2 prints its two-digit number (see .prose h2::before). */
+}
+
+/* Only the page's single reading article numbers its H2s (a side index uses
+   them); a page of several .prose blocks would read 01, 01, 01. */
+.prose-numbered {
   counter-reset: h2;
 }
 
@@ -64,13 +68,13 @@
   overflow-wrap: anywhere;
 }
 
-.prose h2:not([class]) {
+.prose-numbered h2:not([class]) {
   counter-increment: h2;
 }
 
 /* The chip is inline: the H2 stays one block of text (a flex H2 would split
    its inline children into separate items). */
-.prose h2:not([class])::before {
+.prose-numbered h2:not([class])::before {
   content: counter(h2, decimal-leading-zero);
   display: inline-block;
   margin-right: 14px;

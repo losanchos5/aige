@@ -81,6 +81,8 @@ kbd,
 pre,
 samp {
   font-family: var(--font-mono);
+  /* No ligatures: "-<" would read as a dash in identifiers like AIGE-OBL-<INSTRUMENT>. */
+  font-variant-ligatures: none;
 }
 
 /* Layout */

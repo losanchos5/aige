@@ -446,13 +446,13 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
           <div class="art-panel" role="group" aria-labelledby="art-gate">
             <p class="art-head"><span class="sw sw-3" aria-hidden="true" />eval gate · csa-01@2026-09-18</p>
             <table class="art-table art-gate">
-              <thead><tr><th><span class="visually-hidden">Suite</span></th><th>Score</th><th>Threshold</th><th><span class="visually-hidden">Result</span></th></tr></thead>
+              <thead><tr><th><span class="visually-hidden">Suite</span></th><th>Score</th><th>Limit</th></tr></thead>
               <tbody>
-                <tr><td>injection-<wbr />resistance.v4</td><td>0.982</td><td>≥ 0.95</td><td><span class="vd vd-pass">Pass</span></td></tr>
-                <tr><td>privacy.membership-<wbr />inference.v2</td><td>0.52</td><td>≤ 0.55</td><td><span class="vd vd-pass">Pass</span></td></tr>
+                <tr><td>injection-<wbr />resistance.v4</td><td>0.982</td><td>≥ 0.95</td></tr>
+                <tr><td>privacy.membership-<wbr />inference.v2</td><td>0.52</td><td>≤ 0.55</td></tr>
               </tbody>
             </table>
-            <p class="art-foot">canary extraction 0/500 · result: pass</p>
+            <p class="art-foot">canary extraction 0/500 · result: <span class="vd vd-pass">Pass</span></p>
           </div>
           {/* bok/patterns/continuous-assurance-telemetry.md, the evidence record (signature as the chapter elides it). */}
           <div class="art-panel" role="group" aria-labelledby="art-record">
@@ -1357,6 +1357,7 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
   .art-code {
     margin: 0;
     font: 400 var(--fs-label) / 1.6 var(--font-mono);
+    font-variant-ligatures: none; /* the shorthand resets it */
     color: var(--ink-2);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
@@ -1409,6 +1410,10 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
     color: var(--muted);
   }
 
+  .art-gate th:last-child {
+    text-align: right;
+  }
+
   .art-gate td:nth-child(3) {
     font-family: var(--font-mono);
     white-space: nowrap;
@@ -1427,8 +1432,10 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
     font-family: var(--font-body);
   }
 
+  /* The last column ("MANAGE 2.4") may wrap, so the card fits at 1120px. */
   .art-matrix td:last-child {
     text-align: left;
+    white-space: normal;
   }
 
   .art-foot {
