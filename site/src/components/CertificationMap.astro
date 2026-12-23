@@ -14,7 +14,7 @@ import {
   bands,
   certifications,
   isStale,
-  latestAsOf,
+  readDates,
   mapLanes,
   retiredDate,
   statusWords,
@@ -130,7 +130,7 @@ const dataUrl = `${site.github}/edit/main/site/src/data/certifications.ts`;
   </div>
 </div>
 <p class="credit">Mat: {paint.artist}, {paint.title}, {paint.year}</p>
-<p class="cm-legend-title">As of {latestAsOf()}</p>
+<p class="cm-legend-title">Read {readDates()}</p>
 <p>
   Spotted an error or a missing credential? <a href={issueUrl} rel="noopener">Open an issue</a> or
   <a href={dataUrl} rel="noopener">edit the data file</a>.
