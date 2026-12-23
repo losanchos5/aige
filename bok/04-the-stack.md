@@ -326,6 +326,18 @@ as an early answer to a real gap the authors name well: frameworks "such as the 
 is what layer 05 closes; the native OSCAL assessment models close most of it today, with or without
 the extensions.
 
+The same evidence can gate a release, not only describe it. Audit-as-code, a 2026 proof of concept
+in Frontiers in Artificial Intelligence, evaluates a versioned policy file (risk tiers, minimum
+scores, non-overridable blockers) against a schema-checked evidence bundle in CI/CD and returns
+PASS, WARN or BLOCK with remediation guidance [19]. Two composite indices carry the scoring, one for
+traceability (data and model versioning, pipeline logging, audit trail, reproducibility) and one for
+explainability, and three blockers stop a release whatever the scores: a fairness gap above 0.10,
+PII leakage, and red-team residual risk above 0.25 [19]. Borrow the pattern, not the numbers: the
+thresholds are the authors' policy choices, the evaluation runs on 1,000 synthetic scenarios and five
+models, and its safety ground truth is the same set of blockers the gate checks, so the reported
+results illustrate the design rather than validate it. Its regulatory mapping stops at documentation
+presets and risk overlays, with no article-level or control-level crosswalk and no OSCAL output.
+
 **Reference tools and standards (illustrative).** Evidence is emitted as OSCAL component and assessment
 artefacts; GRC and AI-governance suites (for example Vanta, Drata, OneTrust; watsonx.governance,
 Holistic AI, Saidot) aggregate and present it. Incident reporting maps to EU AI Act Art. 73 (serious
@@ -557,3 +569,4 @@ The five excerpts are one data path from policy to proof, keyed on the same regi
 [16] "Gartner Predicts that Guardian Agents will Capture 10-15% of the Agentic AI Market by 2030" (guardian agents: AI-based technologies that review, monitor and redirect or block agent actions). Gartner. 2025-06-11. https://www.gartner.com/en/newsroom/press-releases/2025-06-11-gartner-predicts-that-guardian-agents-will-capture-10-15-percent-of-the-agentic-ai-market-by-2030 (verified: primary)
 [17] CSA research note on the EU AI Act, prEN 18286 and ISO/IEC 42001 (ISO/IEC 42001 alone does not satisfy the AI Act and is not a harmonised standard; EN 18286 targets the Art. 17 QMS). Cloud Security Alliance. 2026-04-28. https://labs.cloudsecurityalliance.org/research/csa-research-note-eu-ai-act-pren-18286-iso-42001-20260428-cs/ (verified: secondary)
 [18] Commission Implementing Decision (EU) 2026/2274 of 12 October 2026 on the harmonised standards for high-risk AI systems drafted in support of Regulation (EU) 2024/1689 (OJ L 2026/2274, 14.10.2026; in force on publication; annex cites EN 18286:2026 only, so no standard for Arts. 8 to 15). European Commission. 2026-10-12. https://eur-lex.europa.eu/eli/dec_impl/2026/2274/oj/eng (verified: primary)
+[19] "Audit-as-code: a policy-as-code framework for continuous AI assurance" (Muhammad, Yow and Alsenan; Front. Artif. Intell. 9:1759211; proof of concept, synthetic evaluation). Frontiers. 2026-02-26. https://doi.org/10.3389/frai.2026.1759211 (verified: primary)
