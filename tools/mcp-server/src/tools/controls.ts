@@ -326,15 +326,15 @@ export const registerControls: Register = (server, deps) => {
           .join(', ');
         const long = controls.length > LONG_LIST;
         const text = [
-          `${controls.length} control(s)${described ? ` (${described})` : ''}. Draft control specifications, open for technical review and not certified; mappings last reviewed ${reviewedOn(rows, doc.asOf)}.`,
+          `${controls.length} control(s)${described ? ` (${described})` : ''}. Draft control specifications, open for technical review and not certified${rows.length > 0 ? `; mappings last reviewed ${reviewedOn(rows, doc.asOf)}` : ''}.`,
           ...profiles.map((pr) => `Profile: ${pr.title} v${pr.version} (${reviewLine(pr.status, pr.reviewerStatus)}) ${pr.url}`),
           ...(chosenFamily ? [`Family ${chosenFamily.id}: ${chosenFamily.definition}`] : []),
           '',
           ...(long ? ['One line per control. Filter by profile, family, actor, layer or words to read the objectives, or call get_control with an id.'] : []),
           ...controls.map((c) =>
             long
-              ? `- ${c.id}: ${c.title} (family ${c.family})`
-              : `- ${c.id}: ${c.title} (${reviewLine(c.status, c.reviewerStatus, c.depth)}; ${layerLabel(c.layer)}; family ${c.family}; ${c.appliesTo.join(', ')})\n  ${c.objective}\n  ${c.url}`,
+              ? `- ${c.id}: ${c.title} (family ${c.family || 'unknown'})`
+              : `- ${c.id}: ${c.title} (${reviewLine(c.status, c.reviewerStatus, c.depth)}; ${layerLabel(c.layer)}; family ${c.family || 'unknown'}; ${c.appliesTo.join(', ') || 'actors unknown'})\n  ${c.objective}\n  ${c.url}`,
           ),
           controls.length === 0 ? 'No control matches. Drop a filter, or call list_controls without filters.' : '',
           footer(p),
@@ -348,7 +348,7 @@ export const registerControls: Register = (server, deps) => {
     {
       title: 'Get a control',
       description:
-        'Get one reference control of the open control profiles by its stable id (e.g. "AIGE-CTL-EVAL-002", any case, or "EVAL-002"), its page or JSON URL, or its title: objective, failure modes, scope, enforcement points, verification steps, the evidence it leaves (with schema ids), the failure response, stack layers, patterns, the illustrative mappings (obligation ids, ISO/IEC 42001 Annex A, NIST AI RMF, OWASP, MITRE ATLAS, others), numbered references, implementation notes, open questions, the observation it records and example observations. A draft control specification, open for technical review.',
+        'Get one reference control of the open control profiles by its stable id (e.g. "AIGE-CTL-EVAL-002", any case, or "EVAL-002"), its page or JSON URL, or its title: objective, failure modes, scope, enforcement points, verification steps, the evidence it leaves (with schema ids), the failure response, stack layers, family, the actors it applies to, patterns, the illustrative mappings with the date of their last review (obligation ids, ISO/IEC 42001 Annex A, NIST AI RMF, OWASP, MITRE ATLAS, the GPAI Code of Practice, others), numbered references, implementation notes, open questions, the observation it records and example observations. A draft control specification, open for technical review.',
       inputSchema: z.object({
         id: z.string().min(3).max(300).describe('Control id, URL or title.'),
       }),

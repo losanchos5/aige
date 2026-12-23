@@ -14,4 +14,7 @@ también para perfiles escritos en noviembre.
 
 ## Impact
 - Spec `mcp-server`. Código en `tools/mcp-server`; una línea en `site/src/pages/mcp.astro`.
-- Campo nuevo en el esquema de salida de `get_control`. Ningún campo cambia ni desaparece.
+- Frente a la 0.6.2, `get_control` gana `family`, `secondaryFamilies`, `appliesTo`, `mappingsReviewed`,
+  `mappings.gpaiCode` y `failureResponse.toBeSpecified`, y `list_controls` gana `families`. Ningún
+  campo cambia ni desaparece. Un cliente que guarde el esquema de salida entre sesiones tiene que
+  volver a pedir `tools/list`.
