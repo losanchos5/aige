@@ -89,6 +89,7 @@ test.describe('deployment and monitoring profile data', () => {
 
   test('references: https, no duplicates, chapter and pattern anchors that exist', () => {
     const files: Record<string, string> = {
+      'governing-development': '14-governing-development.md',
       'governing-deployment': '15-governing-deployment.md',
       'fairness-and-explainability': '16-fairness-explainability.md',
       incidents: '17-incidents.md',
