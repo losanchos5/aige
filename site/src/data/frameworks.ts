@@ -2802,7 +2802,7 @@ export const obligations: readonly Obligation[] = [
     appliesFrom: '2026-12-09',
     appliesStatus: 'in-force',
     appliesNote:
-      'Products placed on the market or put into service after 2026-12-09 (Art. 2(1)); transposition by 2026-12-09, so it reaches companies through national transposing law',
+      'Products placed on the market or put into service after 2026-12-09 (Art. 2(1)), through national law',
     reviewed: '2026-12-23',
   },
   {
@@ -2823,7 +2823,7 @@ export const obligations: readonly Obligation[] = [
     appliesFrom: '2026-12-09',
     appliesStatus: 'in-force',
     appliesNote:
-      'Products placed on the market or put into service after 2026-12-09; it reaches companies through national transposing law',
+      'Products placed on the market or put into service after 2026-12-09, through national law',
     reviewed: '2026-12-23',
   },
   {
@@ -2844,7 +2844,7 @@ export const obligations: readonly Obligation[] = [
     appliesFrom: '2026-12-09',
     appliesStatus: 'in-force',
     appliesNote:
-      'Products placed on the market or put into service after 2026-12-09; it reaches companies through national transposing law',
+      'Products placed on the market or put into service after 2026-12-09, through national law',
     reviewed: '2026-12-23',
   },
   {
@@ -2942,7 +2942,7 @@ export const obligations: readonly Obligation[] = [
     authority: 'National labour and data protection authorities',
     appliesFrom: '2026-12-02',
     appliesStatus: 'in-force',
-    appliesNote: 'Transposition by 2026-12-02 (Art. 29); it reaches companies through national transposing law',
+    appliesNote: 'Transposition by 2026-12-02 (Art. 29); applies through national law',
     reviewed: '2026-12-23',
   },
   {
