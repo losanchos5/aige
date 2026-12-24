@@ -2,7 +2,7 @@
   "name": "aigovernanceengineer",
   "title": "AI Governance Engineer",
   "description": "Read-only Model Context Protocol server over the open data of aigovernanceengineer.com: the obligation register, the topic crosswalk, the glossary, the governance patterns, the templates and schemas, the open control profiles, and the Body of Knowledge chapters. Every answer carries its source URL. Illustrative, not legal advice and not a claim of conformity.",
-  "version": "0.6.2",
+  "version": "0.7.0",
   "websiteUrl": "https://aigovernanceengineer.com",
   "documentation": "https://aigovernanceengineer.com/mcp",
   "repository": {
@@ -118,7 +118,7 @@
     {
       "name": "list_controls",
       "title": "List controls",
-      "description": "List the reference controls of the open control profiles (draft control specifications with stable ids such as AIGE-CTL-EVAL-002, open for technical review). All filters are optional and combine with AND: profile (a profile slug such as \"evaluation-environment\", or its title), layer (stack layer 1-5, primary or secondary), status (draft, in-review, stable, retired), depth (specified: written in full; derived: restates a chapter 23 seed; stub: outline with open questions) and query (words that must all appear in the id, title or objective). Returns ids for get_control, each control's profile, depth, status, layer, objective and URLs.",
+      "description": "List the reference controls of the open control profiles (draft control specifications with stable ids such as AIGE-CTL-EVAL-002, open for technical review). All filters are optional and combine with AND: profile (a profile slug such as \"evaluation-environment\", or its title), family (a control family id such as \"third-party\"; matches the primary or a secondary family), actor (provider, deployer or gpai-provider), layer (stack layer 1-5, primary or secondary), status (draft, in-review, stable, retired), depth (specified: written in full; derived: restates a chapter, a pattern or a cited source; stub: outline with open questions) and query (words that must all appear in the id, title or objective). Returns ids for get_control, each control's profile, family, actors, depth, status, layer, objective and URLs, and the list of families with their definition and number of controls. An unknown family or actor is an error that lists the valid values. A long list prints one line per control; filter it to read the objectives.",
       "annotations": {
         "readOnlyHint": true
       }
@@ -126,7 +126,7 @@
     {
       "name": "get_control",
       "title": "Get a control",
-      "description": "Get one reference control of the open control profiles by its stable id (e.g. \"AIGE-CTL-EVAL-002\", any case, or \"EVAL-002\"), its page or JSON URL, or its title: objective, failure modes, scope, enforcement points, verification steps, the evidence it leaves (with schema ids), the failure response, stack layers, patterns, the illustrative mappings (obligation ids, ISO/IEC 42001 Annex A, NIST AI RMF, OWASP, MITRE ATLAS, others), numbered references, implementation notes, open questions, the observation it records and example observations. A draft control specification, open for technical review.",
+      "description": "Get one reference control of the open control profiles by its stable id (e.g. \"AIGE-CTL-EVAL-002\", any case, or \"EVAL-002\"), its page or JSON URL, or its title: objective, failure modes, scope, enforcement points, verification steps, the evidence it leaves (with schema ids), the failure response, stack layers, family, the actors it applies to, patterns, the illustrative mappings with the date of their last review (obligation ids, ISO/IEC 42001 Annex A, NIST AI RMF, OWASP, MITRE ATLAS, the GPAI Code of Practice, others), numbered references, implementation notes, open questions, the observation it records and example observations. A draft control specification, open for technical review.",
       "annotations": {
         "readOnlyHint": true
       }
