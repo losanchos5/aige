@@ -31,6 +31,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
+          check-latest: true
           cache: npm
           cache-dependency-path: site/package-lock.json
       # The regulatory monitor's unit tests (tools/reg-monitor, no network, no
@@ -91,6 +92,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
+          check-latest: true
           cache: npm
           cache-dependency-path: site/package-lock.json
       - run: npm ci
@@ -124,6 +126,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
+          check-latest: true
           cache: npm
           cache-dependency-path: site/package-lock.json
       - run: npm ci

@@ -10,10 +10,9 @@ updates:
     schedule:
       interval: weekly
     ignore:
-      # From 0.9.11 it needs a compiler that Astro 5 does not bring: `astro check` stops the build.
-      # Remove with the move to Astro 7.
-      - dependency-name: "@astrojs/check"
-        versions: [">=0.9.11"]
+      # `@astrojs/check` admits only TypeScript 5 or 6; remove when it admits 7.
+      - dependency-name: typescript
+        versions: [">=7"]
       # 0.64.3 lays the social cards out taller than their frame, so all 278 lose part of the title.
       # No test sees it: compare the cards in dist/og before removing this.
       - dependency-name: satori

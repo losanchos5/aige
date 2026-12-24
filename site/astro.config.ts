@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { unified } from '@astrojs/markdown-remark';
 import rehypeSlug from 'rehype-slug';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import rehypeExternalLinks from 'rehype-external-links';
@@ -602,6 +603,8 @@ export default defineConfig({
   ...(cacheDir ? { cacheDir } : {}),
   trailingSlash: 'never',
   build: { format: 'file' },
+  // Astro 7 defaults to 'jsx', which drops the whitespace around a line break: "text\n<a>" loses its space.
+  compressHTML: true,
   // English is the default language and keeps its unprefixed URLs; every other
   // language lives under /<lang>/ and only where a published translation exists
   // (the [lang] routes emit nothing for a language without one, nor for one left
@@ -655,29 +658,45 @@ export default defineConfig({
   vite: {
     ...(cacheDir ? { cacheDir: `${cacheDir}/vite` } : {}),
     build: {
+      // Vite 8 minifies CSS with Lightning CSS, which drops -webkit-* prefixes for an esnext target.
+      cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'],
       rollupOptions: {
         output: {
-          // The client entry that bundles src/scripts/motion-ui.ts (imported by
-          // Base.astro) ships as /_astro/motion-ui.[hash].js instead of the
-          // virtual `Base.astro_astro_type_script_…` id, so the Motion weight
-          // budget has a stable file to measure. Only the client build reads
-          // this: Astro's SSR build sets its own entryFileNames after it.
-          entryFileNames: (chunk) =>
-            chunk.moduleIds.some((id) => id.endsWith('/src/scripts/motion-ui.ts'))
-              ? '_astro/motion-ui.[hash].js'
-              : '_astro/[name].[hash].js',
           // Astro names a CSS chunk after the first page that imports it, so the
           // stylesheet every page shares (tokens, fonts, base, utilities,
           // effects, print, plus the header, footer and search styles) shipped
           // as agent-control-profile.[hash].css. It is the one chunk that
           // defines the design tokens (--l1-ink: only appears in tokens.css),
-          // so it gets an honest name: /_astro/site.[hash].css. Only the file
-          // name changes; the content and the chunking do not.
+          // so it gets an honest name: /_astro/site.[hash].css. The others lose
+          // Astro's internal "@_@astro" marker, as in Astro's own naming.
           assetFileNames: (asset) => {
             const source = typeof asset.source === 'string' ? asset.source : '';
-            return asset.names.some((name) => name.endsWith('.css')) && source.includes('--l1-ink:')
+            const [page, marker] = (asset.names[0] ?? '').split('@_@');
+            const name = marker ? page.replace(/[[\]]/g, '_') : '[name]';
+            return asset.names.some((n) => n.endsWith('.css')) && source.includes('--l1-ink:')
               ? '_astro/site.[hash][extname]'
-              : '_astro/[name].[hash][extname]';
+              : `_astro/${name}.[hash][extname]`;
+          },
+        },
+      },
+    },
+    environments: {
+      // Astro 7 names the browser entry in the `client` environment, where its own
+      // entryFileNames wins over a top-level `build.rollupOptions` (assetFileNames still reads it).
+      client: {
+        build: {
+          rolldownOptions: {
+            output: {
+              // The client entry that bundles src/scripts/motion-ui.ts (imported by
+              // Base.astro) ships as /_astro/motion-ui.[hash].js instead of the
+              // virtual `Base.astro_astro_type_script_…` id, so the Motion weight
+              // budget has a stable file to measure. Rolldown reports module ids
+              // with the platform's separators, hence the backslash replace.
+              entryFileNames: (chunk) =>
+                chunk.moduleIds.some((id) => id.replace(/\\/g, '/').endsWith('/src/scripts/motion-ui.ts'))
+                  ? '_astro/motion-ui.[hash].js'
+                  : '_astro/[name].[hash].js',
+            },
           },
         },
       },
@@ -701,24 +720,26 @@ export default defineConfig({
         },
       ],
     },
-    remarkPlugins: [remarkLead, remarkCallouts],
-    rehypePlugins: [
-      rehypeSlug,
-      // A translated file (I18N_DIR/<lang>/...) takes the English file's heading
-      // ids by position and keeps its links in its language; before autolink,
-      // so the heading links use those ids. A no-op on English files.
-      rehypeI18n,
-      [rehypeAutolinkHeadings, { behavior: 'wrap' }],
-      rehypeCitations,
-      rehypeTables,
-      rehypeGlossary,
-      [rehypeExternalLinks, { rel: ['noopener'] }],
-      rehypeUrlText,
-      // Last: the injected diagram figures are self-contained SVG; running after
-      // glossary/external-links keeps those plugins from walking into the SVG
-      // (e.g. wrapping a term like "MCP" in a link inside a role="button" node,
-      // which would be an axe nested-interactive violation).
-      rehypeDiagrams,
-    ],
+    processor: unified({
+      remarkPlugins: [remarkLead, remarkCallouts],
+      rehypePlugins: [
+        rehypeSlug,
+        // A translated file (I18N_DIR/<lang>/...) takes the English file's heading
+        // ids by position and keeps its links in its language; before autolink,
+        // so the heading links use those ids. A no-op on English files.
+        rehypeI18n,
+        [rehypeAutolinkHeadings, { behavior: 'wrap' }],
+        rehypeCitations,
+        rehypeTables,
+        rehypeGlossary,
+        [rehypeExternalLinks, { rel: ['noopener'] }],
+        rehypeUrlText,
+        // Last: the injected diagram figures are self-contained SVG; running after
+        // glossary/external-links keeps those plugins from walking into the SVG
+        // (e.g. wrapping a term like "MCP" in a link inside a role="button" node,
+        // which would be an axe nested-interactive violation).
+        rehypeDiagrams,
+      ],
+    }),
   },
 });

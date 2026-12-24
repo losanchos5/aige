@@ -20,7 +20,7 @@ import { profiles as controlProfiles, profilePath } from '../src/data/controls';
 import { luminance } from './helpers/contrast';
 
 // sharp through a plain require (see hero-art.spec.ts: ESM import throws under Playwright).
-const sharp = createRequire(import.meta.url)('sharp') as typeof import('sharp');
+const sharp = createRequire(import.meta.url)('sharp') as typeof import('sharp').default;
 
 const DIST = 'dist';
 
