@@ -37,8 +37,8 @@ valid values, so the model can correct itself.
 | `list_templates` | `stage?` | The templates-and-schemas library: JSON Schemas with a filled example and a human template, and the policy kit. |
 | `get_template` | `name`, `part?` (`all`, `schema`, `example`, `template`) | One library entry with the content of its files. |
 | `search_bok` | `query`, `kind?`, `limit?` | Chapters (title, summary, key points), sections (heading, anchor URL, text) and pattern pages, best first. |
-| `list_controls` | `profile?`, `family?`, `actor?`, `layer?`, `status?`, `depth?`, `query?` | The reference controls of the open control profiles (draft control specifications, ids such as `AIGE-CTL-EVAL-002`), filtered with AND by profile slug, control family (primary or secondary), actor (`provider`, `deployer`, `gpai-provider`), stack layer (primary or secondary), publication status, depth (`specified`, `derived`, `stub`) and words in the id, title or objective. Every answer also lists the families with their definition and control count; an unknown family or actor is an error naming the valid values. |
-| `get_control` | `id` (id in any case, `EVAL-002`, page or JSON URL, or title) | One control: objective, failure modes, scope, enforcement points, verification, evidence, failure response, patterns, the illustrative mappings, numbered references, implementation notes, open questions, the observation it records and the example observations. |
+| `list_controls` | `profile?`, `family?`, `actor?`, `layer?`, `status?`, `depth?`, `query?` | The reference controls of the open control profiles (draft control specifications, ids such as `AIGE-CTL-EVAL-002`), filtered with AND by profile slug, control family (primary or secondary), actor (`provider`, `deployer`, `gpai-provider`), stack layer (primary or secondary), publication status, depth (`specified`, `derived`, `stub`) and words in the id, title or objective. Every answer also lists the families with their definition and control count; an unknown family or actor is an error naming the valid values. A list of more than 60 controls prints one line each in the text; the structured content is complete. |
+| `get_control` | `id` (id in any case, `EVAL-002`, page or JSON URL, or title) | One control: objective, failure modes, scope, enforcement points, verification, evidence, failure response, family, the actors it applies to, patterns, the illustrative mappings and the date of their last review, numbered references, implementation notes, open questions, the observation it records and the example observations. |
 
 ## Resources
 
@@ -216,7 +216,7 @@ server's log at three files of 10 MB:
 services:
   aige-mcp:
     build: ./tools/mcp-server
-    image: aige-mcp:0.6.2
+    image: aige-mcp:0.7.0
     restart: unless-stopped
     init: true
     read_only: true

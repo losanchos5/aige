@@ -21,7 +21,7 @@
     "url": "https://aigovernanceengineer.com/controls/evaluation-environment/aige-ctl-eval-002",
     "json": "https://aigovernanceengineer.com/api/v1/controls/aige-ctl-eval-002.json",
     "title": "Network Egress Control",
-    "version": "0.2",
+    "version": "0.3",
     "status": "draft",
     "reviewerStatus": "open",
     "depth": "specified",
