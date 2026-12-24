@@ -4,4 +4,4 @@
 
 ## 2. Publicación
 - [x] 2.1 Revisión de código y CI en verde
-- [ ] 2.2 Desplegar en el VPS con permiso expreso y comprobar desde un cliente
+- [x] 2.2 Desplegar en el VPS con permiso expreso y comprobar desde un cliente
