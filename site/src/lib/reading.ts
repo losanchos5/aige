@@ -3,14 +3,12 @@
 
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 
 const WORDS_PER_MINUTE = 200;
 
-const HERE = dirname(fileURLToPath(import.meta.url));
-// site/src/lib → repo root is three levels up.
-const CHANGELOG = resolve(HERE, '..', '..', '..', 'bok', 'CHANGELOG.md');
+// The repo root is above the build cwd (site/); not import.meta.url, which moves in the prerender bundle.
+const CHANGELOG = resolve(process.cwd(), '..', 'bok', 'CHANGELOG.md');
 
 /** Count words in a raw Markdown string, ignoring code fences and syntax noise. */
 export function wordCount(markdown: string): number {

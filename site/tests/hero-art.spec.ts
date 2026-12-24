@@ -15,7 +15,7 @@ import { luminance } from './helpers/contrast';
 
 // sharp through a plain require: imported as ESM under Playwright's loader, its
 // semver dependency's require cycle throws (Node 22, 'Unexpected module status').
-const sharp = createRequire(import.meta.url)('sharp') as typeof import('sharp');
+const sharp = createRequire(import.meta.url)('sharp') as typeof import('sharp').default;
 
 const SIZES = [
   { width: 1440, height: 900 },

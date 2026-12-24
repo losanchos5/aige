@@ -23,11 +23,8 @@ const segments = citeSegments(text);
 {
   segments.map((segment) =>
     'cite' in segment ? (
-      <sup>
-        <a class="cite" href={`#${prefix}-${segment.cite}`} aria-label={label(segment.cite)}>
-          {segment.cite}
-        </a>
-      </sup>
+      // One line: a line break inside the <sup> shows as a space around the number.
+      <sup><a class="cite" href={`#${prefix}-${segment.cite}`} aria-label={label(segment.cite)}>{segment.cite}</a></sup>
     ) : (
       segment.text
     ),

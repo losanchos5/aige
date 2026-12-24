@@ -26,7 +26,7 @@ import type { Element, ElementContent, Root } from 'hast';
 import type { VFile } from 'vfile';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { createMarkdownProcessor, type MarkdownProcessor } from '@astrojs/markdown-remark';
+import { createMarkdownProcessor, type MarkdownRenderer } from '@astrojs/markdown-remark';
 import { fromHtml } from 'hast-util-from-html';
 import { toString } from 'hast-util-to-string';
 import rehypeSlug from 'rehype-slug';
@@ -48,7 +48,7 @@ export interface SourceHeading extends HeadingShape {
   slug: string;
 }
 
-let processor: Promise<MarkdownProcessor> | undefined;
+let processor: Promise<MarkdownRenderer> | undefined;
 
 interface EnglishRender {
   headings: SourceHeading[];

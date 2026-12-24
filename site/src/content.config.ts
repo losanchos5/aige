@@ -1,7 +1,6 @@
-import { existsSync } from 'node:fs';
-import { isAbsolute, relative, resolve } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
-import { defineCollection, z } from 'astro:content';
+import { pathToFileURL } from 'node:url';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
 import { glob, type Loader } from 'astro/loaders';
 import { i18nDir } from './lib/i18n-content';
 import { isPublishedLocale } from './i18n/locales';
@@ -126,35 +125,7 @@ const i18nBase = pathToFileURL(`${i18nDir()}/`);
 const i18nId = ({ entry }: { entry: string }) => entry.replace(/\.md$/, '');
 
 /**
- * Astro's glob loader over I18N_DIR, minus what it keeps from an earlier sync.
- * When its folder exists but no file matches, Astro 5's glob loader returns
- * before it drops the entries it did not see (astro/dist/content/loaders/glob.js),
- * so the content cache keeps the translations of the previous build: a build
- * without I18N_DIR right after one with it, or after a language folder is
- * emptied, would find routes for files that are gone (and lib/i18n-pages.ts
- * stops it, since collections and folder scan disagree). Every entry whose file
- * is not in the current folder any more is dropped here.
- */
-function i18nGlob(pattern: string): Loader {
-  const inner = glob({ pattern, base: i18nBase, generateId: i18nId });
-  return {
-    name: 'i18n-glob',
-    load: async (context) => {
-      await inner.load(context);
-      const root = fileURLToPath(context.config.root);
-      const dir = i18nDir();
-      for (const entry of context.store.values()) {
-        const file = entry.filePath ? resolve(root, entry.filePath) : '';
-        const rel = file ? relative(dir, file) : '';
-        const inside = rel !== '' && !rel.startsWith('..') && !isAbsolute(rel);
-        if (!inside || !existsSync(file)) context.store.delete(entry.id);
-      }
-    },
-  };
-}
-
-/**
- * i18nGlob limited to the languages the site publishes
+ * Astro's glob loader over I18N_DIR, limited to the languages the site publishes
  * (PUBLISHED_TRANSLATED_LOCALES). A hidden language is not loaded at all, so its
  * files are neither parsed nor rendered; with every language hidden the
  * collection is empty.
@@ -165,7 +136,7 @@ function publishedI18nGlob(locales: readonly string[], rest: string): Loader {
     return { name: 'i18n-glob', load: async (context) => context.store.clear() };
   }
   const folder = langs.length === 1 ? langs[0] : `{${langs.join(',')}}`;
-  return i18nGlob(`${folder}/${rest}`);
+  return glob({ pattern: `${folder}/${rest}`, base: i18nBase, generateId: i18nId });
 }
 
 const translationMeta = {

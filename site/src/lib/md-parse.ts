@@ -4,17 +4,15 @@
 // one set of parsers.
 
 import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { dirname, resolve } from 'node:path';
+import { resolve } from 'node:path';
 // `github-slugger` is what rehype-slug uses to generate heading ids, so using
 // it here guarantees our anchors match the ids the built pages actually emit.
 import { slug } from 'github-slugger';
 
-// This module lives at <repo>/site/src/lib; the Markdown sources sit at the
-// repo root. Resolve against the module location so reads work no matter what
-// the process cwd is (build, test or otherwise).
-const HERE = dirname(fileURLToPath(import.meta.url));
-const REPO_ROOT = resolve(HERE, '../../..');
+// The Markdown sources sit at the repo root, one level above the build cwd
+// (site/). Not import.meta.url: Astro 7 bundles this module into
+// dist/.prerender/chunks, a different depth than the source.
+const REPO_ROOT = resolve(process.cwd(), '..');
 
 /** Absolute path to a source file, given its path relative to the repo root. */
 export function sourcePath(relativeToRoot: string): string {

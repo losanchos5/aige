@@ -1,6 +1,6 @@
 # aige-site
 
-The Astro 5 static site for AI Governance Engineering, deployed to Cloudflare Pages.
+The Astro 7 static site for AI Governance Engineering, deployed to Cloudflare Pages.
 
 - `npm run dev`: local dev server (runs `predev` → the diagram build first).
 - `npm run build`: `astro check` + build, content-lint, link check, then Pagefind
