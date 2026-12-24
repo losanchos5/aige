@@ -14,6 +14,7 @@ import { collectionPage, lastModified } from '../../lib/jsonld';
 import { site } from '../../data/site';
 import '../../styles/resources.css';
 import '../../styles/pages.css';
+import { urlText } from '../../lib/url-text';
 
 // Unlisted schemas sort last, so a new file still shows up before its order is set.
 const rank = (name: string) => {
@@ -397,7 +398,7 @@ const jsonLd = [
           sources.map((source, i) => (
             <li id={`src-${i + 1}`}>
               <span class="src-num">[{i + 1}]</span> {source.text}{' '}
-              <a href={source.url} rel="noopener">{source.url}</a>{' '}
+              <a href={source.url} rel="noopener">{urlText(source.url)}</a>{' '}
               <span class="verified">(verified: {source.verified})</span>
             </li>
           ))

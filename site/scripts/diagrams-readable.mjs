@@ -118,8 +118,9 @@ function nodeSvg(n) {
   for (const l of n.text.sub) { out.push(`<text class="t2" x="${r1(x)}" y="${r1(y)}">${esc(l)}</text>`); y += LH.t2; }
   for (const l of n.text.tag) { out.push(`<text class="t3" x="${r1(x)}" y="${r1(y)}">${esc(l)}</text>`); y += LH.mono; }
   const sw = n.layer ? swatch(n.x + n.w - PX - 10, n.y + PY + 2, n.layer) : '';
-  const aria = [n.label, n.sub].filter(Boolean).join(', ');
-  return `<g data-node-id="${esc(n.id)}"${n.em ? ' class="em"' : ''} tabindex="0" role="button" aria-pressed="false" aria-label="${esc(aria)}"><rect class="n" x="${r1(n.x)}" y="${r1(n.y)}" width="${r1(n.w)}" height="${r1(n.h)}" rx="6"/>${sw}${out.join('')}</g>`;
+  // The name is the text drawn in the node (WCAG 2.5.3: a name contains the visible text).
+  const aria = [n.text.label, n.text.sub, n.text.tag].map((lines) => lines.join(' ')).filter(Boolean).join(', ');
+  return `<g data-node-id="${esc(n.id)}"${n.em ? ' class="em"' : ''} tabindex="0" role="button" aria-pressed="false" aria-label="${esc(aria)}"><rect class="n" x="${r1(n.x)}" y="${r1(n.y)}" width="${r1(n.w)}" height="${r1(n.h)}" rx="6"/>${sw}${out.join(' ')}</g>`;
 }
 
 // Header text (mono, muted) on a paper backing so edges pass behind it, with an

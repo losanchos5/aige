@@ -1655,7 +1655,9 @@ test('ladder names a linked step after its label and its detail', () => {
   for (const orientation of ['horizontal', 'vertical'] as const) {
     const width = orientation === 'vertical' ? NARROW_WIDTH : 640;
     const svg = ladder({ ...base, id: 'ch-l', title, desc, steps: linked, orientation, width }).svg;
-    expect(linkNames(svg), orientation).toEqual(steps.map((s) => (s.detail ? `${s.label}: ${s.detail}` : s.label)));
+    // A vertical step draws its index inside the link, so the name starts with it.
+    const indexOf = (i: number) => (orientation === 'vertical' ? `${String(i + 1).padStart(2, '0')} ` : '');
+    expect(linkNames(svg), orientation).toEqual(steps.map((s, i) => indexOf(i) + (s.detail ? `${s.label}: ${s.detail}` : s.label)));
   }
 });
 
@@ -1681,7 +1683,7 @@ test('a linked label or row carries the same name as the mark it goes with', () 
   );
   const divLinked = divItems.map((d, i) => ({ ...d, href: `/d/${i}` }));
   const div = divergingBars({ ...base, id: 'ch-d', title, desc, unit: 'duties', left: { label: 'EU' }, right: { label: 'US' }, segments: ['core', 'related'], items: divLinked });
-  expect(linkNames(div.svg)).toEqual(divItems.map((d) => `${d.label}: EU ${sum(d.left)}, US ${sum(d.right)} duties`));
+  expect(linkNames(div.svg)).toEqual(divItems.map((d) => `${d.note ? `${d.label} ${d.note}` : d.label}: EU ${sum(d.left)}, US ${sum(d.right)} duties`));
   const movesLinked = moves.map((m, i) => ({ ...m, href: `/m/${i}` }));
   expect(linkNames(dumbbell({ ...base, id: 'ch-db', title, desc, fromLabel: 'Was', toLabel: 'Now', items: movesLinked }).svg)).toEqual(
     moves.map((m) => `${m.label}: Was ${m.from}, Now ${m.to}`),
@@ -1703,14 +1705,16 @@ test('a linked label or row carries the same name as the mark it goes with', () 
     return n.name ?? n.label;
   };
   const sources = [...new Set(flowLinks.map((l) => l.from))];
-  expect(linkNames(flow({ ...base, id: 'ch-f', title, desc, ...flowInput, nodes, layout: 'narrow' }).svg)).toEqual(
-    sources.flatMap((s) => {
-      const own = flowLinks.filter((l) => l.from === s);
-      // A destination row is named as its wide ribbon, source included, since
-      // one destination (EU AI Act) sits under two sources.
-      return [`${nodeName(s)} (${sum(own.map((l) => l.value))})`, ...own.map((l) => `${nodeName(s)} to ${nodeName(l.to)}: ${l.value} pairs`)];
-    }),
-  );
+  // A destination row is named as its wide ribbon, source included, since one destination (EU AI Act)
+  // sits under two sources. A row drawn shorter than its name starts with what it draws.
+  expect(linkNames(flow({ ...base, id: 'ch-f', title, desc, ...flowInput, nodes, layout: 'narrow' }).svg)).toEqual([
+    'Agent runtime (14)',
+    'Agent runtime to EU AI Act: 5 pairs',
+    'Agent runtime to OWASP ASI: 9 pairs',
+    'Evals (7)',
+    'Evals to EU AI Act: 3 pairs',
+    'ISO 42001: 4, Evals to ISO/IEC 42001 Annex A: 4 pairs',
+  ]);
   // rowNames 'short' names a row as printed, under its source as printed.
   const label = (id: string) => flowNodes.find((x) => x.id === id)!.label;
   expect(linkNames(flow({ ...base, id: 'ch-f', title, desc, ...flowInput, nodes, layout: 'narrow', rowNames: 'short' }).svg)).toEqual(
@@ -1752,4 +1756,14 @@ test('a flow chart may opt past nine nodes a column and into short ribbon titles
   expect(paths(compact.svg).map((p) => p.title)).toContain('Evals to ISO 42001: 4');
   expect(compact.table).toEqual(plain.table);
   expect(Buffer.byteLength(compact.svg)).toBeLessThan(Buffer.byteLength(plain.svg));
+});
+
+test('a link name contains the text drawn in the link, and the tooltip keeps the label', async () => {
+  const { linkText } = await import('../src/lib/charts/core');
+  // The name already holds the drawn words, punctuation aside: nothing is said twice.
+  const numbered = '<text x="0" y="1">I Foundations of</text><text x="0" y="2">AI governance (15)</text>';
+  expect(linkText(numbered, 'Domain I: Foundations of AI governance (15)', '#a')).toContain('aria-label="Domain I: Foundations of AI governance (15)">');
+  // The name lacks it (WCAG 2.5.3): the drawn text leads, the tooltip is the label.
+  const out = linkText('<text x="0" y="1">Group: 3</text>', 'Bias to Group level: 3 pairs', '#b');
+  expect(out).toContain('aria-label="Group: 3, Bias to Group level: 3 pairs" data-tip="Bias to Group level: 3 pairs"');
 });

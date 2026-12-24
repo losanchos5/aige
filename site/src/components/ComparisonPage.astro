@@ -59,6 +59,7 @@ import { gitCreated } from '../lib/reading';
 import { fitsSiteSuffix } from '../lib/seo-title';
 import '../styles/resources.css';
 import '../styles/overlap-marks.css';
+import { urlText } from '../lib/url-text';
 
 interface Props {
   slug: string;
@@ -430,7 +431,7 @@ const barCaption =
         {
           sources.map((s) => (
             <li>
-              {s.label}: <a href={s.url} rel="noopener">{s.url}</a>
+              {s.label}: <a href={s.url} rel="noopener">{urlText(s.url)}</a>
             </li>
           ))
         }

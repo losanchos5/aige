@@ -415,7 +415,7 @@ export function divergingBars(input: DivergingBarsInput): ChartOutput {
       return text(cx, ly, line, { size: isNote ? sm : 13, cls: isNote ? 'ink2' : '', anchor: 'middle', where: 'item label' });
     });
     // A linked row is named by both sides, as its bars are.
-    const rowName = `${item.label}: ${input.left.label} ${fmt(sum(item.l))}, ${input.right.label} ${fmt(sum(item.r))} ${input.unit}`;
+    const rowName = `${item.note ? `${item.label} ${item.note}` : item.label}: ${input.left.label} ${fmt(sum(item.l))}, ${input.right.label} ${fmt(sum(item.r))} ${input.unit}`;
     rows.push(item.href ? linkText(labelEls.join(''), rowName, item.href) : labelEls.join(''));
     const barY = wide ? y + Math.max(0, ((all.length - 1) * 15) / 2) : y + all.length * 15 + 5;
     const side = (vals: number[], dir: -1 | 1, zero: number, tone: Tone | undefined, who: string) => {

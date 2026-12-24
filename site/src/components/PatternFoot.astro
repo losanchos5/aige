@@ -66,7 +66,7 @@ const linkedInUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encod
           <p class="pf-cite-apa">
             García Aibar, J. (2026). <em>Pattern: {title}</em>. In <em>{work}</em>
             (v{site.bokVersion}), chapter 05, Patterns.{' '}
-            <a href={`https://doi.org/${site.doi}`}>https://doi.org/{site.doi}</a>. {url}. {site.license}
+            <a href={`https://doi.org/${site.doi}`}>doi:{site.doi}</a>. {url}. {site.license}
           </p>
           <button type="button" class="pf-copy" data-copy-cite={reference} {...copied}>{t('cite.copy')}</button>
 

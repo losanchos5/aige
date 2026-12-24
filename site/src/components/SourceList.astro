@@ -6,6 +6,7 @@
  * to. Each row: [n] Title (gloss). Publisher. Date. URL (verified: tag).
  */
 import { sourceText, type Source } from '../lib/sources';
+import { urlText } from '../lib/url-text';
 
 interface Props {
   sources: readonly Source[];
@@ -22,7 +23,7 @@ const { sources, prefix = 'src' } = Astro.props;
       <li id={`${prefix}-${i + 1}`}>
         <span class="src-num">[{i + 1}]</span> {sourceText(source)}{' '}
         <a href={source.url} rel="noopener">
-          {source.url}
+          {urlText(source.url)}
         </a>{' '}
         <span class="verified">(verified: {source.verified})</span>
       </li>

@@ -90,8 +90,7 @@ const sectionsOf = (group: NavGroup) =>
                   <a
                     class="mnav-row"
                     href={group.href}
-                    aria-labelledby={`mnav-${group.id}-l`}
-                    aria-describedby={`mnav-${group.id}-h`}
+                    aria-labelledby={`mnav-${group.id}-l mnav-${group.id}-h`}
                     aria-current={isCurrent(group.href, group) ? 'page' : undefined}
                   >
                     <span class="mnav-text">
@@ -120,8 +119,7 @@ const sectionsOf = (group: NavGroup) =>
                       id={`mnav-${group.id}-b`}
                       aria-expanded={open ? 'true' : 'false'}
                       aria-controls={`mnav-${group.id}-r`}
-                      aria-labelledby={`mnav-${group.id}-l`}
-                      aria-describedby={`mnav-${group.id}-h`}
+                      aria-labelledby={`mnav-${group.id}-l mnav-${group.id}-h`}
                       data-mnav-toggle
                     >
                       <span class="mnav-text">

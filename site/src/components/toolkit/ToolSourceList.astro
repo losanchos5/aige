@@ -1,4 +1,5 @@
 ---
+import { urlText } from '../../lib/url-text';
 /**
  * ToolSourceList: the numbered sources of a toolkit page in the house format,
  * "[n] Title (gloss). Publisher. Date. URL (verified: tag)", with `src-<n>`
@@ -22,7 +23,7 @@ const { sources } = Astro.props;
   {
     sources.map((source, i) => (
       <li id={`src-${i + 1}`}>
-        <span class="src-num">[{i + 1}]</span> {source.text} <a href={source.url}>{source.url}</a>{' '}
+        <span class="src-num">[{i + 1}]</span> {source.text} <a href={source.url}>{urlText(source.url)}</a>{' '}
         <span class="verified">(verified: {source.verified})</span>
       </li>
     ))

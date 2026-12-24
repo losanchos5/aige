@@ -36,6 +36,7 @@ import { patternsFor, frameworkOf } from '../../lib/obligations';
 import { envelope, obligationRecord } from '../../lib/api';
 import { PLAN_SCHEMA_URL } from '../../lib/obligations-plan-schema';
 import { site } from '../../data/site';
+import { urlText } from '../../lib/url-text';
 
 const tool = toolById('obligations-planner');
 const pageUrl = new URL(tool.href, site.url).href;
@@ -581,7 +582,7 @@ const sources = [
       sources.map((source, i) => (
         <li id={`src-${i + 1}`}>
           <span class="src-num">[{i + 1}]</span> {source.text}{' '}
-          <a href={source.url}>{source.url}</a>{' '}
+          <a href={source.url}>{urlText(source.url)}</a>{' '}
           <span class="verified">(verified: {source.verified})</span>
         </li>
       ))

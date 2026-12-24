@@ -39,6 +39,7 @@ import { roles } from '../../data/roles';
 import { systemClassLabels } from '../../data/frameworks';
 import { readSource, getHeadings, slugify } from '../../lib/md-parse';
 import { site } from '../../data/site';
+import { urlText } from '../../lib/url-text';
 
 const tool = toolById('ai-act-triage');
 const chapterHref = tool.chapter?.href ?? questionSet.chapterPath;
@@ -823,7 +824,7 @@ const sources = [
     {
       sources.map((source, i) => (
         <li id={`src-${i + 1}`}>
-          <span class="src-num">[{i + 1}]</span> {source.text} <a href={source.url}>{source.url}</a>{' '}
+          <span class="src-num">[{i + 1}]</span> {source.text} <a href={source.url}>{urlText(source.url)}</a>{' '}
           <span class="verified">(verified: {source.verified})</span>
         </li>
       ))

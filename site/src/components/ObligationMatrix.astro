@@ -161,7 +161,7 @@ const rowsWithFlags = rows.map((r) => {
                   class="mx-colh"
                   data-mx-layer={l}
                   aria-pressed="false"
-                  aria-label={`Filter by layer ${l}, ${layerNames[i]}`}
+                  aria-label={`Filter by layer ${pad(l)} ${layerNames[i]}`}
                 >
                   <span class="mono mx-colh-n">{pad(l)}</span>
                   <span class="mx-colh-name">{layerNames[i]}</span>
@@ -181,7 +181,7 @@ const rowsWithFlags = rows.map((r) => {
                   class="mx-rowh"
                   data-mx-fw={r.id}
                   aria-pressed="false"
-                  aria-label={`Filter by ${r.name}`}
+                  aria-label={`Filter by ${r.name.includes(r.short) ? r.name : `${r.short}, ${r.name}`}`}
                 >
                   {r.short}
                 </button>
