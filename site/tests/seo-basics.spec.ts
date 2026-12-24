@@ -227,6 +227,15 @@ for (const path of paths) {
         .filter((href) => href.split(/[?#]/)[0].endsWith('.html'));
       expect(withExtension, `\`.html\` hrefs on ${path}`).toEqual([]);
     });
+
+    test('no link text is a full URL', async ({ page }) => {
+      await page.goto(path);
+
+      // Lighthouse's link-text audit fails a link whose whole text is an http(s) URL: source lists show
+      // the address without its scheme (lib/url-text.ts), the href keeps it.
+      const texts = await page.locator('a').evaluateAll((nodes) => nodes.map((node) => (node.textContent ?? '').trim()));
+      expect(texts.filter((text) => /^https?:\/\/\S+$/i.test(text)), `URL link texts on ${path}`).toEqual([]);
+    });
   });
 }
 

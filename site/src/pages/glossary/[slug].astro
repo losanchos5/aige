@@ -42,6 +42,7 @@ import { patternPath } from '../../data/patterns';
 import { comparisonsForTerm, termFrameworks } from '../../lib/compare-links';
 import '../../styles/resources.css';
 import '../../styles/pages.css';
+import { urlText } from '../../lib/url-text';
 
 export function getStaticPaths() {
   const entries = getGlossary();
@@ -421,7 +422,7 @@ const jsonLd = [
                   <span class="src-num">[{i + 1}]</span> {source.text}{' '}
                   {source.url && (
                     <a href={source.url} rel="noopener">
-                      {source.url}
+                      {urlText(source.url)}
                     </a>
                   )}{' '}
                   <span class="verified">(verified: {source.verified})</span>

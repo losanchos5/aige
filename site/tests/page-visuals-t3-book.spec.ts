@@ -41,7 +41,7 @@ async function chartTable(page: Page, title: string): Promise<string[][]> {
 }
 
 /** A LayerMatrix's cells, row by row: the printed count, the link, the name
- *  the chart tooltip shows (the link's aria-label, else the cell's data-tip)
+ *  the chart tooltip shows (the cell's data-tip: the link's aria-label also carries the column label drawn in it)
  *  and the glyphs by kind. */
 async function matrixCells(page: Page, sectionId: string) {
   return page.locator(`#${sectionId} .lmx-table tbody tr`).evaluateAll((rows) =>
@@ -49,7 +49,7 @@ async function matrixCells(page: Page, sectionId: string) {
       [...row.querySelectorAll('td')].map((td) => ({
         n: Number(td.querySelector('.lmx-n')?.textContent),
         href: td.querySelector('a')?.getAttribute('href') ?? null,
-        name: td.querySelector('a')?.getAttribute('aria-label') ?? td.querySelector('.lmx-cell')?.getAttribute('data-tip') ?? '',
+        name: td.querySelector('.lmx-cell')?.getAttribute('data-tip') ?? '',
         kinds: [...td.querySelectorAll('.lmx-m')].map((m) => m.getAttribute('data-kind')),
       })),
     ),

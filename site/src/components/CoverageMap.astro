@@ -55,7 +55,8 @@ function describe(cell: CoverageCell): string {
   if (cell.state === 'none') return 'no section mapped';
   const main = cell.core ? plural(cell.core, 'section mainly about it', 'sections mainly about it') : 'no section mainly about it';
   const touch = cell.related ? `, ${plural(cell.related, 'section touching it', 'sections touching it')}` : '';
-  return main + touch;
+  // The cell draws "rel" for a related cell: the name has to contain it (WCAG 2.5.3).
+  return (cell.state === 'related' ? 'rel, ' : '') + main + touch;
 }
 
 function shown(cell: CoverageCell): string {

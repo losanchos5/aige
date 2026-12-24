@@ -10,6 +10,7 @@ import rehypeTables from './src/lib/rehype-tables';
 import rehypeDiagrams from './src/lib/rehype-diagrams';
 import rehypeGlossary from './src/lib/rehype-glossary';
 import rehypeI18n from './src/lib/rehype-i18n';
+import rehypeUrlText from './src/lib/rehype-url-text';
 import { chaptersOrdered } from './src/data/chapters';
 import { cases } from './src/data/cases';
 import { obligations, obligationPath } from './src/data/frameworks';
@@ -712,6 +713,7 @@ export default defineConfig({
       rehypeTables,
       rehypeGlossary,
       [rehypeExternalLinks, { rel: ['noopener'] }],
+      rehypeUrlText,
       // Last: the injected diagram figures are self-contained SVG; running after
       // glossary/external-links keeps those plugins from walking into the SVG
       // (e.g. wrapping a term like "MCP" in a link inside a role="button" node,

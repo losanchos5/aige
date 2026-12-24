@@ -20,6 +20,7 @@ import type { LevelNumber } from '../../data/maturity';
 import { layers } from '../../data/stack';
 import { patterns } from '../../data/patterns';
 import { site } from '../../data/site';
+import { urlText } from '../../lib/url-text';
 
 const tool = toolById('maturity-self-check');
 const chapterHref = tool.chapter?.href ?? '/bok/maturity-model';
@@ -449,7 +450,7 @@ const sources = [
       sources.map((source, i) => (
         <li id={`src-${i + 1}`}>
           <span class="src-num">[{i + 1}]</span> {source.text}{' '}
-          <a href={source.url}>{source.url}</a>{' '}
+          <a href={source.url}>{urlText(source.url)}</a>{' '}
           <span class="verified">(verified: {source.verified})</span>
         </li>
       ))

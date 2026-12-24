@@ -13,9 +13,10 @@
  * Layer colours follow the kit: --lN fills, --lN-ink strokes.
  * The number is always printed in full ink; each cell is named by its count
  * and what it counts, which names its row and column ("12 obligations in layer
- * 01 Govern-as-Code"): the link's aria-label, or the data-tip of a cell without
- * a link, so it reads the same whether the table keeps its semantics or not and
- * the chart tooltip shows it. Under 640 px the rows become cards: the row
+ * 01 Govern-as-Code"). That is the cell's data-tip, which the chart tooltip
+ * shows, and the end of the link's aria-label, which starts with the column
+ * label phones draw in the cell (WCAG 2.5.3), so it reads the same whether the
+ * table keeps its semantics or not. Under 640 px the rows become cards: the row
  * heading on top, the cells three to a line with their column label. The frame
  * (chart-fig, chart-canvas, chart-caption) is the chart kit's; the figure is a
  * chart-tip root (data-ctip, ChartTipScript), its glyph key data-ctip-skip.
@@ -97,7 +98,7 @@ const toneOf = (tone?: number) => (tone ? `--lc: var(--l${tone}); --lc-ink: var(
                     style={cell.marks ? toneOf(columns[c].tone) : undefined}
                   >
                     {cell.href ? (
-                      <a class="lmx-cell" href={cell.href} aria-label={name}>
+                      <a class="lmx-cell" href={cell.href} aria-label={`${columns[c].label} ${name}`} data-tip={name}>
                         {body}
                       </a>
                     ) : (

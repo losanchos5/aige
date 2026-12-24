@@ -12,6 +12,7 @@ import { site } from '../../data/site';
 import { authorRefs, lastModified, ORG_ID, WEBSITE_ID } from '../../lib/jsonld';
 import '../../styles/resources.css';
 import '../../components/toolkit/toolkit.css';
+import { urlText } from '../../lib/url-text';
 
 const crumbs = [{ label: 'Toolkit' }];
 const pageUrl = `${site.url}/toolkit`;
@@ -178,7 +179,7 @@ const sources = [
           sources.map((source, i) => (
             <li id={`src-${i + 1}`}>
               <span class="src-num">[{i + 1}]</span> {source.text}{' '}
-              <a href={source.url} rel="noopener">{source.url}</a>{' '}
+              <a href={source.url} rel="noopener">{urlText(source.url)}</a>{' '}
               <span class="verified">(verified: {source.verified})</span>
             </li>
           ))

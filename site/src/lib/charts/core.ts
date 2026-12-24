@@ -550,10 +550,21 @@ export const tip = (value: string): string => {
   return `<title>${esc(value)}</title>`;
 };
 
+/** The bare words of a name, for comparing what is drawn with what is announced: case and punctuation do not count. */
+const bare = (s: string): string => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
 /** A text label that links: the visible text is the target, the full label
- *  its name (a wrapped label is split over several <text> elements). */
-export const linkText = (els: string, label: string, href: string): string =>
-  `<a href="${esc(href)}" aria-label="${esc(label)}">${els}</a>`;
+ *  its name (a wrapped label is split over several <text> elements). A name
+ *  that lacks the visible text gets it in front (WCAG 2.5.3), the tooltip
+ *  keeping the label, and the space between the lines keeps a wrapped text
+ *  whole. A text cut short with an ellipsis counts by what it shows. */
+export const linkText = (els: string, label: string, href: string): string => {
+  const shown = [...els.matchAll(/<text\b[^>]*>(.*?)<\/text>/g)].map((m) => m[1]).join(' ').replace(/…/g, '');
+  const name = esc(label);
+  const lacking = !bare(name).includes(bare(shown));
+  const attrs = lacking ? `aria-label="${shown}, ${name}" data-tip="${name}"` : `aria-label="${name}"`;
+  return `<a href="${esc(href)}" ${attrs}>${els.replace(/<\/text><text/g, '</text> <text')}</a>`;
+};
 
 /** An invisible rect that makes a whole row (glyph, label, value) one pointer
  *  target: put it first inside the row's <a> so the link's box is the row,

@@ -12,6 +12,7 @@ import { site } from '../../data/site';
 import { chaptersOrdered } from '../../data/chapters';
 import { bookParts, countWord } from '../../data/parts';
 import { gitDate } from '../../lib/reading';
+import { urlText } from '../../lib/url-text';
 
 const repo = site.github;
 const blob = (path: string) => `${repo}/blob/main/${path}`;
@@ -381,7 +382,7 @@ const partsWord = countWord(bookParts.length);
       sources.map((source, i) => (
         <li id={`src-${i + 1}`}>
           <span class="src-num">[{i + 1}]</span> {source.text}{' '}
-          <a href={source.url} rel="noopener">{source.url}</a>{' '}
+          <a href={source.url} rel="noopener">{urlText(source.url)}</a>{' '}
           <span class="verified">(verified: {source.verified})</span>
         </li>
       ))

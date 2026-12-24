@@ -37,11 +37,11 @@ test('every group is one labelled row, and all of them fit on the first screen',
   const rows = drawer.locator('.mnav-group > .mnav-row');
   await expect(rows).toHaveCount(nav.length);
   for (const group of toggleGroups) {
-    const toggle = drawer.getByRole('button', { name: group.label, exact: true });
+    const toggle = drawer.getByRole('button', { name: `${group.label} ${group.hint}`, exact: true });
     await expect(toggle, group.id).toHaveAttribute('aria-expanded', 'false');
   }
   for (const group of directGroups) {
-    await expect(drawer.getByRole('link', { name: group.label, exact: true }), group.id).toHaveAttribute(
+    await expect(drawer.getByRole('link', { name: `${group.label} ${group.hint}`, exact: true }), group.id).toHaveAttribute(
       'href',
       group.href!,
     );

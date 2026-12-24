@@ -25,6 +25,7 @@ import {
 import { obligations, appliesStatusLabels } from '../../data/frameworks';
 import { patterns } from '../../data/patterns';
 import { site } from '../../data/site';
+import { urlText } from '../../lib/url-text';
 
 const tool = toolById('policy-card');
 const schema = JSON.parse(
@@ -739,7 +740,7 @@ const cite = (n: number) => `#src-${n}`;
     {
       sources.map((source, i) => (
         <li id={`src-${i + 1}`}>
-          <span class="src-num">[{i + 1}]</span> {source.text} <a href={source.url}>{source.url}</a>{' '}
+          <span class="src-num">[{i + 1}]</span> {source.text} <a href={source.url}>{urlText(source.url)}</a>{' '}
           <span class="verified">(verified: {source.verified})</span>
         </li>
       ))

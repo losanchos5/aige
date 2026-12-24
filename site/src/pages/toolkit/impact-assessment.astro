@@ -25,6 +25,7 @@ import { patterns } from '../../data/patterns';
 import { loadPublicSchema } from '../../lib/doc-builders-schemas';
 import { site } from '../../data/site';
 import '../../components/toolkit/builders.css';
+import { urlText } from '../../lib/url-text';
 
 const tool = toolById('impact-assessment');
 const schema = loadPublicSchema('impact-assessment.v1.json');
@@ -391,7 +392,7 @@ const typeLabel = new Map(iaTypes.map((t) => [t.id as string, t.label]));
     {
       impactSources.map((source, i) => (
         <li id={`src-${i + 1}`}>
-          <span class="src-num">[{i + 1}]</span> {source.text} <a href={source.url}>{source.url}</a>{' '}
+          <span class="src-num">[{i + 1}]</span> {source.text} <a href={source.url}>{urlText(source.url)}</a>{' '}
           <span class="verified">(verified: {source.verified})</span>
         </li>
       ))

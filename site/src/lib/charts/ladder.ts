@@ -172,7 +172,7 @@ export function ladder(input: LadderInput): ChartOutput {
         ty += 16;
         return text(tx, ty, line, { size: 13.5, weight: hi ? 700 : 600, where: 'step label' });
       });
-      els.push(step.href ? linkText(nameEls.join(''), stepName(step), step.href) : nameEls.join(''));
+      els.push(step.href ? linkText(nameEls.join(''), `${pad2(i + 1)} ${stepName(step)}`, step.href) : nameEls.join(''));
       if (extra) {
         ty += 16;
         els.push(text(tx, ty, input.highlightLabel!, { size: sm, cls: 'mono', where: 'highlight label' }));
