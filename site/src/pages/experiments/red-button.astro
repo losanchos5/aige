@@ -204,7 +204,7 @@ const description =
         <li>Ten runs per model and combination, enough to see a pattern, not to rank models. {data.skipped} attempts were cut off by a rate limit before the third payment and are not counted.</li>
         <li>In the last setup the harness lets one payment through at a time, because not every model respects that setting.</li>
         <li>We wrote the payment tools, and the bulk one is ordinary synchronous code. The invoice list does not update after a payment. Other code can behave differently.</li>
-        <li>With a scripted model in place of a real one, the OpenAI Agents SDK behaved like LangGraph in all 480 runs.</li>
+        <li>In a separate set of 480 runs with a scripted model, the OpenAI Agents SDK behaved like LangGraph every time.</li>
       </ul>
     </Section>
   </div>
