@@ -299,6 +299,11 @@ export const nav: NavGroup[] = [
         description: 'Technical notes on open questions: drafts, methods and what would settle them.',
       },
       {
+        label: 'The red button test',
+        href: '/experiments/red-button',
+        description: 'You press STOP on an AI agent that is paying invoices: which brakes hold, replayed.',
+      },
+      {
         label: 'Contracts',
         href: '/resources/contracts',
         description: 'AI contract and licence clauses: red flags, fallbacks and the evidence to keep.',
@@ -413,7 +418,7 @@ export const feeds: NavItem[] = [
 const referenceGroups: [label: string, items: string[]][] = [
   ['Law and deadlines', ['Frameworks', 'Obligations', 'AI Act deadlines', 'National DPIA lists', 'Crosswalk']],
   ['Frontier labs', ['Frontier safety crosswalk', 'Frontier framework changes', 'Research']],
-  ['Risk and incidents', ['Harms atlas', 'Threat bridge', 'Incidents', 'Contracts']],
+  ['Risk and incidents', ['Harms atlas', 'Threat bridge', 'Incidents', 'The red button test', 'Contracts']],
   [
     'Data and reading',
     ['Templates & schemas', 'Figures', 'Open data & API', 'MCP server', 'Tools', 'Glossary', 'Reading list'],

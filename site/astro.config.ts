@@ -529,6 +529,7 @@ const SOURCE_BY_PATH = new Map<string, readonly string[]>([
   ],
   ['/frontier', ['src/pages/frontier.astro', 'src/data/frontier.ts']],
   ['/research', ['src/pages/research/index.astro', 'src/data/research.ts']],
+  ['/experiments/red-button', ['src/pages/experiments/red-button.astro', 'src/data/red-button.json']],
   ...writtenThemes().map(
     (theme) =>
       [
