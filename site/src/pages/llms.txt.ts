@@ -24,6 +24,7 @@ import { comparisons, comparisonPath } from '../data/comparisons';
 import { tools as toolkitTools, toolNotice } from '../data/toolkit';
 import { audiences, audiencePath } from '../data/audiences';
 import { researchPath, writtenThemes } from '../data/research';
+import { experimentPath, experiments } from '../data/experiments';
 import { profiles as controlProfiles, controlsIn, controlPagePath, profilePath } from '../data/controls';
 import { profilePageMeta } from '../lib/controls-md';
 import { CONTROLS_CROSSWALK_PATH, CROSSWALK_DESCRIPTION, CROSSWALK_TITLE } from '../lib/controls-crosswalk';
@@ -247,6 +248,7 @@ export const GET: APIRoute = async (context) => {
       ...writtenThemes().map((theme) =>
         page(`Research note: ${theme.title}`, researchPath(theme), `Draft. ${theme.question}`),
       ),
+      ...experiments.map((entry) => page(`Agent test: ${entry.short}`, experimentPath(entry), entry.description)),
     ]),
 
     section('Data, API and MCP', [
