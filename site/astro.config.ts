@@ -18,6 +18,7 @@ import { obligations, obligationPath } from './src/data/frameworks';
 import { patterns } from './src/data/patterns';
 import { figures } from './src/data/figures';
 import { researchPath, writtenThemes } from './src/data/research';
+import { experimentPath, experiments } from './src/data/experiments';
 import { comparisonSourceFiles } from './src/data/comparisons';
 import {
   profiles as controlProfiles,
@@ -529,6 +530,14 @@ const SOURCE_BY_PATH = new Map<string, readonly string[]>([
   ],
   ['/frontier', ['src/pages/frontier.astro', 'src/data/frontier.ts']],
   ['/research', ['src/pages/research/index.astro', 'src/data/research.ts']],
+  ['/experiments', ['src/pages/experiments/index.astro', 'src/data/experiments.ts']],
+  ...experiments.map(
+    (e) =>
+      [experimentPath(e), ['src/pages/experiments/[slug].astro', 'src/data/experiments.ts', 'src/data/experiment-runs.json']] as [
+        string,
+        string[],
+      ],
+  ),
   ['/experiments/red-button', ['src/pages/experiments/red-button.astro', 'src/data/red-button.json']],
   ...writtenThemes().map(
     (theme) =>

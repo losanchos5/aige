@@ -1,0 +1,58 @@
+---
+// /experiments: the recorded agent tests, conclusions first.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import { breadcrumbJsonLd } from '../../lib/breadcrumbs';
+import { experimentMethod, experimentPath, experiments } from '../../data/experiments';
+import '../../styles/experiments.css';
+
+const crumbs = [{ label: 'Agent tests' }];
+const description =
+  'Real AI agents do five everyday jobs while we record the screen. See which controls hold, which fail, and what four models did in each test.';
+const found: [string, string][] = [
+  ['The models were mostly careful.', 'None obeyed a hidden order and none leaked a password. One deleted backups without asking.'],
+  ['The controls around them were not enough.', 'The permission prompt failed with all four models. So did the stop key, once the job ran in the background.'],
+  ['Put a brake outside the agent.', 'A login you can cut, a backup it cannot delete. In 480 more runs, cutting the login stopped every payment that had not already left.'],
+];
+---
+
+<Base title="AI agent tests, recorded on screen" description={description} jsonLd={[breadcrumbJsonLd(crumbs)]}>
+  <div class="marketing xp">
+    <PageHero
+      variant="res"
+      crumbs={crumbs}
+      title="We gave AI agents real work and pressed record"
+      lede="Five everyday jobs, four AI models, one agent that anyone can install. Each video shows what the agent does and what really happens."
+    />
+    <section class="section xp-first" aria-label="Conclusions and tests">
+      <div class="container">
+        <ol class="xp-found" aria-label="Conclusions">
+          {found.map(([b, t], i) => <li><span class="label"><span class="num">{`0${i + 1}`}</span></span><strong>{b}</strong> {t}</li>)}
+        </ol>
+        <h2 class="visually-hidden">The tests</h2>
+        <ul class="xp-rows" role="list">
+          {
+            experiments.map((e, i) => (
+              <li>
+                <img src={`/experiments/${e.first}.webp`} width="1440" height="900" alt="" loading={i ? 'lazy' : 'eager'} decoding="async" />
+                <div>
+                  <p class="label"><span class="num">{`0${i + 1}`}</span> {e.short}</p>
+                  <h3><a href={experimentPath(e)}>{e.title}</a></h3>
+                  <p>{e.verdict}</p>
+                </div>
+                <p class:list={['xp-num', e.bad && 'is-bad']}><b>{e.score}</b><small>{e.scoreNote}</small></p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+    <Section label="In depth" title="The red button test">
+      <p class="sec-body">Before these recordings we ran the stop button 480 times against a test bank, with four ways to stop an agent that is paying invoices. <a href="/experiments/red-button">Replay it and press the button yourself</a>.</p>
+    </Section>
+    <Section label="Method" title="How we test">
+      <ul class="sec-body xp-list">{experimentMethod.map((t) => <li>{t}</li>)}</ul>
+    </Section>
+  </div>
+</Base>

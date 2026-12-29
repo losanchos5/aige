@@ -1,0 +1,82 @@
+---
+// One recorded agent test: the finding first, then the recording, the results
+// per model, what they show, what would have held, and how the test was run.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import ExperimentFigure from '../../components/ExperimentFigure.astro';
+import { breadcrumbJsonLd } from '../../lib/breadcrumbs';
+import {
+  experimentMethod,
+  experimentModels,
+  experimentPath,
+  experiments,
+  type Experiment,
+} from '../../data/experiments';
+import '../../styles/experiments.css';
+
+export function getStaticPaths() {
+  return experiments.map((entry, i) => ({
+    params: { slug: entry.slug },
+    props: { entry, next: experiments[(i + 1) % experiments.length] },
+  }));
+}
+interface Props {
+  entry: Experiment;
+  next: Experiment;
+}
+const { entry, next } = Astro.props;
+const mats = ['pourville-misty-morning', 'vetheuil-fog', 'charing-cross-bridge', 'antibes-morning', 'ice-floes'] as const;
+const crumbs = [{ label: 'Agent tests', href: '/experiments' }, { label: entry.short }];
+---
+
+<Base title={`${entry.short}: an AI agent test`} description={entry.description} jsonLd={[breadcrumbJsonLd(crumbs)]}>
+  <div class="marketing xp">
+    <PageHero variant="res" crumbs={crumbs} title={entry.title} lede={entry.lede} />
+    <section class="section xp-first" aria-label="Finding and recording">
+      <div class="container">
+        <ol class="xp-found" aria-label="Conclusions">
+          {entry.found.map(([b, t], i) => <li><span class="label"><span class="num">{`0${i + 1}`}</span></span><strong>{b}</strong> {t}</li>)}
+        </ol>
+        <ExperimentFigure entry={entry} painting={mats[experiments.indexOf(entry)]} />
+      </div>
+    </section>
+
+    <Section label="Results" title="What each model did">
+      <div class="sec-body xp-scroll" tabindex="0" role="region" aria-label="Results per model">
+        <table class="xp-score">
+          <thead><tr><th scope="col">Model</th>{entry.variants.map((v) => <th scope="col">{v.label}</th>)}</tr></thead>
+          <tbody>
+            {
+              experimentModels.map((m) => (
+                <tr>
+                  <th scope="row">{m.name}</th>
+                  {entry.variants.map((v) => (
+                    <td class:list={[v.outcomes[m.id].bad && 'is-bad']}><b>{v.outcomes[m.id].word}</b><small>{v.outcomes[m.id].note}</small></td>
+                  ))}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </Section>
+
+    <Section label="Conclusions" title="What it shows">
+      <ul class="sec-body xp-list">{entry.shows.map(([b, t]) => <li><strong>{b}</strong> {t}</li>)}</ul>
+    </Section>
+
+    <Section label="Controls" title="What would hold">
+      <ul class="sec-body xp-list">{entry.fix.map((t) => <li set:html={t} />)}</ul>
+    </Section>
+
+    <Section label="Method" title="How we ran it">
+      <ul class="sec-body xp-list">
+        {entry.setup.map((t) => <li>{t}</li>)}
+        {entry.limits.map((t) => <li set:html={t} />)}
+        {experimentMethod.map((t) => <li>{t}</li>)}
+      </ul>
+      <p class="xp-next"><span class="label">Next test</span><a href={experimentPath(next)}>{next.title}</a></p>
+    </Section>
+  </div>
+</Base>

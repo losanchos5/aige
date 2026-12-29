@@ -35,6 +35,8 @@ const DETAIL_COLLECTIONS: { prefix: string; index: string }[] = [
   // One page per glossary term; the glossary chapter links every one of them.
   { prefix: '/glossary/', index: '/bok/glossary' },
   { prefix: '/toolkit/', index: '/toolkit' },
+  // The recorded agent tests and the red button replay; the index links each.
+  { prefix: '/experiments/', index: '/experiments' },
   // Framework comparisons (/resources/crosswalk/<a>-vs-<b>); the crosswalk links each one.
   { prefix: '/resources/crosswalk/', index: '/resources/crosswalk' },
   // Block orp-shell: the control profiles hang off /controls, the research

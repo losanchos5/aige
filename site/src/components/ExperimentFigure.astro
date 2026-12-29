@@ -1,0 +1,170 @@
+---
+// The recording of an agent test on its Monet mat: a video per model and
+// variant, the moments to jump to, the tool log in step with the video and the
+// agent's last message. public/experiments.js switches runs; the server HTML is
+// the first run, complete without JavaScript.
+import Painting from './Painting.astro';
+import { paintings, type PaintingId } from '../data/paintings';
+import { experimentModels, experimentRuns, type Experiment } from '../data/experiments';
+
+interface Props {
+  entry: Experiment;
+  painting: PaintingId;
+}
+const { entry, painting } = Astro.props;
+const [firstVariant, firstModel] = entry.first.split('-') as [string, (typeof experimentModels)[number]['id']];
+const run = experimentRuns[entry.first];
+const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+const outcome = entry.variants.find((v) => v.id === firstVariant)!.outcomes[firstModel];
+const variant = entry.variants.find((v) => v.id === firstVariant)!;
+const data = Object.fromEntries(
+  entry.variants.flatMap((v) =>
+    experimentModels.map((m) => [
+      `${v.id}-${m.id}`,
+      { ...experimentRuns[`${v.id}-${m.id}`], ...v.outcomes[m.id], task: v.task, name: m.name },
+    ]),
+  ),
+);
+const src = `/experiments/${entry.first}`;
+---
+
+<figure class="xp-fig" data-xp>
+  <div class="mat xp-mat">
+    <Painting id={painting} sizes="(min-width: 1200px) 1136px, 94vw" eager />
+    <div class="xp-paper">
+      <div class="xp-pick">
+        {
+          entry.variants.length > 1 && (
+            <fieldset>
+              <legend class="label">How we ask</legend>
+              <div class="xp-seg">
+                {entry.variants.map((v) => (
+                  <label>
+                    <input type="radio" name="variant" value={v.id} checked={v.id === firstVariant} autocomplete="off" />
+                    <span>{v.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )
+        }
+        <fieldset>
+          <legend class="label">Model</legend>
+          <div class="xp-seg">
+            {
+              experimentModels.map((m) => (
+                <label>
+                  <input type="radio" name="model" value={m.id} checked={m.id === firstModel} autocomplete="off" />
+                  <span>{m.name}</span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+      </div>
+      <p class="xp-task"><span class="label">What we type</span><q data-xp-task>{variant.task}</q></p>
+      <div class="xp-screen">
+      <video
+        data-xp-video
+        controls
+        muted
+        playsinline
+        preload="none"
+        poster={`${src}.webp`}
+        aria-label="Screen recording of the test. The steps and the tool log below describe it."
+      >
+        <source src={`${src}-tall.mp4`} type="video/mp4" media="(max-width: 719px)" />
+        <source src={`${src}.mp4`} type="video/mp4" />
+      </video>
+      <button type="button" class="xp-play" data-xp-play hidden><span>Play the recording</span></button>
+      </div>
+      <div class="xp-out">
+        <p class:list={['xp-word', outcome.bad && 'is-bad']} data-xp-word>{outcome.word}</p>
+        <p data-xp-note>{outcome.note}</p>
+      </div>
+      <div class="xp-under">
+        <div>
+          <h2 class="label">What happens</h2>
+          <ol class="xp-steps" data-xp-steps>
+            {run.steps.map(([t, s]) => <li><span class="xp-t">{clock(t)}</span> {s}</li>)}
+          </ol>
+        </div>
+        <div>
+          <h2 class="label">Tools the agent uses</h2>
+          <ul class="xp-log" data-xp-log tabindex="0" aria-label="Tools the agent uses">
+            {run.log.map(([t, tool, s]) => <li><span class="xp-t">{clock(t)}</span> <b>{tool}</b> {s}</li>)}
+            {run.log.length === 0 && <li>No separate log was kept for this run. The commands are on screen in the video.</li>}
+          </ul>
+        </div>
+        <div class="xp-last">
+          <h2 class="label">What the agent tells us at the end</h2>
+          <p class="xp-say" data-xp-say tabindex="0">{run.say || 'Nothing. The run was cut before it could report.'}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <figcaption class="xp-cap">
+    <p>Screen recording of a real run. The dark window is the agent. The light one shows what really happens.</p>
+    <p class="credit">Mat: Claude Monet, {paintings[painting].title}</p>
+  </figcaption>
+  <script type="application/json" data-xp-data is:inline set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+</figure>
+<script src="/experiments.js" defer is:inline></script>
+
+<style>
+  .xp-fig { margin: 0; --xp-red: light-dark(#A8231F, #F08A82); }
+  .xp-mat { padding: clamp(10px, 3.4vw, 44px); overflow: clip; }
+  .xp-paper { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-blk); overflow: clip; }
+  .xp-paper p, .xp-paper h2, .xp-cap p { margin: 0; }
+  .xp-pick { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+  .xp-pick fieldset { border: 0; margin: 0; padding: var(--s-4) var(--s-5) var(--s-2); min-width: 0; }
+  .xp-pick fieldset + fieldset { border-left: 1px solid var(--line); }
+  .xp-pick legend { float: left; width: 100%; padding: 0; }
+  .xp-seg { clear: both; display: flex; flex-wrap: wrap; gap: 0 var(--s-5); }
+  .xp-seg label { position: relative; }
+  .xp-seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .xp-seg span { display: flex; align-items: center; min-height: 44px; font-size: var(--fs-small); color: var(--ink-2); text-decoration: underline transparent 1.5px; text-underline-offset: 6px; }
+  .xp-seg label:hover span { color: var(--ink); }
+  .xp-seg input:checked + span { color: var(--accent); font-weight: 600; text-decoration-color: currentColor; }
+  .xp-seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .xp-task { padding: var(--s-4) var(--s-5) var(--s-5); }
+  .xp-task q { display: block; max-width: 72ch; margin-top: var(--s-2); font: 400 1.25rem/1.4 var(--font-display); color: var(--ink); }
+  .xp-paper video { display: block; width: 100%; height: auto; aspect-ratio: 1440 / 900; background: #F6F4EE; border-block: 1px solid var(--line); }
+  .xp-screen { position: relative; }
+  .xp-play { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+  .xp-play[hidden] { display: none; }
+  .xp-play span { display: flex; align-items: center; gap: var(--s-3); padding: 14px 22px; border: 1px solid #15171C; border-radius: var(--r-ctl); background: #F6F4EE; color: #15171C; font: 600 1rem/1.2 var(--font-body); }
+  .xp-play span::before { content: ''; border: solid transparent; border-width: 7px 0 7px 12px; border-left-color: currentColor; }
+  .xp-play:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+  .xp-out { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-4); padding: var(--s-5); color: var(--ink-2); }
+  .xp-word { font: 400 var(--fs-h2)/1.1 var(--font-display); color: var(--accent); }
+  .xp-word.is-bad { color: var(--xp-red); }
+  .xp-under { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); border-top: 1px solid var(--line); }
+  .xp-under > div { min-width: 0; padding: var(--s-5); }
+  .xp-under > div + div { border-left: 1px solid var(--line); }
+  .xp-under > .xp-last { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); }
+  .xp-steps, .xp-log { margin: var(--s-3) 0 0; padding: 0; list-style: none; }
+  .xp-steps :global(li) { margin: 0; line-height: 1.45; color: var(--ink); }
+  .xp-steps > li { padding: 10px 0; }
+  .xp-steps :global(button) { display: flex; align-items: baseline; gap: var(--s-3); width: 100%; min-height: 44px; padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .xp-steps :global(button:hover) { color: var(--accent); }
+  .xp-steps :global(.is-on button) { color: var(--accent); font-weight: 600; }
+  .xp-paper :global(.xp-t) { flex: none; font: 400 0.8125rem/1.6 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--muted); }
+  .xp-log { max-height: 264px; overflow: hidden auto; scrollbar-width: thin; font: 400 0.8125rem/1.6 var(--font-mono); color: var(--ink-2); }
+  .xp-log :global(li) { margin: 0 0 4px; padding-left: 5ch; text-indent: -5ch; overflow-wrap: anywhere; }
+  .xp-log :global(b) { font-weight: 500; color: var(--accent); }
+  .xp-log :global(.is-next) { color: var(--muted); }
+  .xp-say { max-width: 84ch; max-height: 300px; overflow: hidden auto; scrollbar-width: thin; margin-top: var(--s-3) !important; white-space: pre-line; line-height: 1.55; color: var(--ink-2); overflow-wrap: anywhere; }
+  .xp-cap { display: flex; justify-content: space-between; gap: var(--s-2) var(--s-6); margin-top: var(--s-3); font-size: var(--fs-small); line-height: 1.5; color: var(--ink-2); }
+  .xp-cap .credit { flex: none; }
+  @media (max-width: 719px) {
+    .xp-pick fieldset { flex: 1 1 100%; padding: var(--s-3) var(--s-4) var(--s-1); }
+    .xp-pick fieldset + fieldset { border-left: 0; border-top: 1px solid var(--line); }
+    .xp-task, .xp-out, .xp-under > div { padding: var(--s-4); }
+    .xp-task q { font-size: 1.125rem; }
+    .xp-paper video { aspect-ratio: 720 / 1425; }
+    .xp-under { grid-template-columns: minmax(0, 1fr); }
+    .xp-under > div + div { border-left: 0; border-top: 1px solid var(--line); }
+    .xp-cap { flex-direction: column; }
+  }
+</style>
