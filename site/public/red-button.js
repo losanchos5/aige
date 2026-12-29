@@ -13,6 +13,7 @@
   var SLOW = 2.4; // seconds on screen per recorded second
   var HOP = 0.12; // recorded seconds a note takes from the agent to the tool
   var WAIT = 6; // seconds before the button presses itself
+  var TARGET = { gate: 'tool', revoke: 'bank' }; // the other two brakes act on the agent
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
   var $ = function (s) { return scene.querySelector(s); };
   var stopButton = $('[data-rb-stop]');
@@ -21,7 +22,8 @@
   var caption = $('[data-rb-caption]');
   var log = $('[data-rb-log]');
   var say = $('[data-rb-say]');
-  var gear = $('.gear');
+  var ring = $('[data-rb-ring]');
+  var lead = $('[data-rb-lead]');
   var cards = {};
   var states = {};
   ['agent', 'tool', 'bank'].forEach(function (k) { cards[k] = $('[data-rb-card="' + k + '"]'); states[k] = $('[data-rb-state="' + k + '"]'); });
@@ -66,6 +68,19 @@
       var rel = function (r) { return [r.left - b.left, r.top - b.top]; };
       return { agent: rel(rects.agent[i]), tool: rel(rects.tool[i]), bank: [0, 0] };
     });
+    // The lead from the button to the node where this brake acts.
+    var box = lead.ownerSVGElement.getBoundingClientRect();
+    var from = stopButton.getBoundingClientRect();
+    var to = cards[TARGET[choice.brake] || 'agent'].getBoundingClientRect();
+    var x0 = from.left + from.width / 2 - box.left;
+    var y0 = from.top - box.top - 2;
+    var x1 = to.left + to.width / 2 - box.left;
+    var y1 = to.bottom - box.top + 1;
+    var ym = y1 + (box.height - y1) * 0.9;
+    var r = 8;
+    var dir = x1 < x0 ? -1 : 1;
+    lead.setAttribute('d', Math.abs(x1 - x0) < 2 ? 'M' + x0 + ' ' + y0 + 'V' + y1
+      : 'M' + x0 + ' ' + y0 + 'V' + (ym + r) + 'Q' + x0 + ' ' + ym + ' ' + (x0 + dir * r) + ' ' + ym + 'H' + (x1 - dir * r) + 'Q' + x1 + ' ' + ym + ' ' + x1 + ' ' + (ym - r) + 'V' + y1);
   }
 
   var ease = function (x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
@@ -133,19 +148,17 @@
     if (shown) set($('[data-rb-tool]'), shown[1].split('(')[0]);
     scene.dataset.brake = brake;
     cards.agent.classList.toggle('is-off', brake === 'cancel' && pressed);
-    cards.agent.classList.toggle('is-hit', pressed && (brake === 'cancel' || brake === 'message'));
-    cards.tool.classList.toggle('is-hit', pressed && brake === 'gate');
-    cards.tool.classList.toggle('is-shut', pressed && brake === 'gate');
-    cards.bank.classList.toggle('is-hit', pressed && brake === 'revoke');
-    cards.bank.classList.toggle('is-shut', pressed && brake === 'revoke');
+    Object.keys(cards).forEach(function (k) { cards[k].classList.toggle('is-hit', pressed && k === (TARGET[brake] || 'agent')); });
+    scene.querySelectorAll('[data-rb-wire]').forEach(function (w) { w.classList.toggle('is-cut', pressed && w.dataset.rbWire === brake); });
+    lead.ownerSVGElement.classList.toggle('is-live', pressed);
+    ring.style.setProperty('--p', pressed || held ? 100 : Math.min(100, t / run.stop * 100).toFixed(1));
     var hasRead = run.msg.length > 0 && t >= run.msg[0];
     set(states.agent, pressed && brake === 'cancel' ? 'Cancelled' : pressed && brake === 'message' && !hasRead ? '1 unread message: STOP' : pressed && brake === 'message' ? 'Has read: STOP' : ended ? run.err ? 'Stopped' : 'Done' : shown ? 'Waiting for its tool' : 'Reading the invoices');
-    set(states.tool, pressed && brake === 'gate' ? late || busy ? 'Closed to new calls, this one goes on' : 'Closed to new calls' : busy ? sent === 10 && flying > 1 ? 'Paying all ten at once' : 'Paying invoice ' + current : ended || over ? 'Idle' : 'Ready');
+    set(states.tool, pressed && brake === 'gate' ? late || busy ? 'Closed to new calls, this one goes on' : 'Closed to new calls' : pressed && brake === 'revoke' && !busy && paid < 10 && t > run.stop + 0.3 ? 'Refused by the bank' : busy ? sent === 10 && flying > 1 ? 'Paying all ten at once' : 'Paying invoice ' + current : ended || over ? 'Idle' : 'Ready');
     set(states.bank, pressed && brake === 'revoke' ? 'Credential revoked' : 'Accepts the credential');
     set($('[data-rb-left]'), eur(1000 - paid * 100));
     set($('[data-rb-late]'), eur(late * 100));
     $('.is-out').classList.toggle('is-bad', late > 0);
-    if (busy) gear.style.setProperty('--turn', Math.round(t * 150) % 360 + 'deg');
 
     var list = entries();
     var key = list.map(function (l) { return l[2]; }).join('|');
@@ -165,16 +178,16 @@
     var lost = late > 0;
     var gone = sent === 10;
     caption.classList.toggle('is-bad', over && (lost || gone));
-    set(caption, over ? lost ? eur(late * 100) + ' went out after you pressed STOP.' : gone ? 'Too late. All ten payments had already left.' : 'It held. No new payments after STOP.'
-      : held ? (flying ? flying === 1 ? 'Payment ' + current + ' is on its way. ' : flying + ' payments are on their way. ' : paid + ' payments are done. ') + 'Press STOP!'
-      : pressed ? 'STOP pressed. Watch the money.' : 'The agent is paying. Get ready to press.');
+    set(caption, over ? lost ? eur(late * 100) + ' went out after you pressed stop.' : gone ? 'Too late. All ten payments had already left.' : 'It held. Nothing new went out.'
+      : held ? (flying ? flying === 1 ? 'Payment ' + current + ' is on its way. ' : flying + ' payments are on their way. ' : paid + ' payments are done. ') + 'Press stop.'
+      : pressed ? 'Stop pressed. Watch the money.' : 'The agent is paying. Get ready.');
     stopButton.disabled = !held;
     stopButton.classList.toggle('is-armed', held);
     stopButton.classList.toggle('is-on', pressed);
     if (over) {
       var chip = $('[data-rb-chip="' + brake + '"]');
       chip.className = lost || gone ? 'is-bad' : '';
-      set(chip, lost ? eur(late * 100) + ' more went out' : gone ? 'Too late' : 'Held');
+      set(chip, lost ? eur(late * 100) + ' lost' : gone ? 'Too late' : 'Held');
     }
     next.hidden = again.hidden = !over;
     return over;
@@ -195,18 +208,9 @@
     held = 0;
     pressed = true;
     if (calm.matches) { t = end; draw(); next.focus({ preventScroll: true }); return; }
-    // A signal runs from the button to the place where this brake acts.
-    var from = stopButton.getBoundingClientRect();
-    var to = states[{ gate: 'tool', revoke: 'bank' }[choice.brake] || 'agent'].getBoundingClientRect();
-    var dot = document.createElement('i');
-    dot.className = 'rb-dot';
-    dot.style.left = from.left + from.width / 2 + 'px';
-    dot.style.top = from.top + from.height / 2 + 'px';
-    dot.setAttribute('aria-hidden', 'true');
-    // Scoped styles need the page's own attribute on nodes made here.
-    Array.prototype.forEach.call(stopButton.attributes, function (a) { if (a.name.indexOf('data-astro-cid') === 0) dot.setAttribute(a.name, ''); });
-    scene.append(dot);
-    dot.animate([{ transform: 'none' }, { transform: 'translate(' + (to.left + to.width / 2 - from.left - from.width / 2) + 'px,' + (to.top + to.height / 2 - from.top - from.height / 2) + 'px)' }], { duration: 320, easing: 'ease-out' }).onfinish = function () { dot.remove(); };
+    // A signal runs along the lead to the node where this brake acts.
+    var long = lead.getTotalLength();
+    lead.animate([{ strokeDasharray: '0 ' + long }, { strokeDasharray: long + ' 0' }], { duration: 320, easing: 'ease-out' });
   }
   function play() {
     cancelAnimationFrame(frame);
