@@ -55,6 +55,7 @@
   <text x="24" y="342" font-size="13">New York RAISE Act (from 1 Jan 2027)</text>
   <path class="rule" d="M24 348 v12 M64 348 v12 M104 348 v12 M144 348 v12 M184 348 v12 M224 348 v12 M264 348 v12 M304 348 v12"/>
   <line class="axis" x1="24" y1="354" x2="184" y2="354"/>
+  <circle class="glyph-fill" cx="104" cy="354" r="4.5"/>
   <circle class="glyph-fill" cx="184" cy="354" r="4.5"/>
 
   <!-- The triggers differ -->

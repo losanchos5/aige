@@ -488,8 +488,8 @@ export const aiActMilestones: readonly TimelineMilestone[] = [
       es: 'Las normas de alto riesgo se aplican a los sistemas que son componentes de seguridad de productos regulados por la legislación del anexo I, o que son ellos mismos esos productos (art. 6, apartado 1).',
     },
     who: {
-      en: 'Providers and deployers of AI in regulated products (machinery, medical devices, toys and others).',
-      es: 'Proveedores y responsables del despliegue de IA en productos regulados (máquinas, productos sanitarios, juguetes y otros).',
+      en: 'Providers and deployers of AI in products under Annex I, Section A (medical devices, toys, lifts and others). Machinery is in Section B: its AI requirements come through the Machinery Regulation.',
+      es: 'Proveedores y responsables del despliegue de IA en productos del anexo I, sección A (productos sanitarios, juguetes, ascensores y otros). Las máquinas están en la sección B: sus requisitos de IA llegan a través del Reglamento de máquinas.',
     },
     articles: ['Art. 113(c)(ii)', 'Art. 6(1)', 'Annex I'],
     systemClasses: ['high-risk-annex-i'],

@@ -576,8 +576,9 @@ bundle. Change any one and the behaviour changes, with no code change at all. So
 configuration under change control, like infrastructure code:
 
 1. **Version and own it.** Prompts live in the repository, with a named owner and two reviewers.
-2. **Hash it everywhere.** The registry records the hash, and so does every trace: the OpenTelemetry
-   conventions carry `gen_ai.agent.version` for exactly this [26].
+2. **Hash it everywhere.** The registry records the hash and ties it to an agent version, and every
+   trace carries that version: the OpenTelemetry conventions define `gen_ai.agent.version` for the
+   agent's version [26]. Put the prompt hash itself in an attribute of your own.
 3. **Gate it.** Every change runs the regression suite (task success, injection resistance,
    trajectory checks) in the [Eval Gate in CI](/patterns/eval-gate-in-ci); a failure
    blocks the change.

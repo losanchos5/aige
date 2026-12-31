@@ -259,7 +259,7 @@ export const useCaseRows = [
     costliest: 'Rejecting a qualified candidate',
     primary: 'Selection-rate AIR; equal opportunity',
     secondary: 'Intersectional AIR; proxy scan',
-    legal: 'Title VII, Uniform Guidelines, NYC LL144; AI Act Annex III point 4',
+    legal: 'Title VII, Uniform Guidelines (selection standards being rescinded), NYC LL144; AI Act Annex III point 4',
   },
   {
     id: 'credit',
@@ -327,12 +327,12 @@ export const fairnessNotes: Readonly<Record<string, { title: string; text: strin
   },
   'four-fifths': {
     title: 'The four-fifths rule is a trigger, not a pass mark',
-    text: "Under the US Uniform Guidelines, a selection rate below four-fifths of the highest group's rate will generally be regarded by federal enforcement agencies as evidence of adverse impact; smaller differences can still constitute adverse impact when they are significant in statistical and practical terms, and larger ones may not when they rest on small numbers. Record the rates, the counts, the ratio and a confidence interval.",
+    text: "Under the US Uniform Guidelines, a selection rate below four-fifths of the highest group's rate will generally be regarded by federal enforcement agencies as evidence of adverse impact; smaller differences can still constitute adverse impact when they are significant in statistical and practical terms, and larger ones may not when they rest on small numbers. The EEOC approved a rule rescinding these selection standards on 8 December 2026, effective 30 days after publication; Title VII and Local Law 144 still apply. Record the rates, the counts, the ratio and a confidence interval, and why your floor is what it is.",
     anchor: 'fourFifths',
   },
   'us-employment': {
     title: 'US employment: audits and cut-offs',
-    text: 'New York City\'s Local Law 144 requires an independent bias audit within the past year with selection or scoring rates and impact ratios by sex, race or ethnicity and intersectional categories, and a published summary; it requires no specific action on the results, so attach an internal threshold and an owner. Title VII forbids adjusting scores or using different cut-off scores by protected group, so a group-specific threshold can itself be unlawful. US federal enforcement turned away from disparate impact in 2026; private plaintiffs and many state laws still support such claims (as of 2026-09-24, see the chapter).',
+    text: 'New York City\'s Local Law 144 requires an independent bias audit within the past year with selection or scoring rates and impact ratios by sex, race or ethnicity and intersectional categories, and a published summary; it requires no specific action on the results, so attach an internal threshold and an owner. Title VII forbids adjusting scores or using different cut-off scores by protected group, so a group-specific threshold can itself be unlawful. US federal enforcement turned away from disparate impact in 2026; private plaintiffs and many state laws still support such claims (as of 2026-12-31, see the chapter).',
     anchor: 'fourFifths',
   },
   credit: {

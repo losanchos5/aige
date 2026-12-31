@@ -96,16 +96,21 @@ against infringing outputs, and a complaints contact [6].
 
 The courts are filling in the detail. In *Kneschke v LAION* the Hanseatic Higher Regional Court held
 on 10 Dec 2025 that building the LAION-5B dataset fell within the German TDM exceptions, and that a
-reservation written in natural language in website terms was not machine-readable; it allowed a
-further appeal to the Federal Court of Justice [7]. In *GEMA v OpenAI* the Munich Regional Court
+reservation written in natural language in website terms was not machine-readable [7]. On 17 Dec 2026
+the Federal Court of Justice (I ZR 281/25) stayed the further appeal and asked the Court of Justice
+what counts as text and data mining, who can reserve rights and in what terms, and what
+"machine-readable" means [85]. Until it answers, treat the Hamburg reading as provisional. In *GEMA v OpenAI* the Munich Regional Court
 held on 11 Nov 2025 that song lyrics memorised in a model's parameters are reproductions, that the
 TDM exception covers preparatory copies but not the long-term incorporation of works into the model,
 and that outputs reproducing the lyrics were the provider's responsibility [8]; check whether an
 appeal is pending before relying on it (verify). The Court of Justice heard its first generative-AI
 copyright case, *Like Company v Google* (C-250/25), on 10 Mar 2026, on whether training is a
 reproduction, whether Article 4 covers it and whether chatbot answers reproducing press content are
-a communication to the public. An Advocate General opinion was scheduled for 3 Sep 2026; the
-judgment is pending as of 2026-09-24 [9] (verify the opinion).
+a communication to the public [9]. Advocate General Szpunar's opinion of 3 Nov 2026 proposes that the
+training questions are inadmissible as hypothetical, adds that training is as a rule covered by the
+TDM exception, and finds that a chatbot answer reusing a press publication can infringe the
+publisher's right in some circumstances [86]. The opinion does not bind the Court; the judgment is
+pending as of 2026-12-31.
 
 **United States.** There is no TDM exception. Training is judged under fair use, which weighs four
 factors: the purpose and character of the use (including whether it is transformative), the nature
@@ -118,8 +123,9 @@ Mar 2026 did not take forward the opt-out exception it had consulted on; it prop
 further evidence and to develop input transparency through best practice rather than statute [12]
 [13]. In *Getty Images v Stability AI* the High Court's November 2025 judgment dismissed the
 secondary-infringement claim over a model trained abroad, on the basis that the model weights were
-not an "infringing copy"; permission to appeal on that point was granted, and the appeal is pending
-[14].
+not an "infringing copy" [14]. The Court of Appeal dismissed Getty's appeal on 10 Dec 2026 (EWCA
+Civ 1599 of 2026): the model must itself contain a copy of the work, and weights transmitted into the UK
+are not a tangible "article" [87]. Check whether Getty seeks permission to go to the Supreme Court.
 
 **Japan.** Article 30-4 of the Copyright Act permits exploitation of a work where the purpose is not
 to enjoy its expression, such as AI training, unless it would "unreasonably prejudice the interests
@@ -141,7 +147,7 @@ Each ruling turned on its own record; none is a rule for every model.
 
 | Case | Court | What was decided | Status (as of 2026-09-24) |
 |---|---|---|---|
-| *Thomson Reuters v. ROSS Intelligence* | D. Del.; 3d Cir. No. 25-2153 | Copying headnotes to build a competing, non-generative legal search tool was not fair use (11 Feb 2025) [16] | Interlocutory appeal argued 11 Jun 2026; decision pending [17] |
+| *Thomson Reuters v. ROSS Intelligence* | D. Del.; 3d Cir. No. 25-2153 | Copying headnotes to build a competing, non-generative legal search tool was not fair use (11 Feb 2025) [16] | Affirmed by the Third Circuit on 29 Sep 2026: the headnotes are original and the copying was not fair use; the opinion distinguishes generative systems (as of 2026-12-31) [17] [88] |
 | *Bartz v. Anthropic* | N.D. Cal. | Training on lawfully acquired books was fair use; keeping a central library of pirated copies was not (23 Jun 2025) [18] | Class settlement of USD 1.5 billion finally approved 20 Jul 2026; release limited to past conduct, output claims preserved [18] [19] |
 | *Kadrey v. Meta* | N.D. Cal. | Partial summary judgment for Meta on fair use for training, on the record the plaintiffs built (25 Jun 2025) [20] | Ruling confined to those plaintiffs and that record [20] |
 | *New York Times v. Microsoft and OpenAI* | S.D.N.Y. | Claims over training on and reproducing news articles | Pending at summary judgment; the US Department of Justice filed in support of the defendants in Sep 2026 [21] |
@@ -373,7 +379,10 @@ eval and a record.
 | Adverse action (ECOA, FCRA) | Specific principal reasons for the decision [50] [52] | Reason-code fidelity test against the model | Reason-code eval result and the notice template version |
 | CCD2 Art. 18(8) | Explanation, human intervention and review [53] | [Explanation artefact](/patterns/explanation-artefact) per model version | Review log with outcome and reviewer |
 
-The four-fifths rule is a rule of thumb for enforcement agencies, not a safe harbour [59]. Treat an
+The four-fifths rule is a rule of thumb for enforcement agencies, not a safe harbour [59]. It is also
+losing its federal text: on 8 Dec 2026 the EEOC approved a final rule rescinding the selection
+standards of the Uniform Guidelines, effective 30 days after publication in the Federal Register. Title
+VII disparate-impact liability and the recordkeeping duties remain [89]. Treat an
 impact ratio above 0.8 as a pass of one check, not as proof of lawfulness. Chapter 16 computes and
 reports it with counts and intervals
 ([disparate impact and the four-fifths rule](/bok/fairness-and-explainability#the-four-fifths-rule-and-the-adverse-impact-ratio)).
@@ -724,3 +733,8 @@ claim of conformity.
 [82] Data (Use and Access) Act 2025, s. 138 (inserts Sexual Offences Act 2003 s. 66E, creating a purported intimate image of an adult). legislation.gov.uk. 2025. https://www.legislation.gov.uk/ukpga/2025/18/section/138 (verified: primary)
 [83] Equal Credit Opportunity Act (Regulation B): final rule (ECOA does not authorize disparate-impact liability, the effects test; amends 12 CFR 1002.4, 1002.6, 1002.8 and 1002.15 and Supplement I, not 1002.9; 91 FR 21620, FR Doc. 2026-07804; effective 2026-07-21). Consumer Financial Protection Bureau, Federal Register. 2026-04-22. https://www.federalregister.gov/documents/2026/04/22/2026-07804/equal-credit-opportunity-act-regulation-b (verified: primary)
 [84] Withdrawn guidance (Circular 2022-03 on adverse-action notices for credit decisions based on complex algorithms, 87 FR 35864, withdrawn on 12 May 2025 by the notice at 90 FR 20084). Consumer Financial Protection Bureau. 2025-05-12. https://www.consumerfinance.gov/compliance/guidance/withdrawn-guidance/ (verified: primary)
+[85] BGH, order of 17 December 2026, I ZR 281/25 (Kneschke v. LAION): request for a preliminary ruling on text and data mining under Directive (EU) 2019/790 (Arts. 2(2), 3(1), 4(3)). beck-aktuell. 2026-12-17. https://www.beck-aktuell.de/heute-im-recht/rechtsprechung/bgh-izr28125-vorlagefrage-eugh-data-mining-ki-training-2026-12-17 (verified: secondary)
+[86] "Advocate General Szpunar clarifies when AI chatbots infringe press publishers' rights" (Opinion of 3 November 2026 in Case C-250/25, Like Company). EU Monitoring. 2026-11-04. https://ieu-monitoring.com/editorial/advocate-general-szpunar-clarifies-when-ai-chatbots-infringe-press-publishers-rights/1253881/ (verified: secondary)
+[87] "Getty Images v Stability AI: Court of Appeal dismisses Getty's appeal" (EWCA Civ 1599 of 2026, 10 December 2026). Burges Salmon. 2026-12. https://www.burges-salmon.com/articles/102ofa3/getty-images-v-stability-ai-court-of-appeal-dismisses-gettys-appeal (verified: secondary)
+[88] "Third Circuit Rejects Fair Use for ROSS's Copying of Westlaw Headnotes" (No. 25-2153, decided 29 September 2026; 2,243 headnotes original; not fair use; generative systems distinguished in a footnote). Haynes Boone. 2026-10. https://www.haynesboone.com/news/alerts/third-circuit-rejects-fair-use-for-rosss-copying-of-westlaw-headnotes (verified: secondary)
+[89] "EEOC Approves Final Rule Rescinding Uniform Guidelines on Employee Selection Procedures" (2-1 vote; rescinds the selection standards of 29 CFR Part 1607, keeps the recordkeeping provisions and related definitions; effective 30 days after Federal Register publication; does not eliminate disparate-impact liability under Title VII). U.S. Equal Employment Opportunity Commission. 2026-12-08. https://www.eeoc.gov/newsroom/eeoc-approves-final-rule-rescinding-uniform-guidelines-employee-selection-procedures (verified: primary)

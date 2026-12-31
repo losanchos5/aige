@@ -70,8 +70,9 @@ where they bite does.
 Article 6 offers six lawful bases and none ranks above another; the controller picks the one that
 fits each processing activity [3]. The trap is to pick one basis for "the model". Training on
 transcripts, indexing account notes and answering a live customer are different activities, and each
-needs its own basis. [The Garante's ChatGPT order](/cases/garante-chatgpt-order) shows what an
-unrecorded basis costs.
+needs its own basis. [The Garante's ChatGPT order](/cases/garante-chatgpt-order) shows that the
+basis is among the first things a regulator asks for; the fine that followed was annulled in 2026 on
+competence, not on the merits.
 
 | Stage | Bases that usually fit | Why the choice is hard |
 |---|---|---|

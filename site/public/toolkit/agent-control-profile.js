@@ -279,8 +279,9 @@ export function buildEntry(model, params, profile, { now = new Date() } = {}) {
     name: t.name,
     operations: [t.op || 'read'],
     requires_approval:
+      // Only what the reader declared: a missing approval point is a gap, not a yes.
       Boolean(t.checkpoint) ||
-      (IRREVERSIBLE.includes(t.op) && level.id !== 'operator') ||
+      (IRREVERSIBLE.includes(t.op) && cps.includes('irreversible')) ||
       (t.op !== 'read' && ['collaborator', 'consultant'].includes(level.id)),
     ...(t.checkpoint || t.scopes.length
       ? { limits: [t.scopes.length ? `Scopes: ${t.scopes.join(', ')}` : '', t.checkpoint ? `Checkpoint: ${t.checkpoint}` : ''].filter(Boolean).join('. ') }
@@ -309,7 +310,7 @@ export function buildEntry(model, params, profile, { now = new Date() } = {}) {
   }
   if (cleanText(params.kso)) {
     entry.kill_switch = {
-      mechanism: 'Per-agent circuit breaker at the tool gateway; identity revocation; stop levels as in the control profile',
+      mechanism: 'Not stated. Recommended: per-agent circuit breaker at the tool gateway and identity revocation',
       owner: cleanText(params.kso, 120),
       ...(isDate(params.ksd) ? { last_drill: params.ksd } : {}),
     };

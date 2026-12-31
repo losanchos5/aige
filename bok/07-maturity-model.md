@@ -180,7 +180,7 @@ coverage; use this ladder to find whether the covered controls actually fire.
 
 **CSA STAR for AI.** CSA's STAR for AI is a certification programme built on the AI Controls Matrix
 (AICM), with a self-assessment tier, an automated "Valid-AI-ted" tier and a Level 2 combining
-third-party ISO/IEC 42001 certification with the validated assessment [1][5]. Its Level 2 aligns with
+third-party ISO/IEC 42001 certification with the validated assessment [5]. Its Level 2 aligns with
 the *Enforced* end of this ladder, but, like 42001, it attests a programme rather than measuring the
 freshness of runtime evidence, the property continuous assurance (Level 5) makes cheap to produce and
 hard to fake. Certificates of persons (AIGP, ISO/IEC 42001 Lead Implementer and Lead Auditor, AAISM,

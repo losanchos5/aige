@@ -499,6 +499,24 @@ test.describe('triage engine', () => {
       'gpai-open': 'no',
     });
     expect(plannerParams(model, gpai, '2026-09-24')?.r).toBe('gs');
+    // Planned compute is not systemic yet: Art. 55 must not show as applying.
+    const planned = evaluate(model, {
+      object: 'model',
+      reach: ['eu-market'],
+      exclusions: ['none'],
+      activity: ['develop'],
+      gpai: 'yes',
+      'gpai-compute': 'planned-above',
+      'gpai-origin': 'trained',
+      'gpai-open': 'no',
+    });
+    expect(plannerParams(model, planned, '2026-09-24')?.r).toBe('gp');
+    // An Annex I, Section B product does not hand off the Annex I duties.
+    const product = { ...evaluation, classes: [{ id: 'high-risk-annex-i' }] };
+    const inSection = (annex1: string) =>
+      plannerParams(model, { ...product, answers: { ...evaluation.answers, annex1: [annex1] } }, '2026-09-24')?.c;
+    expect(inSection('section-a')).toBe('h1');
+    expect(inSection('section-b')).toBe('');
   });
 
   test('re-opening checks kind, version and question set; another version warns', () => {

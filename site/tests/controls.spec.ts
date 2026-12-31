@@ -100,9 +100,9 @@ test.describe('open control profiles: data', () => {
   });
 
   test('AIUC-1 ids are read from the public index: never a retired requirement, and the index is cited', () => {
-    // src/data/aiuc1.ts, read on standard.aiuc-1.com: A001 to F002, E007 and E014 marked retired.
+    // src/data/aiuc1.ts, read on standard.aiuc-1.com: A001 to F002, C011, C012, D002, E007 and E014 marked retired.
     const RETIRED = aiuc1Requirements.filter((r) => r.retired).map((r) => r.id);
-    expect(RETIRED).toEqual(['E007', 'E014']);
+    expect(RETIRED).toEqual(['C011', 'C012', 'D002', 'E007', 'E014']);
     const INDEX = AIUC1_INDEX.url;
     const mapped = controls.filter((c) => (c.mappings.aiuc1 ?? []).length > 0);
     expect(mapped.length).toBeGreaterThan(0);

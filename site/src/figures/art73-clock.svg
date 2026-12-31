@@ -18,7 +18,7 @@
 
   <!-- Class → window -->
   <rect class="panel" x="8" y="140" width="344" height="118" rx="10"/>
-  <text class="ink2" x="22" y="166" font-size="13.5">Widespread infringement</text>
+  <text class="ink2" x="22" y="166" font-size="13">Widespread / critical infrastructure</text>
   <rect class="cell-empty" x="252" y="150" width="90" height="26" rx="6" stroke="currentColor" stroke-width="1"/>
   <text class="disp" x="297" y="167" font-size="14" text-anchor="middle">2 days</text>
   <line class="rule" x1="20" y1="182" x2="340" y2="182"/>

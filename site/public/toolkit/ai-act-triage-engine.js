@@ -561,7 +561,13 @@ export function paramsToState(model, params) {
 export function plannerParams(model, evaluation, decidedAt) {
   if (evaluation.scope.status === 'out-of-scope') return null;
   const handoff = model.plannerHandoff;
-  const systemic = evaluation.classes.some((c) => c.id === 'gpai-systemic');
+  // Planned compute is not yet above the threshold: Art. 55 does not bind, so the
+  // planner gets the plain GPAI role until the model is systemic.
+  const planned = evaluation.answers['gpai-compute']?.[0] === 'planned-above';
+  const systemic = !planned && evaluation.classes.some((c) => c.id === 'gpai-systemic');
+  // For an Annex I, Section B product only Arts. 6(1), 60a and 102 to 112 apply,
+  // which is not what the planner's Annex I class lists.
+  const sectionB = evaluation.answers.annex1?.[0] === 'section-b';
   const roles = [];
   for (const role of evaluation.roles) {
     let code = handoff.roleCodes[role.id];
@@ -571,6 +577,7 @@ export function plannerParams(model, evaluation, decidedAt) {
   if (!roles.length) return null;
   const classes = [];
   for (const cls of evaluation.classes) {
+    if (cls.id === 'high-risk-annex-i' && sectionB) continue;
     const code = handoff.classCodes[cls.id];
     if (code && !classes.includes(code)) classes.push(code);
   }

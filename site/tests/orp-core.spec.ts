@@ -175,10 +175,10 @@ test.describe('profile helpers', () => {
 });
 
 test.describe('mapping indexes', () => {
-  test('AIUC-1: every requirement of the public index, two retired, every mapped id verified on its page', () => {
-    expect(aiuc1Requirements).toHaveLength(53);
-    expect(new Set(aiuc1Requirements.map((r) => r.id)).size).toBe(53);
-    expect(aiuc1Requirements.filter((r) => r.retired).map((r) => r.id)).toEqual(['E007', 'E014']);
+  test('AIUC-1: every requirement of the public index, five retired, every mapped id verified on its page', () => {
+    expect(aiuc1Requirements).toHaveLength(55);
+    expect(new Set(aiuc1Requirements.map((r) => r.id)).size).toBe(55);
+    expect(aiuc1Requirements.filter((r) => r.retired).map((r) => r.id)).toEqual(['C011', 'C012', 'D002', 'E007', 'E014']);
     for (const r of aiuc1Requirements) {
       expect(r.id, r.id).toMatch(/^[A-F]\d{3}$/);
       expect(r.id.startsWith(r.domain), r.id).toBe(true);

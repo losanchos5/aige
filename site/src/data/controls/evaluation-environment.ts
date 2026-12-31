@@ -311,7 +311,7 @@ const METR_SOL: Source = {
 export const AIUC1_REQUIREMENTS: Source = {
   title: 'AIUC-1 requirements',
   gloss:
-    'public requirement index, A001 to F002, each requirement on its own page (E007 and E014 marked retired); AIUC-1 is a standard of the Artificial Intelligence Underwriting Company; this site is not affiliated with AIUC, and a mapping here is not an AIUC-1 certificate or audit',
+    'public requirement index, A001 to F002, each requirement on its own page (C011, C012, D002, E007 and E014 marked retired); AIUC-1 is a standard of the Artificial Intelligence Underwriting Company; this site is not affiliated with AIUC, and a mapping here is not an AIUC-1 certificate or audit',
   publisher: 'Artificial Intelligence Underwriting Company',
   date: '2026-09-24',
   url: 'https://standard.aiuc-1.com/llms.txt',

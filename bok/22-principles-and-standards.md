@@ -471,11 +471,11 @@ Cyber AI Profile and the draft AI 800-1) are not repeated here.
   substitutes: the RMF covers AI risk broadly (fairness, privacy, explainability as well as
   security), CSF covers cybersecurity outcomes for any system, and both put governance first. The
   draft Cyber AI Profile (NIST IR 8596) is the bridge, a CSF 2.0 profile for AI [28].
-- **COSAiS**, the SP 800-53 Control Overlays for Securing AI Systems, will tailor SP 800-53 controls
-  to five use cases: generative AI assistants, predictive AI, single-agent and multi-agent systems,
-  and controls for AI developers. As of 2026-09-24 the project page shows the concept paper (14
-  August 2025) and an annotated outline for the predictive-AI overlay (8 January 2026), with no
-  public draft overlay yet [29]. For organisations that already run SP 800-53, the overlays will be
+- **COSIS**, the SP 800-53 Control Overlays for Super Intelligence Systems (called **COSAiS** until 20
+  October 2026), tailors SP 800-53 controls to four use cases: generative, predictive and agentic
+  systems (single and multi-agent) and developers. On 11 December 2026 NIST released two drafts for
+  comment until 12 February 2027: NIST IR 8605 (methodology and overview) and NIST IR 8605A
+  (predictive systems). Volumes on generative and agentic systems are planned for 2027 [29]. For organisations that already run SP 800-53, the overlays will be
   the most direct route from an existing control baseline to AI.
 
 ### Revision status
@@ -800,7 +800,7 @@ all five layers of the stack. Mappings are illustrative, not a claim of conformi
 [26] NIST SP 800-218A, Secure Software Development Practices for Generative AI and Dual-Use Foundation Models: An SSDF Community Profile (augments SSDF 1.1). NIST. 2024-07-26. https://csrc.nist.gov/pubs/sp/800/218/a/final (verified: primary)
 [27] The NIST Cybersecurity Framework (CSF) 2.0, NIST CSWP 29 (Functions: Govern, Identify, Protect, Detect, Respond, Recover). NIST. 2024-02-26. https://doi.org/10.6028/NIST.CSWP.29 (verified: primary)
 [28] NIST IR 8596 (initial preliminary draft): Cybersecurity Framework Profile for Artificial Intelligence (Cyber AI Profile; comments closed 30 January 2026). NIST. 2025-12-16. https://csrc.nist.gov/pubs/ir/8596/iprd (verified: primary)
-[29] SP 800-53 Control Overlays for Securing AI Systems (COSAiS) (five use cases; concept paper 14 August 2025; predictive-AI annotated outline 8 January 2026; page updated 8 January 2026). NIST CSRC. 2026-01-08. https://csrc.nist.gov/projects/cosais (verified: primary)
+[29] SP 800-53 Control Overlays for Super Intelligence Systems (COSIS, formerly COSAiS) (four use cases; drafts of NISTIR 8605 and 8605A released 11 December 2026, comments until 12 February 2027; page updated 14 December 2026). NIST CSRC. 2026-12-14. https://csrc.nist.gov/projects/cosais (verified: primary)
 [30] AI RMF crosswalk documents (AI RMF to ISO/IEC 42001; ISO/IEC 23894 revised crosswalk and ISO/IEC 42005 crosswalk dated 14 August 2025). NIST Trustworthy and Responsible AI Resource Center. 2025. https://airc.nist.gov/airmf-resources/crosswalks/ (verified: primary)
 [31] ISO/IEC 22989:2022, Information technology: Artificial intelligence: AI concepts and terminology. ISO/IEC. 2022-07. https://www.iso.org/standard/74296.html (verified: primary)
 [32] ISO/IEC 23053:2022, Framework for AI systems using machine learning. ISO/IEC. 2022-06. https://www.iso.org/standard/74438.html (verified: primary)

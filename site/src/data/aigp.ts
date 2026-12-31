@@ -369,15 +369,15 @@ export const aigpDomains: readonly AigpDomain[] = [
           {
             id: 'II.B.3',
             paraphrase: 'Keep AI claims and practices within consumer-protection law.',
-            status: 'partly-taught',
+            status: 'taught',
             links: [
               '/bok/existing-law#consumer-protection',
               '/bok/existing-law#claims-substantiation-and-algorithmic-disgorgement',
+              '/patterns/claims-substantiation-gate',
               '/glossary/udap',
               '/glossary/ai-washing',
               '/cases/moffatt-v-air-canada',
             ],
-            note: 'The claims register is specified in prose; the gate that would enforce it is proposed in chapter 20, not yet a catalogued pattern or template.',
           },
           {
             id: 'II.B.4',

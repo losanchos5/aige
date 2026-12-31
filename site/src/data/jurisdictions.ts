@@ -199,7 +199,7 @@ export const jurisdictions: readonly Jurisdiction[] = [
         verified: 'primary',
       },
       {
-        name: 'California AI Transparency Act (SB 942 as amended by AB 853)',
+        name: 'California AI Transparency Act (SB 942 as amended by AB 853 and SB 1000)',
         date: '2026-08-02',
         status: 'in-force',
         url: 'https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB853',
@@ -214,11 +214,11 @@ export const jurisdictions: readonly Jurisdiction[] = [
       },
       {
         name: 'SB 243, Companion chatbots',
-        date: '2025-10-13',
-        status: 'adopted',
+        date: '2026-01-01',
+        status: 'in-force',
         url: 'https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB243',
         verified: 'primary',
-        note: 'Chaptered date; annual reporting starts on 2027-07-01.',
+        note: 'Chaptered 2025-10-13; in force 2026-01-01 as a non-urgency statute (verify); annual reporting starts on 2027-07-01.',
       },
       {
         name: 'CPPA regulations on ADMT, risk assessments and cybersecurity audits',

@@ -78,7 +78,8 @@ export function choose(model, params) {
           ? 'once-outcomes-arrive'
           : 'after-eval-set';
   const addPrimary = (id, why) => {
-    const stage = NEEDS_LABEL.has(id) ? labelStage : 'now';
+    // Every group metric needs group membership: without it, nothing can run yet.
+    const stage = params.attribute === 'unavailable' && (NEEDS_LABEL.has(id) || id === 'demographic-parity') ? 'once-attribute-available' : NEEDS_LABEL.has(id) ? labelStage : 'now';
     const existing = primary.find((p) => p.id === id);
     if (existing) {
       if (!existing.why.includes(why)) existing.why.push(why);
@@ -192,6 +193,7 @@ export function missing(params) {
 
 const STAGE = {
   now: 'Now',
+  'once-attribute-available': 'Once group membership can be measured lawfully',
   'after-label-review': 'After the label review',
   'once-outcomes-arrive': 'Once outcomes arrive',
   'after-eval-set': 'Once a labelled evaluation set exists',
@@ -285,13 +287,13 @@ function init(app, model) {
         h('strong', {}, res.primary.filter((m) => m.stage === 'now').map((m) => m.name).join(' and ') || 'the metrics below'),
         res.primary.some((m) => m.stage !== 'now') ? ', and plan the later metrics below.' : '.',
       ),
-      res.row
-        ? h(
+      ...(res.row
+        ? [h(
             'p',
             { class: 'tool-hint' },
             `Nearest row of the chapter's use-case table: ${res.row.useCase} (primary: ${res.row.primary}; secondary: ${res.row.secondary}; legal frame: ${res.row.legal}). The table is a starting point, not a rule.`,
-          )
-        : null,
+          )]
+        : []),
     );
     result.querySelector('[data-fmc-primary]').replaceChildren(
       ...res.primary.map((m) =>

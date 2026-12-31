@@ -125,7 +125,7 @@ export const plannerClasses: readonly PlannerClass[] = [
     id: 'high-risk-annex-i',
     code: 'h1',
     label: 'High-risk through products (Annex I)',
-    hint: 'A safety component of a product, or itself a product, under the Annex I legislation that needs a third-party conformity assessment (Art. 6(1)).',
+    hint: 'A safety component of a product, or itself a product, under the Annex I, Section A legislation that needs a third-party conformity assessment (Art. 6(1)). Not for Section B products (machinery, vehicles, civil aviation): only Art. 6(1), Art. 60a and Arts. 102 to 112 apply to them.',
   },
   {
     id: 'transparency-art50',

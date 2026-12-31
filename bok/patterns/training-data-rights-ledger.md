@@ -54,8 +54,9 @@ The legal questions are decided per source; the evidence is usually kept, if at 
 - **Forces.** For content made publicly available online, the EU text-and-data-mining exception
   holds only where the rightholder has not reserved its rights "in an appropriate manner, such as
   machine-readable means" (DSM Directive `Art. 4(3)`) [1], and a Hamburg court held in December 2025
-  that a reservation written in natural-language terms of use did not meet that bar, with a further
-  appeal allowed [2]. A general-purpose model provider must keep a copyright policy that identifies
+  that a reservation written in natural-language terms of use did not meet that bar [2]; in December
+  2026 the Federal Court of Justice referred that question to the Court of Justice (see [ch.
+  20](/bok/existing-law)). A general-purpose model provider must keep a copyright policy that identifies
   and complies with such reservations and must publish a sufficiently detailed summary of the
   training content (`Art. 53(1)(c)` and `(d)`) [3]. How data was acquired matters as well as its
   licence: in *Bartz v. Anthropic* the court separated lawfully purchased and scanned books from
