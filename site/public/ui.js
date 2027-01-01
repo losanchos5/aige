@@ -93,10 +93,31 @@
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
+  // The collapsing brand (Header.astro): while the page's h1 is out of sight
+  // above, the bar shows its text in place of the site name. The home keeps the
+  // name: its h1 is a slogan, not a page title.
+  function initBrand() {
+    var header = document.querySelector('.site-header:not([data-overlay])');
+    var slot = header && header.querySelector('[data-page-title]');
+    var h1 = document.querySelector('main h1');
+    if (!slot || !h1 || !('IntersectionObserver' in window)) return;
+    var text = document.createElement('span');
+    text.textContent = h1.textContent.trim().replace(/\s+/g, ' ');
+    slot.appendChild(text);
+    new IntersectionObserver(
+      function (entries) {
+        var e = entries[entries.length - 1];
+        header.classList.toggle('is-titled', !e.isIntersecting && e.boundingClientRect.top < 64);
+      },
+      { rootMargin: '-64px 0px 0px 0px' },
+    ).observe(h1);
+  }
+
   function init() {
     initTheme();
     initReveal();
     initHeader();
+    initBrand();
   }
 
   if (document.readyState === 'loading') {

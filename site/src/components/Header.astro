@@ -52,6 +52,13 @@ const current = resolveCurrent(englishPath);
 const currentHref = englishPath === pathname ? current.href : undefined;
 const currentGroup = current.groupId;
 
+// The wordmark, one span per letter (--i, its place in the name), so the letters
+// can slide out from behind the mark and back. The link's aria-label names it.
+let letterCount = 0;
+const brandWords = site.name
+  .split(' ')
+  .map((word) => [...word].map((ch) => ({ ch, i: letterCount++ })));
+
 const slugify = (text: string) =>
   text
     .toLowerCase()
@@ -72,10 +79,17 @@ const isDirect = (group: NavGroup) => panelItems(group).length === 0;
 
 <header class="site-header" data-overlay={overlay ? '' : undefined}>
   <div class="container bar">
-    <a class="brand" href="/" aria-label={t('header.home', { name: site.name })}>
-      <RegisterMark size="sm" label={site.name} />
-      <span class="wordmark">{site.name}</span>
-    </a>
+    <div class="brand-wrap">
+      <a class="brand" href="/" aria-label={t('header.home', { name: site.name })}>
+        <RegisterMark size="sm" label={site.name} />
+        <span class="wordmark" data-wordmark style={`--n:${letterCount}`}>
+          {brandWords.map((word, w) => (
+            <Fragment>{w > 0 && ' '}<span class="wm-word">{word.map(({ ch, i }) => <span class="wm-l" style={`--i:${i}`}>{ch}</span>)}</span></Fragment>
+          ))}
+        </span>
+      </a>
+      <span class="page-title" aria-hidden="true" data-page-title></span>
+    </div>
 
     <div class="right">
       <nav class="nav-desktop" aria-label={t('header.primary')}>
@@ -340,6 +354,95 @@ const isDirect = (group: NavGroup) => panelItems(group).length === 0;
     letter-spacing: -0.01em;
     line-height: 1;
     overflow-wrap: break-word;
+    /* The left edge is the mark's: a letter past it is behind the mark. */
+    clip-path: inset(-0.4em -1em -0.4em 0);
+  }
+
+  .wm-word {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .wm-l {
+    display: inline-block;
+  }
+
+  /* Collapsing brand. Once the page's h1 has gone under the bar (ui.js sets
+     .is-titled), the name folds into the mark and the h1's text takes its
+     place; back at the top it unfolds. The last letter leads on the way out
+     and trails on the way in, so letters never cross. Transform only, and under
+     reduced motion the two swap with no movement. */
+  .brand-wrap {
+    --fold: cubic-bezier(0.8, 0, 0.2, 1);
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .page-title {
+    position: absolute;
+    /* The mark (30px) and the brand's gap. */
+    inset: 0 0 0 calc(30px + var(--s-3));
+    display: flex;
+    align-items: center;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.3125rem;
+    line-height: 1.25;
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .page-title > :global(span) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+    overflow: hidden;
+  }
+
+  .is-titled .page-title {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .is-titled .wm-l {
+    transform: translateX(calc(var(--i) * -0.66em - 1.2em));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wm-l {
+      /* A beat with the mark alone, then the letters. */
+      transition: transform 480ms var(--fold) calc((var(--n) - 1 - var(--i)) * 12ms + 160ms);
+    }
+
+    @starting-style {
+      .wm-l {
+        transform: translateX(calc(var(--i) * -0.66em - 1.2em));
+      }
+    }
+
+    .is-titled .wm-l {
+      transition: transform 380ms var(--fold) calc(var(--i) * 7ms);
+    }
+
+    .page-title {
+      transform: translateY(10px);
+      transition:
+        transform var(--dur) var(--ease),
+        opacity 100ms linear,
+        visibility 0s 100ms;
+    }
+
+    .is-titled .page-title {
+      transform: none;
+      transition:
+        transform 320ms var(--ease) 300ms,
+        opacity 200ms linear 300ms,
+        visibility 0s 300ms;
+    }
   }
 
   .right {
@@ -361,9 +464,18 @@ const isDirect = (group: NavGroup) => panelItems(group).length === 0;
       flex-wrap: wrap;
     }
 
-    .brand {
+    .brand-wrap {
       flex: 1 1 0;
-      max-width: max-content;
+      min-width: min-content;
+    }
+
+    .page-title {
+      font-size: 1.125rem;
+    }
+
+    .page-title > :global(span) {
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
     }
 
     .right {
@@ -383,7 +495,8 @@ const isDirect = (group: NavGroup) => panelItems(group).length === 0;
       gap: var(--s-2);
     }
 
-    .wordmark {
+    .wordmark,
+    .page-title {
       display: none;
     }
   }
@@ -876,9 +989,8 @@ const isDirect = (group: NavGroup) => panelItems(group).length === 0;
       gap: 2px;
       letter-spacing: 0.02em;
     }
-    .brand {
+    .brand-wrap {
       flex: 1 1 0;
-      min-width: 0;
     }
     .nav-desktop {
       min-width: 0;
@@ -896,7 +1008,8 @@ const isDirect = (group: NavGroup) => panelItems(group).length === 0;
     .nav-trigger {
       letter-spacing: 0;
     }
-    .wordmark {
+    .wordmark,
+    .page-title {
       display: none;
     }
   }
