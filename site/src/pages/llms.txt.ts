@@ -411,6 +411,7 @@ export const GET: APIRoute = async (context) => {
         '/about/methodology',
         'How sources are chosen and tagged, how dated claims are re-verified, how corrections and reviews work, and how releases are versioned with DOIs.',
       ),
+      described('/about/updates', 'Latest updates'),
       described('/about/changelog', 'Changelog'),
       described('/about/contributors', 'Contributors'),
       described(

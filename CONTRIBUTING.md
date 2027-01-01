@@ -122,6 +122,10 @@ fails if an entry breaks a rule of `certificationProblems`.
 
 - **Cite every factual claim.** Each factual statement carries a `[n]` marker with a matching row in
   `sources/SOURCES.md`, tagged `primary`, `secondary` or `reported`. No row, no claim.
+- **Date what a reader would notice.** A new page or tool, a law or date that changed, a corrected
+  fact: add one entry at the top of `site/src/data/updates.ts`, dated the day it is published. It
+  feeds the home, `/about/updates`, the RSS feed and the footer date. Dependency bumps, refactors and
+  tests need none.
 - **Keep the voice.** Practitioner-direct, per `STYLEGUIDE.md`. Its templates and section shapes are
   the house style. Read it before writing.
 - **Do not rename the discipline.** The canonical term is **"AI governance engineering"**. Do not

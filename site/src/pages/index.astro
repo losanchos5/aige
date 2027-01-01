@@ -7,6 +7,7 @@
  * closing band, in the editorial-restraint system (one 12-column grid, paper
  * ground, hairline rows, Monet paintings as the only decorative colour):
  *
+ *   Latest updates (no number): the three newest entries of data/updates.ts.
  *   01 The discipline: the definition, the governance loop as a paper panel
  *      on a painting mat, then the three questions as hairline rows.
  *   02 The stack: four real artefacts on one painting mat, the five layer
@@ -31,6 +32,7 @@ import CtaBand from '../components/CtaBand.astro';
 import GovernanceLoop from '../components/GovernanceLoop.astro';
 import BookParts from '../components/BookParts.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
+import LatestUpdates from '../components/LatestUpdates.astro';
 import WhatAppliesNow from '../components/WhatAppliesNow.astro';
 import HeroStrip from '../components/HeroStrip.astro';
 import OpenWork from '../components/OpenWork.astro';
@@ -353,6 +355,8 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
     {HERO_ART && <script is:inline async src="/hero-art.js"></script>}
   </section>
 
+  <LatestUpdates />
+
   <Section
     class="home-sec loop-sec"
     num="01"
@@ -673,6 +677,7 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
     </div>
     <p class="sec-foot" slot="foot">
       <a class="tlink" href="/rss.xml">RSS feed</a>
+      <a class="tlink" href="/about/updates">All updates</a>
       <a class="tlink" href="/about/changelog">Changelog</a>
       <a class="tlink" href="/contribute">Contribute</a>
     </p>
@@ -1073,10 +1078,6 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
   :global(.section.home-sec) {
     --sec-pad: clamp(72px, 9vw, 112px);
     padding-block: 0 var(--sec-pad);
-  }
-
-  :global(.hero--field + .section.home-sec) {
-    padding-top: var(--sec-pad);
   }
 
   /* The rule spans the content width, not the window: it replaces the

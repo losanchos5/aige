@@ -254,6 +254,9 @@ the next one is a `.split`: sub heading (Instrument Sans, `--fs-h3`), a short le
 columns 1 to 4, hairline rows in 5 to 12 (a 1px ink rule on top, `--line` between rows, a mono
 `.row-n` in the accent). Picture blocks and row blocks alternate; two picture blocks never touch.
 
+0. **Latest updates** (`LatestUpdates`, no number): the three newest entries of `data/updates.ts`
+   on the paper ground right under the hero, mono date and kind over the linked title, hairline on
+   top; stacked on a phone, three columns from 720px.
 1. **01 The discipline**: the definition as lede; the governance loop (`GovernanceLoop`) as an
    opaque paper panel on a painting mat (Charing Cross Bridge), lanes as columns split by
    hairlines, paper steps on a 1px border with a mono tag and a swatch, thin ink wires with mono

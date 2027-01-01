@@ -1,0 +1,138 @@
+---
+/**
+ * LatestUpdates: the newest entries of data/updates.ts as one still strip under
+ * the home hero: a small heading with the link to /about/updates, then the
+ * entries side by side (stacked on a phone), each with its date and kind in
+ * mono and its title linked to the page that changed. No script, no motion.
+ */
+import { UPDATE_KIND_LABEL, updateProblems, updates } from '../data/updates';
+import { formatDate } from '../lib/applies-now';
+
+interface Props {
+  count?: number;
+}
+
+const problems = updateProblems();
+if (problems.length > 0) {
+  throw new Error(`updates: ${problems.length} problem(s) in the list of updates:\n${problems.join('\n')}`);
+}
+const { count = 3 } = Astro.props;
+---
+
+<section class="latest" aria-labelledby="latest-title" data-latest-updates>
+  <div class="container latest-in">
+    <div class="latest-head">
+      <h2 class="label" id="latest-title">Latest updates</h2>
+      <a class="tlink" href="/about/updates">All updates</a>
+    </div>
+    <ol class="latest-list" role="list">
+      {
+        updates.slice(0, count).map((u) => (
+          <li>
+            <p class="latest-meta">
+              <time datetime={u.date}>{formatDate(u.date)}</time>
+              <span>{UPDATE_KIND_LABEL[u.kind]}</span>
+            </p>
+            <a class="latest-title" href={u.href}>
+              {u.title}
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .latest {
+    padding-block: var(--s-6);
+  }
+
+  .latest-in {
+    display: grid;
+    gap: var(--s-4) var(--s-6);
+  }
+
+  .latest-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s-2) var(--s-5);
+  }
+
+  .latest-head .label {
+    margin: 0;
+  }
+
+  .latest-list {
+    display: grid;
+    gap: var(--s-4) var(--s-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .latest-list li {
+    margin: 0;
+    padding-top: var(--s-3);
+    border-top: 1px solid var(--line);
+  }
+
+  @media (min-width: 720px) {
+    .latest-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* Wide: the heading takes the label columns (1 to 3 of 12), as in a section head. */
+  @media (min-width: 1100px) {
+    .latest-in {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--s-5);
+    }
+
+    .latest-head {
+      grid-column: 1 / 4;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding-top: var(--s-3);
+    }
+
+    .latest-list {
+      grid-column: 4 / -1;
+    }
+  }
+
+  .latest-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--s-3);
+    margin: 0 0 var(--s-1);
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: var(--track-label);
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .latest-meta time {
+    color: var(--accent);
+  }
+
+  .latest-title {
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 0.2em;
+  }
+
+  .latest-title:hover {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+  }
+</style>

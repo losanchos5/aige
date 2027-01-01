@@ -1,4 +1,5 @@
-// rss.xml: the site feed. It carries three kinds of items, newest first:
+// rss.xml: the site feed. It carries four kinds of items, newest first:
+//   - one per entry of data/updates.ts, linking to the page that changed;
 //   - one per released version in bok/CHANGELOG.md (`## [x.y] - date` headings),
 //     each linking to its anchor on the /about/changelog page;
 //   - one per Body of Knowledge chapter (data/chapters.ts), linking to the
@@ -21,6 +22,7 @@ import {
 import { frontierDocById } from '../data/frontier-crosswalk';
 import { formatDate } from '../lib/applies-now';
 import { site } from '../data/site';
+import { updates } from '../data/updates';
 import { readSource, slugify, stripInline } from '../lib/md-parse';
 import { gitDate } from '../lib/reading';
 
@@ -158,17 +160,33 @@ export const GET: APIRoute = (context) => {
       };
     });
 
-  const items = [...versionEntries, ...chapterEntries, ...frontierEntries]
+  // One item per site update, dated by the day it was published. Its guid is the
+  // entry's anchor on /about/updates: several entries may open the same page.
+  const updateEntries: FeedEntry[] = updates.map((u) => {
+    const date = new Date(u.date);
+    return {
+      date,
+      item: {
+        title: u.title,
+        link: u.href,
+        pubDate: date,
+        description: u.note,
+        customData: `<guid isPermaLink="false">${origin}/about/updates#${u.id}</guid>`,
+      },
+    };
+  });
+
+  const items = [...updateEntries, ...versionEntries, ...chapterEntries, ...frontierEntries]
     .sort((a, b) => b.date.getTime() - a.date.getTime())
     .map((entry) => entry.item);
 
   return rss({
-    // The feed carries both kinds of item, so it is named for the whole site,
+    // The feed carries every kind of item, so it is named for the whole site,
     // not for the changelog alone (the same wording as the <link rel="alternate">
     // in Base.astro).
     title: `${site.name} · chapters and releases`,
     description:
-      'The AI Governance Engineering Thesis & Body of Knowledge: new and updated chapters and each released version, newest first.',
+      'The AI Governance Engineering Thesis & Body of Knowledge: site updates, new and revised chapters and each released version, newest first.',
     site: context.site ?? site.url,
     // The site uses trailingSlash: 'never'; without this, rss appends a slash
     // after each link's #anchor (…#02--2026-09-10/) and the anchor stops

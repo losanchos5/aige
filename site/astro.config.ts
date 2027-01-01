@@ -67,6 +67,8 @@ const SOURCE_BY_PATH = new Map<string, readonly string[]>([
       'src/data/work.ts',
       'src/components/SurfaceCards.astro',
       'src/components/OpenWork.astro',
+      'src/data/updates.ts',
+      'src/components/LatestUpdates.astro',
     ],
   ],
   // Block orp-shell: /about adds the research interests, the open questions and
@@ -81,6 +83,7 @@ const SOURCE_BY_PATH = new Map<string, readonly string[]>([
       'src/data/work.ts',
     ],
   ],
+  ['/about/updates', ['src/pages/about/updates.astro', 'src/data/updates.ts']],
   ['/about/changelog', ['src/pages/about/changelog.astro', '../bok/CHANGELOG.md']],
   ['/about/contributors', ['src/pages/about/contributors.astro', '../bok/CONTRIBUTORS.md']],
   // Block b-nav-shell (navigation and site shell): the methodology page states

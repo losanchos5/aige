@@ -57,6 +57,9 @@ technical review.
   use. Fourteen controls derive from it: AIGE-CTL-AGENT-032 to 042 and AIGE-CTL-DEPLOY-016 to 018,
   each with a direct or partial IMDA cross-reference; the agent control profile tool selects the
   new ones.
+- `/about/updates`: what is new, updated or corrected on the site, in plain words and dated. The home
+  shows the three newest entries, the feed carries them all and every footer states when the site
+  last changed.
 
 ### Changed
 - Agent Runtime profile v0.2 (42 controls) and Deployment and Monitoring profile v0.2 (18
