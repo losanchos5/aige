@@ -7,6 +7,9 @@
 // Rows point at a page, never at an anchor (`href` has no `#`), so a page can
 // move its sections without breaking the list.
 
+import { agentRuntimeProfile } from './controls/agent-runtime';
+import { evaluationEnvironmentProfile } from './controls/evaluation-environment';
+
 // U+2014, built from its code point so this file itself stays free of it.
 const EM_DASH = String.fromCharCode(0x2014);
 
@@ -41,8 +44,8 @@ export const work: readonly WorkItem[] = [
     href: '/controls/evaluation-environment',
     status: 'draft',
     note: 'Nine draft control specifications for the environment a model or agent is evaluated in; open for technical review.',
-    version: '0.1',
-    updated: '2026-09-26',
+    version: evaluationEnvironmentProfile.version,
+    updated: evaluationEnvironmentProfile.updated,
   },
   {
     id: 'agent-runtime-profile',
@@ -50,8 +53,8 @@ export const work: readonly WorkItem[] = [
     href: '/controls/agent-runtime',
     status: 'draft',
     note: 'Forty-two reference controls derived from the agent controls of chapter 23; every control is a draft.',
-    version: '0.2',
-    updated: '2026-09-29',
+    version: agentRuntimeProfile.version,
+    updated: agentRuntimeProfile.updated,
   },
   {
     id: 'evaluation-environment-note',

@@ -354,10 +354,15 @@ export const nav: NavGroup[] = [
     painting: 'vernon-church-fog',
     label: 'About',
     description: 'Who writes this, how it is versioned and cited, how to contribute.',
-    hint: 'Who writes this, changelog, contribute',
+    hint: 'Who writes this, latest updates, contribute',
     overview: 'About the project',
     href: '/about',
     items: [
+      {
+        label: 'Latest updates',
+        href: '/about/updates',
+        description: 'What is new, updated or corrected on the site, newest first.',
+      },
       {
         label: 'Changelog',
         href: '/about/changelog',
@@ -396,7 +401,7 @@ export const nav: NavGroup[] = [
 // Downloadable feeds and machine-readable data. The datasets carry the Umami
 // `download` event; the RSS feed is a subscription, not a download.
 export const feeds: NavItem[] = [
-  { label: 'RSS (changelog)', href: '/rss.xml' },
+  { label: 'RSS (updates)', href: '/rss.xml' },
   { label: 'Glossary JSON', href: '/glossary.json', event: 'download' },
   { label: 'Crosswalk CSV', href: '/resources/crosswalk.csv', event: 'download' },
   { label: 'Crosswalk JSON', href: '/resources/crosswalk.json', event: 'download' },
