@@ -365,6 +365,9 @@ const isDirect = (group: NavGroup) => panelItems(group).length === 0;
     font-weight: 600;
     font-size: var(--wm-size);
     letter-spacing: -0.015em;
+    /* Exact advances: hinted ones round per letter and would put the folded E
+       about 2px off its constant. */
+    text-rendering: geometricPrecision;
     line-height: 1;
     white-space: nowrap;
   }
