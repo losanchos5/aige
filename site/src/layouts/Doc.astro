@@ -130,9 +130,9 @@ const t = translator(lang);
 // Open Graph locale: given, or the page language's (English pages keep Seo's default).
 const ogLocale = locale ?? (isLocale(lang) && lang !== 'en' ? LOCALE_INFO[lang].og : undefined);
 
-// The portrait under the rail, where a tall window leaves the rail bare.
-const railId = docArt(Astro.url.pathname, slug ? getChapterBySlug(slug)?.part : undefined).rail;
-const railArt = paintings[railId];
+// The rail's mat shows the same painting as the page head (ChapterHeader), so
+// the two read as one set; the head carries the credit.
+const railId = docArt(Astro.url.pathname, slug ? getChapterBySlug(slug)?.part : undefined).strip;
 
 const withSidebar = sidebar && !wide;
 const withToc = !wide && headings.some((h) => h.depth === 2 || h.depth === 3);
@@ -213,19 +213,18 @@ if (statsChapter) {
       {
         withSidebar && (
           <div id="doc-sidebar" class="doc-sidebar" data-pagefind-ignore>
-            <SidebarNav
-              activeSlug={activeSlug}
-              activeThesis={activeThesis}
-              lang={lang}
-              links={sidebarLinks}
-              thesisHref={thesisHref}
-              group={navGroup}
-            />
-            <div class="rail-art" data-nosnippet>
-              <span class="paint rail-paint">
-                <Painting id={railId} crop="menu" sizes="240px" />
-              </span>
-              <p class="credit">{railArt.artist}, {railArt.title}, {railArt.year}</p>
+            <div class="rail-mat">
+              <Painting id={railId} sizes="260px" class="rail-paint" />
+              <div class="rail-panel">
+                <SidebarNav
+                  activeSlug={activeSlug}
+                  activeThesis={activeThesis}
+                  lang={lang}
+                  links={sidebarLinks}
+                  thesisHref={thesisHref}
+                  group={navGroup}
+                />
+              </div>
             </div>
           </div>
         )
@@ -609,11 +608,55 @@ if (statsChapter) {
       z-index: auto;
       width: auto;
       max-height: calc(100dvh - var(--header-h));
-      padding: 28px 20px 48px 0;
+      padding: 32px 14px 24px 0;
       background: none;
+      border-right: 0;
+      overflow: visible;
       transform: none;
       visibility: visible;
       transition: none;
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
+    }
+
+    /* The rail is a mat, like the page head beside it: the painting shows as
+       an even edge round the paper panel that holds the links. The panel, not
+       the rail, scrolls when the links outgrow the window. */
+    .rail-mat {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex: 0 1 auto;
+      min-height: 0;
+      overflow: hidden;
+      padding: 8px;
+      border-radius: var(--r-blk);
+      background: var(--line);
+    }
+
+    .rail-mat > :global(.rail-paint) {
+      display: block;
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      object-fit: cover;
+      filter: brightness(calc(1 - var(--veil) * 0.5));
+    }
+
+    .rail-panel {
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 12px 8px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-ctl);
+      background: var(--panel);
     }
 
     .doc-scrim {
@@ -621,48 +664,15 @@ if (statsChapter) {
     }
 
     [data-mode='chapter'] .doc-layout {
-      grid-template-columns: 260px minmax(0, 44rem);
+      grid-template-columns: 274px minmax(0, 44rem);
       justify-content: center;
     }
   }
 
-  /* A portrait painting under the rail's links. Only where the window is tall
-     enough to leave paper there (a phone in desktop layout, a tall monitor); it
-     takes the height the links leave, up to 360px, so the rail never scrolls
-     because of it. */
-  .rail-art {
-    display: none;
-  }
-
-  @media (min-width: 840px) and (min-height: 1180px) {
-    .doc-sidebar {
-      display: flex;
-      flex-direction: column;
-      box-sizing: border-box;
-    }
-
-    .doc-sidebar > :global(:first-child) {
-      flex: none;
-    }
-
-    .rail-art {
-      display: flex;
-      flex: 0 1 410px;
-      flex-direction: column;
-      min-height: 0;
-      margin-top: var(--s-6);
-      overflow: hidden;
-    }
-
-    .rail-paint {
-      flex: 0 1 360px;
-      width: 240px;
-      min-height: 0;
-      max-width: 100%;
-    }
-
-    .rail-art .credit {
-      flex: none;
+  /* Under 840px the rail is a drawer on plain paper: no painting. */
+  @media (max-width: 839px) {
+    .rail-mat > :global(.rail-paint) {
+      display: none;
     }
   }
 

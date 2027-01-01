@@ -220,8 +220,10 @@ needs no pause control; it also pauses while a step is active, and is absent und
   2027-01-01 the same vocabulary covers every template: `PageHero` takes `painting` on the `res`
   variant too (a thinner mat, the breadcrumb inside the panel); `MatPanel` puts one `.well`-wide
   list on a mat with the painting showing on the right (one or two per page); `ChapterHeader`
-  opens every Doc page with a painting strip picked by `lib/doc-art.ts` (per book part or site
-  section; dropped below 640px) and the Doc rail carries a sticky portrait on tall windows;
+  sets the head of every Doc page (position, title, byline, meta) on a mat of the painting picked
+  by `lib/doc-art.ts` (per book part or site section; plain paper below 640px) and from 840px the
+  Doc rail's links sit on a mat of the same painting, so a reading page shows one painting, not
+  several; the Thesis opens each section on a 56px band of a different painting;
   `components/reference/PaintingStrip` and `PaintingSide` give long reference pages a wide strip
   between groups and a sticky right-hand column from 900px (`lib/painting-strips.ts` rotates the
   paintings); every `CtaBand` passes an `art` painting different from its page's hero; the footer

@@ -81,6 +81,57 @@ const jsonLd = [
 </Doc>
 
 <style>
+  /* Each section of the Thesis opens on a band of a painting in place of the
+     hairline, a different painting per section. Veiled in dark like .mat. The
+     footer colophon credits the paintings. */
+  :global(.prose) > :global(h2:not([class])) {
+    position: relative;
+    padding-top: calc(56px + 1.75rem);
+    border-top: 0;
+    --band-img: url('/paintings/monet-water-lilies-1906-1280.webp');
+    --band-pos: 50% 40%;
+  }
+
+  :global(.prose) > :global(h2:not([class]))::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 56px;
+    border-radius: var(--r-blk);
+    background:
+      linear-gradient(
+        color-mix(in srgb, var(--band) calc(var(--veil) * 100%), transparent),
+        color-mix(in srgb, var(--band) calc(var(--veil) * 100%), transparent)
+      ),
+      var(--band-img) var(--band-pos) / cover var(--line);
+  }
+
+  :global(.prose) > :global(h2:not([class]):nth-of-type(5n + 2)) {
+    --band-img: url('/paintings/monet-poppy-field-giverny-1891-1280.webp');
+    --band-pos: 50% 62%;
+  }
+
+  :global(.prose) > :global(h2:not([class]):nth-of-type(5n + 3)) {
+    --band-img: url('/paintings/monet-stacks-of-wheat-end-of-summer-1891-1280.webp');
+    --band-pos: 50% 55%;
+  }
+
+  :global(.prose) > :global(h2:not([class]):nth-of-type(5n + 4)) {
+    --band-img: url('/paintings/monet-water-lily-pond-1900-1280.webp');
+    --band-pos: 50% 70%;
+  }
+
+  :global(.prose) > :global(h2:not([class]):nth-of-type(5n + 5)) {
+    --band-img: url('/paintings/monet-beach-sainte-adresse-1867-1280.webp');
+    --band-pos: 50% 35%;
+  }
+
+  @media print {
+    :global(.prose) > :global(h2:not([class]))::after {
+      display: none;
+    }
+  }
+
   .lang-switch {
     margin-bottom: var(--s-4);
     font-family: var(--font-mono);
