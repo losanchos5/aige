@@ -1,8 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="AI Governance Engineer">
   <rect x="0" y="0" width="32" height="32" rx="7" fill="#15171C"/>
-  <rect x="6" y="6.5"  width="20" height="3" rx="1.5" fill="#CBD8F0"/>
-  <rect x="6" y="11"   width="20" height="3" rx="1.5" fill="#CFDCD3"/>
-  <rect x="6" y="15.5" width="20" height="3" rx="1.5" fill="#EDD4D8"/>
-  <rect x="6" y="20"   width="20" height="3" rx="1.5" fill="#F1DAB4"/>
-  <rect x="6" y="24.5" width="20" height="3" rx="1.5" fill="#D1E4BC"/>
+  <g transform="translate(4.8 6.2) scale(0.8)">
+    <path fill="#CBD8F0" d="M10 0L18 0L19.62 3.8L8.38 3.8Z"/>
+    <path fill="#CFDCD3" d="M7.91 4.9L20.09 4.9L21.72 8.7L14.46 8.7L14 7.6L13.54 8.7L6.28 8.7Z"/>
+    <path fill="#EDD4D8" d="M5.81 9.8L13.08 9.8L11.49 13.6L4.19 13.6ZM22.19 9.8L14.92 9.8L16.51 13.6L23.81 13.6Z"/>
+    <path fill="#F1DAB4" d="M3.72 14.7L11.03 14.7L9.45 18.5L2.09 18.5ZM24.28 14.7L16.97 14.7L18.55 18.5L25.91 18.5Z"/>
+    <path fill="#D1E4BC" d="M1.62 19.6L8.99 19.6L7.4 23.4L0 23.4ZM26.38 19.6L19.01 19.6L20.6 23.4L28 23.4Z"/>
+  </g>
 </svg>

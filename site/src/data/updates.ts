@@ -34,6 +34,14 @@ export const UPDATE_KIND_LABEL: Readonly<Record<UpdateKind, string>> = {
 
 export const updates: readonly Update[] = [
   {
+    id: 'new-mark-folding-header-2027-01',
+    date: '2027-01-01',
+    kind: 'updated',
+    title: 'A new mark, and a header that tells you where you are',
+    note: 'The five layers of the stack now form the A of AI Governance Engineer. As you scroll, the name shortens to AIGE and the title of the page takes its place.',
+    href: '/stack',
+  },
+  {
     id: 'us-state-laws-in-force-2027',
     date: '2027-01-01',
     kind: 'updated',

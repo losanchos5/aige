@@ -1,7 +1,7 @@
 // og.ts: build-time Open Graph image template. Renders a 1200x630 card with
 // satori (HTML/CSS -> SVG) and @resvg/resvg-js (SVG -> PNG). Flat and matte to
-// match the brand: warm off-white ground, ink text, the five-bar register mark
-// in the layer pastels, a mono kicker and a display title. No gradients.
+// match the brand: warm off-white ground, ink text, the five-bar A mark
+// in the layer inks, a mono kicker and a display title. No gradients.
 //
 // Fonts must be TTF/OTF/WOFF (satori cannot read WOFF2), so we read the static
 // weights shipped by the non-variable @fontsource packages (devDependencies).
@@ -9,6 +9,7 @@ import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { MARK_HEIGHT, MARK_WIDTH, markPaths } from './mark';
 import { site } from '../data/site';
 
 // Fonts are read from node_modules at build time. `astro build`/`astro dev`
@@ -44,8 +45,7 @@ const FONTS = [
 const GROUND = '#F6F4EE';
 const INK = '#15171C';
 const MUTED = '#6B7079';
-const LAYERS = ['#CBD8F0', '#CFDCD3', '#EDD4D8', '#F1DAB4', '#D1E4BC'];
-const OUTLINE = 'rgba(21, 23, 28, 0.24)'; // ink at 24%, as the mark's hairline
+const LAYER_INKS = ['#1F3A63', '#25463F', '#5C2B3B', '#5A3D15', '#2E4A22'];
 
 // Minimal hyperscript for satori's element tree (no JSX in a .ts endpoint).
 type Node = { type: string; props: Record<string, unknown> };
@@ -56,22 +56,12 @@ function h(type: string, props: Record<string, unknown>, ...children: unknown[])
   };
 }
 
-/** The five-bar register mark: pastel layers with a 1px ink hairline. */
+/** The brand mark (src/lib/mark.ts) in the light theme's layer inks. */
 function registerMark(): Node {
   return h(
-    'div',
-    { style: { display: 'flex', flexDirection: 'column', gap: '7px' } },
-    ...LAYERS.map((color) =>
-      h('div', {
-        style: {
-          width: '112px',
-          height: '14px',
-          borderRadius: '4px',
-          background: color,
-          border: `1px solid ${OUTLINE}`,
-        },
-      }),
-    ),
+    'svg',
+    { width: 118, height: 98.6, viewBox: `0 0 ${MARK_WIDTH} ${MARK_HEIGHT}` },
+    ...markPaths.map((d, i) => h('path', { d, fill: LAYER_INKS[i] })),
   );
 }
 

@@ -93,16 +93,17 @@
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
-  // The collapsing brand (Header.astro): while the page's h1 is out of sight
-  // above, the bar shows its text in place of the site name. The home keeps the
-  // name: its h1 is a slogan, not a page title.
+  // The folding brand (Header.astro): while the page's h1 is out of sight above,
+  // the name folds to AIGE and the bar shows the h1's text beside it. The home
+  // keeps the name: its h1 is a slogan, not a page title.
   function initBrand() {
     var header = document.querySelector('.site-header:not([data-overlay])');
     var slot = header && header.querySelector('[data-page-title]');
     var h1 = document.querySelector('main h1');
     if (!slot || !h1 || !('IntersectionObserver' in window)) return;
     var text = document.createElement('span');
-    text.textContent = h1.textContent.trim().replace(/\s+/g, ' ');
+    // Drawn by CSS (content: attr), so the page does not hold its h1 twice.
+    text.dataset.text = h1.textContent.trim().replace(/\s+/g, ' ');
     slot.appendChild(text);
     new IntersectionObserver(
       function (entries) {
