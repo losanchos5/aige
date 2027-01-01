@@ -34,6 +34,14 @@ export const UPDATE_KIND_LABEL: Readonly<Record<UpdateKind, string>> = {
 
 export const updates: readonly Update[] = [
   {
+    id: 'monet-mats-2027-01',
+    date: '2027-01-01',
+    kind: 'updated',
+    title: 'More Monet: paintings behind page titles, lists and diagrams',
+    note: 'The main pages now open on a painting, the lists on the home sit on one, and every diagram and chart has a painted frame.',
+    href: '/stack',
+  },
+  {
     id: 'new-mark-folding-header-2027-01',
     date: '2027-01-01',
     kind: 'updated',

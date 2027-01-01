@@ -13,6 +13,8 @@
  * scoped styles, no script.
  */
 import Section from './Section.astro';
+import Painting from './Painting.astro';
+import { paintings, type PaintingId } from '../data/paintings';
 import {
   inForce,
   nextDates,
@@ -28,9 +30,12 @@ interface Props {
   /** Section number for the mono label (e.g. "04"). */
   num?: string;
   class?: string;
+  /** A tall painting in the label columns beside the rows (wide screens). */
+  painting?: PaintingId;
 }
 
-const { today = isoToday(), num, class: className } = Astro.props;
+const { today = isoToday(), num, class: className, painting } = Astro.props;
+const side = painting ? paintings[painting] : undefined;
 const now = clauseLinks(inForce(today));
 const dates = nextDates(today, 3).map((d) => ({
   ...d,
@@ -49,6 +54,8 @@ const art = (n: number) => (n === 1 ? 'Art.' : 'Arts.');
   title="What applies now."
   lede="The EU AI Act, read from the obligation register: what already applies, and the next three dates with what each one switches on."
 >
+  <div class="with-side">
+    {side && <span class="paint side-paint"><Painting id={painting!} sizes="260px" /></span>}
   <div class="sec-body">
     <ol class="ann">
       <li class="ann-row">
@@ -92,6 +99,8 @@ const art = (n: number) => (n === 1 ? 'Art.' : 'Arts.');
       not a claim of conformity.
     </p>
   </div>
+  </div>
+  {side && <p class="credit side-credit">{side.artist}, {side.title}, {side.year}</p>}
 
   <p class="sec-foot" slot="foot">
     <a class="tlink" href="/obligations">The obligation register</a>

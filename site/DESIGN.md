@@ -15,7 +15,9 @@ invent colors, fonts or components beyond what is documented here.
 All values are copied verbatim from `site/src/styles/tokens.css`. Light values are the `:root`
 block; dark values are `:root[data-theme='dark']` (identical to the `prefers-color-scheme: dark`
 block). The system is editorial restraint (2026-11-15): one paper ground, ink, one accent, hairlines.
-The Monet paintings are the only decorative colour; no UI surface is filled with a hue.
+The Monet paintings are the only decorative colour; no UI surface is filled with a hue. Since
+2027-01-01 (Jorge's call: the paper alone read as empty) the paintings go wherever a block would
+otherwise be bare paper: page heads, the home's lists and every figure frame.
 
 | Token | Light | Dark |
 |---|---|---|
@@ -203,7 +205,14 @@ needs no pause control; it also pauses while a step is active, and is absent und
   hairline with 32px above and below; h2 carries a hairline and a mono counter; inline code sits on
   `--accent-soft`.
 - **Paintings** (public-domain Monet, `data/paintings.ts`, always through `<Painting>`): the only
-  source of decorative colour. A paper panel floating over a painting (`.mat`), painting-topped
+  source of decorative colour. The landing head on a mat (`PageHero` prop `painting`: /stack, /map,
+  /for, /agents, /path, /controls and /role, one painting each, the head an opaque paper panel and
+  the credit under it; the hero has no `min-height`). The home's split blocks on a mat
+  (`.split--mat`: head and rows are two paper panels). A tall painting in the label columns beside a
+  `.sec-body` list (`.with-side` + `.paint.side-paint`, from 900px). Figure mats (`effects.css`):
+  every diagram, infographic and chart canvas shows a painting in a transparent border, with the
+  paper kept in the padding box; posters, maps and a diagram's enlarged copy keep the plain frame,
+  and these mats are credited by the footer colophon only. A paper panel floating over a painting (`.mat`), painting-topped
   cards and boxed images (`.paint`), a strip over the BoK index, the closing band veiled with
   `--band` (CtaBand's `art` slot, a flat 74% veil). Both frames live in `effects.css`: the image
   covers the box at `scale(1.06)` so no scanned frame edge shows, and a `::after` veil of `--band`
@@ -263,8 +272,8 @@ needs no pause control; it also pauses while a step is active, and is absent und
 `<Section class="home-sec">` with the same padding below it, opened by a content-width 1px rule and
 the numbered mono label (Marketing's full-bleed rule is off on these). After any full-width block
 the next one is a `.split`: sub heading (Instrument Sans, `--fs-h3`), a short lede and `.tlink`s in
-columns 1 to 4, hairline rows in 5 to 12 (a 1px ink rule on top, `--line` between rows, a mono
-`.row-n` in the accent). Picture blocks and row blocks alternate; two picture blocks never touch.
+columns 1 to 4, hairline rows in 5 to 12 (`--line` between rows, a mono `.row-n` in the accent),
+each of the two a paper panel on the split's own painting mat, with the credit under it.
 
 0. **Latest updates** (`LatestUpdates`, no number): the three newest entries of `data/updates.ts`
    on the paper ground right under the hero, mono date and kind over the linked title, hairline on

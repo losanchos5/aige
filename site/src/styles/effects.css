@@ -171,6 +171,31 @@
   }
 }
 
+/* A tall painting in the label columns (1 to 3 of 12) beside a .sec-body
+   list, so the left of a long list is not bare paper. From 900px only: below
+   it the body takes the full width and the painting is dropped. */
+.with-side {
+  position: relative;
+}
+
+.paint.side-paint,
+.side-credit {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .paint.side-paint {
+    position: absolute;
+    inset: 0 auto 0 0;
+    display: block;
+    width: calc((100% + var(--col-gap)) * 3 / 12 - var(--col-gap));
+  }
+
+  .side-credit {
+    display: block;
+  }
+}
+
 /* A row of mono text links under a section. */
 .sec-foot {
   display: flex;
@@ -443,6 +468,70 @@
   z-index: -1;
   pointer-events: none;
   background: color-mix(in srgb, var(--band) calc(var(--veil) * 100%), transparent);
+}
+
+/* Figure mats: every framed figure (archify diagrams, infographics, charts)
+   sits on a painting, as the home's governance loop does. No extra markup:
+   the canvas keeps its opaque paper inside the padding box and the painting
+   fills a transparent border, veiled in dark like .mat. The border and the
+   padding add up to the plain frame's 21px (1px line + 20px), so a drawing
+   keeps the width its text was sized for. Wide frames only: from 720px, and
+   for a chart from a 480px container, where the plain frame already pads
+   20px. Two paintings whose scans carry no frame edge (a background cannot be
+   scaled past one as .mat > img is); the footer colophon credits them.
+   Posters and maps, which scroll sideways, and a diagram's enlarged copy keep
+   the plain frame. */
+@media (min-width: 720px) {
+  figure.diagram:not(.diagram--bare) > .diagram-canvas,
+  figure.figure--infographic:not(.figure--poster) > .figure-canvas {
+    --mat-veil: color-mix(in srgb, var(--band) calc(var(--veil) * 100%), transparent);
+    padding: 8px;
+    border: 13px solid transparent;
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  figure.figure--infographic:not(.figure--poster) > .figure-canvas {
+    background:
+      linear-gradient(var(--panel), var(--panel)) padding-box,
+      linear-gradient(var(--mat-veil), var(--mat-veil)) border-box,
+      url('/paintings/monet-pourville-misty-morning-1882-1200.webp') center / cover border-box var(--line);
+  }
+
+  /* The diagram keeps its scroll shadows (diagrams.css), now inside the mat. */
+  figure.diagram:not(.diagram--bare) > .diagram-canvas {
+    background:
+      linear-gradient(to right, var(--panel) 30%, transparent) left center / 40px 100% local no-repeat padding-box,
+      linear-gradient(to left, var(--panel) 30%, transparent) right center / 40px 100% local no-repeat padding-box,
+      radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--ink) 22%, transparent), transparent) left center / 12px 100% scroll no-repeat padding-box,
+      radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--ink) 22%, transparent), transparent) right center / 12px 100% scroll no-repeat padding-box,
+      linear-gradient(var(--panel), var(--panel)) padding-box,
+      linear-gradient(var(--mat-veil), var(--mat-veil)) border-box,
+      url('/paintings/monet-charing-cross-bridge-1899-1200.webp') center / cover border-box var(--line);
+  }
+}
+
+@container (min-width: 480px) {
+  figure.chart-fig > .chart-canvas {
+    --mat-veil: color-mix(in srgb, var(--band) calc(var(--veil) * 100%), transparent);
+    padding: 8px;
+    border: 13px solid transparent;
+    box-shadow: inset 0 0 0 1px var(--line);
+    background:
+      linear-gradient(var(--panel), var(--panel)) padding-box,
+      linear-gradient(var(--mat-veil), var(--mat-veil)) border-box,
+      url('/paintings/monet-charing-cross-bridge-1899-1200.webp') right bottom / cover border-box var(--line);
+  }
+}
+
+@media print, (forced-colors: active) {
+  figure.diagram:not(.diagram--bare) > .diagram-canvas,
+  figure.figure--infographic:not(.figure--poster) > .figure-canvas,
+  figure.chart-fig > .chart-canvas {
+    padding: 20px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    box-shadow: none;
+  }
 }
 
 /* The mono credit beside every painting: title and year. */

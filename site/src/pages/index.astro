@@ -384,7 +384,8 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
       </GovernanceLoop>
     </div>
 
-    <div class="split">
+    <div class="split split--mat mat">
+      <Painting id="pourville-cliff-morning" sizes={SIZES_WIDE} />
       <div class="split-head">
         <h3 class="subhead">Three questions define the discipline.</h3>
         <p class="subhead-lede">
@@ -412,6 +413,7 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
         }
       </ol>
     </div>
+    <p class="credit">Mat: {credit('pourville-cliff-morning')}</p>
   </Section>
 
   <Section
@@ -494,7 +496,8 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
       <p class="credit">Mat: {credit('pourville-misty-morning')}</p>
     </div>
 
-    <div class="split">
+    <div class="split split--mat mat">
+      <Painting id="vernon-church-fog" sizes={SIZES_WIDE} />
       <div class="split-head">
         <h3 class="subhead">Build order.</h3>
         <p class="subhead-lede">
@@ -523,8 +526,10 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
         }
       </ol>
     </div>
+    <p class="credit">Mat: {credit('vernon-church-fog')}</p>
 
-    <div class="split" id="where-it-operates">
+    <div class="split split--mat mat" id="where-it-operates">
+      <Painting id="antibes-morning" sizes={SIZES_WIDE} />
       <div class="split-head">
         <h3 class="subhead">Where AI Governance Engineering operates.</h3>
         <p class="subhead-lede">
@@ -560,6 +565,7 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
         }
       </ol>
     </div>
+    <p class="credit">Mat: {credit('antibes-morning')}</p>
   </Section>
 
   <Section
@@ -575,7 +581,11 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
       </span>
       <figcaption class="credit">{credit('ice-floes')}</figcaption>
     </figure>
-    <BookParts class="sec-body" />
+    <div class="with-side">
+      <span class="paint side-paint"><Painting id="vetheuil-fog" sizes="260px" /></span>
+      <BookParts class="sec-body" />
+    </div>
+    <p class="credit side-credit">{credit('vetheuil-fog')}</p>
     <p class="sec-foot"><a class="tlink" href="/bok">Browse the chapters by part</a></p>
   </Section>
 
@@ -609,7 +619,7 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
     </div>
   </Section>
 
-  <WhatAppliesNow num="04" class="home-sec" />
+  <WhatAppliesNow num="04" class="home-sec" painting="morning-seine-giverny" />
 
   <Section
     class="home-sec res-sec"
@@ -636,7 +646,8 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
       }
     </ul>
 
-    <div class="split">
+    <div class="split split--mat mat">
+      <Painting id="ice-floes" sizes={SIZES_WIDE} />
       <div class="split-head">
         <h3 class="subhead">{moreRefsTitle}</h3>
         <p class="subhead-lede">Crosswalks, the map, schemas, harms, deadlines and the open research notes.</p>
@@ -657,6 +668,7 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
         }
       </ul>
     </div>
+    <p class="credit">Mat: {credit('ice-floes')}</p>
   </Section>
 
   <Section
@@ -666,7 +678,8 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
     title="Follow the changes."
     lede="Every chapter shows the date it last changed, and every release is written up in the changelog. Get an email when a chapter changes, or follow the feed."
   >
-    <div class="split">
+    <div class="split split--mat mat">
+      <Painting id="charing-cross-bridge" sizes={SIZES_WIDE} />
       <div class="split-head">
         <NewsletterForm location="home" />
       </div>
@@ -675,6 +688,7 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
         <OpenWork />
       </div>
     </div>
+    <p class="credit">Mat: {credit('charing-cross-bridge')}</p>
     <p class="sec-foot" slot="foot">
       <a class="tlink" href="/rss.xml">RSS feed</a>
       <a class="tlink" href="/about/updates">All updates</a>
@@ -1169,8 +1183,44 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
     min-width: 0;
   }
 
-  .split + .split {
+  .split + .split,
+  .split + .credit + .split {
     margin-top: 80px;
+  }
+
+  /* A split on a painting mat: the head and the rows are two opaque paper
+     panels, the painting shows between and around them. */
+  .split--mat {
+    align-items: start;
+    gap: var(--s-4);
+    padding: clamp(10px, 3vw - 8px, 22px);
+  }
+
+  .split--mat > .split-head,
+  .split--mat > .split-body {
+    margin-top: 0;
+    padding: 6px 22px 22px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-blk);
+    background: var(--panel);
+  }
+
+  .split--mat > .split-body {
+    padding-block: 2px;
+    border-top-color: var(--line);
+  }
+
+  .split--mat > .split-body > :last-child,
+  .split--mat .res-list > li:last-child a,
+  .split--mat :global(.work-list > li:last-child) {
+    border-bottom: 0;
+  }
+
+  @media (max-width: 719px) {
+    .split--mat > .split-head,
+    .split--mat > .split-body {
+      padding-inline: 16px;
+    }
   }
 
   @media (max-width: 899px) {

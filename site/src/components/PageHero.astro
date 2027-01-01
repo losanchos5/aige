@@ -8,15 +8,18 @@
  * mesh layer and no `100vw`, so no horizontal scroll (layout.spec guards this).
  *
  * Two variants that read differently at a glance:
- * - `page` (landing): a display-size title on a tall ~40vh band, with no
- *   eyebrow above it; `related` adds a small line under the lede linking the
- *   related chapter.
+ * - `page` (landing): a display-size title with no eyebrow above it; `related`
+ *   adds a small line under the lede linking the related chapter. With
+ *   `painting` the head is an opaque paper panel on a painting mat (the frame
+ *   of the home's governance loop), with the painting's credit under it.
  * - `res` (reference): an H1-scale title on a tight band, with a Breadcrumb
  *   (`crumbs`) above the title.
  * There is no kicker and no dot texture (audit SL-04, SL-18). The `lede` and
  * `note` slots take copy that carries inline markup.
  */
 import Breadcrumb from './Breadcrumb.astro';
+import Painting from './Painting.astro';
+import { paintings, type PaintingId } from '../data/paintings';
 import type { Crumb } from '../lib/breadcrumbs';
 
 interface Props {
@@ -31,6 +34,8 @@ interface Props {
   /** No effect: the hero has no mesh any more. Kept so existing callers compile. */
   mesh?: boolean;
   variant?: 'page' | 'res';
+  /** Landing only: the painting behind the head panel. */
+  painting?: PaintingId;
   /** Page language, for the breadcrumb landmark's name. */
   lang?: string;
   /** Search weight of the title (Pagefind default 7): raises a landing that a
@@ -38,15 +43,18 @@ interface Props {
   weight?: number;
 }
 
-const { title, lede, crumbs, related, variant = 'page', lang = 'en', weight } = Astro.props;
+const { title, lede, crumbs, related, variant = 'page', painting, lang = 'en', weight } = Astro.props;
 
 const landing = variant === 'page';
+const mat = landing && painting ? paintings[painting] : undefined;
 ---
 
 <section
-  class:list={['hero', 'section', 'hero--page', landing ? 'hero--landing' : 'hero--res']}
+  class:list={['hero', 'section', 'hero--page', landing ? 'hero--landing' : 'hero--res', mat && 'hero--mat']}
 >
   <div class="container">
+    <div class:list={[mat && 'mat hero-mat']}>
+    {mat && <Painting id={painting!} sizes="(min-width: 1200px) 1136px, 100vw" eager />}
     <header class="hero-head hero-in">
       {
         crumbs && (
@@ -73,6 +81,8 @@ const landing = variant === 'page';
         )
       }
     </header>
+    </div>
+    {mat && <p class="credit">Mat: {mat.artist}, {mat.title}, {mat.year}</p>}
   </div>
 </section>
 
@@ -82,8 +92,33 @@ const landing = variant === 'page';
      instead of being cut at its edge (WCAG 1.4.4). */
   .hero--page {
     position: relative;
-    min-height: 40vh;
     border-bottom: 1px solid var(--line);
+  }
+
+  /* Landing on a painting mat: the painting shows on all four sides of an
+     opaque paper panel, wider on the right, where the head ends short of the
+     container. The band closes on the credit, with no hairline under it. */
+  .hero--mat {
+    padding-block: var(--s-7) var(--s-5);
+    border-bottom: 0;
+  }
+
+  .hero-mat {
+    padding: clamp(12px, 5vw - 8px, 44px);
+  }
+
+  .hero-mat .hero-head {
+    max-width: min(100%, 44rem);
+    padding: clamp(20px, 4vw, 44px);
+    border: 1px solid var(--line);
+    border-radius: var(--r-blk);
+    background: var(--panel);
+  }
+
+  @media (max-width: 719px) {
+    .hero--mat {
+      padding-block: var(--s-5) var(--s-4);
+    }
   }
 
   .hero--page > .container {
