@@ -204,7 +204,7 @@ needs no pause control; it also pauses while a step is active, and is absent und
 - **Reading rhythm** (`prose.css`): callouts and top-level tables are `--panel` surfaces on a 1px
   hairline with 32px above and below; h2 carries a hairline and a mono counter; inline code sits on
   `--accent-soft`.
-- **Paintings** (public-domain Monet, `data/paintings.ts`, always through `<Painting>`): the only
+- **Paintings** (public-domain Monet, `data/paintings.ts`, 19 of them since 2027-01-01, always through `<Painting>`): the only
   source of decorative colour. The landing head on a mat (`PageHero` prop `painting`: /stack, /map,
   /for, /agents, /path, /controls and /role, one painting each, the head an opaque paper panel and
   the credit under it; the hero has no `min-height`). The home's split blocks on a mat

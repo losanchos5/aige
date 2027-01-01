@@ -11,7 +11,7 @@
 // file stays small. The output is committed; this is a manual step, not part
 // of the build:
 //
-//   node scripts/paintings-build.mjs [cache-dir]
+//   node scripts/paintings-build.mjs [cache-dir] [--only=slug,slug]
 //
 // It prints, per file, the intrinsic size and bytes, and per painting the
 // dominant colour used as the placeholder background in src/data/paintings.ts.
@@ -24,7 +24,10 @@ import sharp from 'sharp';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SITE = resolve(HERE, '..');
 const OUT = resolve(SITE, 'public', 'paintings');
-const CACHE = resolve(process.argv[2] ?? join(tmpdir(), 'aige-paintings-src'));
+const ARGS = process.argv.slice(2);
+const CACHE = resolve(ARGS.find((a) => !a.startsWith('--')) ?? join(tmpdir(), 'aige-paintings-src'));
+// --only=slug,slug builds just those paintings (no download of the others).
+const ONLY = ARGS.find((a) => a.startsWith('--only='))?.slice(7).split(',');
 const UA = 'aige-site-paintings/1.0 (https://aigovernanceengineer.com; asset build script)';
 const UPLOAD = 'https://upload.wikimedia.org/wikipedia/commons/';
 
@@ -46,6 +49,20 @@ const PAINTINGS = [
   { slug: 'vetheuil-fog-1879', src: '9/9b/Monet%2C_Claude_-_Vetheuil_in_the_Fog.jpg', widths: HALF, soften: 0.7 },
   { slug: 'vernon-church-fog-1894', src: '8/8b/Monet_-_Kirche_von_Vernon_im_Nebel_-_1894.jpg', widths: HALF },
   { slug: 'antibes-morning-1888', src: 'b/b4/Morning_at_Antibes_%28Claude_Monet%2C_1888%29.jpg', widths: HALF },
+  // Added 2027-01-01 so that page heads, strips and figure frames stop repeating
+  // the first nine: Art Institute of Chicago and Google Art Project scans. The
+  // cache held Commons' own 1280px or 1920px rendition of each (Commons throttles
+  // full-size downloads), named as the original: enough for the HALF widths.
+  { slug: 'stacks-of-wheat-end-of-summer-1891', src: '6/68/Claude_Monet_-_Stacks_of_Wheat_%28End_of_Summer%29_-_1985.1103_-_Art_Institute_of_Chicago.jpg', widths: HALF, soften: 1 },
+  { slug: 'stack-of-wheat-snow-effect-1890', src: '4/46/Claude_Monet_-_Stack_of_Wheat_%28Snow_Effect%2C_Overcast_Day%29_-_1933.1155_-_Art_Institute_of_Chicago.jpg', widths: HALF, soften: 1 },
+  { slug: 'water-lilies-1906', src: '6/65/Claude_Monet_-_Water_Lilies_-_1933.1157_-_Art_Institute_of_Chicago.jpg', widths: HALF, soften: 1 },
+  { slug: 'water-lily-pond-1900', src: '0/03/Claude_Monet_-_Water_Lily_Pond_-_1933.441_-_Art_Institute_of_Chicago.jpg', widths: HALF, soften: 1 },
+  { slug: 'poppy-field-giverny-1891', src: '7/76/Claude_Monet_-_Poppy_Field_%28Giverny%29_-_1922.4465_-_Art_Institute_of_Chicago.jpg', widths: HALF, soften: 1 },
+  { slug: 'beach-sainte-adresse-1867', src: 'a/a3/Claude_Monet_-_The_Beach_at_Sainte-Adresse_-_1933.439_-_Art_Institute_of_Chicago.jpg', widths: HALF, soften: 1 },
+  { slug: 'magpie-1869', src: '7/78/Claude_Monet_-_The_Magpie_-_Google_Art_Project.jpg', widths: HALF },
+  { slug: 'houses-of-parliament-sunlight-1903', src: '6/6e/Claude_Monet_-_Houses_of_Parliament%2C_Sunlight_Effect_%28Le_Parlement%2C_effet_de_soleil%29_-_Google_Art_Project.jpg', widths: HALF },
+  { slug: 'departure-of-the-boats-etretat-1885', src: '5/58/Claude_Monet_-_The_Departure_of_the_Boats%2C_%C3%89tretat_-_1922.428_-_Art_Institute_of_Chicago.jpg', widths: HALF, soften: 1 },
+  { slug: 'rouen-cathedral-sunlight-1894', src: 'd/d2/Claude_Monet_-_Rouen_Cathedral%2C_West_Fa%C3%A7ade%2C_Sunlight_-_Google_Art_Project.jpg', widths: HALF, soften: 1 },
   {
     slug: 'morning-seine-giverny-1897',
     src: '2/2f/Morning_on_the_Seine_near_Giverny_MET_DT1903.jpg',
@@ -130,6 +147,7 @@ if (process.argv.includes('--menu')) {
 
 mkdirSync(OUT, { recursive: true });
 for (const p of PAINTINGS) {
+  if (ONLY && !ONLY.includes(p.slug)) continue;
   const file = await original(p.src);
   const base = sharp(file);
   const { width: W, height: H } = await base.metadata();

@@ -16,19 +16,19 @@ export interface DocArt {
 
 const byPart: Record<ChapterPart, DocArt> = {
   discipline: { strip: 'seine-giverny', rail: 'morning-seine-giverny' },
-  reference: { strip: 'ice-floes', rail: 'vernon-church-fog' },
-  foundations: { strip: 'charing-cross-bridge', rail: 'antibes-morning' },
-  lifecycle: { strip: 'pourville-cliff-morning', rail: 'pourville-misty-morning' },
-  law: { strip: 'vetheuil-fog', rail: 'seine-giverny' },
+  reference: { strip: 'magpie', rail: 'vernon-church-fog' },
+  foundations: { strip: 'stacks-of-wheat-end-of-summer', rail: 'antibes-morning' },
+  lifecycle: { strip: 'poppy-field-giverny', rail: 'pourville-misty-morning' },
+  law: { strip: 'houses-of-parliament-sunlight', rail: 'seine-giverny' },
 };
 
 /** First path segment after an optional language. */
 const bySection: Record<string, DocArt> = {
-  patterns: { strip: 'antibes-morning', rail: 'pourville-misty-morning' },
-  about: { strip: 'pourville-misty-morning', rail: 'antibes-morning' },
+  patterns: { strip: 'water-lily-pond', rail: 'pourville-misty-morning' },
+  about: { strip: 'beach-sainte-adresse', rail: 'antibes-morning' },
   privacy: { strip: 'pourville-misty-morning', rail: 'antibes-morning' },
-  thesis: { strip: 'morning-seine-giverny', rail: 'vernon-church-fog' },
-  research: { strip: 'vernon-church-fog', rail: 'morning-seine-giverny' },
+  thesis: { strip: 'water-lilies', rail: 'vernon-church-fog' },
+  research: { strip: 'stack-of-wheat-snow-effect', rail: 'morning-seine-giverny' },
   controls: { strip: 'ice-floes', rail: 'morning-seine-giverny' },
 };
 

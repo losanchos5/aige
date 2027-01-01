@@ -37,8 +37,8 @@ export const updates: readonly Update[] = [
     id: 'monet-mats-2027-01',
     date: '2027-01-01',
     kind: 'updated',
-    title: 'More Monet: paintings behind page titles, lists and diagrams',
-    note: 'The main pages now open on a painting, the lists on the home sit on one, and every diagram and chart has a painted frame.',
+    title: 'More Monet: paintings on every page, around lists and diagrams',
+    note: 'Every page now opens on a painting, long lists have one beside them, and every diagram and chart has a painted frame. Nineteen Monets, all public domain.',
     href: '/stack',
   },
   {
