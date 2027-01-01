@@ -176,6 +176,8 @@ async function measure(page: Page) {
       el.style.setProperty('transition', 'none', 'important');
       el.style.setProperty('color', 'transparent', 'important');
     }
+    // The wordmark's A is drawn: it is ink too, not the ground behind the name.
+    document.querySelector<HTMLElement>('.wm-a')!.style.visibility = 'hidden';
   });
   const { data, info } = await sharp(await page.screenshot())
     .removeAlpha()

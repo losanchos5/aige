@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// favicon-build: render public/favicon.svg to the legacy public/favicon.ico.
+// favicon-build: render public/favicon.svg to the legacy public/favicon.ico and
+// to public/apple-touch-icon.png.
 //
 // Modern browsers use the SVG icon declared in the document head, but a bare
 // request for /favicon.ico still arrives from crawlers, feed readers and older
@@ -51,4 +52,9 @@ const png = new Resvg(svg, {
   .asPng();
 
 writeFileSync(ICO, icoFromPng(png, SIZE));
-console.log(`favicon-build: public/favicon.ico (${SIZE}x${SIZE}, ${png.length} B PNG)`);
+const TOUCH = resolve(SITE, 'public', 'apple-touch-icon.png');
+// iOS rounds the corners itself and shows transparency as black: square ground.
+const touch = new Resvg(String(svg).replace(/ rx="7"/, ''), { fitTo: { mode: 'width', value: 180 } });
+writeFileSync(TOUCH, touch.render().asPng());
+
+console.log(`favicon-build: public/apple-touch-icon.png and public/favicon.ico (${SIZE}x${SIZE}, ${png.length} B PNG)`);

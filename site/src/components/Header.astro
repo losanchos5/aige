@@ -1,8 +1,10 @@
 ---
 /**
  * Header: sticky, near-solid ground (frosted only on desktop), 1px bottom line.
- * Left: RegisterMark + wordmark (the wordmark drops below 360px; the link keeps
- * its name via aria-label). Right: the grouped desktop nav (WAI-ARIA disclosure
+ * Left: the wordmark, whose first letter is the brand mark (src/lib/mark.ts). It
+ * folds to its initials, AIGE, once the page's h1 has gone under the bar, and the
+ * h1's text takes the room (initBrand in ui.js); below 360px and between 840 and
+ * 959px it is always AIGE. The link keeps its name via aria-label. Right: the grouped desktop nav (WAI-ARIA disclosure
  * navigation), a search button, the theme toggle and a burger. At >=840px the
  * group bar shows inline; below that it collapses into a modal <dialog> drawer
  * (MobileNav, a sibling of the header, so the header still holds exactly one
@@ -17,12 +19,12 @@
  * and machine translations are published (I18N_PUBLISHED, src/i18n/locales.ts;
  * off since 2026-09-25, so the Thesis links its Spanish version in the page).
  */
-import RegisterMark from './RegisterMark.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import LangSwitcher from './LangSwitcher.astro';
 import MobileNav from './MobileNav.astro';
 import Painting from './Painting.astro';
 import { site } from '../data/site';
+import { MARK_HEIGHT, MARK_WIDTH, markPaths } from '../lib/mark';
 import { nav, resolveCurrent, type NavGroup, type NavItem } from '../data/nav';
 import { bookParts } from '../data/parts';
 import { I18N_PUBLISHED, stripLocale } from '../i18n/locales';
@@ -72,10 +74,18 @@ const isDirect = (group: NavGroup) => panelItems(group).length === 0;
 
 <header class="site-header" data-overlay={overlay ? '' : undefined}>
   <div class="container bar">
-    <a class="brand" href="/" aria-label={t('header.home', { name: site.name })}>
-      <RegisterMark size="sm" label={site.name} />
-      <span class="wordmark">{site.name}</span>
-    </a>
+    <div class="brand-wrap">
+      <a class="brand" href="/" aria-label={t('header.home', { name: site.name })}>
+        {/* "AI Governance Engineer", the A drawn over a real, clear letter, so the
+            text stays whole. Each capital stays, each tail slides behind it. */}
+        <span class="wordmark">
+          <span class="wm-word"><span class="wm-a">A<svg viewBox={`0 0 ${MARK_WIDTH} ${MARK_HEIGHT}`} aria-hidden="true">{markPaths.map((d, i) => <path d={d} style={`fill:var(--l${i + 1}-ink)`} />)}</svg></span>I</span>
+          <span class="wm-word wm-g"><span class="wm-cap">G</span><span class="wm-tail"><span>overnance</span></span></span>
+          <span class="wm-word wm-e"><span class="wm-cap">E</span><span class="wm-tail"><span>ngineer</span></span></span>
+        </span>
+      </a>
+      <span class="page-title" aria-hidden="true" data-page-title></span>
+    </div>
 
     <div class="right">
       <nav class="nav-desktop" aria-label={t('header.primary')}>
@@ -331,15 +341,205 @@ const isDirect = (group: NavGroup) => panelItems(group).length === 0;
     text-decoration: none;
   }
 
-  /* break-word, not anywhere: it leaves the min-content width at the longest
-     word, which is what tells the phone bar below to wrap. */
+  /* The folding brand. The folded places of G and E are fixed by the face's own
+     widths, so they are constants in em of the wordmark (Instrument Sans 600 at
+     -0.015em: the mark 0.888, I 0.239, G 0.749, E 0.615, a space 0.178,
+     "overnance" 4.822). Re-measure them if the face, weight or tracking change.
+     Transforms only: folding moves nothing else in the bar. */
+  .brand-wrap {
+    --fold: cubic-bezier(0.8, 0, 0.2, 1);
+    --wm-size: 1.3125rem;
+    --g-x: -0.178em;
+    --e-x: -5.178em;
+    --e-y: 0em;
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    min-width: 0;
+  }
+
   .wordmark {
+    display: block;
     font-family: var(--font-body);
     font-weight: 600;
-    font-size: 1.0625rem;
-    letter-spacing: -0.01em;
+    font-size: var(--wm-size);
+    letter-spacing: -0.015em;
+    /* Exact advances: hinted ones round per letter and would put the folded E
+       about 2px off its constant. */
+    text-rendering: geometricPrecision;
     line-height: 1;
-    overflow-wrap: break-word;
+    white-space: nowrap;
+  }
+
+  .wm-word,
+  .wm-cap,
+  .wm-tail,
+  .wm-tail > span {
+    display: inline-block;
+  }
+
+  .wm-a {
+    position: relative;
+    display: inline-block;
+    width: 0.838em;
+    margin-right: 0.05em;
+    color: transparent;
+  }
+
+  /* Cap height, on the baseline (0.86em down a line of 1em). */
+  .wm-a svg {
+    position: absolute;
+    left: 0;
+    top: 0.16em;
+    width: 100%;
+    height: 0.7em;
+  }
+
+  /* The tail's left edge is its capital's right edge. */
+  .wm-tail {
+    clip-path: inset(-0.4em 0);
+  }
+
+  .is-titled .wm-g {
+    transform: translateX(var(--g-x));
+  }
+
+  .is-titled .wm-e {
+    transform: translate(var(--e-x), var(--e-y));
+  }
+
+  .is-titled .wm-tail > span {
+    transform: translateX(-102%);
+  }
+
+  /* The h1's text, one line, after AIGE and a hairline. */
+  .page-title {
+    position: absolute;
+    inset: 0 0 0 calc(2.491 * var(--wm-size) + var(--s-3));
+    display: flex;
+    align-items: center;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    line-height: 1.25;
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .page-title > :global(span) {
+    overflow: hidden;
+    padding-left: var(--s-3);
+    border-left: 1px solid var(--line-strong);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .page-title > :global(span)::before {
+    content: attr(data-text);
+  }
+
+  .is-titled .page-title {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wm-g,
+    .wm-e,
+    .wm-tail > span {
+      transition: transform 560ms var(--fold) 80ms;
+    }
+
+    /* On load the name unfolds from AIGE. */
+    @starting-style {
+      .wm-g {
+        transform: translateX(var(--g-x));
+      }
+
+      .wm-e {
+        transform: translate(var(--e-x), var(--e-y));
+      }
+
+      .wm-tail > span {
+        transform: translateX(-102%);
+      }
+    }
+
+    .is-titled :is(.wm-g, .wm-e, .wm-tail > span) {
+      transition-delay: 0s;
+    }
+
+    .page-title {
+      transform: translateY(10px);
+      transition:
+        transform var(--dur) var(--ease),
+        opacity 100ms linear,
+        visibility 0s 100ms;
+    }
+
+    .is-titled .page-title {
+      transform: none;
+      transition:
+        transform 320ms var(--ease) 380ms,
+        opacity 200ms linear 380ms,
+        visibility 0s 380ms;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .wm-a {
+      color: inherit;
+    }
+
+    .wm-a svg {
+      display: none;
+    }
+  }
+
+  /* Two-line bar (phones, and the narrow desktop): "Engineer" drops to a second
+     line. Folded, its E climbs to the first and the title takes the second. */
+  @media (max-width: 639px), (min-width: 840px) and (max-width: 1099px) {
+    .brand-wrap {
+      --wm-size: 1.25rem;
+      --e-x: 1.876em;
+      --e-y: -1em;
+    }
+
+    .wm-e {
+      display: block;
+      width: max-content;
+    }
+
+    .page-title {
+      inset: calc(50% + 2px) 0 auto 0;
+      font-size: 1rem;
+    }
+
+    .page-title > :global(span) {
+      padding: 0;
+      border: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (max-width: 639px),
+    (prefers-reduced-motion: no-preference) and (min-width: 840px) and (max-width: 1099px) {
+    /* The tails go first, so the E crosses an empty line; unfolding, last. */
+    .wm-e {
+      transition: transform 300ms var(--fold) 80ms;
+    }
+
+    .wm-tail > span {
+      transition: transform 320ms var(--fold) 300ms;
+    }
+
+    .is-titled .wm-e {
+      transition-delay: 170ms;
+    }
+
+    .is-titled .wm-tail > span {
+      transition-duration: 260ms;
+    }
   }
 
   .right {
@@ -351,19 +551,18 @@ const isDirect = (group: NavGroup) => panelItems(group).length === 0;
   /* Phones (the drawer layout). Text enlarged to 200% (WCAG 1.4.4) made the
      wordmark alone wider than the bar: the page scrolled sideways to ~435px at
      390 and the menu button left the viewport. Here the bar may wrap. The
-     brand's flex basis is 0, so the row only breaks when the wordmark's longest
-     word cannot sit beside the buttons (enlarged text); at normal sizes it stays
-     one row and the brand grows up to its own width, the wordmark wrapping
-     between words as before. On a second row the buttons stay pinned right.
+     brand's flex basis is 0, so the row only breaks when the wordmark's first
+     line cannot sit beside the buttons (enlarged text); at normal sizes it stays
+     one row and the brand takes the free width, which the page title uses. On a second row the buttons stay pinned right.
      The desktop bar (>=840px) keeps its single-row flex. */
   @media (max-width: 839px) {
     .bar {
       flex-wrap: wrap;
     }
 
-    .brand {
+    .brand-wrap {
       flex: 1 1 0;
-      max-width: max-content;
+      min-width: min-content;
     }
 
     .right {
@@ -372,8 +571,8 @@ const isDirect = (group: NavGroup) => panelItems(group).length === 0;
   }
 
   /* 320px reflow (WCAG 1.4.10): the wordmark plus three 44px buttons overflow
-     below 360px, so the bar tightens its gaps and keeps only the mark; the
-     brand link is still named by its aria-label. */
+     below 360px, so the bar tightens its gaps and the name stays folded, with
+     no page title; the brand link is still named by its aria-label. */
   @media (max-width: 359px) {
     .bar {
       gap: var(--s-3);
@@ -384,6 +583,15 @@ const isDirect = (group: NavGroup) => panelItems(group).length === 0;
     }
 
     .wordmark {
+      display: flex;
+    }
+
+    .wm-word {
+      transform: none !important;
+    }
+
+    .wm-tail,
+    .page-title {
       display: none;
     }
   }
@@ -876,9 +1084,8 @@ const isDirect = (group: NavGroup) => panelItems(group).length === 0;
       gap: 2px;
       letter-spacing: 0.02em;
     }
-    .brand {
+    .brand-wrap {
       flex: 1 1 0;
-      min-width: 0;
     }
     .nav-desktop {
       min-width: 0;
@@ -886,8 +1093,8 @@ const isDirect = (group: NavGroup) => panelItems(group).length === 0;
   }
 
   /* Narrowest desktop band: seven labels and two buttons leave no room for the
-     wordmark, so the bar keeps only the mark (the brand link is still named
-     by its aria-label), as at 320px. */
+     full name, so it stays folded (the brand link is still named by its
+     aria-label), as at 320px. */
   @media (min-width: 840px) and (max-width: 959px) {
     .nav-top {
       gap: var(--s-2);
@@ -897,6 +1104,15 @@ const isDirect = (group: NavGroup) => panelItems(group).length === 0;
       letter-spacing: 0;
     }
     .wordmark {
+      display: flex;
+    }
+
+    .wm-word {
+      transform: none !important;
+    }
+
+    .wm-tail,
+    .page-title {
       display: none;
     }
   }

@@ -240,6 +240,18 @@ needs no pause control; it also pauses while a step is active, and is absent und
   variant (`components/HeroStrip.astro`). Phones (`max-width: 719px`) drop the figures line and keep
   the frameworks line (`tests/hero-art.spec.ts` checks the frameworks link is on screen at
   390x844).
+- **Brand mark** (`RegisterMark.astro`, geometry in `src/lib/mark.ts`): an A cut out of five bars, one
+  per stack layer, L1 at the apex to L5 at the feet, each in its `--l*-ink`. The bars never take one
+  colour and the letters beside the mark stay `--ink`. The same paths draw the favicon and touch icon
+  (pastels on ink; `node scripts/favicon-build.mjs` after editing `favicon.svg`) and the Open Graph cards.
+- **Folding wordmark** (`Header.astro`, `initBrand` in `ui.js`): the mark is the A of "AI Governance
+  Engineer", at cap height. The name unfolds from AIGE on load. Once the page's h1 is under the bar
+  (`.is-titled`) each word slides behind its capital, leaving AIGE, and the h1's text takes the room:
+  beside it after a hairline, or on the second line of the two-line bar (below 640px and 840 to
+  1099px). Below 360px and from 840 to 959px the name is always AIGE and no title shows. The home keeps
+  the full name. Transform only, 560ms on `cubic-bezier(0.8, 0, 0.2, 1)`, the one exception to
+  `--dur`/`--ease`; under reduced motion the two states swap with no movement. The folded positions are
+  constants in em of Instrument Sans 600: re-measure them if the face, weight or tracking change.
 - **Header overlay mode** (`Header.astro` prop `overlay`, threaded from `Base.astro`/`Marketing.astro`
   `overlayHeader`, home only), `data-overlay` makes the bar `position: fixed`, fully transparent (no
   ground, blur, hairline or shadow, `--muted` re-scoped to `--ink-2`) until `.is-scrolled` (`ui.js`,
