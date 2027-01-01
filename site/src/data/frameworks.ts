@@ -1022,6 +1022,7 @@ export const frameworks: readonly Framework[] = [
 // for v0.5.0 (and the rows they corrected) carry REVIEWED_V050.
 const REVIEWED_DEBT_PASS = '2026-09-24';
 const REVIEWED_V050 = '2026-09-24';
+const REVIEWED_JAN_2027 = '2027-01-01';
 const REVIEWED_CHINA = '2026-09-20';
 const REVIEWED_V040 = '2026-09-19';
 
@@ -3599,9 +3600,9 @@ export const obligations: readonly Obligation[] = [
     scope:
       'Frontier developers (models trained above 10^26 operations) report incidents within 72 hours; the framework duty binds large frontier developers (annual revenue over USD 500M); thresholds of the chapter amendment signed 2026-03-27',
     appliesFrom: '2027-01-01',
-    appliesStatus: 'applies-later',
-    appliesNote: 'Signed 2025-12-19; effective 2027-01-01',
-    reviewed: REVIEWED_DEBT_PASS,
+    appliesStatus: 'in-force',
+    appliesNote: 'Signed 2025-12-19; in force 2027-01-01',
+    reviewed: REVIEWED_JAN_2027,
   },
   {
     id: 'AIGE-OBL-USCA-SB53-WHISTLE',
@@ -3657,10 +3658,10 @@ export const obligations: readonly Obligation[] = [
     scope: 'Developers and deployers of ADMT in consequential decisions',
     authority: 'Attorney General (Consumer Protection Act)',
     appliesFrom: '2027-01-01',
-    appliesStatus: 'applies-later',
+    appliesStatus: 'in-force',
     appliesNote:
-      'SB 26-189 signed 2026-05-14, effective 2027-01-01; it replaces SB 24-205',
-    reviewed: REVIEWED_V050,
+      'In force 2027-01-01; Attorney General enforcement paused under a court stipulation',
+    reviewed: REVIEWED_JAN_2027,
   },
   {
     id: 'AIGE-OBL-USCA-AB2013',
@@ -3824,9 +3825,9 @@ export const obligations: readonly Obligation[] = [
     scope: 'Businesses subject to the CCPA',
     authority: 'California Privacy Protection Agency',
     appliesFrom: '2027-01-01',
-    appliesStatus: 'applies-later',
-    appliesNote: 'Regulations effective 2026-01-01; ADMT duties from 2027-01-01',
-    reviewed: REVIEWED_V050,
+    appliesStatus: 'in-force',
+    appliesNote: 'Regulations effective 2026-01-01; ADMT duties in force 2027-01-01',
+    reviewed: REVIEWED_JAN_2027,
   },
   {
     id: 'AIGE-OBL-USCA-CPPA-RA',

@@ -109,6 +109,8 @@ technical review.
   rescission of the Uniform Guidelines' selection standards (chapters 08, 09, 16 and 20, the fairness
   pattern and chooser). California SB 1000 (no user threshold, verification tool), NIST COSAiS renamed
   COSIS with two drafts out, AIUC-1 index at 55 requirements with five retired.
+- In force since 2027-01-01 in the register: New York RAISE, Colorado SB 26-189 (enforcement paused
+  under a stipulation in *xAI v. Weiser*) and the California CPPA duties on automated decisionmaking.
 - Corrected: Art. 60 also covers Annex I, Section A; machinery is no longer the example of Annex I
   high-risk duties (it is in Section B); the impossibility result in the Fairness Eval Suite; the
   meaning of `gen_ai.agent.version`; three figures (RAISE 24-hour clock, Art. 99 ceilings, the 2-day

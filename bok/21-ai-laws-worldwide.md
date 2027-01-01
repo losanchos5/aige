@@ -64,7 +64,7 @@ not a claim of conformity.
 |---|---|---|---|---|
 | South Korea | AI Basic Act and Enforcement Decree | In force since 2026-01-22; fines subject to a guidance period of at least one year [1][2][3] | Binding, horizontal | Ministry of Science and ICT (MSIT) |
 | United States (federal) | EO 14179, EO 14365, OMB M-25-21, M-25-22 and M-26-04 | In force for federal agencies; no federal statute for private actors [5][6][8][10] | Binding, targeted | OMB and agencies; DOJ task force against state laws |
-| United States (states) | Colorado SB 26-189, Texas HB 149, California SB 53, SB 942, AB 2013, SB 243 and CPPA rules, New York RAISE and GBL Art. 47, Utah, Illinois, NYC LL 144 | Mixed: several in force, Colorado from 2027-01-01, RAISE from 2027-01-01 [15][18][19][26] | Binding, targeted | State attorneys general and agencies |
+| United States (states) | Colorado SB 26-189, Texas HB 149, California SB 53, SB 942, AB 2013, SB 243 and CPPA rules, New York RAISE and GBL Art. 47, Utah, Illinois, NYC LL 144 | Mixed: several in force, Colorado and RAISE among them since 2027-01-01 [15][18][19][26] | Binding, targeted | State attorneys general and agencies |
 | Japan | AI Promotion Act (Act No. 53 of 2025) | Fully in force since 2025-09-01 [31][32] | Binding, horizontal (promotional; no penalties) | Cabinet AI Strategy Headquarters |
 | China | CAC departmental rules, most recently the anthropomorphic interaction measures | In force; newest from 2026-07-15 [35] | Binding, targeted | Cyberspace Administration of China (CAC) |
 | Brazil | PL 2338/2023 | Bill: passed the Senate 2024-12-10; awaiting report in the Chamber [36][37] | Bill | Not yet designated in law |
@@ -338,7 +338,10 @@ What happened next, as of 2026-09-24:
   violates the Equal Protection Clause [16][17]. On 27 Apr 2026 a federal magistrate judge entered a
   stipulated order under which the Colorado Attorney General would not enforce SB 24-205 until 14
   days after a ruling on xAI's motion for a preliminary injunction; SB 26-189 then replaced the Act
-  [16].
+  [16]. The stipulation also covers legislation enacted in the 2026 session to replace SB 24-205, and
+  xAI has 28 days from final adoption of the Attorney General's rules to file its motion [77]. So SB
+  26-189 is in force since 1 January 2027 while its enforcement is paused. The rules were filed on 9
+  December 2026 and become final twenty days after publication [78].
 
 For the engineer the practical rule is simple: a state duty binds until it is repealed, replaced or
 enjoined. Keep each state's controls as a separate, versioned policy module keyed to the
@@ -804,3 +807,5 @@ Mappings are illustrative, not a claim of conformity.
 [74] Proyecto de Ley Orgánica para el buen uso y la gobernanza de la inteligencia artificial, BOCG-15-A-97-1 (Government text: authorities in Arts. 5 and 6, infringements and fines in Arts. 13 to 30). Congreso de los Diputados. 2026-06-12. https://www.congreso.es/public_oficiales/L15/CONG/BOCG/A/BOCG-15-A-97-1.PDF (verified: primary)
 [75] Real Decreto 729/2023, de 22 de agosto, por el que se aprueba el Estatuto de la Agencia Española de Supervisión de Inteligencia Artificial (Royal Decree approving the AESIA statute; seat in A Coruña; Art. 4 supervisory and sanctioning functions; BOE no. 210, 2 Sep 2023). Boletín Oficial del Estado. 2023-09-02. https://www.boe.es/eli/es/rd/2023/08/22/729 (verified: primary)
 [76] "California Revamps AI Transparency Requirements" (SB 1000, enacted 2026-09-30, takes effect immediately: removes the one-million-user threshold for covered providers and replaces the AI detection tool with a free disclosure verification tool; AB 853 platform and capture-device dates unchanged). Morrison Foerster. 2026-10-01. https://www.mofo.com/resources/insights/261001-california-revamps-ai-transparency-requirements (verified: secondary)
+[77] X.AI LLC v. Weiser, No. 1:26-cv-01515 (D. Colo.), joint motion and stipulation, Doc. 22 (no enforcement for conduct up to 14 days after the preliminary-injunction ruling; covers legislation of the 2026 session replacing or amending SB 24-205; motion due within 28 days of final adoption of the rules). CourtListener. 2026-04. https://storage.courtlistener.com/recap/gov.uscourts.cod.253513/gov.uscourts.cod.253513.22.0.pdf (verified: primary)
+[78] "Colorado Anti-Discrimination in AI Law (ADAI) Rulemaking" (ADMT and chatbot safety rules adopted 19 November 2026 and filed 9 December 2026; final twenty days after publication; SB 26-189 in effect 1 January 2027). Colorado Attorney General. 2026-12-09. https://coag.gov/ai/ (verified: primary)
