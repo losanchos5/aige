@@ -14,6 +14,7 @@ import Footer from '../components/Footer.astro';
 import SearchDialog from '../components/SearchDialog.astro';
 import { site } from '../data/site';
 import type { JsonLdInput } from '../lib/jsonld';
+import { scriptUrl } from '../lib/script-url';
 import { themeScript } from '../lib/theme-script';
 import { t } from '../i18n/ui';
 
@@ -244,7 +245,7 @@ const DISPLAY_FONT = '/fonts/newsreader-latin-display-normal.woff2';
     <SearchDialog lang={lang} />
 
     <!-- Progressive enhancement: theme toggle, reveal-on-scroll, menu. -->
-    <script is:inline defer src="/ui.js"></script>
+    <script is:inline defer src={scriptUrl('/ui.js')}></script>
 
     <!-- Motion API (window.aigeMotion): bundled by Astro into an external
          same-origin module under /_astro/, so the CSP script-src 'self' holds. -->

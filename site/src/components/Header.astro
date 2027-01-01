@@ -24,6 +24,7 @@ import LangSwitcher from './LangSwitcher.astro';
 import MobileNav from './MobileNav.astro';
 import Painting from './Painting.astro';
 import { site } from '../data/site';
+import { scriptUrl } from '../lib/script-url';
 import { MARK_HEIGHT, MARK_WIDTH, markPaths } from '../lib/mark';
 import { nav, resolveCurrent, type NavGroup, type NavItem } from '../data/nav';
 import { bookParts } from '../data/parts';
@@ -281,7 +282,7 @@ const isDirect = (group: NavGroup) => panelItems(group).length === 0;
 
 <MobileNav lang={lang} alternates={alternates} />
 
-<script is:inline defer src="/nav.js"></script>
+<script is:inline defer src={scriptUrl('/nav.js')}></script>
 
 <style>
   .site-header {

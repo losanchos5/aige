@@ -52,3 +52,16 @@ test('the home keeps the full name when scrolled', async ({ page }) => {
   await expect(header).toHaveClass(/is-scrolled/);
   await expect(header).not.toHaveClass(/is-titled/);
 });
+
+// A reader who visited before the header changed holds an old /ui.js. The page
+// asks for the copy its markup was built with, so the name still folds.
+test('a stale cached ui.js does not break the fold', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.route(
+    (url) => /^\/(ui|nav)\.js$/.test(url.pathname) && url.search === '',
+    (route) => route.fulfill({ contentType: 'text/javascript', body: '/* stale */' }),
+  );
+  await page.goto(CHAPTER);
+  await page.evaluate(() => window.scrollTo(0, 1200));
+  await expect(page.locator('header.site-header')).toHaveClass(/is-titled/);
+});
