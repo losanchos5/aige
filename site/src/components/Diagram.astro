@@ -13,6 +13,7 @@
  * so a page keeps its <Diagram> in place without breaking the build.
  */
 import { renderDiagramFigure, diagramIds } from '../lib/diagrams';
+import { nextFigureMat } from '../lib/figure-mat';
 
 interface Props {
   id: string;
@@ -23,7 +24,9 @@ interface Props {
 
 const { id, bare } = Astro.props;
 const available = diagramIds().includes(id);
-const html = available ? renderDiagramFigure(id, { bare }) : '';
+const figure = available ? renderDiagramFigure(id, { bare }) : '';
+// Its turn of the painting frames (effects.css "Figure mats").
+const html = bare ? figure : figure.replace('class="diagram"', `class="diagram ${nextFigureMat(Astro)}"`);
 
 const emitScript = available && !Astro.locals.diagramScript;
 if (emitScript) Astro.locals.diagramScript = true;

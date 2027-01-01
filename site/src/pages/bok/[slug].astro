@@ -5,6 +5,8 @@ import Section from '../../components/Section.astro';
 import AtAGlance from '../../components/AtAGlance.astro';
 import NewsletterForm from '../../components/NewsletterForm.astro';
 import PillarLink from '../../components/PillarLink.astro';
+import Painting from '../../components/Painting.astro';
+import { paintings, type PaintingId } from '../../data/paintings';
 import GlossaryJump from '../../components/GlossaryJump.astro';
 import { chaptersOrdered } from '../../data/chapters';
 import { site } from '../../data/site';
@@ -56,6 +58,7 @@ export async function getStaticPaths() {
 }
 
 const { entry, chapter, prev, next } = Astro.props;
+const credit = (id: PaintingId) => `${paintings[id].artist}, ${paintings[id].title}, ${paintings[id].year}`;
 const { Content, headings, remarkPluginFrontmatter } = await render(entry);
 
 // The glossary is the page for the query "AI governance glossary" (audit
@@ -176,6 +179,9 @@ const chapterLinkIssues = chapterLinkProblems();
 if (chapterLinkIssues.length > 0) {
   throw new Error(`chapter-links.ts:\n  - ${chapterLinkIssues.join('\n  - ')}`);
 }
+// The close's mat; the head and the rail of a chapter carry other paintings.
+const CLOSE_MATS: PaintingId[] = ['pourville-misty-morning', 'pourville-cliff-morning', 'vernon-church-fog', 'antibes-morning'];
+const closeMat = CLOSE_MATS[chapter.order % CLOSE_MATS.length];
 const openLinks = chapterLinksFor(chapter.slug);
 const tocHeadings =
   openLinks.length > 0
@@ -216,7 +222,10 @@ const jsonLd = {
       layout (Doc's "after" slot), so the page ends on colour, not on the
       sources list. Only when it has something to hold. */}
   {(openLinks.length > 0 || site.newsletter.action) && (
-  <Section class="chapter-close" slot="after">
+  <Section class="chapter-close" slot="after" wide>
+    <div class="close-col">
+    <div class="mat close-mat">
+    <Painting id={closeMat} sizes="(min-width: 768px) 704px, 100vw" />
     <div class="chapter-close-inner">
       {
         openLinks.length > 0 && (
@@ -242,16 +251,49 @@ const jsonLd = {
         <NewsletterForm location="chapter" />
       </div>
     </div>
+    </div>
+    <p class="credit">Mat: {credit(closeMat)}</p>
+    </div>
   </Section>
   )}
 </Doc>
 
 <style>
-  /* The close band's content keeps the reading measure, centred like the
-     prose column above it. */
-  .chapter-close-inner {
-    max-width: 72ch;
+  /* The close band lines up with the reading column: the same tracks as Doc's
+     chapter grid (sidebar, 44rem column, contents rail), not a second centred
+     measure. Half the landing section's air, since the footer adds its own. */
+  :global(.section.chapter-close) {
+    padding-block: var(--s-6) 0;
+  }
+
+  :global(#main:has(.chapter-close) + .site-footer) {
+    margin-top: var(--s-7);
+  }
+
+  .close-col {
+    max-width: 44rem;
     margin-inline: auto;
+  }
+
+  @media (min-width: 840px) {
+    .close-col {
+      max-width: calc(260px + 2.5rem + 44rem);
+      padding-left: calc(260px + 2.5rem);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .close-col {
+      max-width: min(280px + 44rem + 13rem + 5rem, 100% - 2rem);
+      padding-inline: calc(280px + 2.5rem) calc(13rem + 2.5rem);
+    }
+  }
+
+  .chapter-close-inner {
+    padding: clamp(18px, 4vw, 32px);
+    border: 1px solid var(--line);
+    border-radius: var(--r-blk);
+    background: var(--panel);
   }
 
   .chapter-related h2 {

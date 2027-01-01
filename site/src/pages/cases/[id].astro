@@ -9,6 +9,9 @@ import Byline from '../../components/Byline.astro';
 import PillarLink from '../../components/PillarLink.astro';
 import ContributeCta from '../../components/ContributeCta.astro';
 import CaseBowTie from '../../components/CaseBowTie.astro';
+import PrevNext from '../../components/PrevNext.astro';
+import Painting from '../../components/Painting.astro';
+import { paintings, type PaintingId } from '../../data/paintings';
 import { site } from '../../data/site';
 import { obligationPath } from '../../data/frameworks';
 import { layers } from '../../data/stack';
@@ -51,6 +54,8 @@ interface Props {
 }
 
 const { entry, prev, next } = Astro.props;
+const credit = (id: PaintingId) => `${paintings[id].artist}, ${paintings[id].title}, ${paintings[id].year}`;
+const pagerItem = (c?: IncidentCase) => c && { slug: c.id, shortTitle: c.short };
 
 // Build-time integrity of the incident notes (control ids, pattern ids, no
 // empty lists), as /resources/threats does for its rows.
@@ -184,11 +189,12 @@ const jsonLd = [
   jsonLd={jsonLd}
   article={{ publishedTime: `${published}T00:00:00Z`, modifiedTime: `${updated}T00:00:00Z` }}
 >
-  <PageHero variant="res" crumbs={crumbs} title={entry.title} lede={entry.summary}>
+  <PageHero variant="res" crumbs={crumbs} title={entry.title} lede={entry.summary} painting="pourville-cliff-morning">
     <Byline slot="lede" date={updated} />
   </PageHero>
 
-  <div class="container res-page">
+  <div class="container res-page cs-page">
+    <div class="cs-layout">
     <div class="cs-body">
       {/* "In short": the self-contained answer passage (GEO N4), in the chapters'
           summary callout styling (prose.css data-kind="summary"). */}
@@ -440,16 +446,63 @@ const jsonLd = [
 
       <ContributeCta kind="incident" title={entry.title} landmark={false} />
 
-      <nav class="cs-nav" aria-label="More cases">
-        {prev ? <a href={`/cases/${prev.id}`}>← {prev.short}</a> : <span />}
-        <a href="/cases">All cases</a>
-        {next ? <a href={`/cases/${next.id}`}>{next.short} →</a> : <span />}
-      </nav>
+      <PrevNext
+        prev={pagerItem(prev)}
+        next={pagerItem(next)}
+        base="/cases"
+        chapters={false}
+        label="More cases"
+        all={{ href: '/cases', label: 'All cases' }}
+      />
+    </div>
+    <aside class="cs-aside" aria-hidden="true" data-pagefind-ignore>
+      <div class="cs-pin">
+        <div class="paint"><Painting id="vernon-church-fog" crop="menu" sizes="600px" /></div>
+        <p class="credit">{credit('vernon-church-fog')}</p>
+      </div>
+    </aside>
     </div>
   </div>
 </Base>
 
 <style>
+  /* From 900px the reading column leaves a third of the page: a tall painting
+     stays beside it, pinned under the header. */
+  .cs-aside {
+    display: none;
+  }
+
+  @media (min-width: 900px) {
+    .cs-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(150px, 20vw, 300px);
+      gap: var(--s-6);
+    }
+
+    .cs-aside {
+      display: block;
+    }
+
+    .cs-pin {
+      position: sticky;
+      top: calc(var(--anchor-offset) + var(--s-3));
+    }
+
+    .cs-pin .paint {
+      height: min(calc(100vh - var(--anchor-offset) - 7rem), 900px);
+    }
+  }
+
+  /* The pager closes the page; one step to the footer, not the page's bottom
+     padding and the footer's margin stacked. */
+  .cs-page {
+    padding-bottom: 0;
+  }
+
+  :global(#main:has(.cs-page) + .site-footer) {
+    margin-top: var(--s-7);
+  }
+
   /* The In short callout opens the case body: flush at the top, one rhythm
      step above the facts box. */
   .cs-in-short {

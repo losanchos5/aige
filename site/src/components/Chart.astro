@@ -25,6 +25,7 @@
  * inside a focusable region instead of shrinking; with a HeatGrid (which
  * returns `sticky`) the row labels stay in view.
  */
+import { nextFigureMat } from '../lib/figure-mat';
 import { claimIds, NARROW_WIDTH, type ChartOutput } from '../lib/charts';
 import '../styles/chart.css';
 import ChartTipScript from './ChartTipScript.astro';
@@ -108,15 +109,25 @@ if (phone) {
 }
 // First switch point where the canvas (container minus the frame's 20px
 // padding and 1px border on each side, chart.css) shows the wide SVG at 1:1 or larger.
-const STEPS = [480, 560, 640, 720, 800, 900, 1000];
+// 944 is the page column of a 980px viewport (948) less a little: a drawing of up to
+// 902 shows whole there instead of its phone version.
+const STEPS = [480, 560, 640, 720, 800, 900, 944, 1000];
 const switchAt = STEPS.find((step) => step >= chart.width + 42) ?? STEPS[STEPS.length - 1];
 const { table } = chart;
 const isNum = (value: string | number) => typeof value === 'number';
 const cap = (width: number) => `max-width: ${Math.ceil(width)}px`;
+// The widest each drawing gets, for the painting border (effects.css "Figure
+// mats"); a scrolling chart fills its frame.
+const widths = scroll
+  ? undefined
+  : narrow
+    ? `--dw-n: ${Math.ceil(narrow.width * NARROW_GROW)}px; --dw-w: ${Math.ceil(chart.width)}px`
+    : `--dw: ${Math.ceil(chart.width)}px`;
+const matClass = nextFigureMat(Astro);
 ---
 
-<figure class:list={['chart-fig', className]} data-chart-mode={mode} data-ctip id={id}>
-  <div class:list={['chart-canvas', narrow && ['chart-pair', `chart-sw-${switchAt}`]]}>
+<figure class:list={['chart-fig', matClass, className]} data-chart-mode={mode} data-ctip id={id}>
+  <div class:list={['chart-canvas', narrow && ['chart-pair', `chart-sw-${switchAt}`]]} style={widths}>
     {
       narrow && (
         <div class="chart-n" style={cap(narrow.width * NARROW_GROW)}>
