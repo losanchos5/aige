@@ -20,6 +20,9 @@ import Toc from '../components/Toc.astro';
 import PrevNext from '../components/PrevNext.astro';
 import EditOnGitHub from '../components/EditOnGitHub.astro';
 import Citation from '../components/Citation.astro';
+import Painting from '../components/Painting.astro';
+import { paintings } from '../data/paintings';
+import { docArt } from '../lib/doc-art';
 import { getChapterBySlug } from '../data/chapters';
 import { nav, type NavGroup } from '../data/nav';
 import { readSource } from '../lib/md-parse';
@@ -127,6 +130,10 @@ const t = translator(lang);
 // Open Graph locale: given, or the page language's (English pages keep Seo's default).
 const ogLocale = locale ?? (isLocale(lang) && lang !== 'en' ? LOCALE_INFO[lang].og : undefined);
 
+// The portrait under the rail, where a tall window leaves the rail bare.
+const railId = docArt(Astro.url.pathname, slug ? getChapterBySlug(slug)?.part : undefined).rail;
+const railArt = paintings[railId];
+
 const withSidebar = sidebar && !wide;
 const withToc = !wide && headings.some((h) => h.depth === 2 || h.depth === 3);
 const withCite = cite && Boolean(slug);
@@ -214,6 +221,12 @@ if (statsChapter) {
               thesisHref={thesisHref}
               group={navGroup}
             />
+            <div class="rail-art" data-nosnippet>
+              <span class="paint rail-paint">
+                <Painting id={railId} crop="menu" sizes="240px" />
+              </span>
+              <p class="credit">{railArt.artist}, {railArt.title}, {railArt.year}</p>
+            </div>
           </div>
         )
       }
@@ -610,6 +623,46 @@ if (statsChapter) {
     [data-mode='chapter'] .doc-layout {
       grid-template-columns: 260px minmax(0, 44rem);
       justify-content: center;
+    }
+  }
+
+  /* A portrait painting under the rail's links. Only where the window is tall
+     enough to leave paper there (a phone in desktop layout, a tall monitor); it
+     takes the height the links leave, up to 360px, so the rail never scrolls
+     because of it. */
+  .rail-art {
+    display: none;
+  }
+
+  @media (min-width: 840px) and (min-height: 1180px) {
+    .doc-sidebar {
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
+    }
+
+    .doc-sidebar > :global(:first-child) {
+      flex: none;
+    }
+
+    .rail-art {
+      display: flex;
+      flex: 0 1 410px;
+      flex-direction: column;
+      min-height: 0;
+      margin-top: var(--s-6);
+      overflow: hidden;
+    }
+
+    .rail-paint {
+      flex: 0 1 360px;
+      width: 240px;
+      min-height: 0;
+      max-width: 100%;
+    }
+
+    .rail-art .credit {
+      flex: none;
     }
   }
 

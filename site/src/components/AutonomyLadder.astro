@@ -56,7 +56,10 @@ const base = {
   cumulative: true,
   tableCaption: 'Each autonomy level with what the person does, the nearest ATF tier and the minimum controls it adds',
 };
-const wide = ladder({ ...base, id: `${id}-w`, width: 900 });
+// 856 + the chart frame's 42px: the side-by-side rungs show from a 900px figure,
+// so a 980px page gets them too, not the phone column.
+const WIDE = 856;
+const wide = ladder({ ...base, id: `${id}-w`, width: WIDE });
 const narrow = ladder({ ...base, id: `${id}-n`, width: NARROW_WIDTH, orientation: 'vertical' });
 ---
 

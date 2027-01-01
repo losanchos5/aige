@@ -387,7 +387,8 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
       </GovernanceLoop>
     </div>
 
-    <div class="split">
+    <div class="split split--mat mat">
+      <Painting id="pourville-cliff-morning" sizes={SIZES_WIDE} />
       <div class="split-head">
         <h3 class="subhead">Three questions define the discipline.</h3>
         <p class="subhead-lede">
@@ -415,6 +416,7 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
         }
       </ol>
     </div>
+    <p class="credit">Mat: {credit('pourville-cliff-morning')}</p>
   </Section>
 
   <Section
@@ -497,7 +499,8 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
       <p class="credit">Mat: {credit('pourville-misty-morning')}</p>
     </div>
 
-    <div class="split">
+    <div class="split split--mat mat">
+      <Painting id="stacks-of-wheat-end-of-summer" sizes={SIZES_WIDE} />
       <div class="split-head">
         <h3 class="subhead">Build order.</h3>
         <p class="subhead-lede">
@@ -526,8 +529,10 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
         }
       </ol>
     </div>
+    <p class="credit">Mat: {credit('stacks-of-wheat-end-of-summer')}</p>
 
-    <div class="split" id="where-it-operates">
+    <div class="split split--mat mat" id="where-it-operates">
+      <Painting id="water-lily-pond" sizes={SIZES_WIDE} />
       <div class="split-head">
         <h3 class="subhead">Where AI Governance Engineering operates.</h3>
         <p class="subhead-lede">
@@ -563,6 +568,7 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
         }
       </ol>
     </div>
+    <p class="credit">Mat: {credit('water-lily-pond')}</p>
   </Section>
 
   <Section
@@ -578,7 +584,11 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
       </span>
       <figcaption class="credit">{credit('ice-floes')}</figcaption>
     </figure>
-    <BookParts class="sec-body" />
+    <div class="with-side">
+      <span class="paint side-paint"><Painting id="vetheuil-fog" sizes="260px" /></span>
+      <BookParts class="sec-body" />
+    </div>
+    <p class="credit side-credit">{credit('vetheuil-fog')}</p>
     <p class="sec-foot"><a class="tlink" href="/bok">Browse the chapters by part</a></p>
   </Section>
 
@@ -612,7 +622,7 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
     </div>
   </Section>
 
-  <WhatAppliesNow num="04" class="home-sec" />
+  <WhatAppliesNow num="04" class="home-sec" painting="rouen-cathedral-sunlight" />
 
   <Section
     class="home-sec res-sec"
@@ -639,7 +649,8 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
       }
     </ul>
 
-    <div class="split">
+    <div class="split split--mat mat">
+      <Painting id="magpie" sizes={SIZES_WIDE} />
       <div class="split-head">
         <h3 class="subhead">{moreRefsTitle}</h3>
         <p class="subhead-lede">Crosswalks, the map, schemas, harms, deadlines and the open research notes.</p>
@@ -660,6 +671,7 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
         }
       </ul>
     </div>
+    <p class="credit">Mat: {credit('magpie')}</p>
   </Section>
 
   <Section
@@ -669,7 +681,8 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
     title="Follow the changes."
     lede="Every chapter shows the date it last changed, and every release is written up in the changelog. Get an email when a chapter changes, or follow the feed."
   >
-    <div class="split">
+    <div class="split split--mat mat">
+      <Painting id="houses-of-parliament-sunlight" sizes={SIZES_WIDE} />
       <div class="split-head">
         <NewsletterForm location="home" />
       </div>
@@ -678,6 +691,7 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
         <OpenWork />
       </div>
     </div>
+    <p class="credit">Mat: {credit('houses-of-parliament-sunlight')}</p>
     <p class="sec-foot" slot="foot">
       <a class="tlink" href="/rss.xml">RSS feed</a>
       <a class="tlink" href="/about/updates">All updates</a>
@@ -1201,8 +1215,44 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
     min-width: 0;
   }
 
-  .split + .split {
+  .split + .split,
+  .split + .credit + .split {
     margin-top: 80px;
+  }
+
+  /* A split on a painting mat: the head and the rows are two opaque paper
+     panels, the painting shows between and around them. */
+  .split--mat {
+    align-items: start;
+    gap: var(--s-4);
+    padding: clamp(10px, 3vw - 8px, 22px);
+  }
+
+  .split--mat > .split-head,
+  .split--mat > .split-body {
+    margin-top: 0;
+    padding: 6px 22px 22px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-blk);
+    background: var(--panel);
+  }
+
+  .split--mat > .split-body {
+    padding-block: 2px;
+    border-top-color: var(--line);
+  }
+
+  .split--mat > .split-body > :last-child,
+  .split--mat .res-list > li:last-child a,
+  .split--mat :global(.work-list > li:last-child) {
+    border-bottom: 0;
+  }
+
+  @media (max-width: 719px) {
+    .split--mat > .split-head,
+    .split--mat > .split-body {
+      padding-inline: 16px;
+    }
   }
 
   @media (max-width: 899px) {
@@ -1267,7 +1317,27 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
     grid-column: 2;
   }
 
+  /* Tablets and the desktop layout of a phone: the text goes under the title,
+     since the rows panel of a split is too narrow for a third column; the tag
+     stays at the right end of the title line. */
   @media (min-width: 720px) {
+    .layer-row {
+      grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+    }
+
+    .layer-row > .row-b {
+      grid-column: 2 / -1;
+      grid-row: 2;
+    }
+
+    .layer-row > .row-tag {
+      grid-column: 3;
+      grid-row: 1;
+      justify-self: end;
+    }
+  }
+
+  @media (min-width: 1100px) {
     .row {
       grid-template-columns: 2.75rem minmax(0, 15rem) minmax(0, 1fr);
     }
@@ -1280,8 +1350,13 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
       grid-template-columns: 2.75rem minmax(0, 15rem) minmax(0, 1fr) auto;
     }
 
-    .row-tag {
-      justify-self: end;
+    .layer-row > .row-b {
+      grid-column: 3;
+      grid-row: 1;
+    }
+
+    .layer-row > .row-tag {
+      grid-column: 4;
     }
   }
 

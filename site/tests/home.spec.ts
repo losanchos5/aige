@@ -56,7 +56,7 @@ test.describe('home page', () => {
     await expect(block.locator('a[href="/frontier"]')).toHaveCount(1);
     // Inside the stack section, right after the five layer rows.
     await expect(
-      page.locator('#stack .split:has([data-testid="stack-row"]) + #where-it-operates'),
+      page.locator('#stack .split:has([data-testid="stack-row"]) + .credit + #where-it-operates'),
     ).toHaveCount(1);
   });
 
@@ -224,7 +224,7 @@ test.describe('home paintings', () => {
     for (const side of gap) expect(side).toBeGreaterThanOrEqual(8);
   });
 
-  test('between two painting blocks under the hero there is always a rows block', async ({ page }) => {
+  test('the blocks under the hero carry a painting', async ({ page }) => {
     await page.goto('/');
     // The content blocks of each section under the hero, in document order:
     // the section's children, looking through its inner container. A block
@@ -242,10 +242,9 @@ test.describe('home paintings', () => {
         .map((b) => (b.matches('img.painting') || b.querySelector('img.painting') ? 'painting' : b.querySelector('li, tr') ? 'rows' : null))
         .filter(Boolean);
     });
-    expect(kinds.filter((k) => k === 'painting').length).toBeGreaterThanOrEqual(6);
-    for (let i = 1; i < kinds.length; i++) {
-      expect(`block ${i}: ${kinds[i - 1]} then ${kinds[i]}`).not.toMatch(/painting then painting/);
-    }
+    // Since 2027-01-01 the row blocks sit on a painting too (DESIGN.md, Home
+    // sequence), so painting blocks may touch; no block is bare paper rows.
+    expect(kinds.filter((k) => k === 'painting').length).toBeGreaterThanOrEqual(11);
   });
 
   for (const scheme of ['light', 'dark'] as const) {

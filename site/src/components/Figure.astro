@@ -10,6 +10,7 @@
  * light and dark both follow the tokens.
  */
 import { getFigure } from '../data/figures';
+import { nextFigureMat } from '../lib/figure-mat';
 import { FIGURE_LABEL, hasFigureArt } from '../lib/figure-reuse';
 
 interface Props {
@@ -42,7 +43,7 @@ const label = known ? FIGURE_LABEL[getFigure(id!)!.kind ?? 'infographic'] : FIGU
 ---
 
 <figure
-  class:list={['figure', 'figure--infographic', poster && 'figure--poster', className]}
+  class:list={['figure', 'figure--infographic', poster && 'figure--poster', !poster && nextFigureMat(Astro), className]}
   id={known ? `figure-${id}` : undefined}
   data-figure={id}
 >

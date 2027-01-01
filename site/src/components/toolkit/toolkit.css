@@ -78,6 +78,24 @@
   background: var(--surface);
 }
 
+/* The first card of a tool sits on a painting, with the technique of the
+   figure mats (effects.css): a transparent border over the image, so the
+   forms need no extra markup. The two paintings there are the ones whose
+   scans carry no frame edge. Credited by the footer colophon, as those are. */
+@media (min-width: 720px) {
+  .tool-app:not(:has(.bld-kind)) .tool-form > :nth-child(1 of .tool-fieldset),
+  .tool-app:not(:has(.bld-kind)) .bld-form > :nth-child(1 of .tool-fieldset),
+  .tool-app .bld-kind {
+    --mat-veil: color-mix(in srgb, var(--band) calc(var(--veil) * 100%), transparent);
+    border: 18px solid transparent;
+    box-shadow: inset 0 0 0 1px var(--line);
+    background:
+      linear-gradient(var(--panel), var(--panel)) padding-box,
+      linear-gradient(var(--mat-veil), var(--mat-veil)) border-box,
+      url('/paintings/monet-charing-cross-bridge-1899-1200.webp') center / cover border-box var(--line);
+  }
+}
+
 .tool-fieldset[data-invalid] {
   border-color: var(--block);
 }
@@ -432,6 +450,12 @@
 
 .tool-sources {
   max-width: var(--prose);
+  /* On the guide's left edge, not centred as .prose is. */
+  margin-inline: 0;
+}
+
+.ref-with-side > div > .tool-block:first-child {
+  margin-top: 0;
 }
 
 .tool-sources .sources a {

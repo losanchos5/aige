@@ -8,6 +8,7 @@
 // Illustrative, not a claim of conformity: the controls are drafts open for
 // technical review.
 import Doc from '../../layouts/Doc.astro';
+import PaintingStrip from '../../components/reference/PaintingStrip.astro';
 import Byline from '../../components/Byline.astro';
 import Callout from '../../components/Callout.astro';
 import { controls, controlPath, controlProblems, controlsUpdated, profilePath } from '../../data/controls';
@@ -77,7 +78,9 @@ const jsonLd = collectionPage({
   </p>
 
   {
-    rows.map(({ family, primary, secondary }) => (
+    rows.map(({ family, primary, secondary }, i) => (
+      <>
+      {i % 2 === 0 && <PaintingStrip n={i / 2} />}
       <section class="fam" data-family={family.id}>
         <h2 id={family.id}>{family.title}</h2>
         <p>{family.definition}</p>
@@ -106,6 +109,7 @@ const jsonLd = collectionPage({
           </ul>
         )}
       </section>
+      </>
     ))
   }
 </Doc>

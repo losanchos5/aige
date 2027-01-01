@@ -171,6 +171,31 @@
   }
 }
 
+/* A tall painting in the label columns (1 to 3 of 12) beside a .sec-body
+   list, so the left of a long list is not bare paper. From 900px only: below
+   it the body takes the full width and the painting is dropped. */
+.with-side {
+  position: relative;
+}
+
+.paint.side-paint,
+.side-credit {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .paint.side-paint {
+    position: absolute;
+    inset: 0 auto 0 0;
+    display: block;
+    width: calc((100% + var(--col-gap)) * 3 / 12 - var(--col-gap));
+  }
+
+  .side-credit {
+    display: block;
+  }
+}
+
 /* A row of mono text links under a section. */
 .sec-foot {
   display: flex;
@@ -443,6 +468,213 @@
   z-index: -1;
   pointer-events: none;
   background: color-mix(in srgb, var(--band) calc(var(--veil) * 100%), transparent);
+}
+
+/* Figure mats: every framed figure (archify diagrams, infographics, charts)
+   sits on a painting, as the home's governance loop does. No extra markup:
+   the canvas keeps its opaque paper inside the padding box and the painting
+   fills a transparent border, veiled in dark like .mat. The border and the
+   padding add up to the plain frame's 21px (1px line + 20px), so a drawing
+   that fills the frame keeps the width its text was sized for. Wide frames
+   only: from 720px, and for a chart from a 480px container, where the plain
+   frame already pads 20px. Posters and maps, which scroll sideways, and a
+   diagram's enlarged copy keep the plain frame.
+
+   --dw is the drawing's widest useful size. Where the figure is wider, the
+   border takes the spare width, so the paper hugs the drawing with a 24px
+   margin and the painting fills the rest; the content box never gets narrower
+   than the drawing. Figures that do not state it (HTML canvases) fill the
+   frame. The figure is a size container, so the border can read its width.
+
+   Four paintings take turns: by position among sibling figures (prose), or by
+   the .fm-N class Chart, Figure and Diagram set from a per-page count. Only
+   scans with no frame edge (a background cannot be scaled past one as
+   .mat > img is), each placed so the signature stays out of a wide frame; the
+   footer colophon credits them. */
+figure:is(.diagram, .figure--infographic, .chart-fig) {
+  --fm-img: url('/paintings/monet-pourville-misty-morning-1882-1200.webp');
+  --fm-pos: 60% 20%;
+}
+figure:is(.diagram, .figure--infographic, .chart-fig):nth-of-type(4n + 2),
+figure.fm-2.fm-2.fm-2 {
+  --fm-img: url('/hero/monet-seine-giverny-1897-1200.webp');
+  --fm-pos: 70% 55%;
+}
+figure:is(.diagram, .figure--infographic, .chart-fig):nth-of-type(4n + 3),
+figure.fm-3.fm-3.fm-3 {
+  --fm-img: url('/paintings/monet-charing-cross-bridge-1899-1200.webp');
+  --fm-pos: 0% 25%;
+}
+figure:is(.diagram, .figure--infographic, .chart-fig):nth-of-type(4n + 4),
+figure.fm-4.fm-4.fm-4 {
+  --fm-img: url('/paintings/monet-vetheuil-fog-1879-640.webp');
+  --fm-pos: 0% 45%;
+}
+figure.fm-1.fm-1.fm-1 {
+  --fm-img: url('/paintings/monet-pourville-misty-morning-1882-1200.webp');
+  --fm-pos: 60% 20%;
+}
+
+figure.diagram:not(.diagram--bare) {
+  --dw: calc(var(--vb-w, 100000) * 1px);
+}
+figure.figure--infographic:has(> .figure-canvas > svg) {
+  --dw: 560px;
+}
+figure.figure--infographic.fg-poster.fg-poster {
+  --dw: 1000px;
+}
+@media (min-width: 834px) {
+  figure.figure--infographic:has(> .figure-canvas--dual) {
+    --dw: 760px;
+  }
+}
+
+@media (min-width: 720px) {
+  figure.diagram:not(.diagram--bare),
+  figure.figure--infographic:not(.figure--poster) {
+    container-type: inline-size;
+  }
+
+  figure.diagram:not(.diagram--bare) > .diagram-canvas,
+  figure.figure--infographic:not(.figure--poster) > .figure-canvas {
+    --mat-veil: color-mix(in srgb, var(--band) calc(var(--veil) * 100%), transparent);
+    --spare: calc((100cqw - var(--dw, 100cqw) - 48px) / 2);
+    padding: clamp(8px, var(--spare), 20px) 8px;
+    border: solid transparent;
+    border-width: clamp(13px, var(--spare) / 3, 28px) max(13px, var(--spare));
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  /* Real HTML in the frame (the reading paths), not a drawing with its own
+     margins: give it room from the painting. */
+  figure.figure--infographic.reading-paths > .figure-canvas {
+    padding: 24px;
+  }
+
+  figure.figure--infographic:not(.figure--poster) > .figure-canvas {
+    background:
+      linear-gradient(var(--panel), var(--panel)) padding-box,
+      linear-gradient(var(--mat-veil), var(--mat-veil)) border-box,
+      var(--fm-img) var(--fm-pos) / cover border-box var(--line);
+  }
+
+  /* The diagram keeps its scroll shadows (diagrams.css), now inside the mat. */
+  figure.diagram:not(.diagram--bare) > .diagram-canvas {
+    background:
+      linear-gradient(to right, var(--panel) 30%, transparent) left center / 40px 100% local no-repeat padding-box,
+      linear-gradient(to left, var(--panel) 30%, transparent) right center / 40px 100% local no-repeat padding-box,
+      radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--ink) 38%, transparent), transparent) left center / 18px 100% scroll no-repeat padding-box,
+      radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--ink) 38%, transparent), transparent) right center / 18px 100% scroll no-repeat padding-box,
+      linear-gradient(var(--panel), var(--panel)) padding-box,
+      linear-gradient(var(--mat-veil), var(--mat-veil)) border-box,
+      var(--fm-img) var(--fm-pos) / cover border-box var(--line);
+  }
+}
+
+@container (min-width: 480px) {
+  figure.chart-fig > .chart-canvas {
+    --mat-veil: color-mix(in srgb, var(--band) calc(var(--veil) * 100%), transparent);
+    --spare: calc((100cqw - var(--dw, 100cqw) - 48px) / 2);
+    padding: clamp(8px, var(--spare), 20px) 8px;
+    border: solid transparent;
+    border-width: clamp(13px, var(--spare) / 3, 28px) max(13px, var(--spare));
+    box-shadow: inset 0 0 0 1px var(--line);
+    background:
+      linear-gradient(var(--panel), var(--panel)) padding-box,
+      linear-gradient(var(--mat-veil), var(--mat-veil)) border-box,
+      var(--fm-img) var(--fm-pos) / cover border-box var(--line);
+  }
+}
+
+@media print, (forced-colors: active) {
+  figure.diagram:not(.diagram--bare) > .diagram-canvas,
+  figure.figure--infographic:not(.figure--poster) > .figure-canvas,
+  figure.chart-fig > .chart-canvas {
+    padding: 20px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    box-shadow: none;
+  }
+}
+
+/* The control-coverage table in a chapter-width frame: its totals ("41 /42",
+   "24D 17P") are wider than their columns, so they ran into each other and past
+   the paper. They break after the number instead. */
+@container (min-width: 600px) and (max-width: 759px) {
+  figure.ccv .ccv-canvas .ccv-table tfoot .ccv-foot-imda {
+    white-space: normal;
+  }
+
+  figure.ccv .ccv-table tfoot .ccv-of {
+    display: block;
+  }
+}
+
+/* A mat that closes a chapter or a pattern: its panel holds running text and
+   lists (the pages style it). A chart inside keeps the plain frame, since a
+   painting inside a panel on a painting is one too many. */
+.close-mat {
+  padding: clamp(10px, 2.4vw, 22px);
+}
+
+.close-mat figure.chart-fig > .chart-canvas {
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: none;
+}
+
+@container (max-width: 479px) {
+  .close-mat figure.chart-fig > .chart-canvas {
+    padding: 6px;
+  }
+}
+
+/* A frame that scrolls sideways says so: a mono line under the drawing, pinned
+   to the visible left. The scroll timeline is inactive unless the frame really
+   overflows, so a drawing that fits never shows it; a browser without scroll
+   timelines keeps the edge shadows alone. Nothing moves: both ends of the
+   keyframes are the same state. */
+@supports (animation-timeline: scroll(nearest inline)) {
+  :is(.diagram > .diagram-canvas, .figure-canvas--poster, .figure-canvas.fg-scroll, .chart-scroll)::after {
+    content: 'Scroll sideways \2192' / '';
+    position: sticky;
+    left: 0;
+    display: block;
+    width: max-content;
+    height: 0;
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    line-height: 22px;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+    background: var(--panel);
+    border-radius: var(--r-pill);
+    animation: scroll-hint 1s linear both;
+    animation-timeline: scroll(nearest inline);
+  }
+
+  :is(:lang(es), :lang(es) *) :is(.figure-canvas--poster, .chart-scroll)::after {
+    content: 'Desliza en horizontal \2192' / '';
+  }
+}
+
+@keyframes scroll-hint {
+  from,
+  to {
+    height: 24px;
+    margin-top: 10px;
+    padding-inline: 10px;
+    box-shadow: inset 0 0 0 1px var(--accent-line);
+  }
+}
+
+@media print {
+  :is(.diagram-canvas, .figure-canvas--poster, .figure-canvas.fg-scroll, .chart-scroll)::after {
+    display: none !important;
+  }
 }
 
 /* The mono credit beside every painting: title and year. */

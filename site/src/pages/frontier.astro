@@ -19,6 +19,7 @@
 import Marketing from '../layouts/Marketing.astro';
 import '../styles/reading.css';
 import PageHero from '../components/PageHero.astro';
+import MatPanel from '../components/MatPanel.astro';
 import Section from '../components/Section.astro';
 import RegisterList from '../components/RegisterList.astro';
 import CitedText from '../components/CitedText.astro';
@@ -26,6 +27,7 @@ import SourceList from '../components/SourceList.astro';
 import FlowDiagram from '../components/FlowDiagram.astro';
 import ContributeCta from '../components/ContributeCta.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Painting from '../components/Painting.astro';
 import Chart from '../components/Chart.astro';
 import EvalBoundary from '../components/EvalBoundary.astro';
 import { site } from '../data/site';
@@ -196,7 +198,7 @@ const aiucNarrow = dotMatrix({ ...aiucBase, id: 'fr-aiuc-n', width: NARROW_WIDTH
   image="/og/frontier.png"
   jsonLd={jsonLd}
 >
-  <PageHero variant="res" crumbs={crumbs} title={frontierHero.title} lede={frontierHero.lede} />
+  <PageHero painting="charing-cross-bridge" variant="res" crumbs={crumbs} title={frontierHero.title} lede={frontierHero.lede} />
 
   <Section tone="plain" id="who" title="Who this route is for.">
     <div class="well fr-who">
@@ -221,7 +223,7 @@ const aiucNarrow = dotMatrix({ ...aiucBase, id: 'fr-aiuc-n', width: NARROW_WIDTH
   </Section>
 
   {
-    frontierBlocks.map((block, i) => (
+    frontierBlocks.map((block) => (
       <Section id={block.id} title={block.title} lede={block.lede}>
         {block.id === 'evaluation-environments' && (
           <div class="fr-figure fr-figure-head">
@@ -272,9 +274,15 @@ const aiucNarrow = dotMatrix({ ...aiucBase, id: 'fr-aiuc-n', width: NARROW_WIDTH
             </p>
           </div>
         )}
-        <div class="well fr-links">
-          <RegisterList items={toRows(block.links)} />
-        </div>
+        {block.id === 'runtime-safeguards' ? (
+          <MatPanel painting="pourville-misty-morning" class="fr-links">
+            <RegisterList items={toRows(block.links)} />
+          </MatPanel>
+        ) : (
+          <div class="well fr-links">
+            <RegisterList items={toRows(block.links)} />
+          </div>
+        )}
       </Section>
     ))
   }
@@ -284,7 +292,7 @@ const aiucNarrow = dotMatrix({ ...aiucBase, id: 'fr-aiuc-n', width: NARROW_WIDTH
     title="Where it sits on the stack."
     lede="The same five layers as every other route, read for frontier evaluation and deployment."
   >
-    <div class="well"><RegisterList items={stackRows} /></div>
+    <MatPanel painting="antibes-morning"><RegisterList items={stackRows} /></MatPanel>
   </Section>
 
   <Section id="open-questions" title="Open questions.">
@@ -312,7 +320,9 @@ const aiucNarrow = dotMatrix({ ...aiucBase, id: 'fr-aiuc-n', width: NARROW_WIDTH
     sub="Nine draft controls for the environment a model is evaluated in, each with its enforcement point and evidence."
     primary={{ label: 'Open the profile', href: '/controls/evaluation-environment' }}
     secondary={{ label: 'All routes', href: '/for' }}
-  />
+  >
+    <Painting slot="art" id="seine-giverny" sizes="(min-width: 1200px) 60vw, 100vw" />
+  </CtaBand>
 </Marketing>
 
 <style>
@@ -347,7 +357,8 @@ const aiucNarrow = dotMatrix({ ...aiucBase, id: 'fr-aiuc-n', width: NARROW_WIDTH
     margin: 0;
   }
 
-  .fr-links {
+  .fr-links,
+  :global(.mat-block.fr-links) {
     margin-top: var(--s-6);
   }
 

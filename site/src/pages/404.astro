@@ -2,12 +2,19 @@
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
 import VerdictStamp from '../components/VerdictStamp.astro';
+import Painting from '../components/Painting.astro';
+import { paintings } from '../data/paintings';
+
+const art = paintings['vetheuil-fog'];
 ---
 
 <Base title="Verdict: BLOCK" description="This route is not registered." noindex>
   {/* Section's own head renders an H2; the 404 needs the page H1, so the head is
       slotted here with the shared .sec-head classes instead of the title prop. */}
   <Section class="notfound">
+    <div class="mat nf-mat">
+    <Painting id="vetheuil-fog" sizes="(min-width: 1200px) 1168px, calc(100vw - 32px)" eager />
+    <div class="nf-panel">
     <div class="sec-head sec-head--xl nf-head">
       <h1 class="sec-title display nf-title">
         Verdict: <VerdictStamp verdict="block" />
@@ -30,6 +37,9 @@ import VerdictStamp from '../components/VerdictStamp.astro';
         Search the site
       </button>
     </div>
+    </div>
+    </div>
+    <p class="credit">Mat: {art.artist}, {art.title}, {art.year}</p>
   </Section>
 
   <style>
@@ -43,17 +53,27 @@ import VerdictStamp from '../components/VerdictStamp.astro';
     }
 
     /* The section's own bottom padding already closes the verdict; the
-       footer's top margin on top of it left an empty plain band between the
-       mesh and the footer, so it goes on this page only. */
+       footer's top margin on top of it left an empty plain band above the
+       footer, so it goes on this page only. */
     :global(body:has(.sec.notfound) .site-footer) {
       margin-top: 0;
     }
 
-    /* Over the mesh every text run is --ink: the glows are pastel in light and
-       ink-tinted in dark, so the dimmer tokens are not guaranteed 4.5:1 across
-       the whole gradient. Re-scoping --muted carries that to any muted run. */
+    /* The verdict as a paper panel on a painting, as the page heads. */
+    .nf-mat {
+      padding: clamp(12px, 5vw - 8px, 44px);
+    }
+
+    .nf-panel {
+      box-sizing: border-box;
+      max-width: 44rem;
+      padding: clamp(20px, 4vw, 44px);
+      border: 1px solid var(--line);
+      border-radius: var(--r-blk);
+      background: var(--panel);
+    }
+
     .nf-head {
-      --muted: var(--ink);
       color: var(--ink);
     }
 

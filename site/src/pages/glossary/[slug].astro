@@ -19,6 +19,9 @@ import TermCitation from '../../components/TermCitation.astro';
 import Byline from '../../components/Byline.astro';
 import TermFootprint from '../../components/TermFootprint.astro';
 import TermNeighbourhood from '../../components/TermNeighbourhood.astro';
+import PrevNext from '../../components/PrevNext.astro';
+import Painting from '../../components/Painting.astro';
+import { paintings, type PaintingId } from '../../data/paintings';
 import { termNeighbourhood } from '../../lib/page-visuals/term-visuals';
 import { site } from '../../data/site';
 import { chaptersOrdered } from '../../data/chapters';
@@ -63,6 +66,8 @@ interface Props {
 }
 
 const { entry, prev, next } = Astro.props;
+const credit = (id: PaintingId) => `${paintings[id].artist}, ${paintings[id].title}, ${paintings[id].year}`;
+const pagerItem = (e?: GlossaryEntry) => e && { slug: e.slug, shortTitle: e.term };
 const bySlug = new Map(getGlossary().map((e) => [e.slug, e]));
 
 // Build-time integrity: every citation has a source row and every contrast
@@ -203,11 +208,12 @@ const jsonLd = [
   image="/og/resources.png"
   jsonLd={jsonLd}
 >
-  <PageHero variant="res" mesh={false} crumbs={crumbs} title={entry.term}>
+  <PageHero variant="res" mesh={false} crumbs={crumbs} title={entry.term} painting="stacks-of-wheat-end-of-summer">
     <Byline slot="lede" date={updated} />
   </PageHero>
 
-  <div class="container res-page">
+  <div class="container res-page gt-page">
+    <div class="gt-layout">
     <article class="gt-body">
       <div class="prose">
         <p class="gt-def"><CitedText text={definition} /></p>
@@ -446,12 +452,22 @@ const jsonLd = [
         <TermCitation term={entry.term} path={entry.url} />
       </footer>
 
-      <nav class="gt-nav" aria-label="More terms">
-        {prev ? <a href={prev.url}>← {prev.term}</a> : <span />}
-        <a href={`/bok/glossary#${entry.id}`}>All terms</a>
-        {next ? <a href={next.url}>{next.term} →</a> : <span />}
-      </nav>
+      <PrevNext
+        prev={pagerItem(prev)}
+        next={pagerItem(next)}
+        base="/glossary"
+        chapters={false}
+        label="More terms"
+        all={{ href: `/bok/glossary#${entry.id}`, label: 'All terms' }}
+      />
     </article>
+    <aside class="gt-aside" aria-hidden="true" data-pagefind-ignore>
+      <div class="gt-pin">
+        <div class="paint"><Painting id="antibes-morning" crop="menu" sizes="600px" /></div>
+        <p class="credit">{credit('antibes-morning')}</p>
+      </div>
+    </aside>
+    </div>
   </div>
 
   <script is:inline src="/ui-doc.js" defer></script>
@@ -460,6 +476,57 @@ const jsonLd = [
 <style>
   .gt-body {
     max-width: var(--prose);
+  }
+
+  /* From 900px the reading column leaves a third of the page: a tall painting
+     stays beside it, pinned under the header. */
+  .gt-aside {
+    display: none;
+  }
+
+  @media (min-width: 900px) {
+    .gt-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(150px, 20vw, 300px);
+      gap: var(--s-6);
+    }
+
+    .gt-aside {
+      display: block;
+    }
+
+    .gt-pin {
+      position: sticky;
+      top: calc(var(--anchor-offset) + var(--s-3));
+    }
+
+    .gt-pin .paint {
+      height: min(calc(100vh - var(--anchor-offset) - 7rem), 900px);
+    }
+  }
+
+  /* The pager closes the page; one step to the footer, not the page's bottom
+     padding and the footer's margin stacked. */
+  .gt-page {
+    padding-bottom: 0;
+  }
+
+  :global(#main:has(.gt-page) + .site-footer) {
+    margin-top: var(--s-7);
+  }
+
+  /* On the narrowest phones the head's panel leaves the three-level trail a few
+     pixels short of one line (Breadcrumb.astro): set it tighter. */
+  @media (max-width: 359px) {
+    :global(#main:has(.gt-page) .hero .crumbs ol),
+    :global(#main:has(.gt-page) .hero .crumbs li) {
+      gap: 4px;
+      letter-spacing: 0;
+    }
+
+    :global(#main:has(.gt-page) .hero .crumbs li > *) {
+      letter-spacing: 0;
+    }
   }
 
   .gt-def {
@@ -526,11 +593,21 @@ const jsonLd = [
     padding: 0;
   }
 
+  /* A common term has two dozen rows: two columns where they fit. */
+  @media (min-width: 640px) {
+    .gt-usage {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--s-6);
+    }
+  }
+
   .gt-usage li {
     display: flex;
     flex-wrap: wrap;
     gap: var(--s-1) var(--s-3);
     align-items: baseline;
+    align-content: flex-start;
     padding: var(--s-2) 0;
     border-top: 1px solid var(--line);
   }
@@ -589,16 +666,5 @@ const jsonLd = [
     margin-top: var(--s-6);
     padding-top: var(--s-4);
     border-top: 1px solid var(--line);
-  }
-
-  .gt-nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: var(--s-3);
-    margin-top: var(--s-6);
-    padding-top: var(--s-4);
-    border-top: 1px solid var(--line);
-    font-size: var(--fs-small);
   }
 </style>

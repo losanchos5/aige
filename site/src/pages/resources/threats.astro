@@ -14,6 +14,7 @@
 import Base from '../../layouts/Base.astro';
 import '../../styles/reading.css';
 import PageHero from '../../components/PageHero.astro';
+import PaintingStrip from '../../components/reference/PaintingStrip.astro';
 import Callout from '../../components/Callout.astro';
 import CitedText from '../../components/CitedText.astro';
 import SourceList from '../../components/SourceList.astro';
@@ -142,7 +143,7 @@ const ticksLabel = (layers: readonly number[]) =>
 ---
 
 <Base title="AI threat bridge" description={description} image="/og/resources.png" jsonLd={jsonLd}>
-  <PageHero variant="res" crumbs={crumbs} title="From a threat id to the test that proves the control.">
+  <PageHero variant="res" painting="seine-giverny" crumbs={crumbs} title="From a threat id to the test that proves the control.">
     <p class="lede" slot="lede">
       A threat model is only useful when each threat ends in a control that runs and a test that
       would fail if the control did not. Each row here starts from an id an external catalogue gives
@@ -151,7 +152,7 @@ const ticksLabel = (layers: readonly number[]) =>
     </p>
   </PageHero>
 
-  <div class="container res-page">
+  <div class="container res-page res-page--flush">
     <div class="res-section">
       <Callout kind="note" title="Illustrative, not a claim of conformity">
         <p>
@@ -259,10 +260,11 @@ const ticksLabel = (layers: readonly number[]) =>
         }
 
         {
-          taxonomies.map((taxonomy) => {
+          taxonomies.map((taxonomy, ti) => {
             const rows = threatsIn(taxonomy.id);
             return (
               <section class="tb-group" data-tax={taxonomy.id} id={`tb-${taxonomy.id}`} aria-labelledby={`tb-${taxonomy.id}-h`}>
+                {ti > 0 && <PaintingStrip class="tb-strip" n={ti - 1} after="seine-giverny" />}
                 <div class="tb-group-head">
                   <h3 id={`tb-${taxonomy.id}-h`}>{taxonomy.name}</h3>
                   <span class="tb-group-count">{rows.length} rows</span>
@@ -271,11 +273,17 @@ const ticksLabel = (layers: readonly number[]) =>
                   <CitedText text={`${taxonomy.scope} Version: ${taxonomy.version}; ${taxonomy.issuer} [${taxonomy.source}].`} prefix="ts" />
                 </p>
                 <ul class="tb-rows">
-                  {rows.map((row) => {
+                  {rows.map((row, ri) => {
                     const anchor = threatAnchor(row);
                     const related = relatedOf(row);
                     const openControls = controlsForThreat(row.id);
                     return (
+                      <>
+                      {ri > 0 && ri % 6 === 0 && (
+                        <li class="tb-strip" aria-hidden="true">
+                          <PaintingStrip n={ti + ri / 6 + 3} after="seine-giverny" />
+                        </li>
+                      )}
                       <li class:list={['tb-row', ...row.layers.map((n) => `has-l${n}`)]}>
                         <article class="tb-card" id={anchor} aria-labelledby={`${anchor}-t`}>
                           <header class="tb-card-head">
@@ -436,6 +444,7 @@ const ticksLabel = (layers: readonly number[]) =>
                           </details>
                         </article>
                       </li>
+                      </>
                     );
                   })}
                 </ul>

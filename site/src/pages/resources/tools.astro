@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import '../../styles/reading.css';
 import PageHero from '../../components/PageHero.astro';
+import PaintingStrip from '../../components/reference/PaintingStrip.astro';
 import Callout from '../../components/Callout.astro';
 import Diagram from '../../components/Diagram.astro';
 import {
@@ -69,6 +70,7 @@ const jsonLd = [
 >
   <PageHero
     variant="res"
+    painting="vetheuil-fog"
     crumbs={crumbs}
     title="Tool categories, by layer."
   >
@@ -80,7 +82,7 @@ const jsonLd = [
     </p>
   </PageHero>
 
-  <div class="container res-page">
+  <div class="container res-page res-page--flush">
     <div class="res-section">
       <Callout kind="note" title="Examples, not endorsements">
         <p>Tools are named as category examples to make the substance concrete. Naming a tool is not
@@ -186,9 +188,15 @@ const jsonLd = [
 
       <ul class="tl-groups tc-groups">
         {
-          toolCatalogue.map((def) => {
+          toolCatalogue.map((def, i) => {
             const firstLayer = def.layers[0];
             return (
+              <>
+              {i > 0 && i % 8 === 0 && (
+                <li class="tl-strip" aria-hidden="true">
+                  <PaintingStrip n={i / 8 - 1} after="vetheuil-fog" />
+                </li>
+              )}
               <li class="tl-group tc-group" id={`cat-${def.id}`} data-filter-group>
                 <div class="tl-group-head">
                   <h3>{def.category}</h3>
@@ -254,6 +262,7 @@ const jsonLd = [
                   )}
                 </p>
               </li>
+              </>
             );
           })
         }

@@ -2,6 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import '../../styles/reading.css';
 import PageHero from '../../components/PageHero.astro';
+import PaintingSide from '../../components/reference/PaintingSide.astro';
+import PaintingStrip from '../../components/reference/PaintingStrip.astro';
 import Callout from '../../components/Callout.astro';
 import Chart from '../../components/Chart.astro';
 import { stages, kit, schemaOrder } from '../../data/templates';
@@ -140,7 +142,7 @@ const jsonLd = [
   image="/og/resources.png"
   jsonLd={jsonLd}
 >
-  <PageHero variant="res" crumbs={crumbs} title="Templates and schemas, as code.">
+  <PageHero variant="res" painting="ice-floes" crumbs={crumbs} title="Templates and schemas, as code.">
     <p class="lede" slot="lede">
       {schemas.length} JSON Schemas for the records AI governance produces, each with a filled
       example that validates and a human template with the same fields, plus a policy kit of
@@ -149,7 +151,7 @@ const jsonLd = [
     </p>
   </PageHero>
 
-  <div class="container res-page">
+  <div class="container res-page res-page--flush">
     <div class="res-section">
       <Callout kind="note" title="Illustrative, not a claim of conformity">
         <p>The obligation tags (<code>x-evidences</code>) are an illustrative mapping. A filled
@@ -202,8 +204,9 @@ const jsonLd = [
       </div>
 
       {
-        byStage.map((stage) => (
+        byStage.map((stage, i) => (
           <div class="tpl-stage">
+            {i > 0 && i % 2 === 0 && <PaintingStrip n={i / 2 - 1} after="ice-floes" />}
             <h3 id={`stage-${stage.id}`}>{stage.label}</h3>
             <p class="tpl-stage-lede">{stage.lede}</p>
             <div class="res-tablewrap">
@@ -355,6 +358,8 @@ const jsonLd = [
       </div>
     </section>
 
+    <div class="ref-with-side">
+    <div>
     <section class="res-section prose tpl-prose" aria-labelledby="tpl-use">
       <h2 id="tpl-use">Using the schemas</h2>
       <ul>
@@ -405,6 +410,9 @@ const jsonLd = [
         }
       </ol>
     </section>
+    </div>
+    <PaintingSide id="charing-cross-bridge" />
+    </div>
   </div>
 </Base>
 

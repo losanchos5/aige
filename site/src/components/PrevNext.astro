@@ -20,18 +20,25 @@ interface Props {
   next?: Adjacent;
   base?: string;
   lang?: string;
+  /** False on a sequence that is not chapters (terms, cases, figures): no chapter number. */
+  chapters?: boolean;
+  /** The landmark's name when the sequence is not chapters, e.g. "More terms". */
+  label?: string;
+  /** The way back to the whole list, a text link under the two cards. */
+  all?: { href: string; label: string };
 }
 
-const { prev, next, base = '/bok', lang = 'en' } = Astro.props;
+const { prev, next, base = '/bok', lang = 'en', chapters = true, label, all } = Astro.props;
 const t = translator(lang);
 // The chapter number before the title, when the neighbour is a chapter.
 const num = (slug: string) => {
+  if (!chapters) return undefined;
   const chapter = getChapterBySlug(slug);
   return chapter ? chapterNum(chapter.order) : undefined;
 };
 ---
 
-<nav class="pager" data-pagefind-ignore aria-label={t('pager.chapters')}>
+<nav class="pager" data-pagefind-ignore aria-label={label ?? t('pager.chapters')}>
   {
     prev ? (
       <a
@@ -66,6 +73,7 @@ const num = (slug: string) => {
       <span />
     )
   }
+  {all && <a class="pager-all tlink" href={all.href}>{all.label}</a>}
 </nav>
 
 <style>
@@ -100,6 +108,12 @@ const num = (slug: string) => {
     transition:
       border-color var(--dur) var(--ease),
       box-shadow var(--dur) var(--ease);
+  }
+
+  .pager-all {
+    grid-column: 1 / -1;
+    justify-self: center;
+    padding: var(--s-2);
   }
 
   .pager-link:hover {

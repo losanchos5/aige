@@ -75,10 +75,70 @@
 .pt-cards {
   display: grid;
   gap: var(--s-4);
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+@media (min-width: 768px) {
+  .pt-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1180px) {
+  .pt-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* The empty places of a layer's last row, filled with its painting. One tile
+   per column count; phones have no empty place. */
+.pt-fill {
+  grid-column: span var(--fill);
+  display: none;
+  min-height: 12rem;
+}
+
+@media (min-width: 768px) and (max-width: 1179px) {
+  .pt-fill--2 {
+    display: block;
+  }
+}
+
+@media (min-width: 1180px) {
+  .pt-fill--3 {
+    display: block;
+  }
+}
+
+/* One step between the last layer and the footer. */
+.pt-page {
+  padding-bottom: 0;
+}
+
+#main:has(.pt-page) + .site-footer {
+  margin-top: var(--s-7);
+}
+
+/* Each layer opens on a painting, its head an opaque panel over it. */
+.pt-head {
+  padding: clamp(10px, 2.4vw, 22px);
+}
+
+.pt-head > .res-section-head {
+  width: fit-content;
+  max-width: min(100%, 40rem);
+  margin: 0;
+  padding: clamp(14px, 2.4vw, 22px) clamp(16px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-blk);
+  background: var(--panel);
+}
+
+.pt-credit {
+  margin-bottom: var(--s-4);
 }
 
 .pt-card {

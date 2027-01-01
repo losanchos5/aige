@@ -1,0 +1,52 @@
+---
+/**
+ * MatPanel: a block of a landing page (usually a RegisterList) as one opaque
+ * paper panel on a painting mat. The panel keeps the .well measure, so on a
+ * wide page the painting shows down the right, where the rows used to end over
+ * bare paper. The painting's credit sits under the mat. Use it on one or two
+ * lists of a page, never on all, and never with the painting of the page head.
+ */
+import Painting from './Painting.astro';
+import { paintings, type PaintingId } from '../data/paintings';
+
+interface Props {
+  painting: PaintingId;
+  class?: string;
+}
+
+const { painting, class: className } = Astro.props;
+const p = paintings[painting];
+---
+
+<div class:list={['mat-block', className]}>
+  <div class="mat mat-panel">
+    <Painting id={painting} sizes="(min-width: 1200px) 1168px, calc(100vw - 32px)" />
+    <div class="mat-sheet"><slot /></div>
+  </div>
+  <p class="credit">Mat: {p.artist}, {p.title}, {p.year}</p>
+</div>
+
+<style>
+  .mat-panel {
+    padding: clamp(10px, 3vw - 8px, 28px);
+  }
+
+  .mat-sheet {
+    box-sizing: border-box;
+    max-width: 48rem;
+    min-width: 0;
+    padding: var(--s-2) clamp(12px, 2.4vw, 24px);
+    border: 1px solid var(--line);
+    border-radius: var(--r-blk);
+    background: var(--panel);
+  }
+
+  /* The sheet has its own border: the list drops its outer rules. */
+  .mat-sheet > :global(.register) {
+    border-bottom: 0;
+  }
+
+  .mat-sheet > :global(.register > :first-child) {
+    border-top: 0;
+  }
+</style>

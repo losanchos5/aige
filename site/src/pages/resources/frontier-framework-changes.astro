@@ -9,6 +9,8 @@
 // without JavaScript. The page throws at build time when the data is incoherent.
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import PaintingStrip from '../../components/reference/PaintingStrip.astro';
+import PaintingSide from '../../components/reference/PaintingSide.astro';
 import Callout from '../../components/Callout.astro';
 import SourceList from '../../components/SourceList.astro';
 import CitedText from '../../components/CitedText.astro';
@@ -148,12 +150,15 @@ const versionCount = frontierChangeFrameworks.reduce((n, id) => n + versionsFor(
 >
   <PageHero
     variant="res"
+    painting="pourville-misty-morning"
     crumbs={crumbs}
     title="How the frontier safety frameworks changed, version by version"
     lede="Anthropic, OpenAI and Google DeepMind revise the policy that decides when a model is too capable to train or ship as is. This page lists each published version with its date and file hash, and records what the text said before and after each revision."
   />
 
-  <div class="container res-page">
+  <div class="container res-page res-page--flush">
+    <div class="ref-with-side">
+    <div>
     <section class="res-section prose" aria-labelledby="fc-lead-heading">
       <h2 id="fc-lead-heading">What this is</h2>
       <p>
@@ -173,6 +178,10 @@ const versionCount = frontierChangeFrameworks.reduce((n, id) => n + versionsFor(
       </p>
     </section>
 
+    </div>
+    <PaintingSide id="vernon-church-fog" />
+    </div>
+
     <section class="res-section" aria-labelledby="fc-versions-heading">
       <div class="res-section-head">
         <h2 id="fc-versions-heading">Versions</h2>
@@ -184,8 +193,9 @@ const versionCount = frontierChangeFrameworks.reduce((n, id) => n + versionsFor(
         </p>
       </div>
       {
-        frameworks.map((fw) => (
+        frameworks.map((fw, vi) => (
           <div class="fc-fw">
+            {vi > 0 && <PaintingStrip n={vi + 2} after="vernon-church-fog" />}
             <h3 id={`versions-${fw.id}`}>{fw.name}</h3>
             <table class="fc-table">
               <caption class="visually-hidden">{fw.name}: versions, newest first</caption>
@@ -301,8 +311,9 @@ const versionCount = frontierChangeFrameworks.reduce((n, id) => n + versionsFor(
       </nav>
 
       {
-        frameworks.map((fw) => (
+        frameworks.map((fw, fi) => (
           <div class="fc-fw">
+            <PaintingStrip n={fi} after="vernon-church-fog" />
             <h3 id={`changes-${fw.id}`}>{fw.name}</h3>
             {fw.transitions.map((t) => {
               const changes = changesFor(t.id);
@@ -358,6 +369,12 @@ const versionCount = frontierChangeFrameworks.reduce((n, id) => n + versionsFor(
                   {changes.length > 0 && (
                     <ol class="fc-changes" role="list">
                       {changes.map((c, ci) => (
+                        <>
+                        {ci > 0 && ci % 8 === 0 && (
+                          <li aria-hidden="true">
+                            <PaintingStrip n={fi * 3 + ci / 8} after="vernon-church-fog" />
+                          </li>
+                        )}
                         <li id={c.id} class="fc-change">
                           <p class="fc-change-head">
                             <span class="fc-kind mono">{kindLabel[c.kind]}</span>
@@ -411,6 +428,7 @@ const versionCount = frontierChangeFrameworks.reduce((n, id) => n + versionsFor(
                             {disclosureLabel[c.disclosure]}
                           </p>
                         </li>
+                        </>
                       ))}
                     </ol>
                   )}
@@ -427,6 +445,8 @@ const versionCount = frontierChangeFrameworks.reduce((n, id) => n + versionsFor(
       }
     </section>
 
+    <div class="ref-with-side">
+    <div>
     <section class="res-section prose" aria-labelledby="fc-method-heading">
       <h2 id="fc-method-heading">Method</h2>
       <p>
@@ -516,6 +536,10 @@ const versionCount = frontierChangeFrameworks.reduce((n, id) => n + versionsFor(
         you fetched it. Attribution under {site.license}: {site.authors.join(', ')}.
       </p>
     </section>
+    </div>
+    <PaintingSide id="charing-cross-bridge" />
+    </div>
+
 
     <div class="obx-cite">
       <Citation title="Frontier framework changes" url={FRONTIER_CHANGES_PATH} kind="dataset" />

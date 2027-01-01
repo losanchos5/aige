@@ -24,8 +24,10 @@ import CitedText from './CitedText.astro';
 import SourceList from './SourceList.astro';
 import Callout from './Callout.astro';
 import CtaBand from './CtaBand.astro';
+import Painting from './Painting.astro';
 import RegulatoryClock from './RegulatoryClock.astro';
 import { audiences, audiencePath, type Audience } from '../data/audiences';
+import { paintings, type PaintingId } from '../data/paintings';
 import {
   resolveRoute,
   resolveObligations,
@@ -48,6 +50,29 @@ interface Props {
 validateAudiences();
 
 const { audience: a } = Astro.props;
+
+// Four paintings per route: the head, the mat of the three questions, the tall
+// one beside the route (from the four large files) and the closing band. No
+// page repeats one, and each route opens on its own.
+interface RouteArt {
+  head: PaintingId;
+  questions: PaintingId;
+  route: PaintingId;
+  band: PaintingId;
+}
+const ART: RouteArt[] = [
+  { head: 'charing-cross-bridge', questions: 'antibes-morning', route: 'seine-giverny', band: 'vetheuil-fog' },
+  { head: 'pourville-cliff-morning', questions: 'vetheuil-fog', route: 'charing-cross-bridge', band: 'antibes-morning' },
+  { head: 'morning-seine-giverny', questions: 'vernon-church-fog', route: 'pourville-misty-morning', band: 'pourville-cliff-morning' },
+  { head: 'vernon-church-fog', questions: 'pourville-cliff-morning', route: 'seine-giverny', band: 'morning-seine-giverny' },
+  { head: 'pourville-misty-morning', questions: 'morning-seine-giverny', route: 'charing-cross-bridge', band: 'seine-giverny' },
+  { head: 'vetheuil-fog', questions: 'pourville-misty-morning', route: 'seine-giverny', band: 'charing-cross-bridge' },
+];
+const art = ART[audiences.findIndex((other) => other.id === a.id) % ART.length];
+const credit = (id: PaintingId) => {
+  const p = paintings[id];
+  return `${p.artist}, ${p.title}, ${p.year}`;
+};
 const pad = (n: number) => String(n).padStart(2, '0');
 
 const route = resolveRoute(a);
@@ -90,7 +115,7 @@ const obligationName = (o: (typeof obligations)[number]) =>
 ---
 
 <Marketing title={a.metaTitle} description={a.description} image="/og/for.png" jsonLd={jsonLd}>
-  <PageHero variant="res" crumbs={crumbs} title={a.title} lede={a.lede} />
+  <PageHero painting={art.head} variant="res" crumbs={crumbs} title={a.title} lede={a.lede} />
 
   <Section tone="plain" id="who" title="Who this is for.">
     <div class="well au-who">
@@ -116,6 +141,8 @@ const obligationName = (o: (typeof obligations)[number]) =>
     title="Three questions you bring."
     lede="Each one answered in brief here, and in full in the Body of Knowledge."
   >
+    <div class="mat au-mat">
+    <Painting id={art.questions} sizes="(min-width: 1200px) 1168px, calc(100vw - 32px)" />
     <ol class="au-questions">
       {
         a.questions.map((q, i) => (
@@ -136,6 +163,8 @@ const obligationName = (o: (typeof obligations)[number]) =>
         ))
       }
     </ol>
+    </div>
+    <p class="credit">Mat: {credit(art.questions)}</p>
   </Section>
 
   <Section
@@ -144,6 +173,7 @@ const obligationName = (o: (typeof obligations)[number]) =>
     title="Your route through the site."
     lede="In reading order: chapters at the section that matters, then the patterns, tools, templates, datasets and figures that turn them into work."
   >
+    <div class="au-routewrap">
     <div class="au-route">
       {
         route.map((phase) => (
@@ -163,6 +193,14 @@ const obligationName = (o: (typeof obligations)[number]) =>
           </div>
         ))
       }
+    </div>
+    <div class="au-side">
+      <figure class="au-sidefig">
+        <span class="paint au-sidepaint">{/* Cropped to a tall column, so it needs the file by its height, not its width. */}
+          <Painting id={art.route} sizes="1200px" /></span>
+        <figcaption class="credit">{credit(art.route)}</figcaption>
+      </figure>
+    </div>
     </div>
   </Section>
 
@@ -270,7 +308,9 @@ const obligationName = (o: (typeof obligations)[number]) =>
     sub={`Step 01 is ${first.title}. Each step after it builds on the one before.`}
     primary={{ label: 'Open step 01', href: first.href }}
     secondary={{ label: 'All routes', href: '/for' }}
-  />
+  >
+    <Painting slot="art" id={art.band} sizes="(min-width: 1200px) 60vw, 100vw" />
+  </CtaBand>
 </Marketing>
 
 <style>
@@ -293,6 +333,10 @@ const obligationName = (o: (typeof obligations)[number]) =>
     color: var(--ink);
     text-decoration: underline;
     text-underline-offset: 0.15em;
+  }
+
+  .au-mat {
+    padding: clamp(10px, 3vw - 8px, 28px);
   }
 
   .au-questions {
@@ -343,6 +387,35 @@ const obligationName = (o: (typeof obligations)[number]) =>
   .au-qlink {
     margin: auto 0 0;
     padding-top: var(--s-2);
+  }
+
+  /* The route beside a tall painting that stays in view while the steps scroll
+     past: the list keeps its measure and the right side is never bare paper.
+     From 900px; below it the list takes the width and the painting is dropped. */
+  .au-side {
+    display: none;
+  }
+
+  @media (min-width: 900px) {
+    .au-routewrap {
+      display: grid;
+      grid-template-columns: minmax(0, 44rem) minmax(180px, 1fr);
+      gap: var(--s-6);
+    }
+
+    .au-side {
+      display: block;
+    }
+
+    .au-sidefig {
+      position: sticky;
+      top: calc(var(--anchor-offset) + var(--s-4));
+      margin: 0;
+    }
+
+    .au-sidepaint {
+      height: min(calc(100vh - var(--anchor-offset) - 96px), 1100px);
+    }
   }
 
   .au-route {

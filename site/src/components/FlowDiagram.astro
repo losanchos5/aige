@@ -6,6 +6,8 @@
  * (a container query, not the viewport):
  *
  *   column (narrow): the steps stacked, a down arrow between each pair;
+ *   two rows (760px to 1000px, six or seven steps): four steps, then the rest,
+ *     with a wire that turns from the fourth back to the fifth;
  *   row (760px and up, 1000px when there are more than five steps): the steps
  *     side by side, a right arrow in each gap.
  *
@@ -231,6 +233,55 @@ const wide = steps.length > 5;
       border-right: 2px solid var(--flow-wire);
       border-bottom: 0;
       border-top: 2px solid var(--flow-wire);
+    }
+  }
+
+  /* Six or seven steps between the two: rows of four, a right arrow in each
+     gap, and after the fourth a wire that drops into the row gap, runs back to
+     the left edge and ends over the fifth. */
+  @container flow (min-width: 760px) and (max-width: 999.98px) {
+    .flow[data-wide] .flow-steps {
+      --flow-gap: var(--s-5);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 40px var(--flow-gap);
+    }
+
+    .flow[data-wide] .flow-step:not(:last-child)::after {
+      top: 50%;
+      left: 100%;
+      width: var(--flow-gap);
+      height: 0;
+      border-left: 0;
+      border-top: 2px solid var(--flow-wire);
+    }
+
+    .flow[data-wide] .flow-step:not(:last-child)::before {
+      top: calc(50% - 4px);
+      left: calc(100% + var(--flow-gap) - 9px);
+      border-right: 2px solid var(--flow-wire);
+      border-bottom: 0;
+      border-top: 2px solid var(--flow-wire);
+    }
+
+    .flow[data-wide] .flow-step:nth-child(4)::after {
+      top: 100%;
+      right: 50%;
+      left: auto;
+      width: calc(300% + 3 * var(--flow-gap) + 2px);
+      height: 40px;
+      border: 0;
+      background:
+        linear-gradient(var(--flow-wire), var(--flow-wire)) right top / 2px 20px no-repeat,
+        linear-gradient(var(--flow-wire), var(--flow-wire)) left 19px / 100% 2px no-repeat,
+        linear-gradient(var(--flow-wire), var(--flow-wire)) left bottom / 2px 20px no-repeat;
+    }
+
+    .flow[data-wide] .flow-step:nth-child(4)::before {
+      top: calc(100% + 40px - 10px);
+      left: calc(-250% - 3 * var(--flow-gap) - 5px);
+      border-top: 0;
+      border-right: 2px solid var(--flow-wire);
+      border-bottom: 2px solid var(--flow-wire);
     }
   }
 

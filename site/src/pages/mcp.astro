@@ -6,6 +6,8 @@
 import Base from '../layouts/Base.astro';
 import '../styles/reading.css';
 import PageHero from '../components/PageHero.astro';
+import Painting from '../components/Painting.astro';
+import { paintings } from '../data/paintings';
 import Callout from '../components/Callout.astro';
 import FlowDiagram from '../components/FlowDiagram.astro';
 import { site } from '../data/site';
@@ -69,10 +71,14 @@ const jsonLd = [
   },
   breadcrumbJsonLd(crumbs),
 ];
+
+// The painting under the answer path, not the one of the page head.
+const flowArt = paintings['pourville-misty-morning'];
 ---
 
 <Base title="MCP server: the Body of Knowledge in your AI assistant" description={description} image="/og/mcp.png" jsonLd={jsonLd}>
   <PageHero
+    painting="vetheuil-fog"
     variant="res"
     crumbs={crumbs}
     title="Ask your AI assistant. It answers from the Body of Knowledge."
@@ -80,6 +86,8 @@ const jsonLd = [
   />
 
   <div class="container res-page">
+    <div class="mat mcp-mat">
+    <Painting id="pourville-misty-morning" sizes="(min-width: 1200px) 1168px, calc(100vw - 32px)" />
     <div class="mcp-flow">
       <FlowDiagram
         id="mcp-flow"
@@ -88,6 +96,8 @@ const jsonLd = [
         desc="The server holds nothing of its own: it reads the open data API behind these pages, so every answer names the page it was read from."
       />
     </div>
+    </div>
+    <p class="credit mcp-credit">Mat: {flowArt.artist}, {flowArt.title}, {flowArt.year}</p>
 
     <section class="res-section" aria-labelledby="mcp-endpoint">
       <div class="res-section-head">
@@ -197,17 +207,23 @@ const jsonLd = [
     overflow-x: auto;
   }
 
-  /* The answer path as a framed band under the hero: the caption above the
+  /* The answer path as a paper panel on a painting mat under the hero: the caption above the
      chain as its heading, numbered steps (the number is decoration: empty
      alt text) and the sourced answer, where the chain ends, in solid ink. */
+  .mcp-mat {
+    margin-top: var(--s-6);
+    padding: clamp(10px, 3vw - 8px, 28px);
+  }
+
+  .mcp-credit {
+    margin-bottom: var(--s-7);
+  }
+
   .mcp-flow {
-    margin-block: var(--s-6) var(--s-7);
     padding: var(--s-5);
     border: 1px solid var(--line);
-    border-top: 3px solid var(--ink);
-    border-radius: var(--r-lg);
-    background: var(--bg);
-    box-shadow: var(--shadow-1);
+    border-radius: var(--r-blk);
+    background: var(--panel);
   }
 
   .mcp-flow :global(.flow) {

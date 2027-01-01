@@ -30,6 +30,8 @@ import { controlHref, profileBySlug } from '../../data/controls';
 import { obligationPath } from '../../lib/obligations';
 import { obligationHeading } from '../../lib/obligation-title';
 import Chart from '../../components/Chart.astro';
+import Painting from '../../components/Painting.astro';
+import { paintings, type PaintingId } from '../../data/paintings';
 import RegulatoryClock from '../../components/RegulatoryClock.astro';
 import { patternNeighbourhood } from '../../lib/page-visuals/pattern-neighbourhood';
 
@@ -58,6 +60,7 @@ interface Props {
 
 const { page, prev, next } = Astro.props;
 const { entry, def } = page;
+const credit = (id: PaintingId) => `${paintings[id].artist}, ${paintings[id].title}, ${paintings[id].year}`;
 const { Content, headings } = await render(entry);
 
 const title = `Pattern: ${def.title}`;
@@ -177,7 +180,7 @@ const jsonLd = [
       band after the reading layout (Doc's "after" slot), only when there is
       something to list. */}
   {(hood || evidenced.length > 0 || calledFor.length > 0 || relatedControls.length > 0) && (
-  <Section class="pp-close" slot="after">
+  <Section class="pp-close" slot="after" wide>
     {
       hood && (
         <div class="pp-hood">
@@ -190,6 +193,10 @@ const jsonLd = [
         </div>
       )
     }
+    {(evidenced.length > 0 || calledFor.length > 0 || relatedControls.length > 0) && (
+    <div class="close-col">
+    <div class="mat close-mat">
+    <Painting id="pourville-cliff-morning" sizes="(min-width: 768px) 704px, 100vw" />
     <div class="prose pp-close-inner">
       {
         evidenced.length > 0 && (
@@ -254,6 +261,10 @@ const jsonLd = [
         )
       }
     </div>
+    </div>
+    <p class="credit">Mat: {credit('pourville-cliff-morning')}</p>
+    </div>
+    )}
   </Section>
   )}
 </Doc>
@@ -291,15 +302,92 @@ const jsonLd = [
     color: var(--ink-2);
   }
 
-  /* The neighbourhood heads the close band, wider than the reading column so
-     its two-sided layout shows on desktop (the list below 720 px). */
-  .pp-hood {
-    max-width: 760px;
+  /* The close band lines up with the reading column: the same tracks as Doc's
+     chapter grid (sidebar, 44rem column, contents rail), not a second centred
+     measure. Half the landing section's air, since the footer adds its own. */
+  :global(.section.pp-close) {
+    padding-block: var(--s-6) 0;
+  }
+
+  :global(#main:has(.pp-close) + .site-footer) {
+    margin-top: var(--s-7);
+  }
+
+  .close-col {
+    max-width: 44rem;
     margin-inline: auto;
+  }
+
+  @media (min-width: 840px) {
+    .close-col {
+      max-width: calc(260px + 2.5rem + 44rem);
+      padding-left: calc(260px + 2.5rem);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .close-col {
+      max-width: min(280px + 44rem + 13rem + 5rem, 100% - 2rem);
+      padding-inline: calc(280px + 2.5rem) calc(13rem + 2.5rem);
+    }
+  }
+
+  /* The neighbourhood heads the band at the width of the sidebar and the
+     reading column together, so its two-sided layout shows (the list below
+     720 px) and the painting takes the rest. */
+  .pp-hood {
+    max-width: 44rem;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 840px) {
+    .pp-hood {
+      max-width: calc(260px + 2.5rem + 44rem);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .pp-hood {
+      max-width: min(280px + 44rem + 13rem + 5rem, 100% - 2rem);
+      padding-right: calc(13rem + 2.5rem);
+    }
+  }
+
+  .pp-hood + .close-col {
+    margin-top: var(--s-6);
+  }
+
+  .pp-close-inner {
+    max-width: none;
+    padding: clamp(18px, 4vw, 32px);
+    border: 1px solid var(--line);
+    border-radius: var(--r-blk);
+    background: var(--panel);
   }
 
   .pp-hood :global(.chart-fig) {
     margin-top: 0;
+  }
+
+  /* A phone has no width to spare for the clock's text: the painting becomes a
+     strip over the lists, and the panel the page's own paper. */
+  @media (max-width: 639px) {
+    .close-mat {
+      padding: 120px 0 0;
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
+
+    .close-mat > :global(img) {
+      height: 120px;
+    }
+
+    .pp-close-inner {
+      padding: var(--s-5) 0 0;
+      border: 0;
+      border-radius: 0;
+      background: var(--bg);
+    }
   }
 
   /* The close band's registers: the first one sits at the band's top edge. */

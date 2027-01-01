@@ -350,12 +350,32 @@
 .cs-nav {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: var(--s-3) var(--s-5);
   margin-top: var(--s-7);
   padding-top: var(--s-4);
   border-top: 1px solid var(--line);
   font-size: var(--fs-small);
+}
+
+/* The neighbours are bordered blocks, as the chapter pager's. */
+.cs-nav > a:is(:first-child, :last-child) {
+  flex: 1 1 14rem;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-blk);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cs-nav > a:last-child {
+  text-align: right;
+}
+
+.cs-nav > a:is(:first-child, :last-child):hover {
+  border-color: var(--accent-line);
 }
 
 /* Long source URLs wrap instead of widening the page at 390px. */

@@ -24,6 +24,7 @@ import {
   placementPlace,
   thumbnailSvg,
 } from '../../lib/figure-reuse';
+import { diagramThumbSvg } from '../../lib/diagram-thumb';
 import { breadcrumbJsonLd } from '../../lib/breadcrumbs';
 import { authorNodes, authorRefs, lastModified, ORG_ID, WEBSITE_ID } from '../../lib/jsonld';
 import { fitsSiteSuffix } from '../../lib/seo-title';
@@ -125,6 +126,7 @@ const jsonLd = [
     variant="res"
     crumbs={crumbs}
     title="Figures you can cite and reuse"
+    painting="stacks-of-wheat-end-of-summer"
     lede={`The ${built.length} infographics and ${diagramCount} interactive diagrams of the Body of Knowledge, grouped by where they appear. Each infographic has its own page with a text alternative, SVG and PNG downloads, embed snippets and a citation.`}
   />
 
@@ -226,6 +228,15 @@ const jsonLd = [
                   return (
                     <li>
                       <article class="fg-card fg-card--diagram" aria-labelledby={`fg-d-${diagram.id}`}>
+                        {viewerExists(diagram.id) ? (
+                          <a class="fg-thumb" href={`/diagrams/${diagram.id}`} tabindex="-1" aria-hidden="true">
+                            <Fragment set:html={diagramThumbSvg(diagram.id)} />
+                          </a>
+                        ) : (
+                          <span class="fg-thumb" aria-hidden="true">
+                            <Fragment set:html={diagramThumbSvg(diagram.id)} />
+                          </span>
+                        )}
                         <ul class="fg-tags" aria-label="Diagram facts">
                           <li class="type-tag">Interactive diagram</li>
                           <li class="type-tag">{diagram.type}</li>

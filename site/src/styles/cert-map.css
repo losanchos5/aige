@@ -218,6 +218,8 @@
   color: var(--ink-2);
   overflow-wrap: anywhere;
 }
+/* "Certification" keeps its line in the narrow Type column. */
+.prose .cm-facts :is(th, td):nth-child(2) { padding-inline: 6px; }
 .prose .cm-facts thead th {
   position: static;
   border-top: 0;
@@ -244,7 +246,9 @@
 .prose .cm-facts tr:target .cm-back { display: inline-block; }
 .prose .cm-stale { margin-top: 6px; }
 
-@container (max-width: 899px) {
+/* Under about 1060px the six columns break words in their cells, so each
+   certification becomes a card: one column on a phone, three above 600px. */
+@container (max-width: 1059px) {
   .prose .cm-facts, .prose .cm-facts tbody, .prose .cm-facts tr, .prose .cm-facts :is(th, td) { display: block; }
   .prose .cm-facts { border: 0; background: none; }
   .prose .cm-facts colgroup, .prose .cm-facts thead {
@@ -263,7 +267,8 @@
     background: var(--panel);
     overflow: hidden;
   }
-  .prose .cm-facts :is(th, td) { border: 0; padding: var(--s-2) var(--s-4) var(--s-2) 14px; }
+  .prose .cm-facts :is(th, td),
+  .prose .cm-facts :is(th, td):nth-child(2) { border: 0; padding: var(--s-2) var(--s-4) var(--s-2) 14px; }
   .prose .cm-facts tbody th { border-left: 0; padding-top: 14px; }
   .prose .cm-k {
     display: block;
@@ -274,4 +279,13 @@
   }
   .prose .cm-facts tr:target { border-left-color: var(--accent); }
   .prose .cm-facts tr:target > th { border-left-color: transparent; }
+}
+
+@container (min-width: 600px) and (max-width: 1059px) {
+  .prose .cm-facts tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-bottom: var(--s-2);
+  }
+  .prose .cm-facts tbody th { grid-column: 1 / -1; }
 }

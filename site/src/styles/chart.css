@@ -54,7 +54,12 @@
 
 /* Wide/narrow pair: exactly one is displayed, so the other leaves the
    accessibility tree. The switch point (chart-sw-<px>) is the first one wide
-   enough to show the wide SVG at 1:1, chosen by Chart.astro. */
+   enough to show the wide SVG at 1:1, chosen by Chart.astro.
+   --dw (the shown drawing's widest size) sizes the painting border (effects.css). */
+.chart-pair {
+  --dw: var(--dw-n);
+}
+
 .chart-pair > .chart-w {
   display: none;
 }
@@ -65,13 +70,14 @@
   margin-inline: auto;
 }
 
-@container (min-width: 480px) { .chart-sw-480 > .chart-w { display: block; } .chart-sw-480 > .chart-n { display: none; } }
-@container (min-width: 560px) { .chart-sw-560 > .chart-w { display: block; } .chart-sw-560 > .chart-n { display: none; } }
-@container (min-width: 640px) { .chart-sw-640 > .chart-w { display: block; } .chart-sw-640 > .chart-n { display: none; } }
-@container (min-width: 720px) { .chart-sw-720 > .chart-w { display: block; } .chart-sw-720 > .chart-n { display: none; } }
-@container (min-width: 800px) { .chart-sw-800 > .chart-w { display: block; } .chart-sw-800 > .chart-n { display: none; } }
-@container (min-width: 900px) { .chart-sw-900 > .chart-w { display: block; } .chart-sw-900 > .chart-n { display: none; } }
-@container (min-width: 1000px) { .chart-sw-1000 > .chart-w { display: block; } .chart-sw-1000 > .chart-n { display: none; } }
+@container (min-width: 480px) { .chart-sw-480 { --dw: var(--dw-w); } .chart-sw-480 > .chart-w { display: block; } .chart-sw-480 > .chart-n { display: none; } }
+@container (min-width: 560px) { .chart-sw-560 { --dw: var(--dw-w); } .chart-sw-560 > .chart-w { display: block; } .chart-sw-560 > .chart-n { display: none; } }
+@container (min-width: 640px) { .chart-sw-640 { --dw: var(--dw-w); } .chart-sw-640 > .chart-w { display: block; } .chart-sw-640 > .chart-n { display: none; } }
+@container (min-width: 720px) { .chart-sw-720 { --dw: var(--dw-w); } .chart-sw-720 > .chart-w { display: block; } .chart-sw-720 > .chart-n { display: none; } }
+@container (min-width: 800px) { .chart-sw-800 { --dw: var(--dw-w); } .chart-sw-800 > .chart-w { display: block; } .chart-sw-800 > .chart-n { display: none; } }
+@container (min-width: 900px) { .chart-sw-900 { --dw: var(--dw-w); } .chart-sw-900 > .chart-w { display: block; } .chart-sw-900 > .chart-n { display: none; } }
+@container (min-width: 944px) { .chart-sw-944 { --dw: var(--dw-w); } .chart-sw-944 > .chart-w { display: block; } .chart-sw-944 > .chart-n { display: none; } }
+@container (min-width: 1000px) { .chart-sw-1000 { --dw: var(--dw-w); } .chart-sw-1000 > .chart-w { display: block; } .chart-sw-1000 > .chart-n { display: none; } }
 
 /* Dense matrices scroll sideways inside a labelled, focusable region, never
    the page; the SVG keeps its natural size. With a sticky pair, the label

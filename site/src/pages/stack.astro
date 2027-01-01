@@ -17,6 +17,8 @@ import StackFlow from '../components/StackFlow.astro';
 import ToolsTable from '../components/ToolsTable.astro';
 import Callout from '../components/Callout.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Painting from '../components/Painting.astro';
+import { paintings } from '../data/paintings';
 import Figure from '../components/Figure.astro';
 import LayerMatrix from '../components/LayerMatrix.astro';
 import { getFigure } from '../data/figures';
@@ -70,6 +72,9 @@ const seoTitle = 'AI governance framework as a stack: five layers';
 const layerMatrix = stackLayerMatrix();
 const lmTotals = stackMatrixTotals;
 
+// The painting behind the five bars of the story block.
+const storyArt = paintings['pourville-cliff-morning'];
+
 const mvsItems = minimumViableStack.steps.map((step) => ({
   title: step.title,
   description: step.summary,
@@ -85,6 +90,7 @@ const mvsItems = minimumViableStack.steps.map((step) => ({
   jsonLd={breadcrumbJsonLd([{ label: 'The stack' }])}
 >
   <PageHero
+    painting="pourville-misty-morning"
     variant="page"
     related={{ label: 'Chapter 04 · Body of Knowledge', href: '/bok/the-stack' }}
     title="An AI governance framework in five layers."
@@ -142,9 +148,13 @@ const mvsItems = minimumViableStack.steps.map((step) => ({
         <div class="sec-head">
           <h2 class="sec-title display">Policy, inventory, evals, runtime, assurance.</h2>
         </div>
-        <div class="story-mark" data-story-mark>
-          <StackDiagram />
+        <div class="mat story-mat">
+          <Painting id="pourville-cliff-morning" sizes="(min-width: 1200px) 560px, calc(100vw - 32px)" />
+          <div class="story-mark" data-story-mark>
+            <StackDiagram />
+          </div>
         </div>
+        <p class="credit">Mat: {storyArt.artist}, {storyArt.title}, {storyArt.year}</p>
       </div>
       <div class="story-right reveal-stagger">
         {
@@ -246,7 +256,9 @@ const mvsItems = minimumViableStack.steps.map((step) => ({
     sub="The full reference architecture, layer by layer, with the mappings and the evidence; the lifecycle chapters then run it from use case to retirement."
     primary={{ label: 'Read chapter 04 in full', href: '/bok/the-stack' }}
     secondary={{ label: 'Open the Body of Knowledge', href: '/bok' }}
-  />
+  >
+    <Painting slot="art" id="vetheuil-fog" sizes="(min-width: 1200px) 60vw, 100vw" />
+  </CtaBand>
 
   <script is:inline defer src="/stack.js"></script>
   <script is:inline defer src="/story.js"></script>
@@ -274,7 +286,7 @@ const mvsItems = minimumViableStack.steps.map((step) => ({
 
   .bar-row {
     display: grid;
-    grid-template-columns: 64px auto 1fr auto;
+    grid-template-columns: 36px auto 1fr auto;
     align-items: center;
     gap: var(--s-3);
     padding: var(--s-3) var(--s-4);
@@ -303,7 +315,7 @@ const mvsItems = minimumViableStack.steps.map((step) => ({
 
   .bar-tag {
     font-family: var(--font-mono);
-    font-size: 0.625rem;
+    font-size: var(--fs-label);
     letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     color: var(--muted);
@@ -338,6 +350,37 @@ const mvsItems = minimumViableStack.steps.map((step) => ({
   .split-notes p {
     color: var(--ink-2);
     max-width: 52ch;
+  }
+
+  /* The five bars on a mat: a paper panel as wide as the drawing, the painting
+     beside it while the block is one column. */
+  .story-mat {
+    padding: clamp(12px, 3vw, 28px);
+  }
+
+  .story-mark {
+    box-sizing: border-box;
+    max-width: calc(480px + 2 * var(--s-4) + 2px);
+    padding: var(--s-4);
+    border: 1px solid var(--line);
+    border-radius: var(--r-blk);
+    background: var(--panel);
+  }
+
+  /* The drawing shrinks with its panel: bigger labels keep them at 12px. */
+  .story-mark :global(.b-idx) {
+    font-size: 15px;
+  }
+
+  @media (max-width: 719px) {
+    .story-mat,
+    .story-mark {
+      padding: var(--s-2);
+    }
+
+    .story-mark :global(:is(.b-idx, .b-name)) {
+      font-size: 17.5px;
+    }
   }
 
   .mvs {

@@ -1,6 +1,7 @@
 ---
 // ChapterHeader: the register that opens every Doc page, on the paper with no
-// band. On a chapter, a mono pill with its position in the book ("Chapter 02 of
+// band. First a strip of one painting with its credit (lib/doc-art.ts picks it:
+// one per part of the book, one per section elsewhere). On a chapter, then, a mono pill with its position in the book ("Chapter 02 of
 // 24", the total counted from the data) and its part; then the H1 (the page's
 // only H1, since remark-lead strips the Markdown one) in the display serif; the
 // author byline in its painting frame (AuthorBadge: photo, the name the JSON-LD
@@ -11,6 +12,9 @@ import { site } from '../data/site';
 import { chaptersOrdered, getChapterBySlug } from '../data/chapters';
 import { bookParts, chapterNum } from '../data/parts';
 import AuthorBadge from './AuthorBadge.astro';
+import Painting from './Painting.astro';
+import { paintings } from '../data/paintings';
+import { docArt } from '../lib/doc-art';
 import { intlLocale, translator, type UiKey } from '../i18n/ui';
 
 interface Props {
@@ -61,6 +65,8 @@ const labels = {
 // Position in the book. The words "Chapter" and "Part" have no UI string yet,
 // so a translated chapter shows the numbers alone.
 const chapter = chapterSlug ? getChapterBySlug(chapterSlug) : undefined;
+const artId = docArt(Astro.url.pathname, chapter?.part).strip;
+const art = paintings[artId];
 const partIndex = chapter ? bookParts.findIndex((part) => part.id === chapter.part) : -1;
 const position = chapter
   ? {
@@ -92,6 +98,13 @@ if (updated) metaBits.push({ text: site.license });
 ---
 
 <header class="chapter-header">
+  <div class="ch-art" data-pagefind-ignore data-nosnippet>
+    <span class="paint ch-strip">
+      <Painting id={artId} sizes="(min-width: 840px) 704px, calc(100vw - 32px)" eager highPriority={false} />
+    </span>
+    {/* A div, not a p: the first paragraph of .prose stays the page's own. */}
+    <div class="credit">{art.artist}, {art.title}, {art.year}</div>
+  </div>
   {
     position && (
       <p class="ch-pos">
@@ -132,6 +145,18 @@ if (updated) metaBits.push({ text: site.license });
 <style>
   .chapter-header {
     margin-bottom: var(--s-6);
+  }
+
+  .ch-art {
+    margin-bottom: 28px;
+  }
+
+  .ch-strip {
+    height: 150px;
+  }
+
+  .ch-art .credit {
+    margin-top: 8px;
   }
 
   .ch-pos {
@@ -217,6 +242,12 @@ if (updated) metaBits.push({ text: site.license });
   /* Phones: a tighter stack, so the lede (and the glossary's A-Z row) start
      inside the first screen. */
   @media (max-width: 639px) {
+    /* Phones: no strip, so the title and a page's first control (the
+       glossary's A-Z row) stay inside the first screen. */
+    .ch-art {
+      display: none;
+    }
+
     .ch-pos {
       margin-bottom: 14px;
     }

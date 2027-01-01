@@ -6,6 +6,8 @@ import FlowDiagram from '../../components/FlowDiagram.astro';
 import ContributeCta from '../../components/ContributeCta.astro';
 import Chart from '../../components/Chart.astro';
 import { caseYears } from '../../lib/page-charts/case-years';
+import Painting from '../../components/Painting.astro';
+import { paintings, type PaintingId } from '../../data/paintings';
 import { site } from '../../data/site';
 import { cases, caseEvidenceLabel, casesDisclaimer } from '../../data/cases';
 import { breadcrumbJsonLd } from '../../lib/breadcrumbs';
@@ -21,6 +23,14 @@ import { NARROW_WIDTH } from '../../lib/charts';
 const seoTitle = 'AI incident case studies: what failed, which control';
 const description =
   'Public AI incidents as engineering post-mortems: what happened, the failure mode, the control that would have caught it and the evidence it would have left.';
+const credit = (id: PaintingId) => `${paintings[id].artist}, ${paintings[id].title}, ${paintings[id].year}`;
+// The card list in groups of six, each on its own painting.
+const CASE_MATS: PaintingId[] = ['morning-seine-giverny', 'pourville-misty-morning', 'seine-giverny', 'vernon-church-fog'];
+const PER_MAT = 6;
+const caseGroups = Array.from({ length: Math.ceil(cases.length / PER_MAT) }, (_, i) => ({
+  painting: CASE_MATS[i % CASE_MATS.length],
+  cases: cases.slice(i * PER_MAT, (i + 1) * PER_MAT),
+}));
 const crumbs = [{ label: 'Incidents' }];
 const pageUrl = new URL('/cases', site.url).href;
 
@@ -120,10 +130,11 @@ const jsonLd = [
     variant="res"
     crumbs={crumbs}
     title="Which control would have caught this?"
+    painting="stack-of-wheat-snow-effect"
     lede="Public AI incidents, read as engineering post-mortems. Each case sets out what happened from the court, regulator or original record, the failure mode behind it, the control that would have caught it, the evidence that control would have left, and the obligations the case touches today."
   />
 
-  <div class="container res-page">
+  <div class="container res-page cs-index">
     <div class="res-section">
       <Callout kind="note" title="Illustrative, not a legal determination">
         <p>{casesDisclaimer}</p>
@@ -149,9 +160,13 @@ const jsonLd = [
         tableLabel="Cases by year"
       />
 
+      {caseGroups.map((group) => (
+      <div class="cs-mat-wrap">
+      <div class="mat cs-mat">
+      <Painting id={group.painting} sizes="(min-width: 1200px) 1136px, 100vw" />
       <ul class="cs-cards">
         {
-          cases.map((c) => (
+          group.cases.map((c) => (
             <li>
               <article class="cs-card" aria-labelledby={`cs-${c.id}`}>
                 <ul class="cs-meta" aria-label="Case facts">
@@ -174,6 +189,10 @@ const jsonLd = [
           ))
         }
       </ul>
+      </div>
+      <p class="credit">Mat: {credit(group.painting)}</p>
+      </div>
+      ))}
     </section>
 
     <section class="res-section" id="from-incident-to-control" aria-labelledby="cs-method">
@@ -204,6 +223,30 @@ const jsonLd = [
 </Base>
 
 <style>
+  /* Six cards to a painting: opaque panels over it, the painting in the gaps
+     and the edge. */
+  .cs-mat-wrap + .cs-mat-wrap {
+    margin-top: var(--s-5);
+  }
+
+  .cs-mat {
+    padding: clamp(10px, 2.4vw, 22px);
+  }
+
+  .cs-mat .cs-card {
+    border-radius: var(--r-blk);
+    background: var(--panel);
+  }
+
+  /* One step between the last block and the footer. */
+  .cs-index {
+    padding-bottom: 0;
+  }
+
+  :global(#main:has(.cs-index) + .site-footer) {
+    margin-top: var(--s-7);
+  }
+
   .cs-method-work {
     max-width: var(--prose);
     margin: var(--s-5) 0;

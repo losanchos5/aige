@@ -6,12 +6,15 @@
 import Base from '../../layouts/Base.astro';
 import '../../styles/reading.css';
 import PageHero from '../../components/PageHero.astro';
+import Painting from '../../components/Painting.astro';
+import PaintingSide from '../../components/reference/PaintingSide.astro';
 import { tools, toolNotice } from '../../data/toolkit';
 import { breadcrumbJsonLd } from '../../lib/breadcrumbs';
 import { site } from '../../data/site';
 import { authorRefs, lastModified, ORG_ID, WEBSITE_ID } from '../../lib/jsonld';
 import '../../styles/resources.css';
 import '../../components/toolkit/toolkit.css';
+import { paintings, type PaintingId } from '../../data/paintings';
 import { urlText } from '../../lib/url-text';
 
 const crumbs = [{ label: 'Toolkit' }];
@@ -64,6 +67,15 @@ const sources = [
     verified: 'primary',
   },
 ];
+
+// Paintings on top of the first row of cards and of one row further down.
+const toolPaintings: Record<number, PaintingId | undefined> = {
+  0: 'charing-cross-bridge',
+  1: 'vernon-church-fog',
+  6: 'pourville-misty-morning',
+  7: 'morning-seine-giverny',
+};
+const credit = (id: PaintingId) => `${paintings[id].artist}, ${paintings[id].title}, ${paintings[id].year}`;
 ---
 
 <Base
@@ -74,6 +86,7 @@ const sources = [
 >
   <PageHero
     variant="res"
+    painting="water-lily-pond"
     crumbs={crumbs}
     title="Governance tools that run in your browser."
     lede="Small, single-purpose tools built from the Body of Knowledge. Each one runs entirely in this page, keeps your answers in the link you copy and exports its result in an open format you can file, diff and re-import."
@@ -94,9 +107,15 @@ const sources = [
       </p>
       <ul class="tc-grid">
         {
-          tools.map((tool) => {
+          tools.map((tool, i) => {
+            const top = toolPaintings[i];
             const body = (
               <Fragment>
+                {top && (
+                  <span class="paint tc-paint">
+                    <Painting id={top} sizes="(min-width: 1200px) 572px, (min-width: 900px) 48vw, calc(100vw - 32px)" />
+                  </span>
+                )}
                 <span class="tc-title">{tool.title}</span>
                 <span class="tc-summary">{tool.summary}</span>
                 <span class="tc-row">
@@ -110,6 +129,7 @@ const sources = [
                   {tool.outputs.map((output, i) => (i === 0 ? output : /^.[A-Z]/.test(output) ? output : output.charAt(0).toLowerCase() + output.slice(1))).join('; ')}.
                 </span>
                 <span class="tc-status">{tool.status === 'live' ? 'Open the tool' : 'Planned'}</span>
+                {top && <span class="credit tc-credit" aria-hidden="true">{credit(top)}</span>}
               </Fragment>
             );
             return (
@@ -125,9 +145,22 @@ const sources = [
             );
           })
         }
+        {/* An odd number of cards leaves half a row: a painting takes it. */}
+        {
+          tools.length % 2 === 1 && (
+            <li class="tc-fill" aria-hidden="true">
+              <span class="paint tc-fill-paint">
+                <Painting id="ice-floes" sizes="(min-width: 1200px) 572px, 48vw" />
+              </span>
+              <span class="credit tc-fill-credit">{credit('ice-floes')}</span>
+            </li>
+          )
+        }
       </ul>
     </section>
 
+    <div class="ref-with-side">
+    <div>
     <section class="tool-block tool-guide" aria-labelledby="tk-how">
       <h2 id="tk-how">How every tool works</h2>
       <ul>
@@ -186,6 +219,9 @@ const sources = [
         }
       </ol>
     </section>
+    </div>
+    <PaintingSide id="rouen-cathedral-sunlight" />
+    </div>
   </div>
 </Base>
 
@@ -207,6 +243,33 @@ const sources = [
     padding: var(--s-5);
     color: var(--ink);
     text-decoration: none;
+  }
+
+  .tc-paint {
+    flex: none;
+    aspect-ratio: 16 / 6;
+    margin: calc(-1 * var(--s-5)) calc(-1 * var(--s-5)) var(--s-3);
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
+  }
+
+  .tc-credit {
+    margin: 0;
+  }
+
+  /* Only where the grid has two columns (two 420px tracks and the gap). */
+  .tc-fill {
+    display: none;
+  }
+
+  @media (min-width: 900px) {
+    .tc-fill {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+
+  .tc-fill-paint {
+    flex: 1;
   }
 
   a.tc-card:hover {

@@ -7,10 +7,12 @@
 // role. No script.
 import Marketing from '../../layouts/Marketing.astro';
 import PageHero from '../../components/PageHero.astro';
+import MatPanel from '../../components/MatPanel.astro';
 import Section from '../../components/Section.astro';
 import ResourceCard from '../../components/ResourceCard.astro';
 import RegisterList from '../../components/RegisterList.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import Painting from '../../components/Painting.astro';
 import { audiences, audiencePath } from '../../data/audiences';
 import { hubCount, liveSiblingHubs, validateAudiences } from '../../lib/audiences';
 import { chaptersOrdered } from '../../data/chapters';
@@ -108,6 +110,7 @@ const jsonLd = [
 
 <Marketing title={metaTitle} description={description} image="/og/for.png" jsonLd={jsonLd}>
   <PageHero
+    painting="beach-sainte-adresse"
     variant="page"
     title="Start from the work you do."
     lede="Six routes through the site, one per audience. Each names the questions that audience brings, walks the chapters, patterns, tools, templates, datasets and figures in the order it needs them, and lists the obligations that matter most to it."
@@ -171,7 +174,7 @@ const jsonLd = [
   </Section>
 
   <Section tone="plain" id="elsewhere" title="Not sure which one?">
-    <div class="well"><RegisterList items={elsewhere} /></div>
+    <MatPanel painting="vetheuil-fog"><RegisterList items={elsewhere} /></MatPanel>
   </Section>
 
   <CtaBand
@@ -179,7 +182,9 @@ const jsonLd = [
     sub="The Thesis sets out why governance has to run in the system, not sit beside it."
     primary={{ label: 'Read the Thesis', href: '/thesis' }}
     secondary={{ label: 'Open the Body of Knowledge', href: '/bok' }}
-  />
+  >
+    <Painting slot="art" id="pourville-misty-morning" sizes="(min-width: 1200px) 60vw, 100vw" />
+  </CtaBand>
 </Marketing>
 
 <style>

@@ -16,6 +16,9 @@ import FigureCite from '../../components/FigureCite.astro';
 import Chart from '../../components/Chart.astro';
 import { bookSpine } from '../../lib/charts';
 import { figureSpineParts } from '../../lib/page-visuals/book-spine';
+import PrevNext from '../../components/PrevNext.astro';
+import Painting from '../../components/Painting.astro';
+import { paintings, type PaintingId } from '../../data/paintings';
 import { site } from '../../data/site';
 import { figures, figureKind, figureLicense, type FigureDef } from '../../data/figures';
 import {
@@ -50,6 +53,8 @@ interface Props {
 }
 
 const { figure, prev, next } = Astro.props as Props;
+const pagerItem = (f?: FigureDef) => f && { slug: f.id, shortTitle: f.title };
+const artCredit = (id: PaintingId) => `${paintings[id].artist}, ${paintings[id].title}, ${paintings[id].year}`;
 const kind = figureKind(figure);
 const license = figureLicense(figure);
 const svg = permalinkSvg(figure);
@@ -163,7 +168,7 @@ const facts: [string, string][] = [
   jsonLd={jsonLd}
   article={{ publishedTime: `${published}T00:00:00Z`, modifiedTime: `${updated}T00:00:00Z` }}
 >
-  <PageHero variant="res" crumbs={crumbs} title={figure.title} lede={figure.alt}>
+  <PageHero variant="res" crumbs={crumbs} title={figure.title} lede={figure.alt} painting="antibes-morning">
     <Byline slot="lede" date={updated} published={published} />
   </PageHero>
 
@@ -366,14 +371,22 @@ const facts: [string, string][] = [
           <h2 id="cite" class="fg-h2">Cite</h2>
           <FigureCite figure={figure} dateModified={updated} />
         </section>
+
+        <div class="fg-side-art" aria-hidden="true" data-pagefind-ignore>
+          <div class="paint"><Painting id="vernon-church-fog" sizes="800px" /></div>
+          <p class="credit">{artCredit('vernon-church-fog')}</p>
+        </div>
       </aside>
     </div>
 
-    <nav class="res-section fg-pager" aria-label="More figures">
-      {prev ? <a href={`/figures/${prev.id}`}>Previous: {prev.title}</a> : <span />}
-      <a href="/figures">All figures</a>
-      {next ? <a href={`/figures/${next.id}`}>Next: {next.title}</a> : <span />}
-    </nav>
+    <PrevNext
+      prev={pagerItem(prev)}
+      next={pagerItem(next)}
+      base="/figures"
+      chapters={false}
+      label="More figures"
+      all={{ href: '/figures', label: 'All figures' }}
+    />
   </div>
 
   <script is:inline defer src="/figure-cite.js"></script>
