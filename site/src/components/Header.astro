@@ -76,10 +76,10 @@ const isDirect = (group: NavGroup) => panelItems(group).length === 0;
   <div class="container bar">
     <div class="brand-wrap">
       <a class="brand" href="/" aria-label={t('header.home', { name: site.name })}>
-        {/* "AI Governance Engineer", the A drawn: each capital stays, each tail
-            slides behind its capital. */}
+        {/* "AI Governance Engineer", the A drawn over a real, clear letter, so the
+            text stays whole. Each capital stays, each tail slides behind it. */}
         <span class="wordmark">
-          <span class="wm-word"><svg class="wm-a" viewBox={`0 0 ${MARK_WIDTH} ${MARK_HEIGHT}`} aria-hidden="true">{markPaths.map((d, i) => <path d={d} style={`fill:var(--l${i + 1}-ink)`} />)}</svg>I</span>
+          <span class="wm-word"><span class="wm-a">A<svg viewBox={`0 0 ${MARK_WIDTH} ${MARK_HEIGHT}`} aria-hidden="true">{markPaths.map((d, i) => <path d={d} style={`fill:var(--l${i + 1}-ink)`} />)}</svg></span>I</span>
           <span class="wm-word wm-g"><span class="wm-cap">G</span><span class="wm-tail"><span>overnance</span></span></span>
           <span class="wm-word wm-e"><span class="wm-cap">E</span><span class="wm-tail"><span>ngineer</span></span></span>
         </span>
@@ -376,13 +376,21 @@ const isDirect = (group: NavGroup) => panelItems(group).length === 0;
     display: inline-block;
   }
 
-  /* Cap height, on the baseline. */
   .wm-a {
+    position: relative;
     display: inline-block;
     width: 0.838em;
-    height: 0.7em;
     margin-right: 0.05em;
-    vertical-align: baseline;
+    color: transparent;
+  }
+
+  /* Cap height, on the baseline (0.86em down a line of 1em). */
+  .wm-a svg {
+    position: absolute;
+    left: 0;
+    top: 0.16em;
+    width: 100%;
+    height: 0.7em;
   }
 
   /* The tail's left edge is its capital's right edge. */
@@ -477,8 +485,12 @@ const isDirect = (group: NavGroup) => panelItems(group).length === 0;
   }
 
   @media (forced-colors: active) {
-    .wm-a path {
-      fill: LinkText !important;
+    .wm-a {
+      color: inherit;
+    }
+
+    .wm-a svg {
+      display: none;
     }
   }
 

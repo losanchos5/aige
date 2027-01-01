@@ -21,7 +21,7 @@ for (const width of [1280, 1000, 700, 390]) {
     // The capitals close up in order on one line, and the title clears them.
     const m = await header.evaluate((el) => {
       const box = (s: string) => el.querySelector(s)!.getBoundingClientRect();
-      const [a, g, e] = ['.wm-a', '.wm-g .wm-cap', '.wm-e .wm-cap'].map(box);
+      const [a, g, e] = ['.wm-a svg', '.wm-g .wm-cap', '.wm-e .wm-cap'].map(box);
       const t = box('[data-page-title] > span');
       return {
         gap: e.left - g.right,
