@@ -33,7 +33,34 @@
   padding: 0;
   display: grid;
   gap: var(--s-4);
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Two columns from 720px; a card left alone in its row takes the whole row,
+   its preview beside its text, so no row ends in bare paper. */
+@media (min-width: 720px) {
+  .fg-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fg-cards > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .fg-cards > li:last-child:nth-child(odd) > .fg-card {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: var(--s-5);
+  }
+
+  .fg-cards > li:last-child:nth-child(odd) .fg-thumb {
+    grid-row: 1 / -1;
+  }
+
+  .fg-cards > li:last-child:nth-child(odd) .fg-card-foot {
+    align-self: end;
+  }
 }
 
 .fg-card {
@@ -51,20 +78,84 @@
   background: var(--panel);
 }
 
-/* Decorative preview: the chapter's own SVG, letterboxed in a fixed-height
-   frame on the figure ground (--bg), so both themes match the chapters. */
+/* Decorative preview: the chapter's own SVG, or a diagram's miniature, as an
+   opaque sheet hugging the drawing on a painting. The four edge-clean paintings
+   of the figure mats take turns (effects.css), credited by the footer. */
 .fg-thumb {
-  display: block;
-  padding: var(--s-3);
-  border: 1px solid var(--line);
-  border-radius: var(--r-sm);
-  background: var(--bg);
+  --fm-img: url('/paintings/monet-pourville-misty-morning-1882-1200.webp');
+  --bg: var(--panel);
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 288px;
+  padding: 18px;
+  overflow: hidden;
+  border-radius: var(--r-blk);
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--band) calc(var(--veil) * 100%), transparent),
+      color-mix(in srgb, var(--band) calc(var(--veil) * 100%), transparent)
+    ),
+    var(--fm-img) 50% 45% / cover var(--line);
+}
+
+.fg-cards > li:nth-child(4n + 2) .fg-thumb,
+.fg-chapter:nth-of-type(4n + 2) > .fg-cards > li:only-child .fg-thumb {
+  --fm-img: url('/hero/monet-seine-giverny-1897-1200.webp');
+}
+
+.fg-cards > li:nth-child(4n + 3) .fg-thumb,
+.fg-chapter:nth-of-type(4n + 3) > .fg-cards > li:only-child .fg-thumb {
+  --fm-img: url('/paintings/monet-charing-cross-bridge-1899-1200.webp');
+}
+
+.fg-cards > li:nth-child(4n + 4) .fg-thumb,
+.fg-chapter:nth-of-type(4n + 4) > .fg-cards > li:only-child .fg-thumb {
+  --fm-img: url('/paintings/monet-vetheuil-fog-1879-640.webp');
 }
 
 .fg-thumb > svg {
   display: block;
-  width: 100%;
-  height: 200px;
+  box-sizing: border-box;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 252px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--panel);
+}
+
+/* The diagram miniature: boxes, edges and bars for text. */
+.dt .dt-n {
+  fill: var(--panel);
+  stroke: var(--ink-2);
+  stroke-width: 1.5;
+}
+
+.dt .dt-em {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+
+.dt .dt-g {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 5;
+}
+
+.dt .dt-e {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
+.dt .dt-t {
+  stroke: var(--ink-2);
+  stroke-width: 6;
 }
 
 .fg-card-title {
@@ -120,7 +211,9 @@
 .figure--infographic .figure-canvas.fg-scroll > svg {
   display: block;
   width: 100%;
-  min-width: 980px;
+  /* Its 16-unit text on the 1000-unit sheet stays above 13px here, and the
+     sheet fits the page column of a 980px screen whole. */
+  min-width: 860px;
   max-width: none;
   height: auto;
   margin: 0;
@@ -147,6 +240,35 @@
 .fg-side {
   min-width: 0;
 }
+
+/* The side column ends well before the embed code beside it: a painting takes
+   the rest of its height and stays in view. */
+.fg-side-art {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .fg-side {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .fg-side-art {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    position: sticky;
+    top: calc(var(--anchor-offset) + var(--s-3));
+    min-height: 20rem;
+    max-height: min(calc(100vh - var(--anchor-offset) - 3rem), 900px);
+    margin-top: var(--s-6);
+  }
+
+  .fg-side-art > .paint {
+    flex: 1;
+  }
+}
+
 
 .fg-h2 {
   margin: 0 0 var(--s-3);
@@ -216,8 +338,7 @@
 
 .fg-page .fg-main a,
 .fg-page .fg-side a,
-.fg-card a,
-.fg-pager a {
+.fg-card a {
   color: var(--ink);
   text-decoration-color: var(--line);
   text-underline-offset: 0.18em;
@@ -225,8 +346,7 @@
 
 .fg-page .fg-main a:hover,
 .fg-page .fg-side a:hover,
-.fg-card a:hover,
-.fg-pager a:hover {
+.fg-card a:hover {
   text-decoration-color: currentColor;
 }
 
@@ -308,12 +428,11 @@
   color: var(--ink);
 }
 
-.fg-pager {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--s-3);
-  padding-top: var(--s-4);
-  border-top: 1px solid var(--line);
-  font-size: var(--fs-small);
+/* One step between the gallery and the footer. */
+.fg-page {
+  padding-bottom: 0;
+}
+
+#main:has(.fg-page) + .site-footer {
+  margin-top: var(--s-7);
 }

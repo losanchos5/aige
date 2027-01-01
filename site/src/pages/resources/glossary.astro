@@ -6,6 +6,7 @@
 // lint and the tests keep an A-Z index with the same `t-…` anchors.
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import PaintingSide from '../../components/reference/PaintingSide.astro';
 import GlossaryIndex from '../../components/GlossaryIndex.astro';
 import ContrastCards from '../../components/ContrastCards.astro';
 import { getGlossary, getGlossaryLetters, getContrastPairs } from '../../lib/glossary';
@@ -43,6 +44,7 @@ const jsonLd = [
       animated gradient mesh (mesh={false}). */}
   <PageHero
     variant="res"
+    painting="vernon-church-fog"
     mesh={false}
     crumbs={crumbs}
     title="Every term, defined once."
@@ -54,8 +56,11 @@ const jsonLd = [
       <h2 class="gl-pairs-head">Commonly confused pairs</h2>
       <ContrastCards pairs={pairs} level={3} />
     </div>
-    <div class="res-section">
-      <GlossaryIndex entries={entries} letters={letters} />
+    <div class="res-section ref-with-side">
+      <div>
+        <GlossaryIndex entries={entries} letters={letters} />
+      </div>
+      <PaintingSide id="charing-cross-bridge" />
     </div>
   </div>
 </Base>

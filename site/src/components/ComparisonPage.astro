@@ -21,6 +21,8 @@ import Base from '../layouts/Base.astro';
 // reading.css asks.
 import '../styles/reading.css';
 import PageHero from './PageHero.astro';
+import PaintingSide from './reference/PaintingSide.astro';
+import PaintingStrip from './reference/PaintingStrip.astro';
 import Byline from './Byline.astro';
 import Callout from './Callout.astro';
 import PillarLink from './PillarLink.astro';
@@ -193,11 +195,11 @@ const barCaption =
     author: site.authors[0],
   }}
 >
-  <PageHero variant="res" crumbs={crumbs} title={h1}>
+  <PageHero variant="res" painting="charing-cross-bridge" crumbs={crumbs} title={h1}>
     <Byline slot="lede" date={updated} published={published} />
   </PageHero>
 
-  <div class="container res-page cmp">
+  <div class="container res-page cmp res-page--flush">
     <section class="res-section" aria-label="Short answer">
       <p class="cmp-answer" data-cmp-answer>{def.answer}</p>
       {/* "In short": the self-contained passage (130 to 170 words), in the
@@ -280,6 +282,8 @@ const barCaption =
         </table>
       </div>
     </section>
+
+    <PaintingStrip id="antibes-morning" />
 
     <section class="res-section" aria-labelledby="cmp-overlap">
       <div class="res-section-head">
@@ -373,6 +377,8 @@ const barCaption =
       </div>
     </section>
 
+    <div class="ref-with-side">
+    <div>
     <section class="res-section cmp-qa" aria-labelledby="cmp-can-use">
       <h2 id="cmp-can-use">{canUseQuestion(cmp)}</h2>
       <p data-cmp-qa>{def.canUse}</p>
@@ -455,6 +461,9 @@ const barCaption =
         )
       }
     </section>
+    </div>
+    <PaintingSide id="seine-giverny" />
+    </div>
   </div>
 </Base>
 

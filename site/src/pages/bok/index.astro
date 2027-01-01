@@ -3,6 +3,8 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import '../../styles/reading.css';
 import Figure from '../../components/Figure.astro';
+import Painting from '../../components/Painting.astro';
+import { paintings, type PaintingId } from '../../data/paintings';
 import SignNote from '../../components/SignNote.astro';
 import Chart from '../../components/Chart.astro';
 import { bookSpine, NARROW_WIDTH } from '../../lib/charts';
@@ -15,6 +17,8 @@ import { breadcrumbJsonLd } from '../../lib/breadcrumbs';
 import { bookNode, BOOK_ID, collectionPage, lastModified } from '../../lib/jsonld';
 import { alternatesFor } from '../../lib/i18n-content';
 import { fitsSiteSuffix } from '../../lib/seo-title';
+
+const credit = (id: PaintingId) => `${paintings[id].artist}, ${paintings[id].title}, ${paintings[id].year}`;
 
 const entries = await getCollection('bok');
 const minutes = new Map(entries.map((entry) => [entry.id, readingTime(entry.body ?? '')]));
@@ -33,6 +37,18 @@ const spineBase = {
 };
 const spineWide = bookSpine({ ...spineBase, id: 'bok-spine-w' });
 const spineNarrow = bookSpine({ ...spineBase, id: 'bok-spine-n', width: NARROW_WIDTH, orientation: 'vertical' });
+
+// The painting of each part's head, and of the tile that closes its last row of
+// three cards.
+const partPaintings: PaintingId[] = [
+  'pourville-misty-morning',
+  'vetheuil-fog',
+  'pourville-cliff-morning',
+  'vernon-church-fog',
+  'antibes-morning',
+];
+const COLS = 3;
+const spare = (n: number) => (COLS - (n % COLS)) % COLS;
 
 const preface = getChapter('00-preface');
 const intro =
@@ -140,6 +156,8 @@ const jsonLd = [
   alternates={alternatesFor('/bok')}
 >
   <div class="container bok-index">
+    <div class="mat bok-mat">
+    <Painting id="morning-seine-giverny" sizes="(min-width: 1200px) 1136px, 100vw" eager />
     <header class="bok-head">
       <h1>The Body of Knowledge</h1>
       <p class="lede">{intro}</p>
@@ -164,6 +182,8 @@ const jsonLd = [
         </ol>
       </nav>
     </header>
+    </div>
+    <p class="credit">Mat: {credit('morning-seine-giverny')}</p>
 
     <Chart
       class="bok-spine"
@@ -174,13 +194,17 @@ const jsonLd = [
     />
 
     {
-      bookParts.map((part) => (
+      bookParts.map((part, p) => (
         <section class="bok-part" aria-labelledby={`part-${part.id}`}>
+          <div class="mat part-mat">
+          <Painting id={partPaintings[p]} sizes="(min-width: 1200px) 1136px, 100vw" />
           <header class="part-head">
             <h2 id={`part-${part.id}`}>{part.title}</h2>
             <p class="part-range">Chapters {part.range}</p>
             <p class="part-intro">{part.intro}</p>
           </header>
+          </div>
+          <p class="credit">Mat: {credit(partPaintings[p])}</p>
           <ol class="chapter-grid">
             {part.chapters.map((chapter) => (
               <li>
@@ -198,6 +222,11 @@ const jsonLd = [
                 </a>
               </li>
             ))}
+            {spare(part.chapters.length) > 0 && (
+              <li class="paint part-fill" style={`--fill: ${spare(part.chapters.length)}`} aria-hidden="true">
+                <Painting id={partPaintings[p]} sizes="480px" />
+              </li>
+            )}
           </ol>
         </section>
       ))
@@ -314,6 +343,46 @@ const jsonLd = [
       color: var(--ink-2);
     }
 
+    /* The head and each part's head are opaque panels on a painting, as the
+       landing heroes (PageHero `painting`). */
+    .bok-mat {
+      padding: clamp(12px, 5vw - 8px, 44px);
+    }
+
+    .bok-head,
+    .part-head {
+      border: 1px solid var(--line);
+      border-radius: var(--r-blk);
+      background: var(--panel);
+    }
+
+    .bok-head {
+      max-width: min(100%, 48rem);
+      padding: clamp(20px, 4vw, 44px);
+    }
+
+    .part-mat {
+      padding: clamp(10px, 2.4vw, 22px);
+    }
+
+    .part-head {
+      max-width: min(100%, 38rem);
+      padding: clamp(14px, 2.4vw, 22px) clamp(16px, 3vw, 28px);
+    }
+
+    /* The empty places of a part's last row, filled with its painting: only
+       where the grid has three columns. */
+    .part-fill {
+      display: none;
+      grid-column: span var(--fill);
+    }
+
+    @media (min-width: 920px) {
+      .part-fill {
+        display: block;
+      }
+    }
+
     /* One section per part: its heading, range and introduction over the
        part's chapter cards. The heading clears the sticky header on a jump. */
     .bok-part {
@@ -342,11 +411,17 @@ const jsonLd = [
 
     .chapter-grid {
       list-style: none;
-      margin: var(--s-5) 0 0;
+      margin: var(--s-4) 0 0;
       padding: 0;
       display: grid;
       gap: var(--s-4);
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    }
+
+    @media (min-width: 920px) {
+      .chapter-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
     }
 
     .chapter-card {

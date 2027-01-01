@@ -15,6 +15,7 @@
 // Illustrative, not a claim of conformity. The tables reuse the mobile card
 // pattern of the profile pages (res-table, `data-label` cells).
 import Doc from '../../layouts/Doc.astro';
+import PaintingStrip from '../../components/reference/PaintingStrip.astro';
 import Byline from '../../components/Byline.astro';
 import Callout from '../../components/Callout.astro';
 import ContributeCta from '../../components/ContributeCta.astro';
@@ -229,6 +230,7 @@ const jsonLd = collectionPage({
               </p>
             </>
           )}
+          {i % 3 === 0 && <PaintingStrip n={i / 3} />}
           <section class="cw-framework" data-crosswalk-framework={fw.id}>
             <Heading id={fw.id}>{fw.name}</Heading>
             <p class="cw-meta">
@@ -304,7 +306,9 @@ const jsonLd = collectionPage({
     AIUC-1: {AIUC1_NOTE}
   </p>
   {
-    reverse.map(({ profile, rows }) => (
+    reverse.map(({ profile, rows }, i) => (
+      <>
+      {i % 2 === 0 && <PaintingStrip n={i / 2 + 4} />}
       <section class="cw-profile" data-crosswalk-profile={profile.slug}>
         <h3 id={`by-profile-${profile.slug}`}>{profile.title}</h3>
         <p class="cw-meta">
@@ -355,6 +359,7 @@ const jsonLd = collectionPage({
           </table>
         </div>
       </section>
+      </>
     ))
   }
 

@@ -6,6 +6,7 @@
 import Base from '../../layouts/Base.astro';
 import '../../styles/reading.css';
 import PageHero from '../../components/PageHero.astro';
+import PaintingStrip from '../../components/reference/PaintingStrip.astro';
 import Callout from '../../components/Callout.astro';
 import Figure from '../../components/Figure.astro';
 import { getFigure } from '../../data/figures';
@@ -124,12 +125,13 @@ const filters = [
 >
   <PageHero
     variant="res"
+    painting="morning-seine-giverny"
     crumbs={crumbs}
     title="What AI harms, and what catches it."
     lede="Start from a named harm, not a feature list. Each row gives the level it lands on, the mechanism behind it, a failure mode you can test for, the control and stack layer that catch it, the evidence that control leaves, and incidents that show it is not hypothetical."
   />
 
-  <div class="container res-page">
+  <div class="container res-page res-page--flush">
     <div class="res-section">
       <Callout kind="note" title="Illustrative, not a claim of conformity">
         <p>The mapping of each harm to a failure mode, a control and a layer is our engineering
@@ -212,7 +214,9 @@ const filters = [
         </fieldset>
 
         {
-          groups.map(({ level, rows }) => (
+          groups.map(({ level, rows }, i) => (
+            <>
+            {i > 0 && <PaintingStrip class="hm-strip" n={i - 1} after="morning-seine-giverny" />}
             <section
               class="hm-group ob-group"
               data-level={level}
@@ -325,6 +329,7 @@ const filters = [
                 })}
               </ul>
             </section>
+            </>
           ))
         }
       </div>
@@ -341,3 +346,10 @@ const filters = [
     </section>
   </div>
 </Base>
+
+<style>
+  /* The painting strips mark the full atlas; one level alone is short. */
+  :global(.hm-list:not(:has(#hf-all:checked)) .hm-strip) {
+    display: none;
+  }
+</style>

@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import '../../styles/reading.css';
 import PageHero from '../../components/PageHero.astro';
+import PaintingStrip from '../../components/reference/PaintingStrip.astro';
 import Callout from '../../components/Callout.astro';
 import Section from '../../components/Section.astro';
 import FrameworkTable from '../../components/FrameworkTable.astro';
@@ -61,6 +62,7 @@ const jsonLd = [
 >
   <PageHero
     variant="res"
+    painting="vernon-church-fog"
     crumbs={crumbs}
     title="AI governance frameworks, and what answers them."
     lede="The horizontal law, the management standards, the voluntary codes and the control sets the discipline is built against, then the reverse index that names, for each obligation, the engineering artefact that evidences it and the layer it lives in."
@@ -123,6 +125,7 @@ const jsonLd = [
     <div id={FRAMEWORK_TABLE_ID}>
       <FrameworkTable frameworks={frameworks} />
     </div>
+    <PaintingStrip id="antibes-morning" />
   </Section>
 
   <Section class="res-band">

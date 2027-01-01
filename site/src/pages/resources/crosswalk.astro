@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import PaintingStrip from '../../components/reference/PaintingStrip.astro';
 import Callout from '../../components/Callout.astro';
 import CrosswalkMatrix from '../../components/CrosswalkMatrix.astro';
 import CrosswalkDrawer from '../../components/CrosswalkDrawer.astro';
@@ -166,12 +167,13 @@ const jsonLd = [
 >
   <PageHero
     variant="res"
+    painting="charing-cross-bridge"
     crumbs={crumbs}
     title="AI governance crosswalk: one topic, every framework."
     lede="Start from a governance topic, read across to the instrument that governs it, and land on the exact article, clause or control. Or start from one framework and see where another covers it, and where it does not."
   />
 
-  <div class="container res-page">
+  <div class="container res-page res-page--flush">
     <div class="res-section">
       <ObligationLookup />
     </div>
@@ -263,6 +265,8 @@ const jsonLd = [
       </Callout>
     </div>
 
+    <PaintingStrip id="ice-floes" />
+
     <section class="res-section" aria-labelledby="cw-heading">
       <div class="res-section-head">
         <h2 id="cw-heading">Topic × framework</h2>
@@ -298,6 +302,8 @@ const jsonLd = [
       </div>
       <CrosswalkMatrix matrix={matrix} />
     </section>
+
+    <PaintingStrip id="seine-giverny" />
 
     <section
       id="explore"
@@ -415,7 +421,9 @@ const jsonLd = [
         <p>Each topic, its summary and stack layers, then every mapped reference in full.</p>
       </div>
       {
-        matrix.rows.map(({ topic, cells }) => (
+        matrix.rows.map(({ topic, cells }, i) => (
+          <>
+          {i % 2 === 0 && <PaintingStrip n={i / 2} after="charing-cross-bridge" />}
           <article id={`topic-${topic.id}`} class="cw-topic" data-cw-topic>
             <h3>{topic.name}</h3>
             <p>{topic.summary}</p>
@@ -485,6 +493,7 @@ const jsonLd = [
               ))}
             </ul>
           </article>
+          </>
         ))
       }
     </section>

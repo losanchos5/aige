@@ -217,3 +217,23 @@
 .obx-data a {
   overflow-wrap: anywhere;
 }
+
+/* The painting strips mark the full list; a filtered one is short without them. */
+.obx-index:not(:has(#obx-st-all:checked):has(#obx-l-all:checked)) .obx-strip {
+  display: none;
+}
+
+/* ---- Record pages (/obligations/<id>) --------------------------------------- */
+/* The record panel takes the full width on its painting. */
+.cs-body.obx-record {
+  max-width: none;
+  margin-top: var(--s-6);
+}
+
+.obx-side {
+  margin-block: var(--s-6);
+}
+
+.obx-side h2:first-child {
+  margin-top: 0;
+}

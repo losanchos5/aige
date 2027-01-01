@@ -1,0 +1,62 @@
+---
+/**
+ * PaintingSide: a portrait painting in the right column of a reading block
+ * whose text stops at the prose measure. Put it after the text inside a
+ * `.ref-with-side` wrapper (resources.css), which gives it the rest of the
+ * width from 900px. It sticks under the header and is never taller than the
+ * viewport, so a list of any length keeps a painting beside it. Below 900px
+ * it is dropped. Decoration only, lazy. Beside a long block pick a painting
+ * with a 1600px file: the column shows a tall slice of a landscape.
+ */
+import Painting from '../Painting.astro';
+import { paintings, type PaintingId } from '../../data/paintings';
+
+interface Props {
+  id: PaintingId;
+}
+
+const { id } = Astro.props;
+const p = paintings[id];
+---
+
+<div class="ref-side" data-pagefind-ignore>
+  <div class="ref-side-pin">
+    <div class="paint ref-side-paint">
+      <Painting id={id} sizes="(min-width: 1200px) 1000px, (min-width: 900px) 1400px, 1px" />
+    </div>
+    <p class="credit">{p.artist}, {p.title}, {p.year}</p>
+  </div>
+</div>
+
+<style>
+  .ref-side {
+    display: none;
+  }
+
+  @media (min-width: 900px) {
+    .ref-side {
+      display: block;
+      min-width: 0;
+    }
+
+    .ref-side-pin {
+      position: sticky;
+      top: calc(var(--anchor-offset) + var(--s-2));
+      display: flex;
+      flex-direction: column;
+      height: min(100%, calc(100vh - var(--anchor-offset) - var(--s-5)));
+      min-height: 200px;
+    }
+
+    .ref-side-paint {
+      flex: 1;
+      min-height: 0;
+    }
+  }
+
+  @media print {
+    .ref-side {
+      display: none;
+    }
+  }
+</style>

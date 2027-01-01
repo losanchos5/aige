@@ -10,6 +10,7 @@
 // heads the list and shrinks the squares the radio filters leave out.
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import PaintingStrip from '../../components/reference/PaintingStrip.astro';
 import Callout from '../../components/Callout.astro';
 import ObligationLookup from '../../components/ObligationLookup.astro';
 import ObligationClock from '../../components/obligations/ObligationClock.astro';
@@ -64,6 +65,19 @@ const statusFilters = [
     .filter((s) => statusCount(s) > 0)
     .map((s) => ({ id: `obx-st-${s}`, label: appliesStatusLabels[s] })),
 ];
+// A painting strip between groups, each time about 24 more rows have gone by.
+const stripBefore = new Set<number>();
+{
+  let run = 0;
+  groups.forEach((g, i) => {
+    if (i > 0 && run >= 24) {
+      stripBefore.add(i);
+      run = 0;
+    }
+    run += g.rows.length;
+  });
+}
+
 const layerFilters = [
   { id: 'obx-l-all', label: 'All layers', l: undefined },
   ...[1, 2, 3, 4, 5].map((n) => ({ id: `obx-l-${n}`, label: `L${n}`, l: String(n) })),
@@ -117,6 +131,7 @@ const jsonLd = [
 <Base title={seoTitle} titleSuffix={fitsSiteSuffix(seoTitle)} description={description} image="/og/obligations.png" jsonLd={jsonLd}>
   <PageHero
     variant="res"
+    painting="morning-seine-giverny"
     weight={10}
     crumbs={crumbs}
     title="AI law obligations, each with an id you can cite."
@@ -147,6 +162,8 @@ const jsonLd = [
       </div>
       <ObligationClock />
     </section>
+
+    <PaintingStrip id="charing-cross-bridge" />
 
     <section class="res-section" aria-labelledby="obx-heading">
       <div class="res-section-head">
@@ -222,7 +239,9 @@ const jsonLd = [
         </nav>
 
         {
-          groups.map((g) => (
+          groups.map((g, i) => (
+            <>
+            {stripBefore.has(i) && <PaintingStrip class="obx-strip" n={[...stripBefore].indexOf(i)} after="morning-seine-giverny" />}
             <section class="obx-group" id={g.anchor} aria-labelledby={`${g.anchor}-h`}>
               <div class="obx-group-head">
                 <h3 id={`${g.anchor}-h`}>{g.framework}</h3>
@@ -260,6 +279,7 @@ const jsonLd = [
                 ))}
               </ul>
             </section>
+            </>
           ))
         }
       </div>

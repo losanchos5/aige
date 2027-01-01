@@ -7,6 +7,8 @@
 // plain anchors, so the page is CSP-safe as it stands.
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import Painting from '../../components/Painting.astro';
+import { paintings, type PaintingId } from '../../data/paintings';
 import { site } from '../../data/site';
 import { layers } from '../../data/stack';
 import { loadPatternPages } from '../../lib/pattern-pages';
@@ -29,6 +31,17 @@ const groups = layers.map((layer) => ({
 // design patterns" (SXO-11, 2026-09-25 audit); the H1 stays "Patterns".
 const seoTitle = `AI governance design patterns: ${pages.length}-pattern catalogue`;
 const description = `${pages.length} reusable AI governance design patterns, one page each, grouped by the five stack layers: the artefact, where it runs and the evidence it leaves.`;
+const credit = (id: PaintingId) => `${paintings[id].artist}, ${paintings[id].title}, ${paintings[id].year}`;
+// The painting of each layer's head, and of the tile that closes its last row.
+const layerPaintings: PaintingId[] = [
+  'pourville-misty-morning',
+  'seine-giverny',
+  'vernon-church-fog',
+  'pourville-cliff-morning',
+  'charing-cross-bridge',
+];
+// Empty places left in the last row of a grid of `cols` columns.
+const spare = (n: number, cols: number) => (cols - (n % cols)) % cols;
 const crumbs = [{ label: 'Patterns' }];
 const pageUrl = new URL('/patterns', site.url).href;
 
@@ -68,10 +81,11 @@ const jsonLd = [
     variant="res"
     crumbs={crumbs}
     title="Patterns"
+    painting="vetheuil-fog"
     lede={`${pages.length} reusable patterns for engineering the governance of AI systems. Each names the artefact you ship, where it sits in the pipeline, what runs when and the evidence it leaves, and each lives in one of the five layers of the stack.`}
   />
 
-  <div class="container res-page">
+  <div class="container res-page pt-page">
     <section class="res-section" aria-labelledby="pt-how">
       <div class="res-section-head">
         <h2 id="pt-how">How to read the catalogue</h2>
@@ -106,13 +120,15 @@ const jsonLd = [
     </section>
 
     {
-      groups.map((group) => (
+      groups.map((group, g) => (
         <section
           class="res-section pt-layer"
           id={group.anchor}
           aria-labelledby={`${group.anchor}-h`}
           style={`--pt-l: var(${group.layer.colorVar}); --pt-ink: var(${group.layer.colorVar}-ink)`}
         >
+          <div class="mat pt-head">
+          <Painting id={layerPaintings[g]} sizes="(min-width: 1200px) 1136px, 100vw" />
           <div class="res-section-head">
             <h2 id={`${group.anchor}-h`}>
               <span class="pt-layer-n">Layer {pad(group.layer.n)}</span> {group.layer.name}
@@ -122,6 +138,8 @@ const jsonLd = [
               <a href={`/bok/the-stack#${group.layer.chapterAnchor}`}>Read Layer {pad(group.layer.n)} in chapter 04</a>.
             </p>
           </div>
+          </div>
+          <p class="credit pt-credit">Mat: {credit(layerPaintings[g])}</p>
 
           <ul class="pt-cards">
             {group.pages.map(({ entry, def }) => (
@@ -142,6 +160,17 @@ const jsonLd = [
                 </article>
               </li>
             ))}
+            {[2, 3].map((cols) =>
+              spare(group.pages.length, cols) > 0 && (
+                <li
+                  class={`paint pt-fill pt-fill--${cols}`}
+                  style={`--fill: ${spare(group.pages.length, cols)}`}
+                  aria-hidden="true"
+                >
+                  <Painting id={layerPaintings[g]} sizes="(min-width: 1180px) 740px, 480px" />
+                </li>
+              ),
+            )}
           </ul>
         </section>
       ))

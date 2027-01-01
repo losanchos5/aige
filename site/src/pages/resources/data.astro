@@ -6,6 +6,8 @@
 import Base from '../../layouts/Base.astro';
 import '../../styles/reading.css';
 import PageHero from '../../components/PageHero.astro';
+import PaintingStrip from '../../components/reference/PaintingStrip.astro';
+import PaintingSide from '../../components/reference/PaintingSide.astro';
 import Callout from '../../components/Callout.astro';
 import Citation from '../../components/Citation.astro';
 import { site } from '../../data/site';
@@ -116,12 +118,13 @@ const jsonLd = [
 <Base title="Open data and API" description={description} image="/og/data.png" jsonLd={jsonLd}>
   <PageHero
     variant="res"
+    painting="seine-giverny"
     crumbs={crumbs}
     title="The data behind the site, as files you can build on."
     lede="Every register on this site is published as static JSON under a versioned path, with a JSON Schema per file, an OpenAPI description and a CC BY 4.0 licence. No key, no account, no rate limit of ours: fetch it, cache it, cite it."
   />
 
-  <div class="container res-page">
+  <div class="container res-page res-page--flush">
     <div class="res-section">
       <Callout kind="note" title="Illustrative mapping, not a conformity assessment">
         <p>{disclaimer} The same notice travels inside every file, in a top-level
@@ -205,6 +208,10 @@ const jsonLd = [
       </div>
     </section>
 
+    <PaintingStrip id="ice-floes" />
+
+    <div class="ref-with-side">
+    <div>
     <section class="res-section prose" aria-labelledby="dt-envelope">
       <h2 id="dt-envelope">The envelope</h2>
       <p>Every file wraps its data in the same top-level fields:</p>
@@ -244,6 +251,9 @@ const jsonLd = [
       </ul>
       <p>The instrument codes in use:</p>
     </section>
+    </div>
+    <PaintingSide id="antibes-morning" />
+    </div>
     <div class="res-tablewrap">
       <table class="res-table">
         <thead>
@@ -267,6 +277,8 @@ const jsonLd = [
       </table>
     </div>
 
+    <div class="ref-with-side">
+    <div>
     <section class="res-section prose" aria-labelledby="dt-versioning">
       <h2 id="dt-versioning">Versioning and stability</h2>
       <ul>
@@ -398,6 +410,9 @@ curl -s ${site.url}${API_PATH}/obligations.json \\
         {site.authors.join(', ')}.
       </p>
     </section>
+    </div>
+    <PaintingSide id="charing-cross-bridge" />
+    </div>
 
     <div class="obx-cite">
       <Citation title="Open data and API" url="/resources/data" kind="dataset" />
