@@ -8,11 +8,13 @@
 // No script.
 import Marketing from '../layouts/Marketing.astro';
 import PageHero from '../components/PageHero.astro';
+import MatPanel from '../components/MatPanel.astro';
 import Section from '../components/Section.astro';
 import RegisterList from '../components/RegisterList.astro';
 import type { RegisterItem } from '../components/RegisterList.astro';
 import Provenance from '../components/Provenance.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Painting from '../components/Painting.astro';
 import { site } from '../data/site';
 import { breadcrumbJsonLd } from '../lib/breadcrumbs';
 import { collectionPage, lastModified } from '../lib/jsonld';
@@ -156,6 +158,7 @@ const jsonLd = [
   jsonLd={jsonLd}
 >
   <PageHero
+    painting="pourville-cliff-morning"
     variant="res"
     crumbs={crumbs}
     title="Help improve the engineering model"
@@ -174,7 +177,9 @@ const jsonLd = [
       and the <a href="/cases">incident cases</a> they draw on, all built on
       <a href="/ai-governance">what AI governance means</a> in engineering terms.
     </p>
-    <RegisterList items={paths} class="contrib-paths" />
+    <MatPanel painting="vernon-church-fog" class="contrib-mat">
+      <RegisterList items={paths} class="contrib-paths" />
+    </MatPanel>
   </Section>
 
   <Section
@@ -183,7 +188,7 @@ const jsonLd = [
     lede="A review is useful when someone else can repeat it. Whether the control holds or fails, it states these six things."
   >
     <RegisterList items={reviewParts} />
-    <p>
+    <p class="contrib-note">
       The control review form asks for each of them. A review that finds a control holds as written
       is as useful as one that finds a gap.
     </p>
@@ -218,5 +223,14 @@ const jsonLd = [
     sub="Draft controls for AI evaluation environments, each open for technical review."
     primary={{ label: 'Review the first control profile', href: '/controls/evaluation-environment' }}
     secondary={{ label: 'Open an issue', href: `${site.github}/issues/new/choose` }}
-  />
+  >
+    <Painting slot="art" id="antibes-morning" sizes="(min-width: 1200px) 60vw, 100vw" />
+  </CtaBand>
 </Marketing>
+
+<style>
+  :global(.mat-block.contrib-mat),
+  .contrib-note {
+    margin-top: var(--s-5);
+  }
+</style>

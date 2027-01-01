@@ -7,7 +7,8 @@
  * data/parts.ts, so a new chapter or part shows up here with no edit.
  *
  * Layout: three columns from 1100px (the first part alone, then the rest two
- * by two, which balances the chapter counts), two from 640px, one on phones.
+ * by two, which balances the chapter counts), two from 640px (the last two
+ * parts side by side under the others), one on phones.
  */
 import { bookParts, chapterNum } from '../data/parts';
 
@@ -79,6 +80,17 @@ const columns = [bookParts.slice(0, 1), bookParts.slice(1, 3), bookParts.slice(3
   .bok-col {
     display: grid;
     gap: 40px;
+  }
+
+  /* Two columns: parts 01 | 02 and 03, then 04 | 05, so neither side ends long
+     before the other. */
+  @media (min-width: 640px) and (max-width: 1099px) {
+    .bok-col:nth-child(3) {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 40px var(--col-gap);
+      align-items: start;
+    }
   }
 
   .part-head {

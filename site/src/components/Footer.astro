@@ -3,14 +3,16 @@
  * Footer: a full site map built from data/nav.ts (brand + Read/Practice/For
  * you/Reference/About columns, feeds & data and the project links, then every
  * chapter grouped by part in a full-width block) over a meta line. Identity
- * values come from data/site.ts. The tinted band, grid texture and display
- * watermark are kept. `lang` translates the footer's own strings (the group
+ * values come from data/site.ts. On a page that does not end on the closing
+ * band a strip of one painting opens the footer; after the band, whose painting
+ * is already there, the footer follows it with no gap. The colophon credits it. `lang` translates the footer's own strings (the group
  * titles, the blurb); the links still go to the English pages.
  */
 import RegisterMark from './RegisterMark.astro';
 import { site } from '../data/site';
 import { nav, feeds, project, type NavGroup } from '../data/nav';
 import { bookParts } from '../data/parts';
+import Painting from './Painting.astro';
 import { paintings } from '../data/paintings';
 import { translator, type UiKey } from '../i18n/ui';
 import { LOCALE_INFO } from '../i18n/locales';
@@ -54,6 +56,9 @@ const about = byId('about');
 ---
 
 <footer class="site-footer">
+  <div class="foot-art" aria-hidden="true">
+    <Painting id="ice-floes" sizes="100vw" objectPosition="50% 62%" />
+  </div>
   <div class="container">
     <nav class="sitemap" aria-label={t('footer.siteMap')}>
       <div class="col col-brand">
@@ -223,9 +228,52 @@ const about = byId('about');
     overflow: hidden;
     border-top: 1px solid var(--line);
     margin-top: clamp(64px, 10vw, 128px);
-    padding-block: var(--s-7) 96px;
+    padding-block: var(--s-7);
     color: var(--muted);
     font-size: var(--fs-small);
+  }
+
+  /* The strip: full-bleed, flat, between the page and the site map. */
+  .foot-art {
+    position: relative;
+    height: clamp(72px, 11vw, 128px);
+    margin-top: calc(-1 * var(--s-7));
+    margin-bottom: var(--s-7);
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .foot-art :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    /* Past the frame edge some scans carry, as .paint and .mat do. */
+    transform: scale(1.06);
+  }
+
+  .foot-art::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--band) calc(var(--veil) * 100%), transparent);
+  }
+
+  @media (forced-colors: active) {
+    .foot-art {
+      display: none;
+    }
+  }
+
+  /* After the closing band: no strip and no empty paper above the map. */
+  :global(body:has(main section.band)) .site-footer {
+    margin-top: 0;
+    border-top: 0;
+  }
+
+  :global(body:has(main section.band)) .foot-art,
+  :global(body:has(.sec.notfound)) .foot-art {
+    display: none;
   }
 
   /* Query container for the wordmark below: its font-size is sized in cqw so
@@ -234,9 +282,9 @@ const about = byId('about');
     container-type: inline-size;
   }
 
-  /* Phones: two tracks so the link groups pair up (the long Reference list
-     beside Feeds, For you beside About, Project on its own); the brand and the
-     chapters by part take full rows. */
+  /* Phones: two tracks so the link groups pair up (For you beside About, Feeds
+     beside Project); the brand, the long Reference list (in two columns of its
+     own) and the chapters by part take full rows. */
   .sitemap {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -244,8 +292,8 @@ const about = byId('about');
       'brand brand'
       'read practice'
       'for-you about'
-      'reference feeds'
-      'project project'
+      'reference reference'
+      'feeds project'
       'chapters chapters';
     gap: var(--s-6) var(--s-5);
   }
@@ -278,22 +326,31 @@ const about = byId('about');
     grid-area: chapters;
   }
 
-  /* From 720px the link groups flow into tracks that never shrink below their
-     longest link, beside the brand; the chapters by part always close the map
-     on a row of their own. */
+  /* The 21 links of Reference run in two columns. */
+  .sitemap .col-reference ul {
+    display: block;
+    columns: 2;
+    column-gap: var(--s-5);
+  }
+
+  .col-reference li {
+    break-inside: avoid;
+    padding-bottom: var(--s-2);
+  }
+
+  /* From 720px: the brand beside three groups, the short Project list under the
+     short Read list, then Reference over two tracks beside About and Feeds; the
+     chapters by part close the map on a row of their own. */
   @media (min-width: 720px) {
     .sitemap {
-      grid-template-columns: 1.4fr repeat(3, minmax(max-content, 1fr));
-      grid-template-areas: none;
+      grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+      grid-template-rows: auto 1fr;
+      grid-template-areas:
+        'brand read practice for-you'
+        'brand project practice for-you'
+        'reference reference about feeds'
+        'chapters chapters chapters chapters';
       gap: var(--s-6);
-    }
-
-    .sitemap > .col {
-      grid-area: auto;
-    }
-
-    .sitemap > .col-chapters {
-      grid-column: 1 / -1;
     }
   }
 
@@ -305,16 +362,21 @@ const about = byId('about');
   }
 
   /* Wide: the brand takes a row of its own (mark, blurb and its two links side
-     by side), then one track per link group (Read and six more), so no group
-     wraps alone onto a second row and the brand is never squeezed to a sliver
-     beside seven lists. */
+     by side), then seven tracks: Project under Read, and Reference over two
+     tracks, so the lists end at about the same height. */
   @media (min-width: 1100px) {
     .sitemap {
-      grid-template-columns: repeat(7, minmax(max-content, 1fr));
+      grid-template-columns: repeat(7, minmax(0, auto));
+      grid-template-rows: auto auto 1fr;
+      grid-template-areas:
+        'brand brand brand brand brand brand brand'
+        'read practice for-you reference reference about feeds'
+        'project practice for-you reference reference about feeds'
+        'chapters chapters chapters chapters chapters chapters chapters';
+      justify-content: space-between;
     }
 
     .sitemap > .col-brand {
-      grid-column: 1 / -1;
       flex-direction: row;
       align-items: flex-start;
       gap: var(--s-6);
@@ -359,7 +421,7 @@ const about = byId('about');
   }
 
   /* Chapters by part: the parts flow into two columns on phones and three
-     from 720px, never split across a column; from 1100px one part per track. */
+     from 720px, never split across a column; from 900px one part per track. */
   .fparts {
     columns: 2;
     column-gap: var(--s-5);
@@ -372,12 +434,12 @@ const about = byId('about');
     }
   }
 
-  @media (min-width: 1100px) {
+  @media (min-width: 900px) {
     .fparts {
       columns: auto;
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: var(--s-6);
+      gap: var(--s-5);
     }
   }
 
@@ -433,6 +495,7 @@ const about = byId('about');
   /* --ink-2, not --muted: --muted fell to ~3.8:1 on the tinted band where it
      crosses the grid lines (audit SL-17); --ink-2 clears 4.5:1 in both themes. */
   .num {
+    flex: none;
     font-family: var(--font-mono);
     color: var(--ink-2);
   }
@@ -459,6 +522,7 @@ const about = byId('about');
     border-top: 1px solid var(--line);
     font-family: var(--font-mono);
     font-size: var(--fs-label);
+    line-height: 1.6;
     letter-spacing: 0.04em;
     /* The colophon runs to ~45 characters (licence, version, domain), so it
        drops the global .meta capitals (audit SL-05). */

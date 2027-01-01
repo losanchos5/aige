@@ -6,14 +6,26 @@
 
 /* -- the canvas ---------------------------------------------------------- */
 
-/* The map is drawn wide, so the framed canvas gets a tighter pad than the
-   default infographic and the SVG is allowed past the 560px figure cap: it
-   fills the scroll region and never shrinks below its legible width. */
-.map-figure .figure-canvas {
-  padding: var(--s-2);
+/* The poster sits on a painting mat (.map-mat, effects.css .mat) in place of
+   the figure's own frame, and the SVG is allowed past the 560px figure cap: it
+   fills the scroll region. From 900px the whole map fits the page; below that
+   it keeps a legible width and scrolls sideways. */
+.figure--infographic.map-figure > .figure-canvas {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.map-mat {
+  padding: clamp(8px, 1.6vw, 22px);
 }
 
 .map-scroll {
+  border: 1px solid var(--line);
+  border-radius: var(--r-blk);
+  background: var(--panel);
+  padding: var(--s-2);
   overflow-x: auto;
   overscroll-behavior-x: contain;
 }
@@ -25,6 +37,12 @@
   max-width: none;
   height: auto;
   margin: 0;
+}
+
+@media (min-width: 900px) {
+  .map-scroll > svg {
+    min-width: 0;
+  }
 }
 
 /* The scroll region is focusable (WCAG scrollable-region), so give it the same

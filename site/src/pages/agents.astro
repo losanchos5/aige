@@ -14,11 +14,13 @@
 import Marketing from '../layouts/Marketing.astro';
 import '../styles/reading.css';
 import PageHero from '../components/PageHero.astro';
+import MatPanel from '../components/MatPanel.astro';
 import Section from '../components/Section.astro';
 import RegisterList from '../components/RegisterList.astro';
 import ResourceCard from '../components/ResourceCard.astro';
 import Callout from '../components/Callout.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Painting from '../components/Painting.astro';
 import Figure from '../components/Figure.astro';
 import Chart from '../components/Chart.astro';
 import AutonomyLadder from '../components/AutonomyLadder.astro';
@@ -374,7 +376,7 @@ const description =
   />
 
   <Section tone="plain" rule id="why" title="Four properties make an agent a different object.">
-    <div class="well"><RegisterList items={properties} /></div>
+    <MatPanel painting="pourville-cliff-morning"><RegisterList items={properties} /></MatPanel>
     <p class="ag-note">
       OWASP’s agentic list names the first principle <strong>least agency</strong>: avoid autonomy
       the task does not need. The cheapest agent control is the agent you did not build.
@@ -498,7 +500,7 @@ const description =
   </Section>
 
   <Section tone="plain" id="frameworks" title="Where the frameworks and the law meet it.">
-    <div class="well"><RegisterList items={crossRefs} /></div>
+    <MatPanel painting="ice-floes"><RegisterList items={crossRefs} /></MatPanel>
   </Section>
 
   <Section
@@ -552,7 +554,9 @@ const description =
     sub="Chapter 23 sets out autonomy levels, identity and MCP authorisation, checkpoints, memory, delegation chains and the EU AI Act hooks, with every source."
     primary={{ label: 'Read chapter 23', href: chapter }}
     secondary={{ label: 'Browse all patterns', href: '/patterns' }}
-  />
+  >
+    <Painting slot="art" id="antibes-morning" sizes="(min-width: 1200px) 60vw, 100vw" />
+  </CtaBand>
 </Marketing>
 
 <style>

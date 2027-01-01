@@ -14,12 +14,14 @@ import Marketing from '../layouts/Marketing.astro';
 import '../styles/figures.css';
 import '../styles/pages.css';
 import PageHero from '../components/PageHero.astro';
+import MatPanel from '../components/MatPanel.astro';
 import Section from '../components/Section.astro';
 import PathMap from '../components/PathMap.astro';
 import PathDrawer from '../components/PathDrawer.astro';
 import PathRings from '../components/PathRings.astro';
 import LayerMatrix from '../components/LayerMatrix.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Painting from '../components/Painting.astro';
 import { stages, nodes, entries, crossStageEdges } from '../data/path';
 import { audiences, audiencePath } from '../data/audiences';
 import { breadcrumbJsonLd } from '../lib/breadcrumbs';
@@ -144,6 +146,7 @@ const legend = [
     title="By audience."
     lede="Each route orders the chapters, patterns, templates and tools one job needs, and names the path nodes to start at."
   >
+    <MatPanel painting="antibes-morning">
     <ul class="audience-list" aria-label="Routes by audience">
       {
         audiences.map((audience) => (
@@ -156,6 +159,7 @@ const legend = [
         ))
       }
     </ul>
+    </MatPanel>
     <p class="audience-aigp">
       Studying from the AIGP blueprint? The <a href="/for/aigp">AIGP coverage map</a> shows where
       the book teaches each indicator, with a study path per domain.
@@ -167,7 +171,9 @@ const legend = [
     sub="The path maps to chapter 06: the role in full, workflow by workflow, against the stack that carries it."
     primary={{ label: 'Read the role in full', href: '/bok/the-role' }}
     secondary={{ label: 'See the stack', href: '/stack' }}
-  />
+  >
+    <Painting slot="art" id="ice-floes" sizes="(min-width: 1200px) 60vw, 100vw" />
+  </CtaBand>
 
   <PathDrawer />
 

@@ -19,6 +19,7 @@
 // events come from lib/controls-md.ts (machineLinks, machineEvent).
 import Marketing from '../../layouts/Marketing.astro';
 import PageHero from '../../components/PageHero.astro';
+import MatPanel from '../../components/MatPanel.astro';
 import Section from '../../components/Section.astro';
 import RegisterList from '../../components/RegisterList.astro';
 import FlowDiagram from '../../components/FlowDiagram.astro';
@@ -27,6 +28,7 @@ import ControlLanes from '../../components/controls/ControlLanes.astro';
 import StatusLine from '../../components/StatusLine.astro';
 import ContributeCta from '../../components/ContributeCta.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import Painting from '../../components/Painting.astro';
 import Chart from '../../components/Chart.astro';
 import {
   profiles,
@@ -200,7 +202,7 @@ const jsonLd = collectionPage({
   </Section>
 
   <Section tone="plain" id="properties" title="Seven properties of a useful control.">
-    <div class="well"><RegisterList items={properties} /></div>
+    <MatPanel painting="vetheuil-fog"><RegisterList items={properties} /></MatPanel>
   </Section>
 
   <Section
@@ -406,7 +408,9 @@ const jsonLd = collectionPage({
     sub={`${firstProfile.title}, v${firstProfile.version}: ${controlsIn(firstProfile.slug).length} draft controls for the environment a model or agent is evaluated in.`}
     primary={{ label: 'Read the first profile', href: profilePath(firstProfile) }}
     secondary={{ label: 'Review on GitHub', href: issueForm }}
-  />
+  >
+    <Painting slot="art" id="morning-seine-giverny" sizes="(min-width: 1200px) 60vw, 100vw" />
+  </CtaBand>
 </Marketing>
 
 <style>

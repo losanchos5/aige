@@ -9,13 +9,20 @@
  * highlights it, dims the rest, redraws its paths and reveals that layer's
  * detail panel beside the diagram.
  *
+ * Both stand as paper panels on one painting mat: the detail panel is taller
+ * than the drawing, so the painting fills what would be bare paper under it.
+ *
  * On narrow screens the SVG is replaced by a simplified stacked list of the
  * same bands (real <button>s), with the detail panel below. Both band sets
  * carry data-band/data-layer, so public/stack.js drives them with one handler.
  * With no JS every band and path is static and layer 01's panel is shown.
  */
+import Painting from './Painting.astro';
 import { layers } from '../data/stack';
+import { paintings } from '../data/paintings';
 
+const MAT = 'vernon-church-fog' as const;
+const mat = paintings[MAT];
 const pad = (n: number) => String(n).padStart(2, '0');
 
 // SVG geometry (viewBox 0 0 900 420). Bands fill the left column; the right is a
@@ -119,7 +126,8 @@ const axisBottom = cy(1) - 12;
 ---
 
 <figure class="flow" data-flow>
-  <div class="flow-grid">
+  <div class="mat flow-grid">
+    <Painting id={MAT} sizes="(min-width: 1200px) 1168px, calc(100vw - 32px)" />
     <div class="flow-stage">
       <svg
         class="flow-svg"
@@ -263,6 +271,7 @@ const axisBottom = cy(1) - 12;
     </div>
   </div>
 
+  <p class="credit">Mat: {mat.artist}, {mat.title}, {mat.year}</p>
   <figcaption class="flow-cap">
     Evidence flows up: each layer emits a structured artefact that layer 05
     aggregates into audit-ready assurance.
@@ -276,15 +285,25 @@ const axisBottom = cy(1) - 12;
 
   .flow-grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--s-5);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-4);
+    padding: clamp(10px, 3vw - 8px, 22px);
   }
 
-  @media (min-width: 840px) {
+  .flow-stage {
+    min-width: 0;
+    padding: var(--s-4);
+    border: 1px solid var(--line);
+    border-radius: var(--r-blk);
+    background: var(--panel);
+  }
+
+  /* Side by side only where the drawing keeps its labels at 12px; below that
+     the drawing takes the width and the panel sits under it. */
+  @media (min-width: 1200px) {
     .flow-grid {
-      grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+      grid-template-columns: minmax(0, 1fr) 300px;
       align-items: start;
-      gap: var(--s-6);
     }
   }
 
@@ -295,7 +314,7 @@ const axisBottom = cy(1) - 12;
     height: auto;
   }
 
-  @media (min-width: 840px) {
+  @media (min-width: 900px) {
     .flow-svg {
       display: block;
     }
@@ -358,8 +377,8 @@ const axisBottom = cy(1) - 12;
   .flow-label {
     fill: var(--ink-2);
     font-family: var(--font-mono);
-    font-size: 13px;
-    letter-spacing: 0.02em;
+    font-size: 14.5px;
+    letter-spacing: 0;
     dominant-baseline: middle;
   }
 
@@ -375,8 +394,8 @@ const axisBottom = cy(1) - 12;
   .flow-axis {
     fill: var(--muted);
     font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: var(--tracking-label);
+    font-size: 14.5px;
+    letter-spacing: 0.02em;
     text-transform: uppercase;
   }
 
@@ -446,7 +465,7 @@ const axisBottom = cy(1) - 12;
     padding: 0;
   }
 
-  @media (min-width: 840px) {
+  @media (min-width: 900px) {
     .flow-narrow {
       display: none;
     }
@@ -526,8 +545,22 @@ const axisBottom = cy(1) - 12;
     gap: var(--s-4);
     padding: var(--s-5);
     border: 1px solid var(--line);
-    border-radius: var(--r-lg);
-    background: var(--surface);
+    border-radius: var(--r-blk);
+    background: var(--panel);
+  }
+
+  /* Under the drawing the panel is wide: its two chip lists share a row. */
+  @media (min-width: 900px) and (max-width: 1199px) {
+    .flow-panel:not([hidden]) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--s-6);
+    }
+
+    .flow-panel > :not(.fp-field) {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
   }
 
   /* The class's display would otherwise defeat the [hidden] attribute that JS

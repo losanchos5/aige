@@ -1285,7 +1285,27 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
     grid-column: 2;
   }
 
+  /* Tablets and the desktop layout of a phone: the text goes under the title,
+     since the rows panel of a split is too narrow for a third column; the tag
+     stays at the right end of the title line. */
   @media (min-width: 720px) {
+    .layer-row {
+      grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+    }
+
+    .layer-row > .row-b {
+      grid-column: 2 / -1;
+      grid-row: 2;
+    }
+
+    .layer-row > .row-tag {
+      grid-column: 3;
+      grid-row: 1;
+      justify-self: end;
+    }
+  }
+
+  @media (min-width: 1100px) {
     .row {
       grid-template-columns: 2.75rem minmax(0, 15rem) minmax(0, 1fr);
     }
@@ -1298,8 +1318,13 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
       grid-template-columns: 2.75rem minmax(0, 15rem) minmax(0, 1fr) auto;
     }
 
-    .row-tag {
-      justify-self: end;
+    .layer-row > .row-b {
+      grid-column: 3;
+      grid-row: 1;
+    }
+
+    .layer-row > .row-tag {
+      grid-column: 4;
     }
   }
 

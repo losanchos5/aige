@@ -89,6 +89,7 @@ const top = rungs[rungs.length - 1];
   jsonLd={jsonLd}
 >
   <PageHero
+    painting="vernon-church-fog"
     variant="res"
     crumbs={crumbs}
     title="What an AI governance engineer can own, rung by rung"
@@ -632,6 +633,42 @@ const top = rungs[rungs.length - 1];
     text-transform: uppercase;
     color: var(--ink-2);
     margin-right: var(--s-2);
+  }
+
+  /* Just above the narrow layout the four rungs have about 9rem each: give the
+     words the room (slimmer end columns, tighter nodes), so none breaks inside. */
+  @media (min-width: 60.01rem) and (max-width: 74rem) {
+    .cm-mat {
+      padding: 12px;
+    }
+    .cm-panel {
+      padding-inline: var(--s-3);
+    }
+    .cm-table thead th {
+      padding-inline: var(--s-2);
+    }
+    .cm-table thead th:first-child {
+      width: 8rem;
+    }
+    .cm-table thead th.cm-col-end {
+      width: 9.5rem;
+    }
+    .cm-table tbody td {
+      padding-inline: 5px;
+    }
+    .cm-table td.cm-end {
+      padding: 0 0 0 20px;
+    }
+    .cm-node--end::before {
+      width: 20px;
+    }
+    .cm-node {
+      padding-inline: 9px;
+    }
+    .cm-node-label {
+      gap: 6px;
+      font-size: 0.875rem;
+    }
   }
 
   /* ---------------------------------------------------- Narrow */

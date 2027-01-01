@@ -168,6 +168,8 @@ const hasArt = Astro.slots.has('art');
     width: 100%;
     height: 100%;
     max-width: none;
+    /* Past the frame edge some scans carry, as .paint and .mat do. */
+    transform: scale(1.06);
   }
 
   .art::after {
