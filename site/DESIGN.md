@@ -212,7 +212,18 @@ needs no pause control; it also pauses while a step is active, and is absent und
   `.sec-body` list (`.with-side` + `.paint.side-paint`, from 900px). Figure mats (`effects.css`):
   every diagram, infographic and chart canvas shows a painting in a transparent border, with the
   paper kept in the padding box; posters, maps and a diagram's enlarged copy keep the plain frame,
-  and these mats are credited by the footer colophon only. A paper panel floating over a painting (`.mat`), painting-topped
+  and these mats are credited by the footer colophon only. Since the site-wide pass of
+  2027-01-01 the same vocabulary covers every template: `PageHero` takes `painting` on the `res`
+  variant too (a thinner mat, the breadcrumb inside the panel); `MatPanel` puts one `.well`-wide
+  list on a mat with the painting showing on the right (one or two per page); `ChapterHeader`
+  opens every Doc page with a painting strip picked by `lib/doc-art.ts` (per book part or site
+  section; dropped below 640px) and the Doc rail carries a sticky portrait on tall windows;
+  `components/reference/PaintingStrip` and `PaintingSide` give long reference pages a wide strip
+  between groups and a sticky right-hand column from 900px (`lib/painting-strips.ts` rotates the
+  paintings); every `CtaBand` passes an `art` painting different from its page's hero; the footer
+  opens on a strip where no band precedes it. Figure mats rotate four paintings
+  (`lib/figure-mat.ts`), and a drawing narrower than its frame keeps a paper sheet that hugs it
+  while the painting takes the spare width. The first form card of a tool sits on a CSS mat. A paper panel floating over a painting (`.mat`), painting-topped
   cards and boxed images (`.paint`), a strip over the BoK index, the closing band veiled with
   `--band` (CtaBand's `art` slot, a flat 74% veil). Both frames live in `effects.css`: the image
   covers the box at `scale(1.06)` so no scanned frame edge shows, and a `::after` veil of `--band`

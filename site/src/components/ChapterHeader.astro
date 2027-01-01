@@ -242,12 +242,10 @@ if (updated) metaBits.push({ text: site.license });
   /* Phones: a tighter stack, so the lede (and the glossary's A-Z row) start
      inside the first screen. */
   @media (max-width: 639px) {
+    /* Phones: no strip, so the title and a page's first control (the
+       glossary's A-Z row) stay inside the first screen. */
     .ch-art {
-      margin-bottom: 18px;
-    }
-
-    .ch-strip {
-      height: 88px;
+      display: none;
     }
 
     .ch-pos {
