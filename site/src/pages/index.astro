@@ -49,6 +49,7 @@ import { frameworks } from '../data/frameworks';
 import { controlClaims } from '../data/controls';
 import { patterns } from '../data/patterns';
 import { paintings, type PaintingId } from '../data/paintings';
+import { scriptUrl } from '../lib/script-url';
 
 // The home title already names the site, so Seo appends no ` · {site.name}`
 // suffix (titleSuffix={false} on <Marketing> below); it uses the same ` · `
@@ -318,6 +319,7 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
             decoding="async"
             fetchpriority="high"
           />
+          <canvas class="hero-wind"></canvas>
           <div class="hero-art-wash"></div>
           <div class="hero-art-fade"></div>
           <div class="hero-art-halo"></div>
@@ -353,6 +355,7 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
 
     {!HERO_ART && <script is:inline defer src="/hero-field.js"></script>}
     {HERO_ART && <script is:inline async src="/hero-art.js"></script>}
+    {HERO_ART && <script is:inline defer src={scriptUrl('/hero-wind.js')}></script>}
   </section>
 
   <LatestUpdates />
@@ -853,6 +856,21 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
     }
   }
 
+  /* The painting in the wind (hero-wind.js), over the image and under the
+     veils. Hidden until its first frame is drawn, and whenever it is static. */
+  .hero-wind {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    visibility: hidden;
+  }
+
+  .hero-wind:is([data-state='running'], [data-state='paused']) {
+    visibility: visible;
+  }
+
   .hero-art-wash,
   .hero-art-fade,
   .hero-art-halo,
@@ -942,6 +960,20 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
       --hero-ink: #ffffff;
       --hero-copy: #ffffff;
       --hero-band: 0.45;
+    }
+  }
+
+  /* Dark phones: the halo reaches a little further down, so the text links
+     hold 4.3:1 at their worst pixel while the breeze moves the leaves. */
+  @media (max-width: 719px) {
+    :global(:root[data-theme='dark']) .hero--art {
+      --hero-halo-h: 68%;
+    }
+  }
+
+  @media (max-width: 719px) and (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .hero--art {
+      --hero-halo-h: 68%;
     }
   }
 
