@@ -348,3 +348,8 @@
 .tb-fw-key-h {
   font-weight: 600;
 }
+
+/* The painting strips mark the full list; a filtered one is short without them. */
+.tb-index:not(:has(#tb-t-all:checked):has(#tb-l-all:checked)) .tb-strip {
+  display: none;
+}

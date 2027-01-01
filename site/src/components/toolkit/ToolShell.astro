@@ -22,6 +22,8 @@
 import Base from '../../layouts/Base.astro';
 import '../../styles/reading.css';
 import PageHero from '../PageHero.astro';
+import PaintingSide from '../reference/PaintingSide.astro';
+import PaintingStrip from '../reference/PaintingStrip.astro';
 import Byline from '../Byline.astro';
 import PillarLink from '../PillarLink.astro';
 import { toolNotice, type ToolEntry } from '../../data/toolkit';
@@ -100,6 +102,9 @@ const jsonLd = [
   },
 ];
 
+// The teaching text under the tool: it gets the strip and the side painting.
+const reads = Astro.slots.has('guide') || Astro.slots.has('sources');
+
 // `<` is escaped so no string in the data can close the island early.
 const island = data === undefined ? null : JSON.stringify(data).replace(/</g, '\\u003c');
 ---
@@ -111,7 +116,7 @@ const island = data === undefined ? null : JSON.stringify(data).replace(/</g, '\
   image={image}
   jsonLd={jsonLd}
 >
-  <PageHero variant="res" crumbs={crumbs} title={heading ?? tool.title} lede={lede}>
+  <PageHero variant="res" painting="pourville-misty-morning" crumbs={crumbs} title={heading ?? tool.title} lede={lede}>
     <Byline slot="lede" date={updated} />
   </PageHero>
 
@@ -140,6 +145,10 @@ const island = data === undefined ? null : JSON.stringify(data).replace(/</g, '\
       <slot />
     </div>
 
+    {reads && <PaintingStrip id="antibes-morning" />}
+
+    <div class:list={[reads && 'ref-with-side']}>
+    <div>
     {
       Astro.slots.has('guide') && (
         <div class="tool-guide tool-block">
@@ -156,6 +165,9 @@ const island = data === undefined ? null : JSON.stringify(data).replace(/</g, '\
         </section>
       )
     }
+    </div>
+    {reads && <PaintingSide id="seine-giverny" />}
+    </div>
   </div>
 
   {island && <script is:inline type="application/json" data-tool-data set:html={island} />}

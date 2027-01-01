@@ -58,7 +58,7 @@ const groups = [
 <figure class="chart-fig cwx" aria-labelledby="cwx-title" data-pagefind-ignore data-ctip>
   <div class="chart-canvas cwx-canvas">
     <div class="cwx-scroll" role="region" tabindex="0" aria-label="Frameworks by profile, scrolls sideways">
-      <table class="cwx-table">
+      <table class="cwx-table" style={`--cwx-n:${profiles.length}`}>
         <caption class="visually-hidden">Mappings per framework and profile, with totals</caption>
         <thead>
           <tr>
@@ -70,7 +70,7 @@ const groups = [
                 </th>
               ))
             }
-            <th scope="col" class="cwx-col">Total</th>
+            <th scope="col" class="cwx-col"><span>Total</span></th>
           </tr>
         </thead>
         {
@@ -142,7 +142,8 @@ const groups = [
 
   .cwx-table {
     width: 100%;
-    min-width: 42rem;
+    /* The framework column and one 3rem column per profile plus the total. */
+    min-width: calc(12rem + (var(--cwx-n) + 1) * 3rem);
     margin: 0;
     table-layout: fixed;
     border-collapse: separate;
@@ -187,11 +188,28 @@ const groups = [
     color: var(--ink-2);
   }
 
+  /* Profile names are longer than their column: they read upwards. */
+  .cwx-table .cwx-col {
+    padding-inline: 0;
+    text-align: center;
+  }
+
+  .cwx-col > * {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+  }
+
+  .cwx-table .cwx-col a {
+    min-width: 24px;
+    min-height: 0;
+  }
+
   /* Chromium drops a width mixing % and length on a table column, so the
-     framework column is 12rem on a phone and 38 % once the figure is wide. */
-  @container (min-width: 640px) {
+     framework column is 12rem on a phone and wider once the figure is. */
+  @container (min-width: 900px) {
     .cwx-table .cwx-corner {
-      width: 38%;
+      width: 17rem;
     }
   }
 
@@ -222,7 +240,7 @@ const groups = [
 
   .cwx-table .cwx-cell {
     height: 28px;
-    padding: 0 var(--s-2);
+    padding: 0 2px 0 6px;
     border-top: 1px solid var(--line);
     border-left: 1px dashed var(--line);
     white-space: nowrap;

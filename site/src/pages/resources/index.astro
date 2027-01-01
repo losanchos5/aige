@@ -33,6 +33,7 @@ import { aiActMilestones } from '../../data/ai-act-timeline';
 import '../../styles/resources.css';
 import '../../styles/pages.css';
 import { NARROW_WIDTH } from '../../lib/charts';
+import type { PaintingId } from '../../data/paintings';
 
 // The catalogue counts every tool once, the curated indexes included, so the
 // card matches the lede of /resources/tools.
@@ -225,6 +226,19 @@ const description =
 const cards = entries.map((entry, i) => ({ ...entry, index: String(i + 1).padStart(2, '0') }));
 const cardCount = countWord(cards.length);
 
+// Paintings on top of the first row, of one row further down (four columns at
+// desktop widths) and of the closing card, which spans its row.
+const cardPaintings: Record<string, PaintingId | undefined> = {
+  '01': 'ice-floes',
+  '02': 'morning-seine-giverny',
+  '03': 'pourville-cliff-morning',
+  '12': 'antibes-morning',
+  '13': 'pourville-misty-morning',
+  '14': 'seine-giverny',
+  '15': 'vernon-church-fog',
+  [cards[cards.length - 1].index]: 'charing-cross-bridge',
+};
+
 // "The corpus in dots": the weight of each resource that counts records, from
 // the same numbers as the cards above (the MCP server and the map count tools
 // and branches, not records, so they have no row). Name and link come from
@@ -326,6 +340,7 @@ const jsonLd = [breadcrumbJsonLd(crumbs), collection];
 >
   <PageHero
     variant="res"
+    painting="vetheuil-fog"
     crumbs={crumbs}
     title="AI governance resources: curated, sourced, versioned."
     lede={`${cardCount[0].toUpperCase()}${cardCount.slice(1)} references drawn straight from the Body of Knowledge: the frameworks the discipline maps against, the obligation register and the crosswalk that reads each topic across them, the harms atlas and the incident cases, the open control profiles, contract clauses, templates and schemas for governance records, the figures, the tool categories that fill each layer and the browser toolkit, the sources that formed it, the terms it uses, the open data behind every page, the research notes and the map that lays the whole discipline on one canvas.`}
@@ -348,7 +363,7 @@ const jsonLd = [breadcrumbJsonLd(crumbs), collection];
     />
   </Section>
 
-  <section class="section">
+  <section class="section rc-cards">
     <div class="container">
       <ul class="bento reveal-stagger rc-bento">
         {
@@ -360,6 +375,7 @@ const jsonLd = [breadcrumbJsonLd(crumbs), collection];
               count={card.count}
               index={card.index}
               swatch={card.swatch}
+              painting={cardPaintings[card.index]}
             />
           ))
         }
@@ -421,14 +437,28 @@ const jsonLd = [breadcrumbJsonLd(crumbs), collection];
     --i: 13;
   }
 
+  /* The chart and the grid are one block: no landing-size air around them. */
+  .rc-cards,
+  :global(.sec.rc-corpus) {
+    padding-block: var(--s-5);
+  }
+
+  .rc-cards {
+    padding-bottom: var(--s-8);
+  }
+
   @media (min-width: 600px) {
-    /* The first card (Frameworks) and the last (the map) each span two tracks.
-       With fourteen cards that tiles with no orphan: at two columns they take
-       full rows around six pairs; at four columns, 2 + 12 × 1 + 2 = four full
-       rows. Keep the card count even when adding one. */
-    .rc-bento > :global(li:first-child),
-    .rc-bento > :global(li:last-child) {
+    /* The first card (Frameworks) spans two tracks and the last (the map) its
+       whole row, so no card stands alone: at four columns, 2 + 18 × 1 fill five
+       rows before it; at two columns, one full row and nine pairs. */
+    .rc-bento > :global(li:first-child) {
       grid-column: span 2;
+    }
+    .rc-bento > :global(li:last-child) {
+      grid-column: 1 / -1;
+    }
+    .rc-bento > :global(li:last-child .rc-paint) {
+      aspect-ratio: 24 / 5;
     }
   }
 </style>

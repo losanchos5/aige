@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import PaintingStrip from '../../components/reference/PaintingStrip.astro';
 import Callout from '../../components/Callout.astro';
 import Chart from '../../components/Chart.astro';
 import { contractMatrix } from '../../lib/page-visuals/contract-matrix';
@@ -67,6 +68,7 @@ const jsonLd = [
 >
   <PageHero
     variant="res"
+    painting="antibes-morning"
     crumbs={crumbs}
     title="The clauses that decide what you can govern."
   >
@@ -78,7 +80,7 @@ const jsonLd = [
     </p>
   </PageHero>
 
-  <div class="container res-page">
+  <div class="container res-page res-page--flush">
     <div class="res-section">
       <Callout kind="note" title="Engineering checklist, not legal advice">
         <p>{disclaimer}</p>
@@ -154,6 +156,8 @@ const jsonLd = [
       </div>
     </section>
 
+    <PaintingStrip id="ice-floes" />
+
     <section class="res-section" aria-labelledby="lt-heading">
       <div class="res-section-head">
         <h2 id="lt-heading">Licence families for models and datasets</h2>
@@ -207,6 +211,12 @@ const jsonLd = [
     border-bottom: 0;
   }
 
+  @media (min-width: 721px) {
+    .ct-table .c-maps {
+      min-width: 9.75rem;
+    }
+  }
+
   .ct-refs {
     margin: 0;
     padding: 0;
@@ -218,7 +228,7 @@ const jsonLd = [
 
   .ct-refs a {
     font-size: 0.875rem;
-    white-space: nowrap;
+    overflow-wrap: break-word;
   }
 
   @media (max-width: 720px) {
@@ -233,10 +243,6 @@ const jsonLd = [
       flex-direction: row;
       flex-wrap: wrap;
       gap: var(--s-1) var(--s-3);
-    }
-
-    .ct-refs a {
-      white-space: normal;
     }
   }
 </style>

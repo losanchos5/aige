@@ -1,0 +1,55 @@
+---
+/**
+ * PaintingStrip: a wide painting with its credit, set between two blocks of a
+ * long reference page so a run of text or rows is never several screens of
+ * bare paper. Decoration only, lazy. In a long list call it with `n`, the
+ * ordinal of the strip on the page: it walks a fixed order of paintings,
+ * starting after `after` (the painting of the page's head).
+ */
+import Painting from '../Painting.astro';
+import { paintings, type PaintingId } from '../../data/paintings';
+import { stripPainting } from '../../lib/painting-strips';
+
+interface Props {
+  /** The painting, when the page names it. */
+  id?: PaintingId;
+  /** Or the ordinal of the strip on the page (0, 1, 2...). */
+  n?: number;
+  /** The painting of the page's head: the ordinal order starts after it. */
+  after?: PaintingId;
+  class?: string;
+}
+
+const { id, n = 0, after, class: className } = Astro.props;
+const painting = id ?? stripPainting(n, after);
+const p = paintings[painting];
+---
+
+<div class:list={['ref-strip', className]} data-pagefind-ignore>
+  <div class="paint ref-strip-paint">
+    <Painting id={painting} sizes="(min-width: 1200px) 1168px, calc(100vw - 32px)" />
+  </div>
+  <p class="credit">{p.artist}, {p.title}, {p.year}</p>
+</div>
+
+<style>
+  .ref-strip {
+    margin-block: var(--s-7);
+  }
+
+  .ref-strip-paint {
+    aspect-ratio: 16 / 7;
+  }
+
+  @media (min-width: 720px) {
+    .ref-strip-paint {
+      aspect-ratio: 24 / 5;
+    }
+  }
+
+  @media print {
+    .ref-strip {
+      display: none;
+    }
+  }
+</style>

@@ -92,6 +92,21 @@
   text-decoration: none;
 }
 
+/* A card opened by a painting, edge to edge above the text. */
+.rc-card--art {
+  overflow: hidden;
+}
+
+.rc-paint {
+  aspect-ratio: 16 / 7;
+  margin: calc(-1 * var(--s-5)) calc(-1 * var(--s-5)) var(--s-2);
+  border-radius: 0;
+}
+
+.rc-credit {
+  margin: 0;
+}
+
 .rc-top {
   display: flex;
   align-items: center;
@@ -207,6 +222,9 @@
 
 /* ---- Editorial tables (frameworks + obligations) -------------------------- */
 .res-tablewrap {
+  /* Positioned, so visually hidden text (absolute) scrolls with the table
+     instead of widening the page. */
+  position: relative;
   overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: var(--r-sm);
@@ -264,7 +282,18 @@
 
 .res-table .c-issuer {
   color: var(--ink-2);
-  white-space: nowrap;
+}
+
+/* /resources/frameworks: the summary takes half the table, the issuer wraps. */
+@media (min-width: 721px) {
+  .res-table .c-issuer {
+    width: 18%;
+  }
+
+  .res-table .c-issuer + .c-summary {
+    width: 48%;
+    max-width: none;
+  }
 }
 
 .res-table .c-summary {
@@ -531,6 +560,16 @@
   display: grid;
   gap: var(--s-4);
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+
+/* A painting across the grid every few categories; a filtered grid is short
+   without them. */
+.tl-strip {
+  grid-column: 1 / -1;
+}
+
+.tl-groups:has([hidden]) .tl-strip {
+  display: none;
 }
 
 .tl-group {
@@ -860,4 +899,67 @@
 .res-page .cs-nav,
 .res-page .fg-pager {
   margin-top: var(--s-7);
+}
+
+
+/* ---- Paintings on reference pages ------------------------------------------ */
+/* A reading column with a portrait painting beside it (PaintingSide.astro):
+   the text keeps its measure and the painting takes the rest of the width. */
+@media (min-width: 900px) {
+  .ref-with-side {
+    display: grid;
+    grid-template-columns: minmax(0, var(--prose)) minmax(0, 1fr);
+    column-gap: var(--s-6);
+  }
+
+  /* 980px: the measure would leave the painting a sliver. */
+  @media (max-width: 1199px) {
+    .ref-with-side {
+      grid-template-columns: minmax(0, 1fr) 200px;
+    }
+  }
+}
+
+.ref-with-side > :first-child {
+  min-width: 0;
+}
+
+.res-page > .ref-with-side {
+  margin-top: var(--s-7);
+}
+
+.ref-with-side > .res-section:first-child,
+.ref-with-side > :first-child > .res-section:first-child {
+  margin-top: 0;
+}
+
+/* One paper panel floating on a painting, the thin frame of the page head. */
+.ref-mat {
+  padding: clamp(10px, 2.4vw, 22px);
+}
+
+.ref-mat > :not(img) {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-blk);
+  background: var(--panel);
+}
+
+/* The text of these pages starts at the container's left edge, under the
+   section heads, instead of centred as an article's reading column is. */
+.res-page--flush .prose {
+  margin-inline: 0;
+}
+
+/* A byline in a head that already floats on a painting drops its own frame:
+   no mat inside a mat. */
+.hero-mat .byline :is(.ab--framed) {
+  padding: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.hero-mat .byline .ab--framed::before,
+.hero-mat .byline .ab-paint {
+  display: none;
 }

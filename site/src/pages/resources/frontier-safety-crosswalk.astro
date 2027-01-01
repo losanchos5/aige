@@ -8,6 +8,8 @@
 // id="topic-<id>">: the no-JS jump target and what the drawer clones.
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import PaintingStrip from '../../components/reference/PaintingStrip.astro';
+import PaintingSide from '../../components/reference/PaintingSide.astro';
 import Callout from '../../components/Callout.astro';
 import CrosswalkMatrix from '../../components/CrosswalkMatrix.astro';
 import CrosswalkDrawer from '../../components/CrosswalkDrawer.astro';
@@ -123,12 +125,13 @@ const fwShort = (id: string): string => frontierFrameworkById(id)?.short ?? id;
 >
   <PageHero
     variant="res"
+    painting="antibes-morning"
     crumbs={crumbs}
     title="How the frontier labs govern themselves, mapped to NIST AI RMF and ISO/IEC 42001"
     lede="Three frontier labs publish the policy that decides when a model is too capable to train or ship as is. This page lays them side by side, dimension by dimension, and shows where the same question sits in the NIST AI RMF and ISO/IEC 42001."
   />
 
-  <div class="container res-page">
+  <div class="container res-page res-page--flush">
     <section class="res-section" aria-labelledby="fs-versions-heading">
       <div class="res-section-head">
         <h2 id="fs-versions-heading">The versions mapped</h2>
@@ -177,6 +180,8 @@ const fwShort = (id: string): string => frontierFrameworkById(id)?.short ?? id;
       </ul>
     </section>
 
+    <div class="ref-with-side">
+    <div>
     <section class="res-section prose" aria-labelledby="fs-read-heading">
       <h2 id="fs-read-heading">How to read this</h2>
       <p>
@@ -200,6 +205,10 @@ const fwShort = (id: string): string => frontierFrameworkById(id)?.short ?? id;
       </p>
     </section>
 
+    </div>
+    <PaintingSide id="ice-floes" />
+    </div>
+
     <section class="res-section" id="coverage" aria-labelledby="fs-coverage-heading">
       <div class="res-section-head">
         <h2 id="fs-coverage-heading">Coverage at a glance</h2>
@@ -218,6 +227,8 @@ const fwShort = (id: string): string => frontierFrameworkById(id)?.short ?? id;
         label="Coverage map: one row per dimension, one cell per document"
       />
     </section>
+
+    <PaintingStrip id="vernon-church-fog" />
 
     <section class="res-section" aria-labelledby="fs-grid-heading">
       <div class="res-section-head">
@@ -262,7 +273,9 @@ const fwShort = (id: string): string => frontierFrameworkById(id)?.short ?? id;
         <p>Each dimension: the question it answers, a short neutral reading, then every mapped section.</p>
       </div>
       {
-        matrix.rows.map(({ topic, cells }) => (
+        matrix.rows.map(({ topic, cells }, i) => (
+          <>
+          {i > 0 && i % 3 === 0 && <PaintingStrip n={i / 3 - 1} after="ice-floes" />}
           <article id={`topic-${topic.id}`} class="cw-topic prose" data-cw-topic>
             <h3>{topic.name}</h3>
             <p class="fs-q">{topic.question}</p>
@@ -308,10 +321,13 @@ const fwShort = (id: string): string => frontierFrameworkById(id)?.short ?? id;
               ))}
             </ul>
           </article>
+          </>
         ))
       }
     </section>
 
+    <div class="ref-with-side">
+    <div>
     <section class="res-section prose" aria-labelledby="fs-readings-heading">
       <h2 id="fs-readings-heading">Three readings</h2>
       {
@@ -382,6 +398,10 @@ const fwShort = (id: string): string => frontierFrameworkById(id)?.short ?? id;
         >the reading list</a>.
       </p>
     </section>
+    </div>
+    <PaintingSide id="seine-giverny" />
+    </div>
+
 
     <div class="obx-cite">
       <Citation title="Frontier safety crosswalk" url={FRONTIER_CROSSWALK_PATH} kind="dataset" />

@@ -15,6 +15,8 @@
 import Base from '../../layouts/Base.astro';
 import '../../styles/reading.css';
 import PageHero from '../../components/PageHero.astro';
+import Painting from '../../components/Painting.astro';
+import PaintingSide from '../../components/reference/PaintingSide.astro';
 import Callout from '../../components/Callout.astro';
 import Citation from '../../components/Citation.astro';
 import EvidenceChain from '../../components/obligations/EvidenceChain.astro';
@@ -29,6 +31,7 @@ import {
 } from '../../lib/obligation-title';
 import { patternPath } from '../../data/patterns';
 import { site } from '../../data/site';
+import { paintings } from '../../data/paintings';
 import {
   obligations,
   disclaimer,
@@ -154,17 +157,22 @@ const jsonLd = [
   ...authorNodes,
   breadcrumbJsonLd(crumbs),
 ];
+
+// The painting behind the record panel, for its credit.
+const recordMat = paintings['pourville-cliff-morning'];
 ---
 
 <Base title={shortTitle} description={description} image={obligationOgPath(row)} jsonLd={jsonLd}>
-  <PageHero variant="res" crumbs={crumbs} title={heading} lede={row.requirement}>
+  <PageHero variant="res" painting="ice-floes" crumbs={crumbs} title={heading} lede={row.requirement}>
     <Byline slot="lede" date={row.reviewed} dateLabel="Reviewed" />
   </PageHero>
 
   <div class="container res-page">
     <EvidenceChain row={row} />
     <ObligationTimeline row={row} note={appliesNote} />
-    <div class="cs-body">
+    <div class="cs-body obx-record">
+      <div class="mat ref-mat">
+      <Painting id="pourville-cliff-morning" sizes="(min-width: 1200px) 1168px, calc(100vw - 32px)" />
       <dl class="cs-facts">
         <dt>Id</dt>
         <dd><code class="obx-idcode">{row.id}</code></dd>
@@ -246,7 +254,12 @@ const jsonLd = [
           )
         }
       </dl>
+      </div>
+      <p class="credit">Mat: {recordMat.artist}, {recordMat.title}, {recordMat.year}</p>
+    </div>
 
+    <div class="ref-with-side obx-side">
+    <div class="cs-body">
       <div class="prose">
         <h2 id="artefact">The artefact that evidences it</h2>
         <p>{row.artefact}.</p>
@@ -275,6 +288,8 @@ const jsonLd = [
         }
       </ul>
     </div>
+    <PaintingSide id="antibes-morning" />
+    </div>
 
     <ObligationConstellation
       row={row}
@@ -284,6 +299,7 @@ const jsonLd = [
       topics={topics}
     />
 
+    <div class="ref-with-side obx-side">
     <div class="cs-body">
       <div class="prose">
         <h2 id="patterns">Patterns that build it</h2>
@@ -412,6 +428,8 @@ const jsonLd = [
         <a href="/obligations">All obligations</a>
         {next ? <a href={obligationPath(next)}>{next.id} →</a> : <span />}
       </nav>
+    </div>
+    <PaintingSide id="pourville-misty-morning" />
     </div>
   </div>
 

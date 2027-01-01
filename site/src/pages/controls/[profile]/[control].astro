@@ -19,6 +19,7 @@
 // A draft control specification, open for technical review; illustrative, not
 // a claim of conformity.
 import Doc from '../../../layouts/Doc.astro';
+import PaintingStrip from '../../../components/reference/PaintingStrip.astro';
 import Byline from '../../../components/Byline.astro';
 import StatusLine from '../../../components/StatusLine.astro';
 import Callout from '../../../components/Callout.astro';
@@ -180,6 +181,8 @@ const jsonLd = [
   <ControlAnatomy control={c} profile={profile} />
 
   <ControlRecord control={c} profile={profile} sources={sources} standalone />
+
+  <PaintingStrip id="ice-floes" />
 
   <h2 id="examples">Example observations</h2>
   <p>
@@ -350,6 +353,8 @@ const jsonLd = [
       </>
     )
   }
+
+  <PaintingStrip id="antibes-morning" />
 
   <h2 id="machine-readable">Machine-readable</h2>
   <ul>

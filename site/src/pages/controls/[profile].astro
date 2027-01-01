@@ -16,6 +16,7 @@
 // Draft control specifications, open for technical review; illustrative, not a
 // claim of conformity.
 import Doc from '../../layouts/Doc.astro';
+import PaintingStrip from '../../components/reference/PaintingStrip.astro';
 import Byline from '../../components/Byline.astro';
 import StatusLine from '../../components/StatusLine.astro';
 import Callout from '../../components/Callout.astro';
@@ -241,7 +242,14 @@ const jsonLd = [
     evidence behind it.
   </p>
 
-  {rows.map((c, i) => <ControlRecord control={c} profile={profile} sources={sources} index={i} />)}
+  {
+    rows.map((c, i) => (
+      <>
+        {i > 0 && i % 3 === 0 && <PaintingStrip n={i / 3 - 1} />}
+        <ControlRecord control={c} profile={profile} sources={sources} index={i} />
+      </>
+    ))
+  }
 
   <h2 id="mappings">Mappings</h2>
   <p>
@@ -290,6 +298,8 @@ const jsonLd = [
       </tbody>
     </table>
   </div>
+
+  <PaintingStrip id="seine-giverny" />
 
   <h2 id="open-questions">Open questions</h2>
   {
