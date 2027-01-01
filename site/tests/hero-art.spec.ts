@@ -106,8 +106,10 @@ type Target = { name: string; boxes: Box[]; ink: [number, number, number]; opaqu
 type Sampled = { name: string; worst: number; mean: number };
 
 
-async function measure(page: Page) {
-  const geo = await page.evaluate(() => {
+// With `moving`, the strip's marquee and its off-screen toggle are left out: their
+// boxes drift on and off screen.
+async function measure(page: Page, { moving = false } = {}) {
+  const geo = await page.evaluate((moving) => {
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     const onScreen = (r: DOMRect) =>
@@ -151,6 +153,7 @@ async function measure(page: Page) {
       .filter(
         (el) =>
           !el.closest('.facts-copy') &&
+          !(moving && el.closest('.facts-window, .motion-toggle')) &&
           el.children.length === 0 &&
           el.textContent!.trim() !== '' &&
           el.checkVisibility(),
@@ -164,7 +167,7 @@ async function measure(page: Page) {
       nav,
       strip,
     };
-  });
+  }, moving);
 
   // Transparent ink, with transitions off: base.css's reduced-motion rule
   // gives every element a 0.01ms transition, which would leave the colour
@@ -183,6 +186,15 @@ async function measure(page: Page) {
     .removeAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });
+
+  // The ink comes back, so a page can be measured again at a later moment.
+  await page.evaluate(() => {
+    for (const el of document.querySelectorAll<HTMLElement>('.hero--art *, header.site-header .bar, header.site-header .bar *')) {
+      el.style.removeProperty('transition');
+      el.style.removeProperty('color');
+    }
+    document.querySelector<HTMLElement>('.wm-a')!.style.visibility = '';
+  });
 
   const sample = (t: Target): Sampled => {
     expect(t.opaque, `${t.name}: the ink is opaque`).toBe(true);
@@ -270,6 +282,149 @@ for (const scheme of ['light', 'dark'] as const) {
     });
   }
 }
+
+// --- The breeze ----------------------------------------------------------------
+// hero-wind.js redraws the painting on a WebGL2 canvas. These tests run a
+// browser with software GL and step its frames by hand (33 ms each), so they do
+// not depend on how fast the machine draws.
+
+test.describe('the breeze', () => {
+  test.describe.configure({ timeout: 90_000 });
+
+  type Stepped = Window & { __step: (frames: number, ms?: number) => number };
+
+  async function windy(
+    run: (page: Page) => Promise<void>,
+    opts: { size?: (typeof SIZES)[number]; scheme?: 'light' | 'dark'; reduce?: boolean } = {},
+  ) {
+    const browser = await chromium.launch({
+      args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+    });
+    try {
+      const page = await browser.newPage({
+        viewport: opts.size ?? { width: 620, height: 500 },
+        baseURL: test.info().project.use.baseURL,
+        colorScheme: opts.scheme ?? 'light',
+        reducedMotion: opts.reduce ? 'reduce' : 'no-preference',
+      });
+      await page.addInitScript(() => {
+        let queue: FrameRequestCallback[] = [];
+        let now = 1000;
+        window.requestAnimationFrame = (f) => queue.push(f);
+        (window as unknown as Stepped).__step = (frames, ms = 33.4) => {
+          while (frames-- > 0) {
+            now += ms;
+            const batch = queue;
+            queue = [];
+            for (const f of batch) f(now);
+          }
+          return queue.length;
+        };
+      });
+      await page.goto('/');
+      if (!opts.reduce) await running(page);
+      await run(page);
+    } finally {
+      await browser.close();
+    }
+  }
+  // Software GL takes seconds to compile the shader on a busy two-core runner.
+  const running = (page: Page) =>
+    expect(page.locator('.hero-wind')).toHaveAttribute('data-state', 'running', { timeout: 30_000 });
+  const step = (page: Page, frames: number, ms?: number) =>
+    page.evaluate(([n, m]) => (window as unknown as Stepped).__step(n!, m), [frames, ms] as const);
+  // A frame of the painting alone, as raw pixels.
+  const shot = async (page: Page) => {
+    await page.addStyleTag({ content: '.hero-in, .hero-facts, .site-header { visibility: hidden !important }' });
+    return sharp(await page.screenshot()).removeAlpha().raw().toBuffer();
+  };
+  const diff = (a: Buffer, b: Buffer) => {
+    let sum = 0;
+    for (let i = 0; i < a.length; i++) sum += Math.abs(a[i] - b[i]);
+    return sum / a.length;
+  };
+
+  test('moves the painting, and the pause control freezes it', async () => {
+    await windy(async (page) => {
+      const canvas = page.locator('.hero-wind');
+      await step(page, 90);
+      const a = await shot(page);
+      await step(page, 30);
+      const b = await shot(page);
+      expect(diff(a, b)).toBeGreaterThan(0.5);
+
+      await page.locator('.motion-toggle').evaluate((el: HTMLElement) => el.click());
+      await expect(canvas).toHaveAttribute('data-state', 'paused');
+      await step(page, 2);
+      const c = await shot(page);
+      await step(page, 30);
+      expect(diff(c, await shot(page))).toBe(0);
+
+      await page.locator('.motion-toggle').evaluate((el: HTMLElement) => el.click());
+      await expect(canvas).toHaveAttribute('data-state', 'running');
+      await step(page, 30);
+      expect(diff(c, await shot(page))).toBeGreaterThan(0.5);
+    });
+  });
+
+  test('fetches and draws nothing under reduced motion', async () => {
+    await windy(
+      async (page) => {
+        await expect(page.locator('.hero-wind')).toHaveAttribute('data-state', 'static');
+        await expect(page.locator('.hero-wind')).toBeHidden();
+        const fetched = await page.evaluate(() =>
+          performance.getEntriesByType('resource').some((r) => r.name.includes('hero-wind-mask')),
+        );
+        expect(fetched).toBe(false);
+      },
+      { reduce: true },
+    );
+  });
+
+  test('gives the still image back on a device too slow for it', async () => {
+    await windy(async (page) => {
+      const canvas = page.locator('.hero-wind');
+      await step(page, 45, 200);
+      await expect(canvas).toHaveAttribute('data-state', 'static');
+      await expect(canvas).toBeHidden();
+    });
+  });
+
+  // The leaves catch the light as a gust passes: the text keeps the same floors
+  // as over the still painting, at several moments of the wind.
+  for (const scheme of ['light', 'dark'] as const) {
+    for (const size of SIZES) {
+      test(`text holds its contrast in the wind (${scheme}, ${size.width})`, async () => {
+        await windy(
+          async (page) => {
+            await page.evaluate(() => document.fonts.ready);
+            // The wind blows in a small window, where software GL is quick, and the
+            // full size is drawn once per moment (the canvas redraws on resize).
+            // 100 ms a frame is still under the slow-device limit.
+            const width = () => page.locator('.hero-wind').evaluate((el: HTMLCanvasElement) => el.width);
+            for (const frames of [40, 25, 25]) {
+              await page.setViewportSize({ width: 320, height: 480 });
+              await expect.poll(width).toBe(320);
+              await step(page, frames, 100);
+              await page.setViewportSize(size);
+              await expect.poll(width).toBe(size.width);
+              const m = await measure(page, { moving: true });
+              for (const line of m.lines) expect(line.worst, line.name).toBeGreaterThanOrEqual(2.8);
+              expect(m.em.worst, m.em.name).toBeGreaterThanOrEqual(3);
+              for (const t of [m.lede, ...m.links, ...m.nav]) {
+                expect(t.mean, `${t.name} mean`).toBeGreaterThanOrEqual(4.5);
+                expect(t.worst, `${t.name} worst`).toBeGreaterThanOrEqual(4.3);
+              }
+              expect(m.strip.length).toBeGreaterThan(0);
+              for (const t of m.strip) expect(t.worst, `${t.name} worst`).toBeGreaterThanOrEqual(4.3);
+            }
+          },
+          { size, scheme },
+        );
+      });
+    }
+  }
+});
 
 // --- The strip ----------------------------------------------------------------
 

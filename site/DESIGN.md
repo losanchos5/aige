@@ -147,7 +147,11 @@ marquee (`facts-scroll`, 60s linear, transform-only) share one pause control (`.
 `aria-pressed`, WCAG 2.2.2) that stops them together. By Jordi's call (2026-09-24) it has no visible
 chrome: like the skip link it sits off screen until keyboard focus reaches it (Tab after the CTA);
 a click or tap on the strip pauses and resumes both (touch and mouse users), and hovering the strip
-pauses it. Under forced colours the canvas is skipped and the CSS fallback shows. Under reduced motion the field renders one
+pauses it. While the hero shows the painting (`HERO_ART`), the field is off and a breeze moves the
+Monet instead (`public/hero-wind.js`, WebGL2 on `.hero-wind` over the image, 30 fps): the trees sway
+in gusts and their reflection repeats the sway mirrored at the waterline; the sky and the signature
+stay still. The same pause control freezes it, it rests off screen, and under reduced motion, under
+forced colours, without WebGL2 or on a slow device the plain image stays. Under forced colours the canvas is skipped and the CSS fallback shows. Under reduced motion the field renders one
 still frame and the strip is a static wrapping list, from first paint. Everything else runs once: the
 verdict ticker is a static
 list, count-ups play once. The home governance loop (`GovernanceLoop.astro`) also runs once each
