@@ -60,9 +60,9 @@ test.describe('home page', () => {
     ).toHaveCount(1);
   });
 
-  test('the loop section, under the hero, holds the governance loop', async ({ page }) => {
+  test('the loop section, after the hero and the latest updates, holds the governance loop', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('.hero--field + .loop-sec')).toHaveCount(1);
+    await expect(page.locator('.hero--field + [data-latest-updates] + .loop-sec')).toHaveCount(1);
     await expect(page.locator('.hero--field [data-loop]')).toHaveCount(0);
     await expect(page.locator('.loop-sec figure[data-loop] .loop-step')).toHaveCount(7);
     // The archify figure it replaced is gone.

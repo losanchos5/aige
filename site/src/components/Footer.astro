@@ -14,6 +14,8 @@ import { bookParts } from '../data/parts';
 import { paintings } from '../data/paintings';
 import { translator, type UiKey } from '../i18n/ui';
 import { LOCALE_INFO } from '../i18n/locales';
+import { formatDate, formatDateEs } from '../lib/applies-now';
+import { siteUpdated } from '../lib/site-updated';
 import { translationIndex } from '../lib/i18n-content';
 
 interface Props {
@@ -30,6 +32,10 @@ const partLabel = (id: string, fallback: string) =>
 // translations, in locale order; none (PUBLISHED_TRANSLATED_LOCALES is empty
 // today), and the list is not rendered (lib/i18n-content.ts).
 const langs = (['es', 'fr', 'de', 'pt'] as const).filter((lang) => translationIndex().langs.has(lang));
+
+// When the content last changed (lib/site-updated.ts), on every page.
+const updated = siteUpdated();
+const updatedText = lang === 'es' ? formatDateEs(updated) : formatDate(updated);
 
 const domain = new URL(site.url).host;
 // The colophon credits every painting the site shows (data/paintings.ts).
@@ -196,7 +202,10 @@ const about = byId('about');
       </div>
     </nav>
 
-    <p class="meta">{site.license} · v{site.bokVersion} · {domain}</p>
+    <p class="meta">
+      <a href="/about/updates" data-site-updated>{t('footer.updated')} <time datetime={updated}>{updatedText}</time></a>{' '}·
+      {site.license} · v{site.bokVersion} · {domain}
+    </p>
     <p class="colophon" data-testid="colophon">
       Paintings by {artists}, all public domain: {paintingList}.{' '}
       <a href={`${site.github}/blob/main/site/public/paintings/CREDITS.md`}>Sources and licences</a>
@@ -456,6 +465,12 @@ const about = byId('about');
     text-transform: none;
     /* --ink-2, not --muted: the footer is a tinted band. */
     color: var(--ink-2);
+  }
+
+  .meta a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   /* The painting credits: mono at the label size, under the meta line. */

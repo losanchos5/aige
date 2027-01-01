@@ -10,7 +10,7 @@
 // keep exactly the placeholders of its English value or the build fails.
 //
 // A few strings were translated by hand before the pipeline existed (the
-// Spanish meta line of /es/thesis). They sit in HAND below and win over the
+// Spanish meta line and footer date of /es/thesis). They sit in HAND below and win over the
 // machine file, the same way the hand-translated Thesis wins over a machine one.
 //
 // The translated files are read from disk at build time, from the one folder the
@@ -38,6 +38,7 @@ const HAND: Partial<Record<Locale, UiStrings>> = {
     'chapter.updated': 'Actualizado',
     'chapter.minRead': 'min de lectura',
     'chapter.words': 'palabras',
+    'footer.updated': 'Última actualización:',
   },
 };
 

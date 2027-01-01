@@ -1,0 +1,125 @@
+---
+/**
+ * /about/updates: every entry of data/updates.ts by month, newest first. The
+ * changelog keeps the full record of each release; this page is the short,
+ * plain version a returning reader checks.
+ */
+import Doc from '../../layouts/Doc.astro';
+import { UPDATE_KIND_LABEL, updateProblems, updates, type Update } from '../../data/updates';
+import { formatDate } from '../../lib/applies-now';
+import { siteUpdated } from '../../lib/site-updated';
+
+const problems = updateProblems();
+if (problems.length > 0) {
+  throw new Error(`updates: ${problems.length} problem(s) in the list of updates:\n${problems.join('\n')}`);
+}
+
+const monthName = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const months: { slug: string; text: string; items: Update[] }[] = [];
+for (const u of updates) {
+  const slug = `m-${u.date.slice(0, 7)}`;
+  if (months.at(-1)?.slug !== slug) {
+    months.push({ slug, text: monthName.format(new Date(`${u.date}T00:00:00Z`)), items: [] });
+  }
+  months.at(-1)!.items.push(u);
+}
+const headings = months.map(({ slug, text }) => ({ depth: 2, slug, text }));
+
+const title = 'Latest updates';
+const summary = 'What is new, updated or corrected on this site, newest first.';
+const description =
+  'What changed on AI Governance Engineer, newest first: new pages and tools, laws that start to apply and facts that were corrected, each with its date.';
+---
+
+<Doc
+  title={title}
+  summary={summary}
+  description={description}
+  crumbs={[{ label: 'About', href: '/about' }, { label: title }]}
+  headings={headings}
+  updated={siteUpdated()}
+  navGroup="about"
+  image="/og/about.png"
+>
+  <p>
+    Each entry links to the page that changed. The <a href="/about/changelog">changelog</a> keeps
+    the full record, release by release, and the <a href="/rss.xml">RSS feed</a> carries both.
+  </p>
+
+  {
+    months.map((month) => (
+      <Fragment>
+        <h2 id={month.slug}>{month.text}</h2>
+        <ol class="up-list" role="list">
+          {month.items.map((u) => (
+            <li class="up-item" id={u.id}>
+              <p class="up-meta">
+                <time datetime={u.date}>{formatDate(u.date)}</time>
+                <span>{UPDATE_KIND_LABEL[u.kind]}</span>
+              </p>
+              <div>
+                <a class="up-title" href={u.href}>
+                  {u.title}
+                </a>
+                <p class="up-note">{u.note}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Fragment>
+    ))
+  }
+</Doc>
+
+<style>
+  .up-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .up-item {
+    display: grid;
+    gap: var(--s-1) var(--s-5);
+    margin: 0;
+    padding: var(--s-4) 0;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: var(--anchor-offset);
+  }
+
+  @media (min-width: 720px) {
+    .up-item {
+      grid-template-columns: 8rem minmax(0, 1fr);
+      align-items: baseline;
+    }
+  }
+
+  .up-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--s-3);
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: var(--track-label);
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .up-meta time {
+    color: var(--accent);
+  }
+
+  .up-title {
+    font-weight: 500;
+  }
+
+  .up-note {
+    margin: var(--s-1) 0 0;
+    font-size: var(--fs-small);
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+</style>
