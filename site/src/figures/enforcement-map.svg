@@ -22,8 +22,8 @@
   <path class="glyph" d="M20 222 l10 -6 l10 6 z M22 224 v10 M27 224 v10 M33 224 v10 M38 224 v10 M20 236 h20"/>
   <text x="50" y="233" font-size="13.5">National market-surveillance authority</text>
   <text class="ink2" x="50" y="251" font-size="13">for example AESIA in Spain</text>
-  <text class="ink2" x="20" y="274" font-size="13"><tspan class="mono">Art. 99</tspan> fines: ceilings of 7%, 3% and 1%</text>
-  <text class="ink2" x="20" y="292" font-size="13">of turnover, depending on the breach</text>
+  <text class="ink2" x="20" y="274" font-size="13"><tspan class="mono">Art. 99</tspan> fines: up to 3% of turnover for</text>
+  <text class="ink2" x="20" y="292" font-size="13">operator duties; 7% only for Art. 5 bans</text>
 
   <!-- Track 3: US frontier developers under SB 53 -->
   <rect class="panel" x="8" y="312" width="344" height="82" rx="10"/>

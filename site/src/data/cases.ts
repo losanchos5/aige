@@ -1038,12 +1038,13 @@ export const cases: readonly IncidentCase[] = [
     sector: 'Generative AI: consumer chatbot',
     evidence: 'primary',
     summary:
-      "Italy's data protection authority temporarily limited ChatGPT in 2023 over lawful basis, transparency and age checks, then fined its provider EUR 15 million in 2024.",
+      "Italy's data protection authority temporarily limited ChatGPT in 2023 over lawful basis, transparency and age checks, then fined its provider EUR 15 million in 2024; a Rome court annulled the fine in March 2026 on competence, not on the merits.",
     inShort:
-      "On 30 Mar 2023 Italy's data protection authority, the Garante, ordered an immediate temporary limitation of OpenAI's processing of Italian users' data, citing the lack of a legal basis for mass collection of personal data to train the algorithms. On 20 Dec 2024 it fined the company EUR 15 million, finding a March 2023 data breach that had not been notified, use of users' data to train ChatGPT without first identifying a legal basis, breached transparency duties and no age verification protecting children under 13. The harms are regulatory enforcement and privacy intrusion. The failure mode is that lawful basis, transparency notice and age check were not release preconditions. A Policy Card making them release blockers, FRIA-as-Code, an AIBOM tying training data to its basis, a Runtime Guardrail for the age gate and an Incident Pipeline for breach notification would have closed the gaps. The case touches GDPR Arts. 5(1)(a), 6, 8, 12-13 and 33, and EU AI Act Art. 53(1)(d).",
+      "On 30 Mar 2023 Italy's data protection authority, the Garante, temporarily limited OpenAI's processing of Italian users' data, citing no legal basis for mass collection of training data. On 20 Dec 2024 it fined the company EUR 15 million, finding an unnotified data breach, training on users' data without first identifying a legal basis, breached transparency duties and no age verification. On 18 Mar 2026 the Court of Rome annulled the fine because competence had passed to the Irish lead authority, without deciding the merits. The harms are regulatory enforcement and privacy intrusion. The failure mode is that lawful basis, transparency notice and age check were not release preconditions. A Policy Card making them release blockers, FRIA-as-Code, an AIBOM tying training data to its basis, a Runtime Guardrail for the age gate and an Incident Pipeline for breach notification would have closed the gaps. The case touches GDPR Arts. 5(1)(a), 6, 8, 12-13 and 33, and EU AI Act Art. 53(1)(d).",
     happened: [
       "On 30 Mar 2023 the Italian data protection authority (Garante) ordered an immediate temporary limitation of the processing of Italian users' data by OpenAI [1]. Its press release of 31 Mar noted that a data breach affecting users' conversations and subscribers' payment information had been reported on 20 Mar, and cited the absence of a legal basis for the mass collection and storage of personal data to train the algorithms [2].",
       "On 20 Dec 2024 the Garante announced a EUR 15 million fine and a six-month information campaign on radio, television, newspapers and the internet. It found that the company had not notified the authority of the data breach of March 2023, had processed users' personal data to train ChatGPT without first identifying an adequate legal basis, had breached the transparency principle and the related information duties, and had provided no age-verification mechanism, exposing children under 13 to unsuitable answers [3]. The AI Incident Database records the 2023 order [4].",
+      "On 18 Mar 2026 the Court of Rome annulled the fining decision (no. 755 of 2 Nov 2024). It held that the Garante was no longer competent once OpenAI's Irish establishment had been recognised as its main establishment in the EU, which made the Irish authority the lead. The other grounds of the challenge were left undecided, so the findings on lawful basis, transparency, age checks and the breach were neither upheld nor rejected [8][9].",
     ],
     failureMode: [
       'The lawful basis, the transparency notice and the age check were not release preconditions. A service reached the public, and personal data reached training, before the first questions a regulator asks had documented answers.',
@@ -1088,7 +1089,7 @@ export const cases: readonly IncidentCase[] = [
       {
         instrument: 'GDPR',
         ref: 'Art. 5(1)(a), 6, 8, 12-13, 33',
-        why: 'Lawfulness and transparency, the legal basis for training, the conditions for a child\'s consent, the information duties and breach notification: the provisions behind both Garante decisions [3][5].',
+        why: 'Lawfulness and transparency, the legal basis for training, the conditions for a child\'s consent, the information duties and breach notification: the provisions behind both Garante decisions [3][5]; the second was annulled in 2026 on competence [8].',
       },
       {
         instrument: 'EU AI Act',
@@ -1129,6 +1130,22 @@ export const cases: readonly IncidentCase[] = [
       src.gdpr,
       src.aiActArt53,
       src.gpaiEnforcement,
+      {
+        title: 'Sentenza del Tribunale di Roma, R.G. 4785/2025, 18 marzo 2026',
+        gloss: 'annuls fining decision no. 755 of 2 Nov 2024 for lack of competence; other grounds not decided',
+        publisher: 'Tribunale di Roma (copy hosted by Sapienza Università di Roma)',
+        date: '2026-03-18',
+        url: 'https://dei.web.uniroma1.it/sites/default/files/allegati/2026-05/Trib_Roma_OpenAI_Garante_2026.pdf',
+        verified: 'primary',
+      },
+      {
+        title: "OpenAI-Garante Privacy: pubblicate le motivazioni della sentenza che definisce le regole dello sportello unico europeo",
+        gloss: 'summary of the judgment and its reasoning',
+        publisher: 'IusLetter',
+        date: '2026-06-05',
+        url: 'https://iusletter.com/dalla-redazione/intelligenza-artificiale/openai-garante-privacy-pubblicate-le-motivazioni-della-sentenza-che-definisce-le-regole-dello-sportello-unico-europeo/',
+        verified: 'secondary',
+      },
     ],
   },
   {
@@ -1147,6 +1164,7 @@ export const cases: readonly IncidentCase[] = [
       "In October 2023 New York City announced an AI-powered chatbot to help business owners navigate government; it runs on Microsoft's Azure AI services [1].",
       "The Markup reported on 29 Mar 2024 that in its testing the bot said landlords did not have to accept tenants with housing vouchers, although source-of-income discrimination is illegal in the city, and told a user they could take a cut of workers' tips. On the voucher question the bot once told a reporter that landlords did have to accept vouchers, then told ten separate staffers that they did not [1].",
       'A city spokesperson said the chatbot was a pilot that would improve, had already given thousands of people accurate answers, and disclosed its risks to users [1]. The OECD AI Incidents Monitor and the AI Incident Database both record the case [2][3].',
+      'In January 2026 a new mayor announced the end of the chatbot, calling it "functionally unusable", and the city took it down on 4 Feb 2026 [6].',
     ],
     failureMode: [
       'A generative system answered legal questions in a domain where a wrong answer invites unlawful conduct, with no check that answers matched the law, and with answers that changed from one asking to the next. A disclaimer told users about the risk; nothing reduced it.',
@@ -1217,6 +1235,14 @@ export const cases: readonly IncidentCase[] = [
       aiidSource(incidents.aiid714),
       src.nist600,
       src.aiActArt50,
+      {
+        title: 'Mamdani to kill the NYC AI chatbot we caught telling businesses to break the law',
+        gloss: 'announcement of the shutdown, updated when the chatbot was taken down on 4 Feb 2026',
+        publisher: 'The Markup',
+        date: '2026-01-30',
+        url: 'https://themarkup.org/artificial-intelligence/2026/01/30/mamdani-to-kill-the-nyc-ai-chatbot-we-caught-telling-businesses-to-break-the-law',
+        verified: 'secondary',
+      },
     ],
     systemBoundary:
       "The MyCity chatbot as the city launched it: a generative model on Microsoft's Azure AI services, the questions business owners typed and the answers it returned about city rules on housing, employment and running a business [1]. The agencies' rules sit outside the system as its reference; the people who act on an answer sit outside it too, and that is where the harm lands.",

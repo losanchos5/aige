@@ -493,6 +493,14 @@ test.describe('builders-b logic', () => {
     expect(entry.scope).toEqual(['orders:read', 'refunds:write']);
     expect(entry.tools[1].requires_approval).toBe(true);
     expect(entry.kill_switch.last_drill).toBe('2026-09-10');
+    // The register never records an approval point or a mechanism nobody declared.
+    const bare = { ...params, al: 'observer', cp: '', k1: '', k2: '' };
+    const bareEntry = buildEntry(agentModel, bare, computeProfile(agentModel, bare)) as unknown as {
+      tools: { requires_approval: boolean }[];
+      kill_switch: { mechanism: string };
+    };
+    expect(bareEntry.tools.some((t) => t.requires_approval)).toBe(false);
+    expect(bareEntry.kill_switch.mechanism).toContain('Not stated');
 
     // An Operator with write tools and the user's token: two gaps.
     const operator = computeProfile(agentModel, { ...params, al: 'operator', idm: 'user-token', cp: 'user-defined' });
@@ -521,6 +529,11 @@ test.describe('builders-b logic', () => {
     const r3 = choose(fairnessModel, { harm: 'generative', truth: 'none', frame: 'general', attribute: 'unavailable' });
     expect(r3.primary.map((m: { id: string }) => m.id)).toEqual(['counterfactual-flip', 'quality-floor']);
     expect(r3.row.id).toBe('generative');
+    expect(r3.primary[0].stage).toBe('now');
+    // Without the protected attribute no group metric can run yet.
+    const r5 = choose(fairnessModel, { harm: 'allocation', truth: 'labels', error: 'miss', frame: 'eu-high-risk', attribute: 'unavailable' });
+    expect(r5.primary.every((m: { stage: string }) => m.stage === 'once-attribute-available')).toBe(true);
+    expect(r5.row).toBeNull();
     const r4 = choose(fairnessModel, { harm: 'allocation', truth: 'none', error: 'wrongful', frame: 'benefits', attribute: 'available' });
     expect(r4.primary.find((m: { id: string }) => m.id === 'fpr-parity').stage).toBe('once-outcomes-arrive');
     expect(missing({ harm: 'allocation' })).toHaveLength(4);

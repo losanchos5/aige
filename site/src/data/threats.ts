@@ -195,11 +195,11 @@ export const threatSources: readonly Source[] = [
     verified: 'primary',
   },
   {
-    title: 'SP 800-53 Control Overlays for Securing AI Systems (COSAiS)',
+    title: 'SP 800-53 Control Overlays for Super Intelligence Systems (COSIS, formerly COSAiS)',
     gloss:
-      'five proposed use cases; concept paper 14 Aug 2025; annotated outline for predictive AI 8 Jan 2026; no overlay published in final form on the project page as of 2026-09-24',
+      'renamed 20 Oct 2026; drafts of NISTIR 8605 (methodology and overview) and 8605A (predictive systems) released 11 Dec 2026, comments until 12 Feb 2027; four use cases on the page, five in the 2025 concept paper; no overlay in final form as of 2026-12-31',
     publisher: 'NIST',
-    date: '2026-01-08',
+    date: '2026-12-14',
     url: 'https://csrc.nist.gov/projects/cosais',
     verified: 'primary',
   },

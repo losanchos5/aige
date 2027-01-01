@@ -158,14 +158,14 @@ export const jurisdictions: readonly Jurisdiction[] = [
       {
         name: 'SB 26-189, Automated Decision-Making Technology (replaces SB 24-205)',
         date: '2027-01-01',
-        status: 'adopted',
+        status: 'in-force',
         url: 'https://leg.colorado.gov/bills/sb26-189',
         verified: 'primary',
       },
     ],
     summary:
-      'Automated decision-making technology in consequential decisions: developer documentation, deployer notice, an explanation within 30 days of an adverse outcome, human review and three-year records, enforced by the Attorney General from 1 January 2027.',
-    asOf: AS_OF,
+      'Automated decision-making technology in consequential decisions: developer documentation, deployer notice, an explanation within 30 days of an adverse outcome, human review and three-year records, in force since 1 January 2027. Attorney General enforcement is paused under a stipulation in xAI v. Weiser.',
+    asOf: '2027-01-01',
     anchor: `${CH}#united-states-state-laws-that-bind-private-organisations`,
   },
   {
@@ -199,7 +199,7 @@ export const jurisdictions: readonly Jurisdiction[] = [
         verified: 'primary',
       },
       {
-        name: 'California AI Transparency Act (SB 942 as amended by AB 853)',
+        name: 'California AI Transparency Act (SB 942 as amended by AB 853 and SB 1000)',
         date: '2026-08-02',
         status: 'in-force',
         url: 'https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB853',
@@ -214,11 +214,11 @@ export const jurisdictions: readonly Jurisdiction[] = [
       },
       {
         name: 'SB 243, Companion chatbots',
-        date: '2025-10-13',
-        status: 'adopted',
+        date: '2026-01-01',
+        status: 'in-force',
         url: 'https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB243',
         verified: 'primary',
-        note: 'Chaptered date; annual reporting starts on 2027-07-01.',
+        note: 'Chaptered 2025-10-13; in force 2026-01-01 as a non-urgency statute (verify); annual reporting starts on 2027-07-01.',
       },
       {
         name: 'CPPA regulations on ADMT, risk assessments and cybersecurity audits',
@@ -241,7 +241,7 @@ export const jurisdictions: readonly Jurisdiction[] = [
       {
         name: 'RAISE Act (S6953B, as amended)',
         date: '2027-01-01',
-        status: 'adopted',
+        status: 'in-force',
         url: 'https://www.nysenate.gov/legislation/bills/2025/S6953/amendment/B',
         verified: 'primary',
         note: 'Text as signed 2025-12-19; the chapter amendment signed 2026-03-27 (USD 500M revenue threshold, DFS office) governs from 2027-01-01.',
@@ -257,7 +257,7 @@ export const jurisdictions: readonly Jurisdiction[] = [
     ],
     summary:
       'From 1 January 2027, large frontier developers publish a safety framework and every frontier developer discloses safety incidents within 72 hours; AI companion operators must run a self-harm protocol and remind users every three hours that they are not talking to a human.',
-    asOf: AS_OF,
+    asOf: '2027-01-01',
     anchor: `${CH}#united-states-state-laws-that-bind-private-organisations`,
   },
   {

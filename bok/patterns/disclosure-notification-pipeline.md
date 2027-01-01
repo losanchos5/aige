@@ -57,7 +57,7 @@ inform the provider and authorities when a system presents a risk (`Art. 26(5)`,
 The GDPR adds breach notification to the authority within 72 hours where feasible and to affected
 people without undue delay when the risk to them is high [3]. Outside the EU, Korea's AI Basic Act
 has required prior notice of generative and high-impact AI and labels on generated outputs since 22
-Jan 2026 [4]; California's AI Transparency Act, operative since 2 Aug 2026, asks large generative-AI
+Jan 2026 [4]; California's AI Transparency Act, operative since 2 Aug 2026, asks generative-AI
 providers for latent and optional manifest disclosures [5]; and Utah requires a clear answer when a
 consumer asks whether they are talking to AI [6]. Establishing external communication plans is part
 of governing deployment and use in the IAPP AIGP Body of Knowledge (competency IV.C) [7].

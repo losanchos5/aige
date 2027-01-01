@@ -57,8 +57,9 @@ when appropriate, performance "regarding specific persons or groups of persons" 
 ## Problem
 Fairness is measured once, on the aggregate, with a metric picked after seeing the results.
 
-- **Forces.** The common criteria conflict: when base rates differ between groups, a score cannot be
-  calibrated and have equal error rates across groups at once [3], and the three conditions of
+- **Forces.** The common criteria conflict: when base rates differ between groups, an imperfect
+  classifier cannot have equal precision (predictive parity) and equal false-positive and
+  false-negative rates across groups at once [3], and the three conditions of
   calibration and balance for both classes cannot hold together except in highly constrained special
   cases [4]. So a metric must be chosen for the use case, and the choice is a decision with an owner.
   Aggregate numbers hide the intersections: the Gender Shades audit found error rates of up to 34.7%
@@ -67,7 +68,9 @@ Fairness is measured once, on the aggregate, with a metric picked after seeing t
   point estimates noisy. The legal weight of familiar thresholds moves: the four-fifths rule of the
   US Uniform Guidelines is a screen with statistical and practical-significance caveats [7], and in
   June 2026 the US Justice Department announced an opinion concluding that the EEOC's disparate-impact
-  guidelines are unconstitutional [8].
+  guidelines are unconstitutional [8]; in December 2026 the EEOC approved the rescission of the
+  Guidelines' selection standards (see [ch.
+  16](/bok/fairness-and-explainability#the-four-fifths-rule-and-the-adverse-impact-ratio)).
 - **Failure mode.** A dashboard marks 0.81 green and 0.79 red with no interval and no minimum
   sample; the worst-served intersection is averaged away; the release ships on a metric chosen
   because it passed; and production drift goes unmeasured because the test ran only at launch.

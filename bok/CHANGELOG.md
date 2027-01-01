@@ -26,7 +26,7 @@ technical review.
   when a profile version is deposited; until then the project concept DOI is cited.
   `site/scripts/profile-release.mjs` builds the release bundle and the Zenodo metadata (dry run
   without a token, sandbox by default).
-- Mapping indexes: the 53 AIUC-1 requirements from its public index and the 72 NIST AI RMF 1.0
+- Mapping indexes: the 55 AIUC-1 requirements from its public index and the 72 NIST AI RMF 1.0
   subcategories from NIST AI 100-1; mappings are now checked against them at build time.
 - The GAO AI Accountability Framework (GAO-21-519SP, 2021): a new "Federal audit and oversight"
   section in chapter 08 with one register row per principle (`AIGE-OBL-USGAO-GOV`, `-DATA`,
@@ -102,6 +102,23 @@ technical review.
   Intelligence Risk Management Framework (SI RMF 2.0)" (NIST SP 2400-101 ipd; comments by
   2027-02-08). AI RMF 1.0 stays the final, citable version; chapters 08 and 22 and the comparison
   FAQ say so.
+- Facts re-checked on 2026-12-31. Cases: the Court of Rome annulled the Garante's ChatGPT fine on
+  competence (18 Mar 2026) and New York took MyCity down (4 Feb 2026). Chapter 20: *Thomson Reuters v.
+  ROSS* affirmed, *Getty v Stability AI* dismissed on appeal, *Kneschke v LAION* referred to the Court
+  of Justice, the Advocate General's opinion in *Like Company v Google*. The EEOC approved the
+  rescission of the Uniform Guidelines' selection standards (chapters 08, 09, 16 and 20, the fairness
+  pattern and chooser). California SB 1000 (no user threshold, verification tool), NIST COSAiS renamed
+  COSIS with two drafts out, AIUC-1 index at 55 requirements with five retired.
+- In force since 2027-01-01 in the register: New York RAISE, Colorado SB 26-189 (enforcement paused
+  under a stipulation in *xAI v. Weiser*) and the California CPPA duties on automated decisionmaking.
+- Corrected: Art. 60 also covers Annex I, Section A; machinery is no longer the example of Annex I
+  high-risk duties (it is in Section B); the impossibility result in the Fairness Eval Suite; the
+  meaning of `gen_ai.agent.version`; three figures (RAISE 24-hour clock, Art. 99 ceilings, the 2-day
+  row of Art. 73); the author of the Policy Cards paper.
+- Toolkit: the triage no longer hands Annex I, Section B products or planned systemic-risk compute to
+  planner classes that do not apply; the agent register export records only declared approval points
+  and mechanisms; the fairness chooser no longer prints "null" nor says "Now" for group metrics when
+  group membership is unavailable.
 
 ### First iteration (open-reference-project)
 

@@ -240,8 +240,9 @@ const partsWord = countWord(bookParts.length);
     <li>
       <strong>Daily regulatory watch.</strong> A daily
       <a href={tree('tools/reg-monitor')} target="_blank" rel="noopener noreferrer">regulatory change monitor</a>
-      watches the official pages the site cites and opens an issue for a person to review when one
-      changes; nothing is published automatically.
+      checks a list of the official pages the site cites and opens an issue for a person to review when
+      one changes. Some of them block automated readers, EUR-Lex among them; the monitor reports a
+      page it cannot read, and a person has to check it. Nothing is published automatically.
     </li>
     <li>
       <strong>On every change.</strong> Each pull request and each push to the main branch runs the

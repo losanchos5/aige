@@ -441,6 +441,12 @@ function init(app, model) {
             'Open the obligations planner with these roles and classes',
           ),
           ` (${names}).`,
+          evaluation.answers.annex1?.[0] === 'section-b'
+            ? ' The Annex I class is left out: for a Section B product only Art. 6(1), Art. 60a and Arts. 102 to 112 apply.'
+            : '',
+          evaluation.answers['gpai-compute']?.[0] === 'planned-above'
+            ? ' The systemic-risk role is left out until the model meets the threshold; the notification duty (Art. 52) can start earlier.'
+            : '',
         ),
       );
     } else {

@@ -75,10 +75,10 @@ notice](/glossary/decision-notice). See [ch. 20, Credit and
 lending](/bok/existing-law#credit-and-lending). (ch. 16, 20)
 
 **Adverse-impact ratio (AIR).** The selection rate of a group divided by the selection rate of the
-most-selected group. Under the US Uniform Guidelines a ratio below four-fifths is generally treated
-as evidence of adverse impact [24]; engineering practice reads it as a trigger for investigation,
-reported with counts and a confidence interval. See [ch. 16, The four-fifths rule and the
-adverse-impact
+most-selected group. Under the US Uniform Guidelines of 1978, whose selection standards the EEOC voted
+to rescind in December 2026, a ratio below four-fifths is generally treated as evidence of adverse
+impact [24]. Read it as a trigger for investigation, reported with counts and a confidence interval.
+See [ch. 16, The four-fifths rule and the adverse-impact
 ratio](/bok/fairness-and-explainability#the-four-fifths-rule-and-the-adverse-impact-ratio). (ch. 16)
 
 **AESIA.** Spain's Agencia Española de Supervisión de Inteligencia Artificial, a state agency based
@@ -273,9 +273,11 @@ Guidelines into questions [37]. Useful as a source of candidate controls; answer
 an attestation. See [ch. 22, EU HLEG guidelines and
 ALTAI](/bok/principles-and-standards#eu-hleg-guidelines-and-altai). (ch. 11, 22)
 
-**Annex I (EU AI Act).** The AI Act annex listing the Union harmonisation legislation under which AI
-is embedded in regulated products (machinery, medical devices, toys and the like); obligations for
-these high-risk embedded systems phase in from 2 August 2028 under the Digital Omnibus timeline [2].
+**Annex I (EU AI Act).** The AI Act annex listing the Union product legislation under which AI is
+embedded in regulated products. Section A products (medical devices, toys, lifts) carry the high-risk
+obligations from 2 August 2028 [2]. Section B products (vehicles, aviation and, since the Digital
+Omnibus, machinery) take their requirements through the sectoral law, with few AI Act articles
+applying directly.
 Contrast with [Annex III](/glossary/annex-iii). See [ch. 18, High-risk through products (Annex
 I)](/bok/eu-ai-act#high-risk-through-products-annex-i). (ch. 08, 18)
 
@@ -909,6 +911,7 @@ Foundation models and GPAI](/bok/ai-defined#foundation-models-and-gpai). (ch. 11
 **Four-fifths rule.** The US Uniform Guidelines rule of thumb that a group selection rate below 80%
 of the highest group's rate will generally be regarded as evidence of adverse impact, qualified by
 statistical and practical significance [24]. It is not a safe harbour: smaller gaps can still count.
+The EEOC approved its rescission on 8 December 2026, effective 30 days after publication.
 See [ch. 16, The four-fifths rule and the adverse-impact
 ratio](/bok/fairness-and-explainability#the-four-fifths-rule-and-the-adverse-impact-ratio); [ch. 20,
 Fairness measures the law recognises](/bok/existing-law#fairness-measures-the-law-recognises). (ch.

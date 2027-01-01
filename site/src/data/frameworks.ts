@@ -541,13 +541,13 @@ export const frameworks: readonly Framework[] = [
   },
   {
     id: 'ca-sb-942',
-    name: 'California AI Transparency Act (SB 942 as amended by AB 853)',
+    name: 'California AI Transparency Act (SB 942 as amended by AB 853 and SB 1000)',
     short: 'California SB 942',
     type: 'law',
     issuer: 'State of California',
     url: 'https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB853',
     summary:
-      'A California provenance law: covered providers of public generative AI systems offer a free detection tool and embed latent disclosures in generated image, video and audio from 2 August 2026; large online platforms follow from 1 January 2027 and capture devices from 1 January 2028.',
+      'A California provenance law: covered providers of public generative AI systems offer a free disclosure verification tool and embed latent disclosures in generated image, video and audio from 2 August 2026 (SB 1000 removed the one-million-user threshold on 30 September 2026); large online platforms follow from 1 January 2027 and capture devices from 1 January 2028.',
   },
   {
     id: 'ca-sb-243',
@@ -1022,6 +1022,7 @@ export const frameworks: readonly Framework[] = [
 // for v0.5.0 (and the rows they corrected) carry REVIEWED_V050.
 const REVIEWED_DEBT_PASS = '2026-09-24';
 const REVIEWED_V050 = '2026-09-24';
+const REVIEWED_JAN_2027 = '2027-01-01';
 const REVIEWED_CHINA = '2026-09-20';
 const REVIEWED_V040 = '2026-09-19';
 
@@ -2175,7 +2176,7 @@ export const obligations: readonly Obligation[] = [
     obligation:
       'EU AI Act Art. 60 testing in real-world conditions outside sandboxes',
     requirement:
-      'Testing of high-risk (Annex III) AI systems in real-world conditions outside AI regulatory sandboxes',
+      'Testing of high-risk AI systems (Annex III, or products under Annex I, Section A) in real-world conditions outside AI regulatory sandboxes; Section B products fall under Art. 60a',
     artefact:
       'Real-world testing plan; Art. 61 informed-consent records; test monitoring, logging and incident hooks',
     layerN: [3, 4],
@@ -3599,9 +3600,9 @@ export const obligations: readonly Obligation[] = [
     scope:
       'Frontier developers (models trained above 10^26 operations) report incidents within 72 hours; the framework duty binds large frontier developers (annual revenue over USD 500M); thresholds of the chapter amendment signed 2026-03-27',
     appliesFrom: '2027-01-01',
-    appliesStatus: 'applies-later',
-    appliesNote: 'Signed 2025-12-19; effective 2027-01-01',
-    reviewed: REVIEWED_DEBT_PASS,
+    appliesStatus: 'in-force',
+    appliesNote: 'Signed 2025-12-19; in force 2027-01-01',
+    reviewed: REVIEWED_JAN_2027,
   },
   {
     id: 'AIGE-OBL-USCA-SB53-WHISTLE',
@@ -3657,10 +3658,10 @@ export const obligations: readonly Obligation[] = [
     scope: 'Developers and deployers of ADMT in consequential decisions',
     authority: 'Attorney General (Consumer Protection Act)',
     appliesFrom: '2027-01-01',
-    appliesStatus: 'applies-later',
+    appliesStatus: 'in-force',
     appliesNote:
-      'SB 26-189 signed 2026-05-14, effective 2027-01-01; it replaces SB 24-205',
-    reviewed: REVIEWED_V050,
+      'In force 2027-01-01; Attorney General enforcement paused under a court stipulation',
+    reviewed: REVIEWED_JAN_2027,
   },
   {
     id: 'AIGE-OBL-USCA-AB2013',
@@ -3684,12 +3685,12 @@ export const obligations: readonly Obligation[] = [
     id: 'AIGE-OBL-USCA-SB942',
     frameworkId: 'ca-sb-942',
     framework: 'US state AI laws',
-    clause: 'SB 942 as amended by AB 853',
-    obligation: 'California AI Transparency Act (SB 942 as amended by AB 853)',
+    clause: 'SB 942 as amended by AB 853 and SB 1000',
+    obligation: 'California AI Transparency Act (SB 942 as amended by AB 853 and SB 1000)',
     requirement:
-      'Covered providers offer a free AI-detection tool and embed latent disclosures, with an optional manifest disclosure, in generated image, video and audio; large online platforms and capture devices follow later',
+      'Covered providers, with no user threshold since 2026-09-30, offer a free disclosure verification tool and embed latent disclosures, with an optional manifest disclosure, in generated image, video and audio; large online platforms and capture devices follow later',
     artefact:
-      'Provenance pipeline writing latent metadata; public detection endpoint; platform-side provenance display',
+      'Provenance pipeline writing latent metadata; public disclosure-verification endpoint; platform-side provenance display',
     layerN: [3, 4],
     anchor: US_STATE_ANCHOR,
     scope:
@@ -3824,9 +3825,9 @@ export const obligations: readonly Obligation[] = [
     scope: 'Businesses subject to the CCPA',
     authority: 'California Privacy Protection Agency',
     appliesFrom: '2027-01-01',
-    appliesStatus: 'applies-later',
-    appliesNote: 'Regulations effective 2026-01-01; ADMT duties from 2027-01-01',
-    reviewed: REVIEWED_V050,
+    appliesStatus: 'in-force',
+    appliesNote: 'Regulations effective 2026-01-01; ADMT duties in force 2027-01-01',
+    reviewed: REVIEWED_JAN_2027,
   },
   {
     id: 'AIGE-OBL-USCA-CPPA-RA',
@@ -4055,7 +4056,7 @@ export const obligations: readonly Obligation[] = [
     clause: 'Title VII s. 703(k); 29 CFR 1607.4(D)',
     obligation: 'Title VII disparate impact and the UGESP four-fifths rule',
     requirement:
-      "A selection procedure with disparate impact is unlawful unless job-related and consistent with business necessity, and a less discriminatory alternative can still be required; a selection rate under four-fifths of the highest group's rate is generally regarded as evidence of adverse impact",
+      "A selection procedure with disparate impact is unlawful unless job-related and consistent with business necessity, and a less discriminatory alternative can still be required; under UGESP a selection rate under four-fifths of the highest group's rate is generally regarded as evidence of adverse impact, but the EEOC approved the rescission of those selection standards on 2026-12-08, effective 30 days after Federal Register publication",
     artefact:
       'Adverse-impact-ratio eval per group with counts and confidence intervals; job-relatedness validation; alternatives search log',
     layerN: [3, 5],
@@ -4064,7 +4065,8 @@ export const obligations: readonly Obligation[] = [
     authority: 'EEOC; courts',
     appliesFrom: '1978-08-25',
     appliesStatus: 'in-force',
-    appliesNote: 'UGESP adopted 1978-08-25 (43 FR 38295); s. 703(k) since 1991-11-21',
+    appliesNote:
+      'UGESP adopted 1978-08-25 (43 FR 38295); s. 703(k) since 1991-11-21',
     patterns: ['pattern-fairness-eval-suite'],
     reviewed: REVIEWED_V050,
   },

@@ -170,13 +170,17 @@ trap described in [the limits of the eval gate](/bok/definition#the-limits-of-th
 > for the ratio and the protected attribute's source, and the gate routes the release to review
 > rather than silently failing or passing it.
 
-The legal weight of the rule is moving. As of 2026-09-24, US federal enforcement has turned away
+The legal weight of the rule is moving. As of 2026-12-31, US federal enforcement has turned away
 from disparate impact: on 9 June 2026 the Department of Justice announced an Office of Legal Counsel
 opinion concluding that the EEOC's disparate-impact guidelines are unconstitutional [13]. The
 opinion addresses the Uniform Guidelines, is presented as implementing Executive Order 14281, and
 follows an EEOC enforcement plan that prioritises disparate treatment; it is not a court ruling, and
 commentators note that private plaintiffs and many state laws still support disparate-impact claims
-[14]. The engineering conclusion does not change with the enforcement weather: the adverse-impact
+[14]. On 8 December 2026 the EEOC approved, by two votes to one, a final rule rescinding the
+selection standards of the Uniform Guidelines, effective 30 days after its publication in the Federal
+Register. The recordkeeping duties stay, and the agency states that the rule does not eliminate
+disparate-impact liability under Title VII, which is statute [58]. So 0.80 is losing its federal
+citation: write down why your own floor is what it is. The engineering conclusion does not change with the enforcement weather: the adverse-impact
 ratio remains the cheapest early signal of an unequal outcome, and several regimes still require it
 by name.
 
@@ -287,7 +291,7 @@ the choice narrows. The cost of each error type is the use-case record's
 
 | Use case | Harm type | Costliest error | Primary metric | Secondary checks | Legal frame |
 |---|---|---|---|---|---|
-| CV screening, promotion | Allocation | Rejecting a qualified candidate | Selection-rate AIR; equal opportunity | Intersectional AIR; proxy scan | Title VII, Uniform Guidelines, NYC LL144; AI Act Annex III point 4 |
+| CV screening, promotion | Allocation | Rejecting a qualified candidate | Selection-rate AIR; equal opportunity | Intersectional AIR; proxy scan | Title VII, Uniform Guidelines (selection standards being rescinded), NYC LL144; AI Act Annex III point 4 |
 | Credit approval and pricing | Allocation | Both: wrongful denial and unaffordable credit | Calibration within groups; approval-rate AIR | Error-rate gaps; reason-code consistency | ECOA and Regulation B, FCRA; AI Act Annex III point 5(b) |
 | Benefits eligibility and recovery | Allocation (punitive when reclaiming) | Wrongly cutting or reclaiming a benefit | False-positive-rate parity | Predictive parity; appeal outcomes by group | Equality law; GDPR Art. 22; AI Act Annex III point 5(a) |
 | Clinical triage | Allocation (need-based) | Missing a person in need | Equal opportunity; calibration | Label-validity review (cost versus need) | Medical-device and equality law |
@@ -793,3 +797,4 @@ Arts. 22A–22D · ECOA / Regulation B, FCRA · US Uniform Guidelines (29 CFR 16
 [55] ISO/IEC TR 24027:2021, Bias in AI systems and AI aided decision making (referenced by identifier and title only). ISO/IEC JTC 1/SC 42. 2021. https://www.iso.org/standard/77607.html (verified: secondary)
 [56] ISO/IEC TS 6254:2025, Information technology, Artificial intelligence: Objectives and approaches for explainability and interpretability of machine learning (ML) models and artificial intelligence (AI) systems (published, edition 1; referenced by identifier and title only). ISO/IEC JTC 1/SC 42. 2025-09. https://www.iso.org/standard/82148.html (verified: primary)
 [57] 12 CFR Part 1002, Supplement I, Official Interpretations, comments 9(b)(2)-1 to -5 (more than four reasons not likely helpful; reasons must relate to and accurately describe the factors actually considered or scored; no principal reason left out; no single reason-selection method required, two reference methods against average scores). eCFR (text as of 2026-09-01). 2026-09-01. https://www.ecfr.gov/current/title-12/chapter-X/part-1002/appendix-Supplement%20I%20to%20Part%201002 (verified: primary)
+[58] "EEOC Approves Final Rule Rescinding Uniform Guidelines on Employee Selection Procedures" (2-1 vote; rescinds the selection standards of 29 CFR Part 1607, keeps the recordkeeping provisions and related definitions; effective 30 days after Federal Register publication; does not eliminate disparate-impact liability under Title VII). U.S. Equal Employment Opportunity Commission. 2026-12-08. https://www.eeoc.gov/newsroom/eeoc-approves-final-rule-rescinding-uniform-guidelines-employee-selection-procedures (verified: primary)
