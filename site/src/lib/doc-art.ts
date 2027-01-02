@@ -1,9 +1,9 @@
 /**
- * The two paintings of a reading page (layouts/Doc.astro): the strip over the
- * title and the portrait under the rail. A chapter takes them from its part of
- * the book, any other page from its section of the site, so neighbouring pages
- * read as one set and nobody has to pick a painting per page. The portrait uses
- * the 2:3 "menu" crops, and is never the painting of the strip.
+ * The painting of a reading page (layouts/Doc.astro): `strip` is the mat behind
+ * the page head (ChapterHeader) and behind the rail's links. A chapter takes it
+ * from its part of the book, any other page from its section of the site, so
+ * neighbouring pages read as one set and nobody has to pick a painting per
+ * page. `rail` is no longer drawn: one painting per page.
  */
 import type { PaintingId } from '../data/paintings';
 import type { ChapterPart } from '../data/chapters';
