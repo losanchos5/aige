@@ -21,7 +21,7 @@ test.describe('home page', () => {
     await page.goto('/');
     const hero = page.locator('.hero--field');
     await expect(hero.locator('.hero-lede')).toHaveText(
-      'An open reference architecture for turning AI safety, risk and policy claims into eval gates, runtime controls and machine-verifiable evidence.',
+      'Turn AI policy into eval gates, runtime controls and evidence.',
     );
     const ctas = hero.locator('.hero-ctas a');
     await expect(ctas).toHaveCount(2);
