@@ -34,11 +34,11 @@ export const UPDATE_KIND_LABEL: Readonly<Record<UpdateKind, string>> = {
 
 export const updates: readonly Update[] = [
   {
-    id: 'home-hero-glass-2027-01',
+    id: 'home-hero-lede-2027-01',
     date: '2027-01-02',
     kind: 'updated',
-    title: 'A shorter line under the home headline, on frosted glass',
-    note: 'The sentence under the headline is now ten words and sits with the two buttons on a pane of frosted glass, so it reads clearly while the painting still moves behind it.',
+    title: 'A shorter line under the home headline, and more of the painting',
+    note: 'The sentence under the headline is now ten words and larger, so it reads at a glance. In the light theme the veil over the Monet is thinner, so the painting shows more of its colour.',
     href: '/',
   },
   {

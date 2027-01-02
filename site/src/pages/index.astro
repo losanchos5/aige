@@ -337,17 +337,15 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
         <span class="hero-line">Governance you can <em>run</em>,</span>
         <span class="hero-line">not just read.</span>
       </h1>
-      <div class="hero-glass" style="--i:1">
-        <p class="hero-lede">Turn AI policy into eval gates, runtime controls and evidence.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary btn-glow" href="/stack">Explore the Stack</a>
-          <a class="btn hero-btn-quiet" href="/controls">Open controls</a>
-        </div>
-        <p class="hero-links">
-          <a href="/thesis">Read the Thesis<span aria-hidden="true"> →</span></a>
-          <a href="/frontier">Frontier labs &amp; evaluators<span aria-hidden="true"> →</span></a>
-        </p>
+      <p class="hero-lede" style="--i:1">Turn AI policy into eval gates, runtime controls and evidence.</p>
+      <div class="hero-ctas" style="--i:2">
+        <a class="btn btn-primary btn-glow" href="/stack">Explore the Stack</a>
+        <a class="btn hero-btn-quiet" href="/controls">Open controls</a>
       </div>
+      <p class="hero-links" style="--i:3">
+        <a href="/thesis">Read the Thesis<span aria-hidden="true"> →</span></a>
+        <a href="/frontier">Frontier labs &amp; evaluators<span aria-hidden="true"> →</span></a>
+      </p>
     </div>
 
     <HeroStrip variant="frameworks" facts={facts} />
@@ -776,13 +774,16 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
   .hero--art {
     --hero-art-x: 68%; /* horizontal focal point: >50% shows more of the right side of the painting */
     --hero-art-y: 30%; /* keeps the sky above the trees on wide windows */
-    --hero-wash: 0.3; /* cream veil opacity (the user picked 0.30 for both themes) */
+    --hero-wash: 0.2; /* veil of the page ground over the painting: 0.20 in light, 0.30 in dark.
+      The lowest steps of ten at which every text over the painting holds the
+      contrast tests/hero-art.spec.ts asks for (measured 2027-01-02). */
     --hero-art-scale: 1; /* optional gentle zoom; 1.04 crops edges softly */
     --hero-fade: 0; /* foot fade into the page (0..1), mikeoss.com's stops: clear to 60% */
     --hero-fade-top: 0; /* free vertical fade stops (0..1) at the top, 55% and the foot */
     --hero-fade-mid: 0;
     --hero-fade-bot: 0;
-    --hero-halo: 0.5; /* cream ellipse behind the headline and its copy (0..1), both themes */
+    --hero-halo: 0.6; /* ellipse of the page ground behind the headline and its copy (0..1):
+      0.6 in light, where the thinner wash leaves the italic "run" at 2.98:1 without it; 0.5 in dark */
     --hero-halo-w: 90%; /* wide enough that the lede's line ends hold 4.3:1 in the dark theme */
     --hero-halo-h: 60%;
     --hero-halo-y: 44%; /* the centre of the headline-to-links block at 1440x900 (400px of 900) */
@@ -952,6 +953,8 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
     --hero-ink: #ffffff;
     --hero-copy: #ffffff;
     --hero-band: 0.45;
+    --hero-wash: 0.3;
+    --hero-halo: 0.5;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -959,6 +962,8 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
       --hero-ink: #ffffff;
       --hero-copy: #ffffff;
       --hero-band: 0.45;
+      --hero-wash: 0.3;
+      --hero-halo: 0.5;
     }
   }
 
@@ -1021,35 +1026,9 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
     font-style: italic;
   }
 
-  /* The pane under the headline: the sentence, the two buttons and the two
-     links on one sheet of frosted glass. The page ground at about half
-     strength over a blur of the painting, so the copy reads on an even tone
-     while the painting, and its breeze, still show through. Edged and rounded
-     like the site's paper panels. Where backdrop-filter is missing the sheet
-     is nearly opaque instead. */
-  .hero-glass {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--s-5);
-    max-width: 100%;
-    padding: clamp(20px, 3.4vw, 32px) clamp(20px, 4.6vw, 44px) clamp(18px, 3vw, 28px);
-    border: 1px solid color-mix(in srgb, var(--bg) 70%, transparent);
-    border-radius: var(--r-blk);
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    box-shadow: 0 18px 50px -24px rgb(20 30 50 / 0.45);
-  }
-
-  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-    .hero-glass {
-      background: color-mix(in srgb, var(--bg) 46%, transparent);
-      -webkit-backdrop-filter: blur(16px) saturate(1.15);
-      backdrop-filter: blur(16px) saturate(1.15);
-    }
-  }
-
   /* The supporting sentence: ten words, so it can be large. Body face, weight
-     500 and the full ink (--hero-copy), never dimmed. */
+     500 and the full ink (--hero-copy), never dimmed: it sits over the
+     painting, where only the halo and the wash hold its contrast. */
   .hero-lede {
     max-width: 30ch;
     margin: 0;
@@ -1118,16 +1097,6 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
 
     .hero-ctas .btn {
       padding-inline: var(--s-4);
-    }
-
-    .hero-glass {
-      gap: var(--s-4);
-      padding: 18px 12px 16px;
-    }
-
-    .hero-ctas {
-      flex-wrap: nowrap;
-      gap: var(--s-2);
     }
   }
 

@@ -249,12 +249,13 @@ needs no pause control; it also pauses while a step is active, and is absent und
 - **`.hero--field`** (scoped in `site/src/pages/index.astro`, home only): the full-viewport
   (`min-height: 100svh`) hero over the Monet painting, unchanged by editorial restraint. `--muted`
   is re-scoped to `--ink-2` on it (and on `.hero--page`) in `effects.css`. The `.hero-center` block,
-  in order (each child rises in with the `.hero-in` stagger, `--i` 0 to 1, transform only): the
-  `.hero-title`, straight on the painting; then `.hero-glass`, one pane of frosted glass (the page
-  ground at 46% over a 16px blur of the painting, 88% opaque where `backdrop-filter` is missing;
-  `--r-blk` corners and a 1px edge like the paper panels) that holds the rest: the `.hero-lede`
-  (one sentence of about ten words, body face at 20 to 26px, weight 500, `max-width: 30ch`, ink
-  `--hero-copy` = `--ink`, white in the dark theme, never dimmed);
+  in order (each child rises in with the `.hero-in` stagger, `--i` 0 to 3, transform only): the
+  `.hero-title`; the `.hero-lede` (one sentence of about ten words, body face at 20 to 26px,
+  weight 500, `max-width: 30ch`, ink `--hero-copy` = `--ink`, white over the painting in the dark
+  theme, never dimmed). All of it sits straight on the painting, with no panel: the veil of the
+  page ground over the painting (`--hero-wash`) is 0.20 in light and 0.30 in dark, the lowest
+  steps of ten at which every text holds the contrast `tests/hero-art.spec.ts` asks for (the halo
+  behind the copy is 0.6 in light to go with the thinner veil, 0.5 in dark);
   `.hero-ctas`, two buttons: the primary (`.btn-primary.btn-glow`, "Explore the Stack") and
   `.hero-btn-quiet` ("Open controls", a `.btn` on an opaque `--bg` plate with the `--ink` border and
   label, so it never depends on the painting); and `.hero-links`, two text links (the Thesis, the
