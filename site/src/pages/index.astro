@@ -337,18 +337,17 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
         <span class="hero-line">Governance you can <em>run</em>,</span>
         <span class="hero-line">not just read.</span>
       </h1>
-      <p class="hero-lede" style="--i:1">
-        An open reference architecture for turning AI safety, risk and policy claims into eval
-        gates, runtime controls and machine-verifiable evidence.
-      </p>
-      <div class="hero-ctas" style="--i:2">
-        <a class="btn btn-primary btn-glow" href="/stack">Explore the Stack</a>
-        <a class="btn hero-btn-quiet" href="/controls">Open controls</a>
+      <div class="hero-glass" style="--i:1">
+        <p class="hero-lede">Turn AI policy into eval gates, runtime controls and evidence.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary btn-glow" href="/stack">Explore the Stack</a>
+          <a class="btn hero-btn-quiet" href="/controls">Open controls</a>
+        </div>
+        <p class="hero-links">
+          <a href="/thesis">Read the Thesis<span aria-hidden="true"> →</span></a>
+          <a href="/frontier">Frontier labs &amp; evaluators<span aria-hidden="true"> →</span></a>
+        </p>
       </div>
-      <p class="hero-links" style="--i:3">
-        <a href="/thesis">Read the Thesis<span aria-hidden="true"> →</span></a>
-        <a href="/frontier">Frontier labs &amp; evaluators<span aria-hidden="true"> →</span></a>
-      </p>
     </div>
 
     <HeroStrip variant="frameworks" facts={facts} />
@@ -1022,15 +1021,41 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
     font-style: italic;
   }
 
-  /* The supporting sentence: body face at a step above body size, weight 500
-     and the full ink (--hero-copy), never dimmed: it sits over the painting,
-     where only the halo and the wash hold its contrast. */
+  /* The pane under the headline: the sentence, the two buttons and the two
+     links on one sheet of frosted glass. The page ground at about half
+     strength over a blur of the painting, so the copy reads on an even tone
+     while the painting, and its breeze, still show through. Edged and rounded
+     like the site's paper panels. Where backdrop-filter is missing the sheet
+     is nearly opaque instead. */
+  .hero-glass {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--s-5);
+    max-width: 100%;
+    padding: clamp(20px, 3.4vw, 32px) clamp(20px, 4.6vw, 44px) clamp(18px, 3vw, 28px);
+    border: 1px solid color-mix(in srgb, var(--bg) 70%, transparent);
+    border-radius: var(--r-blk);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    box-shadow: 0 18px 50px -24px rgb(20 30 50 / 0.45);
+  }
+
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .hero-glass {
+      background: color-mix(in srgb, var(--bg) 46%, transparent);
+      -webkit-backdrop-filter: blur(16px) saturate(1.15);
+      backdrop-filter: blur(16px) saturate(1.15);
+    }
+  }
+
+  /* The supporting sentence: ten words, so it can be large. Body face, weight
+     500 and the full ink (--hero-copy), never dimmed. */
   .hero-lede {
-    max-width: 56ch;
+    max-width: 30ch;
     margin: 0;
-    font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
+    font-size: clamp(1.25rem, 0.9rem + 1.15vw, 1.6rem);
     font-weight: 500;
-    line-height: 1.5;
+    line-height: 1.35;
     color: var(--hero-copy);
     text-wrap: balance;
   }
@@ -1093,6 +1118,16 @@ const SIZES_HALF = '(min-width: 1200px) 572px, (min-width: 720px) 48vw, calc(100
 
     .hero-ctas .btn {
       padding-inline: var(--s-4);
+    }
+
+    .hero-glass {
+      gap: var(--s-4);
+      padding: 18px 12px 16px;
+    }
+
+    .hero-ctas {
+      flex-wrap: nowrap;
+      gap: var(--s-2);
     }
   }
 
